@@ -3205,8 +3205,62 @@ write Int(hd tl hd PD, tl PD)
 <li><strong>השמה:</strong> הערך החדש של <bdi dir="ltr">X</bdi> הוא פשוט הערך של <bdi dir="ltr">E</bdi>.</li>
 <li><strong>שרשור:</strong> קודם מבצעים <bdi dir="ltr">C1</bdi> על <bdi dir="ltr">X</bdi>, ואת התוצאה (הערך של <bdi dir="ltr">X</bdi> אחרי <bdi dir="ltr">C1</bdi>) מעבירים כ-<bdi dir="ltr">X</bdi> ל-<bdi dir="ltr">C2</bdi>.</li>
 <li><strong>while:</strong> זו השורה המעניינת. אם התנאי מתקיים, מבצעים את הגוף פעם אחת ו<strong>מפרשים שוב את כל פקודת ה-<bdi dir="ltr">while</bdi></strong> (<bdi dir="ltr">S</bdi> עצמה) על התוצאה. הרקורסיה מחליפה את הלולאה. אם התנאי לא מתקיים, <bdi dir="ltr">X</bdi> לא משתנה.</li>
+<li><strong>if:</strong> חישוב התנאי <span class="ltr nw">Int(E, X)</span> לא משנה את <bdi dir="ltr">X</bdi>, ולכן <bdi dir="ltr">C1</bdi> או <bdi dir="ltr">C2</bdi> רצות על ה-<bdi dir="ltr">X</bdi> המקורי. סטודנט שאל את זה בשיעור 11, והמרצה: "האיקס לא משתנה כאן". ביטוי רק מחשב ערך. <bdi dir="ltr">X</bdi> יכול להשתנות רק בתוך פקודה.</li>
 </ul>
+<div class="box warn"><div class="box-h"><span class="tag">דגש מהשיעור</span> <span class="ht"><bdi dir="ltr">C</bdi> מול <bdi dir="ltr">C*</bdi> בשורת ה-<bdi dir="ltr">while</bdi></span></div><div class="box-body">
+<p>המרצה כתב בלוח את השורה עם שני שמות שונים, וביקש: "הבדילו בין <bdi dir="ltr">C</bdi> ל-<bdi dir="ltr">C*</bdi>".</p>
+<div class="f ltr fl">C  = (while E C*)        the whole while command
+C* = the body
+
+Int(C, X) = if Int(E, X) then Int(C, Int(C*, X)) else X</div>
+<ul>
+<li>הקריאה <strong>הפנימית</strong>, <span class="ltr nw">Int(C*, X)</span>, מבצעת את הגוף פעם אחת.</li>
+<li>הקריאה <strong>החיצונית</strong>, <span class="ltr nw">Int(C, …)</span>, היא שוב על <strong>כל</strong> פקודת ה-<bdi dir="ltr">while</bdi>, כדי לבדוק שוב את התנאי.</li>
+</ul>
+<p>בקוד למעלה <bdi dir="ltr">S</bdi> הוא <bdi dir="ltr">C</bdi> של המרצה, ו-<bdi dir="ltr">C</bdi> שבתבנית <span class="ltr nw">(while E C)</span> הוא <bdi dir="ltr">C*</bdi>. המרצה: "המקרה הכי מורכב ... יש לנו שתי רקורסיות".</p>
+</div></div>
+
+<div class="box example"><div class="box-h"><span class="tag">דוגמה מהשיעור</span> <span class="ht">הרצה יבשה של <bdi dir="ltr">Int</bdi> על ביטוי</span></div><div class="box-body">
+<p>המרצה חישב בלוח את <code>hd tl X</code> בשיטת "פתיחה וקיפול": קודם פותחים את הרקורסיה עד <span class="ltr nw">(var 1)</span>, ואז מקפלים חזרה. הקלט בתמלול לא ברור, ולכן כאן נבחר:</p>
+<div class="f ltr">X = (nil nil) = (nil . (nil . nil))</div>
+<div class="f ltr fl">Int((hd (tl (var 1))), X)
+  = hd Int((tl (var 1)), X)
+  = hd tl Int((var 1), X)
+  = hd tl (nil . (nil . nil))
+  = hd (nil . nil)
+  = nil</div>
+<p>ההמשך בשיעור: התוכנית <code>read X; X := hd tl X; write X</code> בתחביר קונקרטי, והמפרש קורא ל-<bdi dir="ltr">Int</bdi> על הגוף שלה:</p>
+<div class="f ltr fl">p  = ((var 1) (:= (var 1) (hd (tl (var 1)))) (var 1))
+Cp = hd tl p = (:= (var 1) (hd (tl (var 1))))
+
+Int(Cp, X) = Int((hd (tl (var 1))), X) = nil</div>
+</div></div>
+
+<div class="box example"><div class="box-h"><span class="tag">דוגמה</span> <span class="ht">הרצה יבשה של <bdi dir="ltr">while</bdi>: שתי הרקורסיות</span></div><div class="box-body">
+<p>(דוגמה משלנו, שממחישה את <bdi dir="ltr">C</bdi> מול <bdi dir="ltr">C*</bdi>.) התוכנית מורידה איבר מ-<bdi dir="ltr">X</bdi> כל עוד הוא לא <bdi dir="ltr">nil</bdi>:</p>
+<div class="f ltr fl">C  = (while (var 1) (:= (var 1) (tl (var 1))))
+C* = (:= (var 1) (tl (var 1)))
+X  = (nil nil)</div>
+<div class="f ltr fl">Int(C, (nil nil))         condition (nil nil) ≠ nil
+  = Int(C, Int(C*, (nil nil)))
+  = Int(C, (nil))             condition (nil) ≠ nil
+  = Int(C, Int(C*, (nil)))
+  = Int(C, nil)               condition nil
+  = nil</div>
+<p>כל סיבוב של הלולאה המקורית הוא קריאה פנימית (מבצעת את הגוף) וקריאה חיצונית (בודקת שוב את התנאי). הרצנו את שתי ההרצות היבשות במפרש: התוצאה <bdi dir="ltr">nil</bdi> בשתיהן, ובקלט <span class="ltr nw">(nil nil nil)</span> יש 4 קריאות על <bdi dir="ltr">C</bdi>.</p>
+</div></div>
+
 <p>בדקתי את המפרש הזה במפרש <bdi dir="ltr">F</bdi> של המעבדה: על שלוש תוכניות <span class="ltr nw">WHILE<sup>1VAR</sup></span> שונות, כולל <bdi dir="ltr">reverse</bdi> מפרק 5, ועל שלושה קלטים לכל אחת, הוא נותן בדיוק את מה שמפרש ה-<bdi dir="ltr">WHILE</bdi> נותן.</p>
+</div></div>
+
+<div class="box summary"><div class="box-h"><span class="tag">יהיה בתרגיל</span> <span class="ht">תבנית לשאלות <bdi dir="ltr">F</bdi> במטלה 3</span></div><div class="box-body">
+<p>המרצה בשיעור 11: מבנה המפרש "יעזור לכם בשאלות בתרגיל 3 שמתייחסות לשפת <bdi dir="ltr">F</bdi>". מטלה 3 היא האחרונה על המודל החישובי. התבנית:</p>
+<ol>
+<li><strong>פונקציה אחת</strong> שמקבלת את הקלט ואת "המצב".</li>
+<li>בתוכה <code>case</code> על <strong>כל סוגי הקלט</strong>: שורה לכל צורה בתחביר הקונקרטי (ביטויים ופקודות).</li>
+<li>בכל שורה, קריאה רקורסיבית על <strong>החלקים</strong> של הקלט, ואחר כך הרכבה של התוצאה.</li>
+<li>במבנה חוזר (כמו <bdi dir="ltr">while</bdi>): קריאה פנימית על הגוף, וקריאה חיצונית שוב על כל המבנה.</li>
+</ol>
 </div></div>
 
 <div class="box theory"><div class="box-h"><span class="tag">משפט</span> <span class="ht"><span class="ltr">F ⪰ <span class="ltr nw">WHILE<sup>1VAR</sup></span></span></span></div><div class="box-body">
@@ -3217,7 +3271,7 @@ write Int("Cp", X)
 <p>אז לכל <bdi dir="ltr">d</bdi> מתקיים:</p>
 <div class="f ltr">⟦q⟧ d  =  ⟦int⟧ (p . d)  =  ⟦p⟧ d</div>
 <p>כלומר <bdi dir="ltr">q</bdi> שקולה ל-<bdi dir="ltr">p</bdi>. ∎</p>
-<p>שימו לב: כאן לא צריך מצמצם (כמו במשפט "מפרש ב-<bdi dir="ltr">WHILE</bdi> מוכיח כוח" בפרק 4). את "הקיבוע" של <bdi dir="ltr">p</bdi> עושים ישירות, כי מחליפים את <code>hd tl hd PD</code> בקבוע.</p>
+<p>שימו לב: כאן לא צריך מצמצם (כמו במשפט "מפרש ב-<bdi dir="ltr">WHILE</bdi> מוכיח כוח" בפרק 4). את "הקיבוע" של <bdi dir="ltr">p</bdi> עושים ישירות, כי מחליפים את <code>hd tl hd PD</code> בקבוע. המרצה על כתיבת מצמצם ב-<bdi dir="ltr">F</bdi>: "אל תדאגו, לא נעשה את זה".</p>
 </div></div>
 
 <div class="box summary"><div class="box-h"><span class="tag">מסקנה</span> <span class="ht"><span class="ltr nw">F ≡ WHILE ≡ GOTO</span></span></div><div class="box-body">
@@ -3341,6 +3395,7 @@ where comp(C) =
 <li>זה ניסוח מחדש של הנוסח המקורי: צ'רץ' עסק בתחשיב למדא, וטיורינג חקר מכונות חישוב פשוטות. שני המודלים שקולים ל-<bdi dir="ltr">WHILE</bdi>.</li>
 <li><strong>התזה אינה ניתנת להוכחה</strong>, כי "אלגוריתם" במובן האינטואיטיבי אינו מושג מתמטי. היא טענה על הקשר בין מושג אינטואיטיבי למודל פורמלי.</li>
 </ul>
+<p><strong>ומה עם חישוב קוונטי?</strong> סטודנט שאל בשיעור 11 (23/11). המרצה: "זה כבר יכול להיות משחק אחר". הקורס עוסק רק בחישוב הסטנדרטי, הדטרמיניסטי, ולכן ההסתייגות "חישוב דטרמיניסטי על נתונים בדידים" בניסוח התזה.</p>
 </div></div>
 
 <h2 id="chRC-def">שתי הגדרות</h2>
@@ -3356,15 +3411,25 @@ where comp(C) =
 <div class="box theory"><div class="box-h"><span class="tag">הגדרה 2</span> <span class="ht">שפה מלאה-סבירה (מ"ס)</span></div><div class="box-body">
 <p>שפת תכנות <bdi dir="ltr">L</bdi> נקראת <strong>מלאה-סבירה</strong> אם מתקיימים שני התנאים:</p>
 <ol>
-<li><strong>תנאי המלאות:</strong> קיים קומפיילר מ-<bdi dir="ltr">GOTO</bdi> ל-<bdi dir="ltr">L</bdi>, שכתוב ב-<bdi dir="ltr">GOTO</bdi> (או בשפה שקולה לה).</li>
-<li><strong>תנאי הסבירות:</strong> קיים קומפיילר מ-<bdi dir="ltr">L</bdi> ל-<bdi dir="ltr">GOTO</bdi>, שכתוב ב-<bdi dir="ltr">GOTO</bdi> (או בשפה שקולה לה).</li>
+<li><strong>תנאי המלאות</strong> (בשיעור: "דרישת המלאות"): קיים קומפיילר מ-<bdi dir="ltr">GOTO</bdi> ל-<bdi dir="ltr">L</bdi>, שכתוב ב-<bdi dir="ltr">GOTO</bdi> (או בשפה שקולה לה).</li>
+<li><strong>תנאי הסבירות</strong> (בשיעור: "דרישת הסבירות"): קיים קומפיילר מ-<bdi dir="ltr">L</bdi> ל-<bdi dir="ltr">GOTO</bdi>, שכתוב ב-<bdi dir="ltr">GOTO</bdi> (או בשפה שקולה לה).</li>
 </ol>
 <ul>
-<li>תנאי 1 חזק יותר ממלאות לפי טיורינג: לא רק <span class="ltr"><span class="ltr nw">L ⪰ GOTO</span></span>, אלא שהתרגום עצמו הוא תוכנית שאפשר להריץ.</li>
+<li>תנאי 1 חזק יותר ממלאות לפי טיורינג: לא רק <span class="ltr"><span class="ltr nw">L ⪰ GOTO</span></span>, אלא שהתרגום עצמו הוא תוכנית שאפשר להריץ. המרצה: "דרישת המלאות היא דרישה יותר חזקה". כדי להראות רק כוח יש דרכים אחרות: מפרש ומצמצם, הגדרה ישירה, או קומפיילר כלשהו.</li>
 <li>תנאי 2 אומר שאפשר להציג את <bdi dir="ltr">L</bdi> במונחים של "שפת מכונה", כלומר יש לה מימוש. שפה בלי קומפיילר לא ניתנת לשימוש.</li>
 <li>דוגמאות: <bdi dir="ltr">GOTO</bdi> עצמה, <bdi dir="ltr">WHILE, F</bdi>, והווריאציות השקולות שלהן שראינו. לא מימשנו את הקומפיילרים ב-<bdi dir="ltr">GOTO</bdi>, אבל זה אפשרי: מדובר רק במניפולציות על עצים.</li>
 <li>כל שפת תכנות מעשית היא מ"ס, במגבלות הרגילות: קלט בהתחלה ופלט בסוף, חישוב דטרמיניסטי, טיפוסי נתונים בדידים.</li>
 </ul>
+</div></div>
+
+<div class="box warn"><div class="box-h"><span class="tag">דגש מהשיעור</span> <span class="ht">למה צריך את דרישת הסבירות: שפה "מוגדרת"</span></div><div class="box-body">
+<p>דוגמת המחשבה של המרצה בשיעור 11 (23/11): נגדיר שפה <bdi dir="ltr">L</bdi> פשוט בתור "שפה שחזקה לפחות כמו <bdi dir="ltr">WHILE</bdi>":</p>
+<div class="f ltr">L  is defined so that  L ⪰ WHILE</div>
+<ul>
+<li>לפי ההגדרה <bdi dir="ltr">L</bdi> <strong>מלאה</strong> לפי טיורינג.</li>
+<li>אבל אין לה מימוש: אין תחביר שאפשר לכתוב בו, ואין קומפיילר ל"שפת מכונה". בלשון המרצה: "שום דבר לא יכול עכשיו ללכת ולעבוד איתה".</li>
+</ul>
+<p>דרישת הסבירות (קומפיילר מ-<bdi dir="ltr">L</bdi> ל-<bdi dir="ltr">GOTO</bdi>, שכתוב ב-<bdi dir="ltr">GOTO</bdi>) פוסלת שפות כאלה: היא מבטיחה שאת השפה אפשר באמת להריץ.</p>
 </div></div>
 
 <div class="box exercise"><div class="box-h"><span class="tag">✍ שאלה</span> <span class="ht">למה דרשנו שהקומפיילרים ימומשו ב-<bdi dir="ltr">GOTO</bdi>?</span></div><div class="box-body">
@@ -3432,6 +3497,18 @@ where comp(C) =
 <p><bdi dir="ltr">L</bdi> מ"ס, ולכן אפשר לתרגם את <bdi dir="ltr">int1</bdi> מ-<bdi dir="ltr">GOTO</bdi> ל-<bdi dir="ltr">L</bdi> ולקבל תוכנית <bdi dir="ltr">int2</bdi>, שהיא מפרש ל-<bdi dir="ltr">M</bdi> שכתוב ב-<bdi dir="ltr">L</bdi>. ∎</p>
 </div></div>
 <div class="keypoint">מסקנה (המקרה <bdi dir="ltr">L = M</bdi>): לכל שפה מלאה-סבירה יש מפרש עצמי.</div>
+<div class="box warn"><div class="box-h"><span class="tag">טעות נפוצה</span> <span class="ht">כיוון הגרירה: שפת <bdi dir="ltr">FOR</bdi></span></div><div class="box-body">
+<p>המשפט אומר:</p>
+<div class="f ltr">L is reasonably complete   ⟹   L has a self-interpreter</div>
+<p>לשפת <bdi dir="ltr">FOR</bdi> (<bdi dir="ltr">WHILE</bdi> עם לולאת מונה במקום <bdi dir="ltr">while</bdi>, ממטלה 2) <strong>אין</strong> מפרש עצמי. אבל המרצה הדגיש בשיעור 11: "זה נכון שאין לה, אבל זה לא נובע מהטענה הזאת". המשפט לא אומר שום דבר על שפות שאינן מ"ס.</p>
+<div class="tbl"><table>
+<tr><th>מה ידוע</th><th>מה מותר להסיק</th></tr>
+<tr><td>השפה מ"ס</td><td>יש לה מפרש עצמי (המשפט)</td></tr>
+<tr><td>לשפה אין מפרש עצמי</td><td>היא לא מ"ס (השלילה של המסקנה גוררת את השלילה של ההנחה)</td></tr>
+<tr><td>השפה לא מ"ס</td><td><strong>כלום</strong>. צריך הוכחה נפרדת, כמו ל-<bdi dir="ltr">FOR</bdi></td></tr>
+</table></div>
+<p><strong>למה באמת אין ל-<bdi dir="ltr">FOR</bdi> מפרש עצמי:</strong> כל תוכנית <bdi dir="ltr">FOR</bdi> עוצרת תמיד, ולכן מפרש עצמי היה מחשב פונקציה מלאה שמסכימה עם הפונקציה האוניברסלית של <bdi dir="ltr">FOR</bdi>. אפשר לבנות ממנו פונקציה שמקיימת את תנאי הלכסון ביחס ל-<bdi dir="ltr">FOR</bdi> וגם חשיבה ב-<bdi dir="ltr">FOR</bdi>, וזו סתירה (פרק 8, <a href="#chComp-diag">שיטת הלכסון</a>).</p>
+</div></div>
 
 <h3>שרשור קומפיילרים</h3>
 <div class="box theory"><div class="box-h"><span class="tag">טענת עזר</span> <span class="ht">שרשור</span></div><div class="box-body">
@@ -3446,6 +3523,7 @@ write R</pre>
 <div class="box theory"><div class="box-h"><span class="tag">משפט</span> <span class="ht">קומפיילר בין כל שתי שפות מ"ס</span></div><div class="box-body">
 <p>אם <bdi dir="ltr">S</bdi> ו-<bdi dir="ltr">T</bdi> הן שתי שפות מ"ס, אז קיים קומפיילר מ-<bdi dir="ltr">S</bdi> ל-<bdi dir="ltr">T</bdi>, הממומש בשפה מ"ס (ב-<bdi dir="ltr">GOTO</bdi>).</p>
 <p><strong>הוכחה:</strong> <bdi dir="ltr">S</bdi> מ"ס, ולכן יש ב-<bdi dir="ltr">GOTO</bdi> קומפיילר מ-<bdi dir="ltr">S</bdi> ל-<bdi dir="ltr">GOTO. T</bdi> מ"ס, ולכן יש ב-<bdi dir="ltr">GOTO</bdi> קומפיילר מ-<bdi dir="ltr">GOTO</bdi> ל-<bdi dir="ltr">T</bdi>. לפי טענת העזר (עם <bdi dir="ltr">I = GOTO, L1 = S, L2 = GOTO, L3 = T</bdi>), יש ב-<bdi dir="ltr">GOTO</bdi> קומפיילר מ-<bdi dir="ltr">S</bdi> ל-<bdi dir="ltr">T</bdi>. ∎</p>
+<p><strong>למה זה חשוב:</strong> המרצה קרא לזה "לא טענה עמוקה מדי, אבל טענה מאוד שימושית". בזכותה, בכל הוכחה על שפה מ"ס אפשר לקפוץ ישר ל-<bdi dir="ltr">WHILE</bdi> (שבה כבר יש מקבע, מצמצם ומפרש), בלי לעבור דרך <bdi dir="ltr">GOTO</bdi>. כך בדיוק בנויה ההוכחה של המקבע והמצמצם למטה.</p>
 </div></div>
 
 <h3>מקבע ומצמצם</h3>
@@ -3557,19 +3635,32 @@ write Q</pre>
 <li><strong><bdi dir="ltr">U</bdi> אינה מלאה.</strong> יש תוכניות שלא עוצרות על קלטים מסוימים (למשל <code>while true do X := X</code>), ועליהם <span class="ltr"><span class="ltr nw">U(p, d) = ⊥</span></span>.</li>
 <li><strong><bdi dir="ltr">U</bdi> חשיבה.</strong> המפרש העצמי של השפה מחשב אותה בדיוק (פרק 7: לכל שפה מ"ס יש מפרש עצמי).</li>
 </ul>
+<p><strong>ולמה חשוב שהשפה מ"ס?</strong> המרצה הדגיש את הניגוד: "יש שפות למשל כמו <bdi dir="ltr">NOLOOP</bdi> שהתוכניות תמיד עוצרות". שם:</p>
+<div class="f ltr">U_NOLOOP(p, d) ≠ ⊥     for every p, d</div>
+<p>כלומר ב-<bdi dir="ltr">NOLOOP</bdi> הפונקציה <bdi dir="ltr">U</bdi> <strong>מלאה</strong>, וההשלמה היחידה שלה היא היא עצמה. המשפט "שום השלמה של <bdi dir="ltr">U</bdi> אינה חשיבה" (בהמשך הפרק) לא חל עליה, כי <bdi dir="ltr">NOLOOP</bdi> אינה מ"ס.</p>
 </details>
+</div></div>
+<div class="box warn"><div class="box-h"><span class="tag">טעות נפוצה</span> <span class="ht"><bdi dir="ltr">U</bdi> היא פונקציה, המפרש הוא תוכנית</span></div><div class="box-body">
+<p>סטודנט בשיעור 12 (26/11) ערבב בין השניים. המרצה: מגדירים <strong>פונקציות</strong> ומריצים <strong>תוכניות</strong>. "אינטרפרטר זו תוכנית שמריצים".</p>
+<div class="tbl"><table>
+<tr><th></th><th><bdi dir="ltr">U</bdi></th><th>המפרש העצמי <bdi dir="ltr">int</bdi></th></tr>
+<tr><td>מה זה</td><td>פונקציה מתמטית: <span class="ltr nw">U(p, d) = ⟦p⟧d</span></td><td>תוכנית בשפה</td></tr>
+<tr><td>מה הקשר</td><td colspan="2">המפרש <strong>מחשב</strong> את <bdi dir="ltr">U</bdi>: <span class="ltr nw">⟦int⟧ = U</span></td></tr>
+<tr><td>איפה ⊥</td><td><bdi dir="ltr">U</bdi> לא מוגדרת על <span class="ltr nw">(p, d)</span></td><td>המפרש לא עוצר על <span class="ltr nw">(p . d)</span>, בדיוק באותם מקומות</td></tr>
+</table></div>
 </div></div>
 
 <h3><bdi dir="ltr">U</bdi> כטבלה</h3>
-<p>אפשר לצייר את <bdi dir="ltr">U</bdi> כטבלה אינסופית: עמודה לכל תוכנית, שורה לכל קלט, ובתא את <span class="ltr nw">⟦p<sub>i</sub>⟧d<sub>j</sub></span>.</p>
+<p>אפשר לצייר את <bdi dir="ltr">U</bdi> כטבלה אינסופית, כמו שהמרצה צייר בשיעור 12: <strong>שורה לכל תוכנית</strong> <span class="ltr nw">p<sub>1</sub>, p<sub>2</sub>, …</span>, <strong>עמודה לכל קלט</strong>, ובתא שבשורה <bdi dir="ltr">i</bdi> ובעמודה <bdi dir="ltr">j</bdi> את <span class="ltr nw">⟦p<sub>i</sub>⟧d<sub>j</sub></span>.</p>
+<p><strong>למה אפשר לסדר את כל התוכניות בשורות?</strong> המרצה: "כל תוכנית היא מחרוזת באורך סופי, מעל איזשהו אלף בית סופי". לכן אפשר למנות אותן: קודם התוכניות באורך 1, אחר כך באורך 2, וכן הלאה (פרק 1, <a href="#ch1-what">במה עוסקת החישוביות</a>).</p>
 <figure>
 <svg viewBox="0 0 640 300" width="640" role="img" aria-label="טבלת הפונקציה האוניברסלית עם האלכסון">
   <g font-size="13">
-    <text x="372" y="22" text-anchor="middle" class="txt" font-weight="700">L-prog</text>
-    <text x="48" y="168" text-anchor="middle" class="txt" font-weight="700">D</text>
+    <text x="372" y="22" text-anchor="middle" class="txt" font-weight="700">inputs (trees of programs)</text>
+    <text x="48" y="168" text-anchor="middle" class="txt" font-weight="700">L-prog</text>
     <g class="mtxt">
-      <text x="160" y="50" text-anchor="middle">p1</text><text x="270" y="50" text-anchor="middle">p2</text><text x="380" y="50" text-anchor="middle">p3</text><text x="490" y="50" text-anchor="middle">p4</text><text x="590" y="50" text-anchor="middle">…</text>
-      <text x="85" y="94" text-anchor="middle">d1 = p1</text><text x="85" y="144" text-anchor="middle">d2 = p2</text><text x="85" y="194" text-anchor="middle">d3 = p3</text><text x="85" y="244" text-anchor="middle">d4 = p4</text><text x="85" y="286" text-anchor="middle">⋮</text>
+      <text x="160" y="50" text-anchor="middle">d1 = p1</text><text x="270" y="50" text-anchor="middle">d2 = p2</text><text x="380" y="50" text-anchor="middle">d3 = p3</text><text x="490" y="50" text-anchor="middle">d4 = p4</text><text x="590" y="50" text-anchor="middle">…</text>
+      <text x="85" y="94" text-anchor="middle">p1</text><text x="85" y="144" text-anchor="middle">p2</text><text x="85" y="194" text-anchor="middle">p3</text><text x="85" y="244" text-anchor="middle">p4</text><text x="85" y="286" text-anchor="middle">⋮</text>
     </g>
     <rect x="110" y="65" width="440" height="200" fill="none" class="ink" stroke-width="1"/>
     <rect x="112" y="68" width="106" height="46" class="ff"/>
@@ -3577,31 +3668,38 @@ write Q</pre>
     <rect x="332" y="168" width="106" height="46" class="ff"/>
     <rect x="442" y="218" width="106" height="46" class="ff"/>
     <g class="mtxt" font-size="12.5">
-      <text x="165" y="95" text-anchor="middle">⟦p1⟧p1</text><text x="275" y="95" text-anchor="middle">⟦p2⟧p1</text><text x="385" y="95" text-anchor="middle">⟦p3⟧p1</text><text x="495" y="95" text-anchor="middle">⟦p4⟧p1</text>
-      <text x="165" y="145" text-anchor="middle">⟦p1⟧p2</text><text x="275" y="145" text-anchor="middle">⟦p2⟧p2</text><text x="385" y="145" text-anchor="middle">⟦p3⟧p2</text><text x="495" y="145" text-anchor="middle">⟦p4⟧p2</text>
-      <text x="165" y="195" text-anchor="middle">⟦p1⟧p3</text><text x="275" y="195" text-anchor="middle">⟦p2⟧p3</text><text x="385" y="195" text-anchor="middle">⟦p3⟧p3</text><text x="495" y="195" text-anchor="middle">⟦p4⟧p3</text>
-      <text x="165" y="245" text-anchor="middle">⟦p1⟧p4</text><text x="275" y="245" text-anchor="middle">⟦p2⟧p4</text><text x="385" y="245" text-anchor="middle">⟦p3⟧p4</text><text x="495" y="245" text-anchor="middle">⟦p4⟧p4</text>
+      <text x="165" y="95" text-anchor="middle">⟦p1⟧p1</text><text x="275" y="95" text-anchor="middle">⟦p1⟧p2</text><text x="385" y="95" text-anchor="middle">⟦p1⟧p3</text><text x="495" y="95" text-anchor="middle">⟦p1⟧p4</text>
+      <text x="165" y="145" text-anchor="middle">⟦p2⟧p1</text><text x="275" y="145" text-anchor="middle">⟦p2⟧p2</text><text x="385" y="145" text-anchor="middle">⟦p2⟧p3</text><text x="495" y="145" text-anchor="middle">⟦p2⟧p4</text>
+      <text x="165" y="195" text-anchor="middle">⟦p3⟧p1</text><text x="275" y="195" text-anchor="middle">⟦p3⟧p2</text><text x="385" y="195" text-anchor="middle">⟦p3⟧p3</text><text x="495" y="195" text-anchor="middle">⟦p3⟧p4</text>
+      <text x="165" y="245" text-anchor="middle">⟦p4⟧p1</text><text x="275" y="245" text-anchor="middle">⟦p4⟧p2</text><text x="385" y="245" text-anchor="middle">⟦p4⟧p3</text><text x="495" y="245" text-anchor="middle">⟦p4⟧p4</text>
     </g>
   </g>
 </svg>
-<figcaption>שורות הקלטים מסודרות כך שהקלט ה-<bdi dir="ltr">i</bdi> הוא התוכנית ה-<bdi dir="ltr">i</bdi> עצמה (תוכנית היא עץ, ולכן גם קלט). התאים הסגולים הם האלכסון: כל תוכנית רצה על עצמה.</figcaption>
+<figcaption>שורה <bdi dir="ltr">i</bdi>: התוכנית <span class="ltr nw">p<sub>i</sub></span> רצה על כל הקלטים. עמודה <bdi dir="ltr">j</bdi>: הקלט <span class="ltr nw">d<sub>j</sub></span>, שהוא העץ של התוכנית ה-<bdi dir="ltr">j</bdi> (תוכנית היא עץ, ולכן גם קלט). המרצה בתשובה לסטודנט: בעמודות יש רק עצים שמייצגים תוכניות, לא כל העצים. התאים המודגשים הם האלכסון: כל תוכנית רצה על עצמה.</figcaption>
 </figure>
 <div class="box theory"><div class="box-h"><span class="tag">למה "אוניברסלית"</span> <span class="ht"></span></div><div class="box-body">
 <p>תהי <bdi dir="ltr">f</bdi> חשיבה ב-<bdi dir="ltr">L</bdi>. אז יש <bdi dir="ltr">p</bdi> המחשבת אותה:</p>
 <div class="f ltr">∃ p ∈ L-prog :  ⟦p⟧ = f
 ∃ p ∈ L-prog  ∀ d ∈ D :  U(p, d) = f(d)</div>
-<p>כלומר <strong>כל פונקציה חשיבה "יושבת" בתוך <bdi dir="ltr">U</bdi> כעמודה אחת של הטבלה</strong>. ובשלילה: <bdi dir="ltr">f</bdi> <strong>אינה</strong> חשיבה אם היא שונה מכל עמודה, כלומר</p>
+<p>כלומר <strong>כל פונקציה חשיבה "יושבת" בתוך <bdi dir="ltr">U</bdi> כשורה אחת של הטבלה</strong> (השורה של התוכנית שמחשבת אותה). ובשלילה: <bdi dir="ltr">f</bdi> <strong>אינה</strong> חשיבה אם היא שונה מכל שורה, כלומר</p>
 <div class="f ltr">∀ p ∈ L-prog  ∃ d ∈ D :  U(p, d) ≠ f(d)</div>
 <p>לכל תוכנית צריך למצוא <strong>קלט אחד</strong> שבו היא טועה.</p>
 </div></div>
 
 <h2 id="chComp-diag">שיטת הלכסון</h2>
+<div class="box example"><div class="box-h"><span class="tag">דוגמה מהשיעור</span> <span class="ht">האדם שלא נמצא בחדר</span></div><div class="box-body">
+<p>כך המרצה פתח את הנושא בשיעור 11 (23/11). בחדר יש <bdi dir="ltr">n</bdi> אנשים, ולכל אחד רושמים <bdi dir="ltr">n</bdi> תכונות: גובה, משקל, צבע עיניים, וכן הלאה. מקבלים טבלה של <bdi dir="ltr">n</bdi> על <bdi dir="ltr">n</bdi>.</p>
+<p><strong>נבנה אדם חדש:</strong> בתכונה ה-<bdi dir="ltr">i</bdi> הוא שונה מהאדם ה-<bdi dir="ltr">i</bdi>. בגובה הוא שונה מאדם 1, במשקל הוא שונה מאדם 2, וכן הלאה, לאורך האלכסון של הטבלה.</p>
+<p><strong>האם הוא אחד מהאנשים בחדר?</strong> נניח שהוא האדם ה-<bdi dir="ltr">j</bdi>. לפי הבנייה, בתכונה ה-<bdi dir="ltr">j</bdi> הוא שונה מהאדם ה-<bdi dir="ltr">j</bdi>, כלומר שונה מעצמו. סתירה. לכן הוא לא נמצא בחדר.</p>
+<p><strong>אותו מבנה עם תוכניות:</strong> האנשים הם התוכניות, התכונות הן הקלטים (שגם הם תוכניות), והאדם החדש הוא פונקציה ששונה מכל תוכנית "בתכונה שלה", כלומר בריצה על עצמה. פונקציה כזו לא נמצאת "בחדר" של הפונקציות החשיבות.</p>
+</div></div>
 <p>הרעיון לקוח מקנטור: כדי לבנות שורה ששונה מכל השורות בטבלה, משנים את האיבר ה-<bdi dir="ltr">i</bdi> בשורה ה-<bdi dir="ltr">i</bdi>. כאן: לכל תוכנית <bdi dir="ltr">p</bdi> צריך קלט שעליו <bdi dir="ltr">f</bdi> שונה מ-<bdi dir="ltr">p</bdi>. הקלט הכי נוח, וייחודי לכל תוכנית, הוא <strong><bdi dir="ltr">p</bdi> עצמה</strong>.</p>
 <div class="box formula"><div class="box-h"><span class="tag">תנאי הלכסון</span> <span class="ht"></span></div><div class="box-body">
 <div class="f ltr">∀ p ∈ L-prog :   f(p) ≠ ⟦p⟧L p</div>
 <p><strong>משפט:</strong> פונקציה שמקיימת את תנאי הלכסון ביחס ל-<bdi dir="ltr">L</bdi> <strong>אינה חשיבה ב-<bdi dir="ltr">L</bdi></strong>. אם <bdi dir="ltr">L</bdi> מלאה, היא אינה חשיבה בכלל.</p>
 <p>הסיבה: לכל <bdi dir="ltr">p</bdi>, הפונקציה <bdi dir="ltr">f</bdi> שונה מ-<span class="ltr nw">⟦p⟧</span> לפחות בנקודה אחת (בנקודה <bdi dir="ltr">p</bdi>). כלומר <span class="ltr"><span class="ltr nw">f ≠ ⟦p⟧</span></span> לכל <bdi dir="ltr">p</bdi>, וזו בדיוק המשמעות של "<bdi dir="ltr">f</bdi> אינה חשיבה".</p>
 <p>היתרון: בדרך כלל <strong>קל לבדוק</strong> אם תנאי הלכסון מתקיים.</p>
+<p><strong>דרישה "שלילית":</strong> התנאי קובע רק מה אסור ל-<span class="ltr nw">f(p)</span> להיות, ולא מה הוא כן. המרצה: "אני רק אומר מה היא לא צריכה לקבל". לכן יש <strong>אינסוף</strong> פונקציות שמקיימות אותו (ראו ההכללה אחרי ניסיון 3).</p>
 </div></div>
 <div class="box warn"><div class="box-h"><span class="tag">חשוב</span> <span class="ht">מה זה "שונה" כש-⊥ מעורב</span></div><div class="box-body">
 <p>⊥ הוא ערך כמו כל ערך אחר לצורך ההשוואה: <span class="ltr"><span class="ltr nw">f(p) ≠ ⟦p⟧p</span></span> מתקיים אם אחד מהם מוגדר והשני לא, או ששניהם מוגדרים ושונים. אם שניהם ⊥, הם <strong>שווים</strong>, והתנאי נכשל.</p>
@@ -3640,6 +3738,23 @@ f(p) = x               if ⟦p⟧p = ⊥</div>
 <p>לכן <bdi dir="ltr">f</bdi> מקיימת את תנאי הלכסון ו<strong>אינה חשיבה</strong>. (ב-<bdi dir="ltr">comp-7</bdi> אותה פונקציה מופיעה עם הזיווג בכיוון ההפוך, <span class="ltr nw">(⟦p⟧p . nil)</span>, והטיעון זהה.)</p>
 </details>
 </div></div>
+<div class="box example"><div class="box-h"><span class="tag">דוגמה מהשיעור</span> <span class="ht">משפחה אינסופית: <span class="ltr nw">G(p)</span> במקום קבוע</span></div><div class="box-body">
+<p>בשיעור 12 המרצה הכליל את ניסיון 3: במקום העץ הקבוע <bdi dir="ltr">x</bdi> אפשר לשים "כל פונקציה מלאה <bdi dir="ltr">G</bdi> על <bdi dir="ltr">p</bdi>". למשל הגודל של <bdi dir="ltr">p</bdi>:</p>
+<div class="f ltr fl">f(p) = (⟦p⟧p . nil)    if ⟦p⟧p↓
+f(p) = nil^|p|         if ⟦p⟧p↑</div>
+<p><strong>בדיקת תנאי הלכסון, מקרה 1:</strong> <bdi dir="ltr">p</bdi> עוצרת על <bdi dir="ltr">p</bdi> עם ערך <bdi dir="ltr">v</bdi>.</p>
+<div class="f ltr fl">f(p) = (v . nil)
+|(v . nil)| = 1 + |v| + |nil| = |v| + 2  &gt;  |v|
+f(p) ≠ v = ⟦p⟧p</div>
+<p><strong>מקרה 2:</strong> <bdi dir="ltr">p</bdi> לא עוצרת על <bdi dir="ltr">p</bdi>.</p>
+<div class="f ltr fl">f(p) = nil^|p|        (defined: |p| is defined for every tree)
+⟦p⟧p = ⊥
+f(p) ≠ ⟦p⟧p</div>
+<p>בשני המקרים התנאי מתקיים, ולכן <bdi dir="ltr">f</bdi> אינה חשיבה. כל פונקציה מלאה <span class="ltr nw">G(p)</span> מתאימה, כל עוד הערך מוגדר.</p>
+</div></div>
+<div class="box warn"><div class="box-h"><span class="tag">שאלה מהשיעור</span> <span class="ht">"איך הפונקציה יודעת ש-<bdi dir="ltr">p</bdi> לא עוצרת?"</span></div><div class="box-body">
+<p>סטודנט בשיעור 12 טען שהגדרה כזו "לא חוקית". המרצה: "כהגדרה של פונקציה זו הגדרה לגיטימית". פונקציה היא רק התאמה בין קלט לפלט, והיא לא צריכה "לדעת" כלום. מי שצריכה לדעת היא <strong>תוכנית</strong> שמחשבת אותה, ובדיוק בגלל זה אין תוכנית כזו.</p>
+</div></div>
 <div class="keypoint">ההבדל בין ניסיון 2 לניסיון 3 הוא כל הסיפור: ב-3 הפונקציה צריכה "לדעת" אם <bdi dir="ltr">p</bdi> עוצרת על <bdi dir="ltr">p</bdi>, כדי להחזיר <bdi dir="ltr">x</bdi>. זה מה שאף תוכנית לא יכולה לעשות.</div>
 
 <h2 id="chComp-indirect">הוכחות עקיפות (בדרך השלילה)</h2>
@@ -3671,6 +3786,14 @@ write Y</pre>
 <li>מסיקים שההנחה שגויה.</li>
 </ol>
 </div></div>
+<div class="box warn"><div class="box-h"><span class="tag">טעות נפוצה</span> <span class="ht">איפה בדיוק הסתירה?</span></div><div class="box-body">
+<p>השאלה הזו חזרה בשני שיעורים (12 ו-13). סטודנטים לא הבינו את "הקפיצה האחרונה", ושאלו: "אולי יש תוכנית אחרת שמחשבת את <bdi dir="ltr">g</bdi>, בדרך אחרת?"</p>
+<ul>
+<li>התוכנית שבנינו (<bdi dir="ltr">trick</bdi> או <bdi dir="ltr">Q</bdi>) היא <strong>חוקית לגמרי</strong>: השמות, קריאה לתוכנית אחרת, <bdi dir="ltr">hd</bdi>. אין בה שום דבר בעייתי.</li>
+<li>הדבר היחיד שבעייתי הוא <strong>ההנחה</strong> שיש תוכנית <code>compute-g</code>. המרצה: "מה הדבר היחידי שיכול להיות בעייתי ... זו הנחה בשלילה".</li>
+<li>הסתירה לא תלויה באיזו תוכנית בחרנו בשביל <bdi dir="ltr">g</bdi>. היא מראה שאם יש <strong>תוכנית כלשהי</strong> שמחשבת את <bdi dir="ltr">g</bdi>, אז יש תוכנית שמחשבת פונקציה לא חשיבה. לכן אין אף תוכנית כזו. המרצה: "זאת הסתירה, לא התוכנית עצמה".</li>
+</ul>
+</div></div>
 
 <h2 id="chComp-completion">השלמות של הפונקציה האוניברסלית</h2>
 <p>תזכורת: <bdi dir="ltr">g</bdi> היא השלמה של <bdi dir="ltr">f</bdi> אם <bdi dir="ltr">g</bdi> מלאה ומסכימה עם <bdi dir="ltr">f</bdi> בכל מקום ש-<bdi dir="ltr">f</bdi> מוגדרת. השלמה של <bdi dir="ltr">U</bdi> שונה מ-<bdi dir="ltr">U</bdi> רק באותם מקרים שבהם <span class="ltr"><span class="ltr nw">U(p, d) = ⊥</span></span>, כלומר כש-<bdi dir="ltr">p</bdi> לא עוצרת על <bdi dir="ltr">d</bdi>.</p>
@@ -3700,10 +3823,23 @@ if H(P . D) then Y := int(P . D)    // safe: P halts on D
 else Y := nil;
 write Y</pre>
 <p>התוכנית הזו עוצרת תמיד, ומחזירה את <span class="ltr nw">⟦p⟧d</span> בכל מקום שהוא מוגדר. זו השלמה של <bdi dir="ltr">U</bdi>, ולפי המשפט היא לא חשיבה. סתירה.</p>
+<p>בשיעור 13 אותה הוכחה הופיעה כ"<bdi dir="ltr">F6</bdi> אינה חשיבה, ברדוקציה מ-<bdi dir="ltr">F1</bdi>" (<a href="#chComp-ex">ראו f6 למטה</a>). זו <strong>אותה תוכנית</strong>: <bdi dir="ltr">F1</bdi> היא בדיוק השלמה של <bdi dir="ltr">U</bdi>.</p>
+</div></div>
+<div class="box warn"><div class="box-h"><span class="tag">דגש מהשיעור</span> <span class="ht">"לכל תוכנית ולכל קלט"</span></div><div class="box-body">
+<p>לתוכניות מסוימות קל מאוד לדעת אם הן עוצרות. למשל, תוכנית שתמיד מחזירה 2 עוצרת על כל קלט. המרצה: "יש תוכניות קונקרטיות שקל להחליט אם הן עוצרות".</p>
+<p>הטענה היא שאין <strong>אלגוריתם אחד</strong> שעונה נכון <strong>לכל</strong> זוג של תוכנית וקלט.</p>
+<p>עוד הערה מהשיעור: ההסבר בלוח עם תרשים של <bdi dir="ltr">Q</bdi> "לא ממש הוכחה". ההוכחה המלאה היא דרך המשפט על השלמות של <bdi dir="ltr">U</bdi>, כמו למעלה. על ההוכחות בפרק המרצה אמר: "תחזרו על זה בבית".</p>
 </div></div>
 
-<h2 id="chComp-ex">בדיקת חישוביות: חמש דוגמאות (<bdi dir="ltr">comp-7</bdi>)</h2>
-<p>בכל הדוגמאות <span class="ltr nw">p ∈ WHILE-prog</span> ו-<span class="ltr nw">d ∈ D</span>. לכל אחת: האם היא חשיבה, ובאיזו שיטה?</p>
+<h2 id="chComp-ex">בדיקת חישוביות: עשר דוגמאות (<bdi dir="ltr">comp-7</bdi>, שיעור 13)</h2>
+<p>בכל הדוגמאות <span class="ltr nw">p ∈ WHILE-prog</span> ו-<span class="ltr nw">d ∈ D</span>. לכל אחת: האם היא חשיבה, ובאיזו שיטה? המספור של f1 עד f5 זהה למספור במצגת ובשיעור 13 (30/11). את f6 עד f10 המרצה הוסיף בשיעור.</p>
+<div class="box warn"><div class="box-h"><span class="tag">המסר המרכזי של השיעור</span> <span class="ht">הקושי הוא לזהות באיזה מקרה אנחנו</span></div><div class="box-body">
+<p>בכל הפונקציות כאן הפעולות עצמן טריוויאליות: להוסיף <bdi dir="ltr">nil</bdi>, להוריד <bdi dir="ltr">nil</bdi>, להחזיר קבוע. המרצה: "הקושי הוא לא החישוב עצמו של הפונקציה, אלא זיהוי באיזה מקרה" אנחנו.</p>
+<ul>
+<li>אם במקרה של אי-עצירה הפונקציה היא ⊥, <strong>לא צריך לזהות</strong> את המקרה. מריצים במפרש "בלי חשש": אם <bdi dir="ltr">p</bdi> לא עוצרת, גם המפרש לא עוצר, וזה בדיוק ⊥. המרצה: "דווקא החלקיות ... היא זו שמאפשרת".</li>
+<li>אם במקרה של אי-עצירה הפונקציה מחזירה ערך (למשל <bdi dir="ltr">nil</bdi>), צריך לזהות שהתוכנית לא עוצרת. זו מהות בעיית העצירה, ולכן בדרך כלל הפונקציה לא חשיבה.</li>
+</ul>
+</div></div>
 <div class="box exercise"><div class="box-h"><span class="tag">✍ f1</span> <span class="ht"></span></div><div class="box-body">
 <div class="f ltr">f1(p, d) = ⟦p⟧d    if ⟦p⟧d↓
 f1(p, d) = nil     if ⟦p⟧d↑</div>
@@ -3739,7 +3875,86 @@ f5(p, d) = ⊥         if ⟦p⟧d↑</div>
 <p><strong>חשיבה:</strong></p>
 <pre class="wh">read (P . D); X := int(P . D); Y := int(P . nil); write Y</pre>
 <p>אם <bdi dir="ltr">p</bdi> לא עוצרת על <bdi dir="ltr">d</bdi>, השורה הראשונה לא מסתיימת (⊥, כנדרש). אחרת מריצים את <bdi dir="ltr">p</bdi> על <bdi dir="ltr">nil</bdi>, ומחזירים את התוצאה. אם גם הריצה הזו לא עוצרת, אז <span class="ltr"><span class="ltr nw">⟦p⟧nil = ⊥</span></span>, וזה עדיין מה ש-<bdi dir="ltr">f5</bdi> מגדירה.</p>
+<p><strong>טעות נפוצה מהשיעור:</strong> לנסות "להחליף" את <bdi dir="ltr">d</bdi> ב-<bdi dir="ltr">nil</bdi>, או לחשוב שצריך לבדוק עצירה על <bdi dir="ltr">nil</bdi>. <bdi dir="ltr">d</bdi> קבוע, הערך מוגדר בנקודה <span class="ltr nw">(p . d)</span>, ואין בעיה להריץ את המפרש פעמיים.</p>
 </details>
+</div></div>
+
+<div class="box exercise"><div class="box-h"><span class="tag">✍ f6</span> <span class="ht">בעיית העצירה</span></div><div class="box-body">
+<div class="f ltr fl">f6(p, d) = true     if ⟦p⟧d↓
+f6(p, d) = false    if ⟦p⟧d↑</div>
+<details class="sol"><summary>פתרון</summary>
+<p><strong>לא חשיבה</strong>, ברדוקציה מ-<bdi dir="ltr">f1</bdi>. נניח בשלילה שיש תוכנית <span class="ltr nw">p<sub>6</sub></span> שמחשבת את <bdi dir="ltr">f6</bdi>. התוכנית הבאה מחשבת את <bdi dir="ltr">f1</bdi>:</p>
+<pre class="wh">read (P . D);
+if p6(P . D) then Y := int(P . D)    // safe: P halts on D
+else Y := nil;
+write Y</pre>
+<p>אם <bdi dir="ltr">p</bdi> עוצרת על <bdi dir="ltr">d</bdi>, הפלט הוא <span class="ltr nw">⟦p⟧d</span>. אם לא, הפלט הוא <bdi dir="ltr">nil</bdi>. זו <bdi dir="ltr">f1</bdi>, שאינה חשיבה. סתירה. (זו אותה תוכנית כמו ב-<a href="#chComp-halt">בעיית העצירה</a>.)</p>
+</details>
+</div></div>
+
+<div class="box exercise"><div class="box-h"><span class="tag">✍ f7</span> <span class="ht">צריך מקבע</span></div><div class="box-body">
+<div class="f ltr fl">f7(p, d) = ⟦p⟧nil    if ⟦p⟧d↓
+f7(p, d) = nil       if ⟦p⟧d↑</div>
+<details class="sol"><summary>רמז</summary><p><span class="ltr nw">p<sub>7</sub></span> מחזירה את הערך על <bdi dir="ltr">nil</bdi>, ואנחנו רוצים את הערך על <bdi dir="ltr">d</bdi>. איזו מטה-תוכנית יודעת להפוך את <span class="ltr nw">(p, d)</span> לתוכנית שמחזירה <span class="ltr nw">⟦p⟧d</span> על <strong>כל</strong> קלט? (<a href="#ch3-fix">פרק 3: מקבע</a>)</p></details>
+<details class="sol"><summary>פתרון</summary>
+<p><strong>לא חשיבה</strong>, ברדוקציה מ-<bdi dir="ltr">f1</bdi> בעזרת מקבע. נניח בשלילה שיש תוכנית <span class="ltr nw">p<sub>7</sub></span> שמחשבת את <bdi dir="ltr">f7</bdi>. נבנה <bdi dir="ltr">Q</bdi>:</p>
+<pre class="wh">read (P . D);
+QP := fix(P . D);        // QP satisfies ⟦QP⟧x = ⟦P⟧D for every x
+Y  := p7(QP . D);
+write Y</pre>
+<p><strong>הרעיון:</strong> המקבע בונה תוכנית <bdi dir="ltr">QP</bdi> שמתעלמת מהקלט שלה ומחזירה תמיד את <span class="ltr nw">⟦p⟧d</span>. לכן "הערך על <bdi dir="ltr">nil</bdi>" שלה הוא בדיוק הערך שאנחנו רוצים. המרצה: "זה בדיוק הפלט של" המקבע.</p>
+<p><strong>מקרה 1:</strong> <bdi dir="ltr">p</bdi> עוצרת על <bdi dir="ltr">d</bdi>.</p>
+<div class="f ltr fl">⟦QP⟧x = ⟦p⟧d ≠ ⊥    for every x
+in particular ⟦QP⟧d↓
+⟦Q⟧(p . d) = f7(QP, d) = ⟦QP⟧nil = ⟦p⟧d</div>
+<p><strong>מקרה 2:</strong> <bdi dir="ltr">p</bdi> לא עוצרת על <bdi dir="ltr">d</bdi>.</p>
+<div class="f ltr fl">⟦QP⟧x = ⊥    for every x
+in particular ⟦QP⟧d↑
+⟦Q⟧(p . d) = f7(QP, d) = nil</div>
+<p>בשני המקרים <bdi dir="ltr">Q</bdi> מחשבת את <bdi dir="ltr">f1</bdi>, שהיא השלמה של <bdi dir="ltr">U</bdi> ולכן אינה חשיבה. סתירה. (<bdi dir="ltr">Q</bdi> עוצרת תמיד: המקבע עוצר, ו-<span class="ltr nw">p<sub>7</sub></span> מחשבת פונקציה מלאה.)</p>
+</details>
+</div></div>
+
+<div class="box exercise"><div class="box-h"><span class="tag">✍ f8 ו-f9</span> <span class="ht">זמן ריצה</span></div><div class="box-body">
+<p>כאן <span class="ltr nw">p ∈ GOTO-prog</span>, ו-<span class="ltr nw">time<sub>p</sub>(d)</span> הוא מספר ההוראות ש-<bdi dir="ltr">p</bdi> מבצעת על <bdi dir="ltr">d</bdi>, כמספר <span class="ltr nw">nil<sup>n</sup></span>.</p>
+<div class="f ltr fl">f8(p, d) = time_p(d)    if ⟦p⟧d↓
+f8(p, d) = ⊥            if ⟦p⟧d↑
+
+f9(p, d) = time_p(d)    if ⟦p⟧d↓
+f9(p, d) = nil          if ⟦p⟧d↑</div>
+<div class="part"><p class="ph">f8</p>
+<details class="sol"><summary>פתרון</summary>
+<p><strong>חשיבה.</strong> מריצים את המפרש ל-<bdi dir="ltr">GOTO</bdi> מפרק 5 עם <strong>מונה</strong>: מאפסים אותו בהתחלה, ומגדילים ב-1 בכל איטרציה של הלולאה הראשית (כל איטרציה מבצעת הוראה אחת). בסוף מחזירים את המונה במקום את הפלט. אם <bdi dir="ltr">p</bdi> לא עוצרת, גם המפרש לא עוצר, וזה ⊥ כנדרש. זה עוד מקרה של "החלקיות מאפשרת".</p>
+</details>
+</div>
+<div class="part"><p class="ph">f9</p>
+<details class="sol"><summary>פתרון</summary>
+<p><strong>לא חשיבה</strong>, ברדוקציה מ-<bdi dir="ltr">f6</bdi>. נניח שיש <span class="ltr nw">p<sub>9</sub></span>. התוכנית הבאה מחשבת את <bdi dir="ltr">f6</bdi>:</p>
+<pre class="wh">read (P . D);
+P1 := add-skip(P);        // P with one extra instruction at the start
+C  := p9(P1 . D);
+if C then Y := true else Y := false;
+write Y</pre>
+<p>אם <bdi dir="ltr">p</bdi> עוצרת, <bdi dir="ltr">C</bdi> הוא מספר הצעדים, שונה מ-<bdi dir="ltr">nil</bdi>, ו-<bdi dir="ltr">Q</bdi> מחזירה <bdi dir="ltr">true</bdi>. אם לא, <span class="ltr nw">C = nil</span>, ו-<bdi dir="ltr">Q</bdi> מחזירה <bdi dir="ltr">false</bdi>. סתירה.</p>
+<p><strong>למה <code>add-skip</code>? נקודה עדינה שלא עלתה בשיעור.</strong> תוכנית <bdi dir="ltr">GOTO</bdi> בלי הוראות עוצרת אחרי 0 צעדים, ו-0 מקודד כ-<bdi dir="ltr">nil</bdi>. בלי התיקון, <bdi dir="ltr">Q</bdi> הייתה מחזירה <bdi dir="ltr">false</bdi> על תוכנית שעוצרת. מוסיפים ל-<bdi dir="ltr">p</bdi> הוראה ריקה בהתחלה (כמו בדוגמה 3 של <a href="#chDec-examples">דוגמאות לסיווג</a>), וכך כל ריצה שעוצרת לוקחת לפחות צעד אחד. ההוראה הנוספת לא משנה אם <bdi dir="ltr">p</bdi> עוצרת.</p>
+</details>
+</div>
+</div></div>
+
+<div class="box exercise"><div class="box-h"><span class="tag">✍ f10</span> <span class="ht">מלכודת</span></div><div class="box-body">
+<div class="f ltr fl">f10(p) = #p    if ⟦p⟧p↓        (p ∈ GOTO-prog or WHILE-prog)
+f10(p) = 3     if ⟦p⟧p↑</div>
+<details class="sol"><summary>רמז</summary><p>מה האורך של תוכנית בתחביר קונקרטי, כרשימה?</p></details>
+<details class="sol"><summary>פתרון</summary>
+<p><strong>חשיבה!</strong> כל תוכנית <bdi dir="ltr">WHILE</bdi> או <bdi dir="ltr">GOTO</bdi> בתחביר קונקרטי היא רשימה של 3 איברים: משתנה קלט, גוף, משתנה פלט.</p>
+<div class="f ltr fl">#p = 3          for every p
+f10(p) = 3      in both cases</div>
+<p>לכן <bdi dir="ltr">f10</bdi> היא הפונקציה הקבועה 3, ותוכנית שמחשבת אותה: <code>read X; X := 3; write X</code>.</p>
+</details>
+</div></div>
+<div class="box warn"><div class="box-h"><span class="tag">אזהרה</span> <span class="ht">"מוגדרת לפי עצירה" זו אינטואיציה, לא הוכחה</span></div><div class="box-body">
+<p>ההגדרה של <bdi dir="ltr">f10</bdi> "נראית" תלויה בעצירה, אבל יש לה ייצוג אחר שלא תלוי בעצירה. המרצה: "לפעמים האינטואיציה מתעתעת".</p>
+<p>לכן במבחן לא כותבים "הפונקציה תלויה בשאלה אם <bdi dir="ltr">p</bdi> עוצרת, ולכן לא חשיבה". צריך הוכחה: לכסון, השלמה של <bdi dir="ltr">U</bdi>, או רדוקציה.</p>
 </div></div>
 
 <div class="box summary"><div class="box-h"><span class="tag">סיכום</span> <span class="ht">שלוש שיטות להוכיח שפונקציה אינה חשיבה</span></div><div class="box-body">
@@ -3748,7 +3963,22 @@ f5(p, d) = ⊥         if ⟦p⟧d↑</div>
 <li><strong>השלמה של <bdi dir="ltr">U</bdi>:</strong> <bdi dir="ltr">f</bdi> מלאה ומסכימה עם <span class="ltr nw">⟦p⟧d</span> בכל מקום שהוא מוגדר.</li>
 <li><strong>דרך השלילה:</strong> "נניח שאפשר לחשב את <bdi dir="ltr">g</bdi>, אז אפשר לחשב גם את <bdi dir="ltr">h</bdi>, אבל <bdi dir="ltr">h</bdi> ידועה כלא חשיבה".</li>
 </ol>
-<p>וסימן מהיר לחשיבות: אם בכל מקרה שבו התוכנית לא עוצרת, גם הפונקציה היא ⊥ (כמו <bdi dir="ltr">f4, f5</bdi>), כנראה שמספיק להריץ במפרש.</p>
+<p>וסימן מהיר לחשיבות: אם בכל מקרה שבו התוכנית לא עוצרת, גם הפונקציה היא ⊥ (כמו <bdi dir="ltr">f4, f5, f8</bdi>), כנראה שמספיק להריץ במפרש.</p>
+<p><strong>הרדוקציה היא הטכניקה הנפוצה ביותר</strong>, כי רוב הפונקציות לא "נופלות בדיוק" על הלכסון או על ההשלמה של <bdi dir="ltr">U</bdi>. המרצה: "לא חייבים להגיע לאף אחת כל הזמן". מספיק להגיע לפונקציה כלשהי שכבר ידוע שהיא לא חשיבה, כמו ש-<bdi dir="ltr">f9</bdi> מגיעה ל-<bdi dir="ltr">f6</bdi>.</p>
+<p><strong>פונקציה ושיטה</strong> (המרצה סיכם את ארבע הראשונות: "<bdi dir="ltr">F1</bdi> בדיוק טענה 2, <bdi dir="ltr">F2</bdi> רדוקציה מ-<bdi dir="ltr">F1</bdi>, <bdi dir="ltr">F3</bdi> טענה 1"):</p>
+<div class="tbl"><table>
+<tr><th>פונקציה</th><th>חשיבה?</th><th>שיטה</th></tr>
+<tr><td>f1</td><td>לא</td><td>השלמה של <bdi dir="ltr">U</bdi> (טענה 2)</td></tr>
+<tr><td>f2</td><td>לא</td><td>רדוקציה מ-f1</td></tr>
+<tr><td>f3</td><td>לא</td><td>לכסון (טענה 1)</td></tr>
+<tr><td>f4</td><td>כן</td><td>מפרש</td></tr>
+<tr><td>f5</td><td>כן</td><td>מפרש, פעמיים</td></tr>
+<tr><td>f6</td><td>לא</td><td>רדוקציה מ-f1 (בעיית העצירה)</td></tr>
+<tr><td>f7</td><td>לא</td><td>רדוקציה מ-f1, בעזרת מקבע</td></tr>
+<tr><td>f8</td><td>כן</td><td>מפרש עם מונה</td></tr>
+<tr><td>f9</td><td>לא</td><td>רדוקציה מ-f6</td></tr>
+<tr><td>f10</td><td>כן</td><td>פונקציה קבועה: <span class="ltr nw">#p = 3</span></td></tr>
+</table></div>
 </div></div>
 <h2 id="chComp-exams">מבחני עבר</h2>
 <p>שאלות ממבחנים קודמים של הקורס על החומר של הפרק. כל הנתונים מופיעים בשאלה. נסו לפתור לפני שפותחים את הפתרון.</p>
@@ -3841,7 +4071,12 @@ g is a completion of U  :  g is total, and g(p . d) = U(p . d) wherever U(p . d)
 <tr><td>האורך הזוגי</td><td>האם הקלט הוא רשימה שאורכה זוגי?</td></tr>
 <tr><td>הראשוניות</td><td>האם הקלט מייצג מספר ראשוני?</td></tr>
 <tr><td>העצירה</td><td>האם הקלט הוא זוג <span class="ltr nw">(p . d)</span> כך ש-<span class="ltr"><span class="ltr nw">⟦p⟧d↓</span></span>?</td></tr>
+<tr><td>גודל</td><td>האם הקלט הוא עץ בגודל 100 לפחות?</td></tr>
+<tr><td>קשירות</td><td>האם הקלט מייצג גרף קשיר?</td></tr>
+<tr><td>מעגל המילטון</td><td>האם בגרף שהקלט מייצג יש מעגל שעובר בכל צומת פעם אחת בדיוק?</td></tr>
+<tr><td>טאוטולוגיה</td><td>האם הקלט מייצג נוסחה לוגית שנכונה בכל השמה?</td></tr>
 </table></div>
+<p>(ארבע הדוגמאות האחרונות מהשיעור, 30/11.)</p>
 <p>קלט בצורה הרלוונטית לבעיה נקרא <strong>מופע</strong> <bdi dir="ltr">(instance)</bdi>. בבעיית הראשוניות, מופע הוא ייצוג של מספר. בבעיית העצירה, מופע הוא זוג <span class="ltr nw">(p . d)</span> שבו <bdi dir="ltr">p</bdi> תוכנית.</p>
 
 <div class="box theory"><div class="box-h"><span class="tag">הגדרה</span> <span class="ht">הבעיה כקבוצה</span></div><div class="box-body">
@@ -3852,6 +4087,12 @@ g is a completion of U  :  g is total, and g(p . d) = U(p . d) wherever U(p . d)
 <div class="f ltr">EVEN   = { d | #d is even }
 PRIME  = { n | n is prime }
 HALT_L = { (p . d) | ⟦p⟧L d↓ }</div>
+<div class="tbl"><table>
+<tr><th colspan="2">שלושה ניסוחים שקולים (המרצה: "זה שלושה דברים שקולים")</th></tr>
+<tr><td>1</td><td>להכריע את בעיית ההכרעה</td></tr>
+<tr><td>2</td><td>לזהות את הקבוצה <bdi dir="ltr">A</bdi>: לקבוע לכל <bdi dir="ltr">d</bdi> אם <span class="ltr nw">d ∈ A</span></td></tr>
+<tr><td>3</td><td>לחשב את הפונקציה האופיינית <span class="ltr nw">χ<sub>A</sub></span></td></tr>
+</table></div>
 <p><strong>היתרון:</strong> אפשר להשתמש בכלים של תורת הקבוצות. למשל, הבעיה "האם עץ מייצג רשימה באורך אי-זוגי" היא המשלים:</p>
 <div class="f ltr">ODD = complement of EVEN = D \ EVEN</div>
 </div></div>
@@ -3899,6 +4140,18 @@ case X of
   Z  => Y := false
 write Y</pre>
 <p>שימו לב: ההוכחה מראה ש<strong>קיימת</strong> תוכנית, גם אם אנחנו לא יודעים מה האיברים של <bdi dir="ltr">A</bdi>.</p>
+<p>המרצה: "המקרה הסופי זה לא מעניין". קבוצה סופית מכריעים ב-<bdi dir="ltr">brute force</bdi>, משווים את הקלט לכל איבר. מה שמעניין הוא רק בעיות הכרעה <strong>אינסופיות</strong>.</p>
+</div></div>
+<div class="box example"><div class="box-h"><span class="tag">דוגמה מהשיעור</span> <span class="ht">קבוצה אינסופית כריעה: עצים גדולים</span></div><div class="box-body">
+<div class="f ltr">A = { d ∈ D | |d| ≥ 100 }</div>
+<p><strong>תוכנית ההכרעה:</strong> מחשבים את <span class="ltr nw">size(d)</span> כמספר <span class="ltr nw">nil<sup>|d|</sup></span> (התוכנית מ-<a href="#chF-examples">פרק F</a>, או גרסת <bdi dir="ltr">WHILE</bdi> שלה), ובודקים אם התוצאה היא לפחות <span class="ltr nw">nil<sup>100</sup></span>:</p>
+<pre class="wh">read X;
+N := size(X);              // N = nil^|X|
+N := tl N;  …  N := tl N;  // 99 times
+if N then Y := true else Y := false;
+write Y</pre>
+<p>אחרי 99 פעמים <code>tl</code>, הרשימה <bdi dir="ltr">N</bdi> לא ריקה בדיוק כש-<span class="ltr nw">|d| ≥ 100</span>.</p>
+<p><strong>התוכנית עוצרת תמיד:</strong> <bdi dir="ltr">size</bdi> עוצרת על כל עץ, ואחריה יש מספר קבוע של פקודות. לכן <span class="ltr nw">A ∈ R</span>, אף ש-<bdi dir="ltr">A</bdi> אינסופית.</p>
 </div></div>
 
 <div class="box exercise"><div class="box-h"><span class="tag">✍ תרגיל</span> <span class="ht">וריאציות על בעיית העצירה</span></div><div class="box-body">
