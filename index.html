@@ -3165,7 +3165,7 @@ END:
 <div class="box exercise"><div class="box-h"><span class="tag">✍ תרגיל</span> <span class="ht">השלימו את ההוכחה</span></div><div class="box-body">
 <p><strong>משפט:</strong> <span class="ltr"><span class="ltr nw">WHILE ⪰ F</span></span>. הוכחה: הראינו כעת כי ______, ומוקדם יותר הראינו כי ______, ולכן <span class="ltr"><span class="ltr nw">WHILE ⪰ F</span></span>. ושאלה: האם <span class="ltr"><span class="ltr nw">F ⪰ WHILE</span></span>?</p>
 <details class="sol"><summary>פתרון</summary>
-<p>הראינו כעת קומפיילר מ-<bdi dir="ltr">F</bdi> ל-<bdi dir="ltr">GOTO</bdi>, ולכן <span class="ltr"><span class="ltr nw">GOTO ⪰ F</span></span>. מוקדם יותר הראינו ש-<span class="ltr nw">WHILE ⪰ GOTO</span> (בפרק <bdi dir="ltr">5, WHILE</bdi> ≡ <bdi dir="ltr">GOTO</bdi>). לפי טרנזיטיביות <span class="ltr"><span class="ltr nw">WHILE ⪰ F</span></span>.</p>
+<p>הראינו כעת קומפיילר מ-<bdi dir="ltr">F</bdi> ל-<bdi dir="ltr">GOTO</bdi>, ולכן <span class="ltr"><span class="ltr nw">GOTO ⪰ F</span></span>. מוקדם יותר הראינו ש-<span class="ltr nw">WHILE ⪰ GOTO</span> (בפרק 5: <span class="ltr nw">WHILE ≡ GOTO</span>). לפי טרנזיטיביות <span class="ltr"><span class="ltr nw">WHILE ⪰ F</span></span>.</p>
 <p>והתשובה לשאלה היא כן, <span class="ltr"><span class="ltr nw">F ⪰ WHILE</span></span>. ההוכחה בחלק הבא, בעזרת מפרש.</p>
 </details>
 </div></div>
@@ -4463,10 +4463,12 @@ B = { (p q d) | ⟦q⟧d↓ }</div>
 <p>דוגמה: <span class="ltr"><span class="ltr nw">co-HALT ∈ coRE</span></span>.</p>
 </div></div>
 <div class="box theory"><div class="box-h"><span class="tag">משפט</span> <span class="ht"><span class="ltr nw">R = RE ∩ coRE</span></span></div><div class="box-body">
-<p><strong><span class="ltr nw">R ⊆ coRE</span>:</strong> אם <span class="ltr"><span class="ltr nw">A ∈ R</span></span>, אז <span class="ltr nw">Ā ∈ R</span> (משפט המשלים א), ולכן <span class="ltr"><span class="ltr nw">Ā ∈ RE</span></span>, כלומר <span class="ltr"><span class="ltr nw">A ∈ coRE</span></span>.</p>
-<p><strong>טענה <span class="ltr nw">1, R ⊆ RE ∩ coRE</span>:</strong> נובע מהשורה הקודמת ומ-<span class="ltr"><span class="ltr nw">R ⊆ RE</span></span>.</p>
-<p><strong>טענה <span class="ltr nw">2, RE ∩ coRE ⊆ R</span>:</strong></p>
-<div class="f ltr">A ∈ RE ∩ coRE  ⟹  A ∈ RE and Ā ∈ RE  ⟹  A ∈ R     (complement theorem, part b)</div>
+<p><strong>טענת עזר:</strong> <span class="ltr nw">R ⊆ coRE</span>. אם <span class="ltr"><span class="ltr nw">A ∈ R</span></span>, אז <span class="ltr nw">Ā ∈ R</span> (משפט המשלים א), ולכן <span class="ltr"><span class="ltr nw">Ā ∈ RE</span></span>, כלומר <span class="ltr"><span class="ltr nw">A ∈ coRE</span></span>.</p>
+<p><strong>טענה 1:</strong> <span class="ltr nw">R ⊆ RE ∩ coRE</span>. נובע מהשורה הקודמת ומ-<span class="ltr"><span class="ltr nw">R ⊆ RE</span></span>.</p>
+<p><strong>טענה 2:</strong> <span class="ltr nw">RE ∩ coRE ⊆ R</span>. לפי ההגדרה של <bdi dir="ltr">coRE</bdi>, ואז לפי משפט המשלים (חלק ב):</p>
+<div class="f ltr fl">A ∈ RE ∩ coRE
+  ⟹  A ∈ RE  and  Ā ∈ RE
+  ⟹  A ∈ R</div>
 <p><strong>מסקנה:</strong> <span class="ltr"><span class="ltr nw">R = RE ∩ coRE</span></span>.</p>
 </div></div>
 <figure>
@@ -4925,7 +4927,7 @@ p ∈ GOTO-prog</div>
 <li><bdi dir="ltr">A</bdi> לא ריקה: תוכנית שמחזירה תמיד <bdi dir="ltr">nil</bdi> שייכת לה.</li>
 <li><span class="ltr"><span class="ltr nw">A ⊆ HALTall</span></span>: פונקציה קבועה מוגדרת בכל מקום.</li>
 </ul>
-<p>לפי משפט רייס <bdi dir="ltr">2, A</bdi> לא ב-<bdi dir="ltr">RE</bdi> ולא ב-<bdi dir="ltr">coRE</bdi>. (אפשר גם ישירות: <span class="ltr"><span class="ltr nw">HALT ≤rec A</span></span> עם המקבע, ו-<span class="ltr"><span class="ltr nw">co-HALT ≤rec A</span></span> עם הבנייה של <bdi dir="ltr">HALTall</bdi>: <bdi dir="ltr">q</bdi> על קלט <bdi dir="ltr">y</bdi> מריצה את <bdi dir="ltr">p</bdi> על <bdi dir="ltr">d</bdi> במשך <span class="ltr nw">|y|</span> צעדים, נכנסת ללולאה אם <bdi dir="ltr">p</bdi> עצרה, ואחרת מחזירה <bdi dir="ltr">nil</bdi>.)</p>
+<p>לפי משפט רייס 2, <bdi dir="ltr">A</bdi> לא ב-<bdi dir="ltr">RE</bdi> ולא ב-<bdi dir="ltr">coRE</bdi>. (אפשר גם ישירות: <span class="ltr"><span class="ltr nw">HALT ≤rec A</span></span> עם המקבע, ו-<span class="ltr"><span class="ltr nw">co-HALT ≤rec A</span></span> עם הבנייה של <bdi dir="ltr">HALTall</bdi>: <bdi dir="ltr">q</bdi> על קלט <bdi dir="ltr">y</bdi> מריצה את <bdi dir="ltr">p</bdi> על <bdi dir="ltr">d</bdi> במשך <span class="ltr nw">|y|</span> צעדים, נכנסת ללולאה אם <bdi dir="ltr">p</bdi> עצרה, ואחרת מחזירה <bdi dir="ltr">nil</bdi>.)</p>
 </details>
 </div></div>
 <div class="box exercise"><div class="box-h"><span class="tag">מבחן 2019/20 מועד ב · שאלה 3ג</span> <span class="ht">(12 נק')</span></div><div class="box-body">
@@ -5242,7 +5244,7 @@ write x</pre>
 <p>בכל צעד המכונה קוראת <bdi dir="ltr">k</bdi> תווים (אחד מכל סרט), כותבת <bdi dir="ltr">k</bdi> תווים, ומזיזה כל ראש בנפרד. בהתחלה הקלט על הסרט הראשון, הראש שלו על התו השמאלי, ושאר הסרטים ריקים.</p>
 <p><strong>דוגמה (צעד אחד, 3 סרטים):</strong></p>
 <div class="f ltr">δ(q, a, B, b) = (q', B, b, a, R, L, R)</div>
-<p>קוראים <bdi dir="ltr">a</bdi> מסרט <bdi dir="ltr">1, B</bdi> מסרט <bdi dir="ltr">2, b</bdi> מסרט 3. כותבים <bdi dir="ltr">B, b, a</bdi> בהתאמה, ומזיזים את הראשים ימינה, שמאלה, ימינה.</p>
+<p>קוראים <bdi dir="ltr">a</bdi> מסרט 1, <bdi dir="ltr">B</bdi> מסרט 2, ו-<bdi dir="ltr">b</bdi> מסרט 3. כותבים <bdi dir="ltr">B, b, a</bdi> בהתאמה, ומזיזים את הראשים ימינה, שמאלה, ימינה.</p>
 <p><strong>טענה:</strong> פונקציה חשיבה במכונה סטנדרטית ⟺ חשיבה במכונה עם <bdi dir="ltr">k</bdi> סרטים. את הכיוון הלא טריוויאלי מוכיחים בשני שלבים: קודם שקילות למודל ביניים שבו כל הראשים זזים יחד, ואז הכללה לראשים שזזים בנפרד (ההוכחה בספרות).</p>
 </div></div>
 
