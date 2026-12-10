@@ -1,6 +1,27 @@
 <!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="comp" data-fam="rail" data-footer="body"></script><!-- /mta-theme -->
+<style id="learn-template">:root{--defc:var(--theory);--surface:var(--paper)}
+.box.summary li{margin:.3em 0}
+dl.defs{font-size:16px}
+dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
+dl.defs dt{font-weight:800;color:var(--defc);white-space:nowrap}
+dl.defs dd{margin:0;min-width:0}
+@media (max-width:640px){dl.defs{grid-template-columns:1fr}dl.defs dt{white-space:normal}dl.defs dd{margin-bottom:6px}}
+details.ctx{margin:10px 0 18px;border:1px dashed var(--line);border-radius:10px;padding:8px 14px;color:var(--muted);font-size:.95em}
+details.ctx summary{cursor:pointer;font-weight:700;list-style:none}
+details.ctx summary::-webkit-details-marker{display:none}
+details.ctx summary::before{content:"◂ ";display:inline-block;transition:transform .15s}
+details.ctx[open] summary::before{transform:rotate(-90deg)}
+details.ctx[open]{color:inherit}
+details.ctx p{margin:.5em 0}
+.box.summary li{margin:.3em 0}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.subnav a{font-size:14px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--muted);background:var(--surface)}
+.subnav a.here{color:#fff;background:var(--defc);border-color:var(--defc)}
+.fline.mathl{display:block;direction:ltr;unicode-bidi:isolate;text-align:center;font-family:"JetBrains Mono",monospace;margin:10px 0;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table.unit td:first-child{white-space:nowrap;font-weight:700}
+</style>
 </head><body>
-<title>בעיות הכרעה: R, RE, coRE · חישוביות</title>
+<title>בעיות הכרעה והמחלקה R · חישוביות</title>
 <script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -288,12 +309,20 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
     
   </div>
 </aside>
+<script>(function(){var M={"chDec-RE": "chdec-re", "chDec-closure": "chdec-re", "chDec-dovetail": "chdec-dovetail", "dove": "chdec-dovetail", "dv-mode": "chdec-dovetail", "dv-reset": "chdec-dovetail", "dv-next": "chdec-dovetail", "dv-round": "chdec-dovetail", "dv-svg": "chdec-dovetail", "dv-msg": "chdec-dovetail", "chDec-coRE": "chdec-dovetail", "chDec-examples": "chdec-dovetail", "chDec-exams": "chdec-dovetail"};var h=decodeURIComponent(location.hash.slice(1));if(M[h])location.replace(M[h]+".html#"+h);})();</script>
 <main><div class="col">
-<section class="chapter" id="chDec" data-title="בעיות הכרעה: R, RE, coRE">
-<div class="eyebrow">פרק 9 · מצגת <span class="ltr nw">9 + comp-8</span> · בספר פרקים 9–10</div>
-<h1>בעיות הכרעה ומחלקות חישוביות</h1>
-<p class="hook">בעיות "כן/לא" הן רוב מה ששואלים בחישוביות. הפרק מגדיר את שלוש המחלקות <bdi dir="ltr">R, RE</bdi> ו-<bdi dir="ltr">coRE</bdi>, ונותן כלים לסווג בעיה: תוכנית הכרעה ישירה, תכונות סגירות, ומשפט המשלים. במבחן כמעט תמיד יש שאלה "לאיזו מחלקה שייכת הבעיה", והתשובה דורשת גם שייכות וגם אי-שייכות.</p>
-
+<section class="chapter" id="chDec" data-title="בעיות הכרעה והמחלקה R">
+<div class="eyebrow">פרק 9 · בעיות הכרעה: <bdi dir="ltr">R, RE, coRE</bdi> · חלק 1 מתוך 3</div>
+<h1>בעיות הכרעה והמחלקה <bdi dir="ltr">R</bdi></h1>
+<p class="hook">בעיות „כן או לא” הן רוב מה ששואלים בחישוביות. בעמוד הזה: בעיה כקבוצה, הפונקציה האופיינית, והמחלקה <bdi dir="ltr">R</bdi> של הבעיות הכריעות.</p>
+<div class="box theory def"><div class="box-h"><span class="tag">📘 הגדרות</span></div><div class="box-body"><dl class="defs">
+<dt>בעיית הכרעה</dt><dd>קבוצת המופעים שהתשובה עליהם „כן”.</dd>
+<dt>פונקציה אופיינית</dt><dd>מחזירה <bdi dir="ltr">true</bdi> על איבר של הקבוצה, ו-<bdi dir="ltr">false</bdi> על כל איבר אחר.</dd>
+<dt>תוכנית הכרעה</dt><dd>תוכנית שמחשבת את הפונקציה האופיינית. עוצרת תמיד.</dd>
+<dt>כריעה</dt><dd>יש תוכנית שמכריעה את הקבוצה.</dd>
+<dt><bdi dir="ltr">R</bdi></dt><dd>המחלקה של כל הקבוצות הכריעות.</dd>
+</dl><p style="margin:12px 0 0">הפונקציה האופיינית:</p><span class="fline mathl">χA(d) = true  if d ∈ A ,    false  if d ∉ A</span><p style="margin:12px 0 0"><bdi dir="ltr">R</bdi>:</p><span class="fline mathl">R = { A ⊆ D | some program decides A }</span></div></div>
+<details class="ctx"><summary>📅 מהקורס: מצגת <span class="ltr nw">9 + comp-8</span> · בספר פרקים <bdi dir="ltr">9–10</bdi></summary></details>
 <h2 id="chDec-def">בעיית הכרעה</h2>
 <p><strong>הגדרה:</strong> בעיית הכרעה היא בעיה שבה הפלט הנדרש הוא "כן" או "לא".</p>
 <div class="tbl"><table>
@@ -375,7 +404,7 @@ write Y</pre>
 </div></div>
 <div class="box example"><div class="box-h"><span class="tag">דוגמה מהשיעור</span> <span class="ht">קבוצה אינסופית כריעה: עצים גדולים</span></div><div class="box-body">
 <div class="f ltr">A = { d ∈ D | |d| ≥ 100 }</div>
-<p><strong>תוכנית ההכרעה:</strong> מחשבים את <span class="ltr nw">size(d)</span> כמספר <span class="ltr nw">nil<sup>|d|</sup></span> (התוכנית מ-<a href="chf.html#chF-examples">פרק F</a>, או גרסת <bdi dir="ltr">WHILE</bdi> שלה), ובודקים אם התוצאה היא לפחות <span class="ltr nw">nil<sup>100</sup></span>:</p>
+<p><strong>תוכנית ההכרעה:</strong> מחשבים את <span class="ltr nw">size(d)</span> כמספר <span class="ltr nw">nil<sup>|d|</sup></span> (התוכנית מ-<a href="chf-examples.html#chF-examples">פרק F</a>, או גרסת <bdi dir="ltr">WHILE</bdi> שלה), ובודקים אם התוצאה היא לפחות <span class="ltr nw">nil<sup>100</sup></span>:</p>
 <pre class="wh">read X;
 N := size(X);              // N = nil^|X|
 N := tl N;  …  N := tl N;  // 99 times
@@ -399,7 +428,7 @@ write Y</pre>
 <p>האם הן כריעות?</p>
 <p><em>הגדרת <bdi dir="ltr">TH</bdi> כאן היא לפי השיעור (03/12): שלשה <span class="ltr nw">(p d n)</span>, ו-<span class="ltr nw">time ≤ n</span> ("חסום על ידי <bdi dir="ltr">n</bdi>"). בגרסה קודמת של האתר הופיעו <span class="ltr nw">((p . d) . n)</span> ו-<span class="ltr nw">time &lt; n</span>. ההבדל משנה את התשובה רק כש-<span class="ltr nw">time = n</span>, ואת הכריעות הוא לא משנה.</em></p>
 <details class="sol"><summary>פתרון: <span class="ltr nw">TH ∈ R</span></summary>
-<p><strong>תוכנית ההכרעה:</strong> מריצים את <bdi dir="ltr">p</bdi> על <bdi dir="ltr">d</bdi> במפרש <bdi dir="ltr">GOTO</bdi> מפרק 5 (<a href="ch5.html#ch5-int">המפרש</a>), עם מונה צעדים <bdi dir="ltr">c</bdi>:</p>
+<p><strong>תוכנית ההכרעה:</strong> מריצים את <bdi dir="ltr">p</bdi> על <bdi dir="ltr">d</bdi> במפרש <bdi dir="ltr">GOTO</bdi> מפרק 5 (<a href="ch5-int.html#ch5-int">המפרש</a>), עם מונה צעדים <bdi dir="ltr">c</bdi>:</p>
 <ul>
 <li>כל הוראה שמתבצעת מגדילה את <bdi dir="ltr">c</bdi> ב-1.</li>
 <li>אם <bdi dir="ltr">p</bdi> סיימה כש-<span class="ltr nw">c ≤ n</span>, מחזירים <bdi dir="ltr">true</bdi>. מה ש-<bdi dir="ltr">p</bdi> החזירה לא משנה. המרצה: "לא חשוב לי מה הוא החזיר".</li>
@@ -462,8 +491,8 @@ write Y</pre>
   ⟺  ⟦p⟧d↑
   ⟺  (p . d) ∉ HALT</div>
 <p><strong>שלב 6, סתירה:</strong> <bdi dir="ltr">H'</bdi> מכריעה את <bdi dir="ltr">HALT</bdi>, אבל <span class="ltr nw">HALT ∉ R</span>. לכן ההנחה שגויה, ו-<span class="ltr nw">HALT∧ ∉ R</span>. ∎</p>
-<p><strong>איפה הסתירה:</strong> בקיום של <bdi dir="ltr">H</bdi>. התוכנית <bdi dir="ltr">H'</bdi> עצמה חוקית, היא רק "קוראת ל-<bdi dir="ltr">H</bdi>". זו אותה נקודה כמו ב-<a href="chcomp.html#chComp-indirect">הוכחה בדרך השלילה</a>.</p>
-<p>עם זאת, <span class="ltr nw">HALT∧ ∈ RE</span>, כפי שנראה בהמשך הפרק (<a href="#chDec-closure">סגירות לחיתוך</a>).</p>
+<p><strong>איפה הסתירה:</strong> בקיום של <bdi dir="ltr">H</bdi>. התוכנית <bdi dir="ltr">H'</bdi> עצמה חוקית, היא רק "קוראת ל-<bdi dir="ltr">H</bdi>". זו אותה נקודה כמו ב-<a href="chcomp-halt.html#chComp-indirect">הוכחה בדרך השלילה</a>.</p>
+<p>עם זאת, <span class="ltr nw">HALT∧ ∈ RE</span>, כפי שנראה בהמשך הפרק (<a href="chdec-re.html#chDec-closure">סגירות לחיתוך</a>).</p>
 </details>
 <details class="sol"><summary>ובשפה שאינה מ"ס?</summary>
 <p>שאלה מ-<bdi dir="ltr">comp-8</bdi>: האם בעיית העצירה עבור שפה שאינה בהכרח מ"ס לא כריעה? <strong>לא בהכרח.</strong> למשל ב-<bdi dir="ltr">NOLOOP</bdi> כל תוכנית עוצרת, ולכן <span class="ltr nw">HALT<sub>NOLOOP</sub></span> היא כל הזוגות, וכריעה.</p>
@@ -473,329 +502,19 @@ write Y</pre>
 
 <div class="box warn"><div class="box-h"><span class="tag">טעות נפוצה</span> <span class="ht">"עצירה" בהגדרה לא אומרת "לא ב-<bdi dir="ltr">R</bdi>"</span></div><div class="box-body">
 <p>זו המסקנה שהמרצה ניסח אחרי הדיון על <bdi dir="ltr">TH</bdi>: "לא תמיד כשכתוב לכם עצירה בהגדרה של הקבוצה" הקבוצה לא כריעה. ב-<bdi dir="ltr">TH</bdi> מופיעה עצירה, ובכל זאת <span class="ltr nw">TH ∈ R</span>, כי החסם <bdi dir="ltr">n</bdi> נותן נקודת החלטה.</p>
-<p>אותה מלכודת בפונקציות: <a href="chcomp.html#chComp-ex">f10 בפרק 8</a>, שמוגדרת לפי עצירה ובכל זאת קבועה.</p>
+<p>אותה מלכודת בפונקציות: <a href="chcomp-ex.html#chComp-ex">f10 בפרק 8</a>, שמוגדרת לפי עצירה ובכל זאת קבועה.</p>
 <p><strong>ולמה טיימר לא עוזר ב-<bdi dir="ltr">HALT</bdi>?</strong> סטודנט הציע לשים סף זמן. המרצה: "טיימר, אגב, לא יעזור כאן". כשהסף עובר, עדיין לא יודעים אם התוכנית לא תעצור לעולם או שהיא פשוט איטית. ב-<bdi dir="ltr">TH</bdi> הסף הוא <strong>חלק מהקלט</strong>, ולכן אחריו התשובה ידועה.</p>
 </div></div>
 
-<h2 id="chDec-RE">הכרעה חלקית, והמחלקה <bdi dir="ltr">RE</bdi></h2>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ שאלה</span> <span class="ht">האלגוריתם של התלמיד</span></div><div class="box-body">
-<p>תלמיד שניסה להראות שאפשר להכריע את <bdi dir="ltr">HALT</bdi> כתב את האלגוריתם הבא:</p>
-<ul><li>קרא קלט <span class="ltr nw">(p . d)</span>.</li><li>הרץ את <bdi dir="ltr">p</bdi> על <bdi dir="ltr">d</bdi>. אם הסתיימה, החזר <bdi dir="ltr">true</bdi>.</li><li>החזר <bdi dir="ltr">false</bdi>.</li></ul>
-<p>מה האלגוריתם באמת מחשב?</p>
-<details class="sol"><summary>פתרון</summary>
-<div class="f ltr">⟦alg⟧(p . d) = true    if ⟦p⟧d↓
-⟦alg⟧(p . d) = ⊥       if ⟦p⟧d↑</div>
-<p>השורה "החזר <bdi dir="ltr">false</bdi>" אף פעם לא מתבצעת: אם <bdi dir="ltr">p</bdi> לא עוצרת, גם <bdi dir="ltr">alg</bdi> תקועה בהרצה. זו לא הכרעה, אבל זו <strong>הכרעה חלקית</strong>.</p>
-</details>
-</div></div>
-<div class="box theory"><div class="box-h"><span class="tag">הגדרה</span> <span class="ht">כריעה חלקית</span></div><div class="box-body">
-<p><strong>תוכנית הכרעה חלקית</strong> עבור <bdi dir="ltr">A</bdi> היא תוכנית <bdi dir="ltr">p</bdi> שמקיימת:</p>
-<div class="f ltr">⟦p⟧d = true    if d ∈ A
-⟦p⟧d = ⊥       if d ∉ A</div>
-<p>קבוצה <bdi dir="ltr">A</bdi> נקראת <strong>כריעה חלקית</strong> <bdi dir="ltr">(semidecidable)</bdi> אם יש עבורה תוכנית הכרעה חלקית. המחלקה נקראת <strong>RE</strong>.</p>
-<p>דוגמאות: <span class="ltr nw">HALT ∈ RE</span> (האלגוריתם של התלמיד). <span class="ltr nw">{nil} ∈ RE</span>. כל קבוצה סופית, וכל קבוצה כריעה.</p>
-</div></div>
-<div class="box warn"><div class="box-h"><span class="tag">דגש מהשיעור</span> <span class="ht">למה צריך את <bdi dir="ltr">RE</bdi>: "ערפל"</span></div><div class="box-body">
-<p><strong>המוטיבציה:</strong> יש בעיות, כמו <bdi dir="ltr">HALT</bdi>, ש"חשובות מדי מכדי להגיד אוקיי, לא שייכות ל-<bdi dir="ltr">R</bdi>". רוצים להגיד עליהן משהו <strong>חיובי</strong>.</p>
-<p><strong>הדימוי של המרצה:</strong> בהכרעה חלקית "אני צריך להיות מוכן לזה שאני בערפל".</p>
-<div class="tbl"><table>
-<tr><th>מה קרה</th><th>מה יודעים</th></tr>
-<tr><td>התוכנית עצרה והחזירה <bdi dir="ltr">true</bdi></td><td>הקלט בוודאות ב-<bdi dir="ltr">A</bdi></td></tr>
-<tr><td>התוכנית עדיין רצה</td><td>כלום. אולי הקלט לא ב-<bdi dir="ltr">A</bdi>, ואולי עוד לא חיכינו מספיק</td></tr>
-</table></div>
-<p>בהכרעה מלאה (<bdi dir="ltr">R</bdi>) אין ערפל: תמיד מגיעים לתשובה. זה גם ההבדל בין <bdi dir="ltr">HALT</bdi> ל-<bdi dir="ltr">TH</bdi> (<a href="#chDec-R">למעלה</a>): ב-<bdi dir="ltr">TH</bdi> יש "נקודת החלטה".</p>
-</div></div>
-<div class="box theory"><div class="box-h"><span class="tag">הגדרות שקולות</span> <span class="ht">ל-<bdi dir="ltr">RE</bdi> (<bdi dir="ltr">comp-8</bdi>)</span></div><div class="box-body">
-<p><strong>טענה 1:</strong> <bdi dir="ltr">A</bdi> כריעה חלקית אם ורק אם יש תוכנית <bdi dir="ltr">p</bdi> כך ש-<bdi dir="ltr">A</bdi> היא בדיוק קבוצת הקלטים שעליהם <bdi dir="ltr">p</bdi> עוצרת:</p>
-<div class="f ltr">A = { d | ⟦p⟧d↓ }</div>
-<details class="sol"><summary>הוכחת טענה 1 (שני הכיוונים, כמו בשיעור 14)</summary>
-<p>המרצה: "אני רוצה להראות שני כיוונים, ששתי ההגדרות האלה שקולות".</p>
-<p><strong>כיוון 1, מ-<bdi dir="ltr">RE</bdi> לתנאי:</strong> יש ל-<bdi dir="ltr">A</bdi> תוכנית הכרעה חלקית <span class="ltr nw">p<sub>A</sub></span>. היא עוצרת (ומחזירה <bdi dir="ltr">true</bdi>) בדיוק על האיברים של <bdi dir="ltr">A</bdi>, ועל השאר לא עוצרת. לכן <span class="ltr nw">p<sub>A</sub></span> עצמה היא התוכנית המבוקשת:</p>
-<div class="f ltr">A = { d | ⟦p_A⟧d↓ }</div>
-<p><strong>כיוון 2, מהתנאי ל-<bdi dir="ltr">RE</bdi>:</strong> יש <bdi dir="ltr">p</bdi> ש-<bdi dir="ltr">A</bdi> היא בדיוק קבוצת הקלטים שעליהם היא עוצרת. <bdi dir="ltr">p</bdi> עצמה <strong>לא בהכרח</strong> מתאימה. המרצה: "לא בדיוק <bdi dir="ltr">p</bdi>, כי <bdi dir="ltr">p</bdi> יכולה לעצור ולהחזיר משהו אחר". בונים:</p>
-<pre class="wh">read X;
-Y := p(X);       // quotation of p
-Y := true;       // ignore what p returned
-write Y</pre>
-<div class="f ltr fl">d ∈ A  ⟹  ⟦p⟧d↓  ⟹  the program returns true
-d ∉ A  ⟹  ⟦p⟧d↑  ⟹  the program does not halt (⊥)</div>
-<p>זו תוכנית הכרעה חלקית, ולכן <span class="ltr nw">A ∈ RE</span>. ∎</p>
-</details>
-<p><strong>טענה 2:</strong> <bdi dir="ltr">A</bdi> כריעה חלקית אם ורק אם יש תוכנית <bdi dir="ltr">p</bdi> כך ש:</p>
-<div class="f ltr">d ∈ A  ⟹  ⟦p⟧d = true
-d ∉ A  ⟹  ⟦p⟧d = false   or   ⟦p⟧d = ⊥</div>
-<p>כלומר מותר ל-<bdi dir="ltr">p</bdi> לענות "לא" על חלק מהקלטים שאינם ב-<bdi dir="ltr">A</bdi>, ובלבד שלעולם לא תענה "כן" בטעות.</p>
-<p><strong>מותר לערבב:</strong> ה"או" הוא <strong>לכל קלט בנפרד</strong>. על חלק מהקלטים שמחוץ ל-<bdi dir="ltr">A</bdi> מחזירים <bdi dir="ltr">false</bdi>, ועל אחרים לא עוצרים. סטודנט בשיעור חשב שזה "תמיד <bdi dir="ltr">false</bdi> או תמיד ⊥". המרצה: "אפשר להיות קצת יותר ליברלים". כל עוד יש אפשרות לא לעצור, זו עדיין רק הכרעה חלקית. (אם תמיד מחזירים <bdi dir="ltr">false</bdi> מחוץ ל-<bdi dir="ltr">A</bdi>, זו כבר הכרעה מלאה, ו-<span class="ltr nw">A ∈ R</span>.)</p>
-<details class="sol"><summary>הוכחת טענה 2 (שני הכיוונים)</summary>
-<p>המרצה: "כיוון אחד הוא טריוויאלי. כיוון שני הוא כמעט טריוויאלי".</p>
-<div class="f ltr fl">(1)  p_A :  d ∈ A ⟹ ⟦p_A⟧d = true ;   d ∉ A ⟹ ⟦p_A⟧d = ⊥
-(2)  q_A :  d ∈ A ⟹ ⟦q_A⟧d = true ;   d ∉ A ⟹ ⟦q_A⟧d ∈ { false, ⊥ }</div>
-<p><strong>כיוון ראשון, מ-(1) ל-(2), "מקרה פרטי":</strong> ניקח <span class="ltr nw">q<sub>A</sub> = p<sub>A</sub></span>. מחוץ ל-<bdi dir="ltr">A</bdi> היא תמיד מחזירה ⊥, וזה מותר ב-(2).</p>
-<p><strong>כיוון שני, מ-(2) ל-(1):</strong> מחליפים כל <bdi dir="ltr">false</bdi> בלולאה אינסופית:</p>
-<pre class="wh">read X;
-Y := q_A(X);                          // quotation
-if Y then skip else loopforever;      // false = nil
-write Y</pre>
-<div class="f ltr fl">d ∈ A                       :  q_A returns true   ⟹  return true
-d ∉ A,  q_A returns false   :  enter the loop     ⟹  ⊥
-d ∉ A,  q_A does not halt   :  stuck in q_A       ⟹  ⊥</div>
-<p>∎</p>
-</details>
-<div class="box example" style="margin-top:10px"><div class="box-h"><span class="tag">דוגמה</span> <span class="ht">ערבוב ב-<bdi dir="ltr">HALT</bdi> של <bdi dir="ltr">GOTO</bdi></span></div><div class="box-body">
-<p>תוכנית שבודקת קודם אם ההוראה הראשונה של <bdi dir="ltr">p</bdi> היא <code>1: if X then 1 else 1</code>.</p>
-<ul>
-<li>אם כן, מחזירה <bdi dir="ltr">false</bdi>, כי <bdi dir="ltr">p</bdi> בוודאות לא עוצרת.</li>
-<li>אחרת, מריצה את <bdi dir="ltr">p</bdi> במפרש ומחזירה <bdi dir="ltr">true</bdi> אם היא עצרה.</li>
-</ul>
-<p>על חלק מהזוגות שמחוץ ל-<bdi dir="ltr">HALT</bdi> היא מחזירה <bdi dir="ltr">false</bdi>, ועל אחרים לא עוצרת. זו תוכנית מסוג (2), ולכן היא עוד עדות לכך ש-<span class="ltr nw">HALT ∈ RE</span>. היא לא מכריעה את <bdi dir="ltr">HALT</bdi>.</p>
-</div></div>
-</div></div>
 
-<div class="box theory"><div class="box-h"><span class="tag">משפט</span> <span class="ht"><span class="ltr nw">R ⊆ RE</span></span></div><div class="box-body">
-<p><strong>הוכחה:</strong> נניח ש-<bdi dir="ltr">A</bdi> כריעה, כלומר יש <bdi dir="ltr">p</bdi> שמחזירה <bdi dir="ltr">true</bdi> כש-<span class="ltr"><span class="ltr nw">d ∈ A</span></span> ו-<bdi dir="ltr">false</bdi> אחרת. נבנה <bdi dir="ltr">q</bdi>:</p>
-<pre class="wh">read X;
-Y := p(X);              // quotation of p
-if Y = false then
-  loopforever;          // while true do X := X
-write Y</pre>
-<p><bdi dir="ltr">q</bdi> היא תוכנית הכרעה חלקית עבור <bdi dir="ltr">A</bdi>. ∎</p>
-<p><strong>וההכלה ממש:</strong> <span class="ltr"><span class="ltr nw">R ⊊ RE</span></span>, כי <span class="ltr"><span class="ltr nw">HALT ∈ RE</span></span> אבל <span class="ltr"><span class="ltr nw">HALT ∉ R</span></span>.</p>
-<p><strong>איך מוכיחים הכלה ממש:</strong> שני חלקים. הכלה: "אני צריך להראות שכל מה שנמצא כאן נמצא גם כאן". ועוד <strong>עד:</strong> איבר אחד שנמצא ב-<bdi dir="ltr">RE</bdi> ולא ב-<bdi dir="ltr">R</bdi> (כאן <bdi dir="ltr">HALT</bdi>).</p>
-<p><strong>"לאבד מידע זה קל":</strong> מהכרעה מלאה תמיד אפשר לעבור להכרעה חלקית. במקום <bdi dir="ltr">false</bdi> נכנסים ללולאה, וזה מה שההוכחה למעלה עושה. המרצה: "אין לי בעיה לאבד מידע. הבעיה היא הפוך". מהכרעה חלקית לא תמיד אפשר לעבור להכרעה מלאה.</p>
-</div></div>
+<div class="box summary"><div class="box-h"><span class="tag">📌 סיכום</span> <span class="ht">סיכום החלק</span></div><div class="box-body"><ul>
+<li><bdi dir="ltr">R</bdi> היא קבוצה של קבוצות.</li>
+<li>כל קבוצה סופית כריעה: <bdi dir="ltr">case</bdi> עם כל האיברים, ותבנית אחרונה שעונה <bdi dir="ltr">false</bdi>.</li>
+<li>ההוכחה מראה שקיימת תוכנית, גם כשלא יודעים לכתוב אותה בפועל.</li>
+</ul></div></div>
 
-<div class="box theory"><div class="box-h"><span class="tag">טענה</span> <span class="ht">בעיה שאינה כריעה חלקית</span></div><div class="box-body">
-<div class="f ltr">N = { p | ⟦p⟧p↑ }    ∉ RE</div>
-<p><strong>הוכחה:</strong> נניח בשלילה שיש תוכנית <bdi dir="ltr">q</bdi> שמכריעה חלקית את <bdi dir="ltr">N</bdi>. האם <bdi dir="ltr">q</bdi> עצמה שייכת ל-<bdi dir="ltr">N</bdi>?</p>
-<ul>
-<li><strong>נניח שכן.</strong> לפי הגדרת <span class="ltr">N, <span class="ltr nw">⟦q⟧q↑</span></span>. אבל <bdi dir="ltr">q</bdi> מכריעה חלקית את <bdi dir="ltr">N</bdi> ו-<span class="ltr"><span class="ltr nw">q ∈ N</span></span>, ולכן <span class="ltr"><span class="ltr nw">⟦q⟧q = true</span></span>. סתירה.</li>
-<li><strong>נניח שלא.</strong> לפי הגדרת <span class="ltr">N, <span class="ltr nw">⟦q⟧q↓</span></span>. אבל <span class="ltr"><span class="ltr nw">q ∉ N</span></span>, ולכן לפי הגדרת הכרעה חלקית <span class="ltr"><span class="ltr nw">⟦q⟧q = ⊥</span></span>. סתירה.</li>
-</ul>
-<p>אין תוכנית כזו, ולכן <span class="ltr"><span class="ltr nw">N ∉ RE</span></span>. ∎ (זה לכסון: <bdi dir="ltr">q</bdi> "טועה" על הקלט <bdi dir="ltr">q</bdi>.)</p>
-<p>בשיעור 14 התוכנית נקראה <span class="ltr nw">p<sub>N</sub></span> במקום <bdi dir="ltr">q</bdi>. שני המקרים בטבלה:</p>
-<div class="tbl"><table>
-<tr><th>הנחה</th><th>מה נובע מהכרעה חלקית</th><th>מה נובע מהגדרת <bdi dir="ltr">N</bdi></th><th>סתירה?</th></tr>
-<tr><td><span class="ltr nw">p<sub>N</sub> ∈ N</span></td><td><span class="ltr nw">⟦p<sub>N</sub>⟧p<sub>N</sub> = true</span>, כלומר עוצרת על עצמה</td><td><span class="ltr nw">⟦p<sub>N</sub>⟧p<sub>N</sub>↑</span></td><td>כן</td></tr>
-<tr><td><span class="ltr nw">p<sub>N</sub> ∉ N</span></td><td><span class="ltr nw">⟦p<sub>N</sub>⟧p<sub>N</sub> = ⊥</span>, כלומר לא עוצרת על עצמה</td><td><span class="ltr nw">⟦p<sub>N</sub>⟧p<sub>N</sub>↓</span></td><td>כן</td></tr>
-</table></div>
-<p>המרצה: "בשני המקרים קיבלנו סתירה", ולכן הבעיה היא בהנחה שקיימת <span class="ltr nw">p<sub>N</sub></span>. ומכאן מסקנה נוספת:</p>
-<div class="f ltr fl">N ∉ RE
-R ⊆ RE   ⟹   N ∉ R</div>
-<p>זה מראה שהתרשים למטה מדויק: יש "רמה שלישית" של בעיות, שאפילו לא כריעות חלקית.</p>
-</div></div>
-<p><strong>למה הכרעה חלקית מעניינת בכלל?</strong> לפעמים זה מה שיש; לפעמים זה שלב בפיתוח אלגוריתם הכרעה (ראו משפט המשלים); ויש סיבות נוספות בהמשך.</p>
 
-<figure>
-<svg viewBox="0 0 640 240" width="640" role="img" aria-label="R מוכלת ב-RE, ו-N מחוץ ל-RE">
-  <g font-size="14">
-    <rect x="10" y="10" width="620" height="220" rx="14" class="pap"/>
-    <text x="320" y="34" text-anchor="middle" class="txt" font-weight="700" direction="rtl">כל בעיות ההכרעה (קבוצות של עצים)</text>
-    <ellipse cx="290" cy="138" rx="240" ry="82" class="soft"/>
-    <ellipse cx="220" cy="140" rx="140" ry="56" class="exf"/>
-    <text x="220" y="112" text-anchor="middle" class="txt" font-weight="700">R</text>
-    <text x="220" y="139" text-anchor="middle" class="mtxt">D, ∅, EVEN, PRIME, TH</text>
-    <text x="220" y="163" text-anchor="middle" class="mut" direction="rtl">כל הקבוצות הסופיות</text>
-    <text x="448" y="100" text-anchor="middle" class="txt" font-weight="700">RE</text>
-    <text x="448" y="140" text-anchor="middle" class="mtxt">HALT</text>
-    <text x="448" y="162" text-anchor="middle" class="mtxt">HALT∧</text>
-    <text x="582" y="140" text-anchor="middle" class="mtxt" font-weight="700">N</text>
-  </g>
-</svg>
-<figcaption><bdi dir="ltr">R</bdi> מוכלת ב-<bdi dir="ltr">RE</bdi>. <bdi dir="ltr">HALT</bdi> נמצאת ב-<bdi dir="ltr">RE</bdi> אבל לא ב-<bdi dir="ltr">R</bdi>. <bdi dir="ltr">N</bdi> נמצאת מחוץ ל-<bdi dir="ltr">RE</bdi>, ולכן גם מחוץ ל-<bdi dir="ltr">R</bdi>.</figcaption>
-</figure>
-
-<h2 id="chDec-closure">פעולות על קבוצות ותכונות סגירות</h2>
-<div class="box theory"><div class="box-h"><span class="tag">משפט</span> <span class="ht">סגירות לאיחוד, חיתוך ומכפלה</span></div><div class="box-body">
-<p>תהיינה <span class="ltr"><span class="ltr nw">A, B ⊆ D</span></span>.</p>
-<ol>
-<li>אם <bdi dir="ltr">A</bdi> ו-<bdi dir="ltr">B</bdi> כריעות, אז <span class="ltr"><span class="ltr nw">A ∪ B</span>, <span class="ltr nw">A ∩ B</span></span> ו-<span class="ltr"><span class="ltr nw">A × B</span></span> כריעות.</li>
-<li>אם <bdi dir="ltr">A</bdi> ו-<bdi dir="ltr">B</bdi> כריעות חלקית, אז <span class="ltr"><span class="ltr nw">A ∪ B</span>, <span class="ltr nw">A ∩ B</span></span> ו-<span class="ltr"><span class="ltr nw">A × B</span></span> כריעות חלקית.</li>
-</ol>
-<p>"המחלקה <bdi dir="ltr">R</bdi> סגורה לפעולת החיתוך" פירושו: חיתוך של שתי קבוצות מ-<bdi dir="ltr">R</bdi> נשאר ב-<bdi dir="ltr">R</bdi>. שימו לב שזה <strong>לא</strong> אומר שאם החיתוך ב-<bdi dir="ltr">R</bdi> אז <bdi dir="ltr">A</bdi> ו-<bdi dir="ltr">B</bdi> ב-<bdi dir="ltr">R</bdi>.</p>
-</div></div>
-<div class="box example"><div class="box-h"><span class="tag">הוכחה</span> <span class="ht">חלק 1, חיתוך</span></div><div class="box-body">
-<p>יש תוכניות הכרעה <span class="ltr nw">p<sub>A</sub></span> ו-<span class="ltr nw">p<sub>B</sub></span> (בלי הגבלת הכלליות ב-<bdi dir="ltr">WHILE</bdi>):</p>
-<pre class="wh">read X;
-YA := pA(X);
-YB := pB(X);
-Y  := YA and YB;
-write Y</pre>
-<p>שתיהן עוצרות תמיד, ולכן גם התוכנית הזו. איחוד: אותו דבר עם <bdi dir="ltr">or</bdi>. מכפלה <span class="ltr">A × B = {<span class="ltr nw">(a . b) | a ∈ A, b ∈ B</span>}</span>: מריצים את <span class="ltr nw">p<sub>A</sub></span> על <code>hd X</code> ואת <span class="ltr nw">p<sub>B</sub></span> על <code>tl X</code>.</p>
-</div></div>
-<div class="box example"><div class="box-h"><span class="tag">הוכחה</span> <span class="ht">חלק 2, חיתוך</span></div><div class="box-body">
-<p>עכשיו <span class="ltr nw">p<sub>A</sub></span>, <span class="ltr nw">p<sub>B</sub></span> מכריעות חלקית:</p>
-<pre class="wh">read X;
-YA := pA(X);
-YB := pB(X);
-Y  := true;
-write Y</pre>
-<p>אם <span class="ltr"><span class="ltr nw">X ∈ A ∩ B</span></span>, שתי הריצות מסתיימות ומחזירים <bdi dir="ltr">true</bdi>. אחרת אחת מהן לא מסתיימת, וגם התוכנית לא, כנדרש.</p>
-</div></div>
-<div class="box warn"><div class="box-h"><span class="tag">הבעיה</span> <span class="ht">איחוד ב-<bdi dir="ltr">RE</bdi></span></div><div class="box-body">
-<p>אי אפשר להריץ קודם את <span class="ltr nw">p<sub>A</sub></span> ואז את <span class="ltr nw">p<sub>B</sub></span>: אם <span class="ltr"><span class="ltr nw">X ∈ B</span></span> אבל <span class="ltr"><span class="ltr nw">X ∉ A</span></span>, הריצה של <span class="ltr nw">p<sub>A</sub></span> לא תסתיים לעולם, ולא נגיע ל-<span class="ltr nw">p<sub>B</sub></span>. הפתרון: להריץ אותן <strong>במקביל</strong>.</p>
-</div></div>
-
-<h2 id="chDec-dovetail">הרצה לסירוגין, והרצה בדירוג</h2>
-<div class="box theory"><div class="box-h"><span class="tag">טכניקה</span> <span class="ht">הרצה לסירוגין <bdi dir="ltr">(dovetailing)</bdi></span></div><div class="box-body">
-<ul>
-<li>בונים מפרש שמריץ את שתי התוכניות <span class="ltr nw">p<sub>A</sub></span>, <span class="ltr nw">p<sub>B</sub></span> "בו-זמנית".</li>
-<li>הוא מבצע לסירוגין צעד בתוכנית הראשונה וצעד בשנייה.</li>
-<li>כשאחת מהן מסתיימת, הוא מחזיר פלט מתאים. במקרה של <span class="ltr"><span class="ltr nw">A ∪ B</span></span>: מחזירים <bdi dir="ltr">true</bdi>. אם <span class="ltr"><span class="ltr nw">X ∈ A ∪ B</span></span>, אחת מהן תסתיים אחרי מספר סופי של צעדים.</li>
-</ul>
-<p>אפשר לעשות את זה כי המפרש של <bdi dir="ltr">GOTO</bdi> (פרק 5) מתקדם צעד אחד בכל איטרציה, ושומר את מצב התוכנית (<bdi dir="ltr">N</bdi> ו-<bdi dir="ltr">S</bdi>) במשתנים. מחזיקים שני מצבים כאלה ומתקדמים בכל אחד בתורו.</p>
-</div></div>
-<div class="box theory"><div class="box-h"><span class="tag">טכניקה</span> <span class="ht">הרצה בדירוג</span></div><div class="box-body">
-<p>מה אם רוצים להריץ תוכנית אחת על <strong>אינסוף</strong> קלטים? אי אפשר להתחיל את כולם, אבל אפשר להוסיף קלט חדש בכל סבב: בסבב <bdi dir="ltr">i</bdi> מתחילים להריץ על הקלט ה-<bdi dir="ltr">i</bdi>, ומקדמים בצעד אחד את כל הריצות שכבר התחילו. כל ריצה מקבלת אינסוף צעדים בסופו של דבר.</p>
-</div></div>
-<div class="widget" id="dove">
-<h4>הדגמה: לסירוגין מול בדירוג</h4>
-<div class="row">
-  <label for="dv-mode">שיטה:</label>
-  <select id="dv-mode"><option value="dove">לסירוגין: 4 תוכניות על אותו קלט</option><option value="stage">בדירוג: תוכנית אחת על הקלטים 0, 1, 2, …</option></select>
-  <button id="dv-reset">התחלה</button>
-  <button class="primary" id="dv-next">הסבב הבא</button>
-  <span class="stat" id="dv-round"></span>
-</div>
-<div class="treebox" id="dv-svg" style="margin-top:8px"></div>
-<div class="out" id="dv-msg"></div>
-</div>
-
-<div class="box theory"><div class="box-h"><span class="tag">משפט המשלים</span> <span class="ht">חלק א</span></div><div class="box-body">
-<p>אם <bdi dir="ltr">A</bdi> כריעה, אז גם המשלים <span class="ltr nw">Ā</span> כריע.</p>
-<pre class="wh">read X; Y := p(X); Y := not Y; write Y</pre>
-</div></div>
-<div class="box theory"><div class="box-h"><span class="tag">משפט המשלים</span> <span class="ht">חלק ב</span></div><div class="box-body">
-<p>אם <bdi dir="ltr">A</bdi> כריעה חלקית <strong>וגם</strong> <span class="ltr nw">Ā</span> כריעה חלקית, אז <bdi dir="ltr">A</bdi> כריעה.</p>
-<p><strong>הוכחה:</strong> יש <span class="ltr nw">p<sub>A</sub></span> שמכריעה חלקית את <bdi dir="ltr">A</bdi>, ו-<span class="ltr nw">p<sub>Ā</sub></span> שמכריעה חלקית את <span class="ltr nw">Ā</span>. מריצים את שתיהן <strong>לסירוגין</strong>:</p>
-<ul>
-<li>אם <span class="ltr nw">p<sub>A</sub></span> מסתיימת, מחזירים <bdi dir="ltr">true</bdi>.</li>
-<li>אם <span class="ltr nw">p<sub>Ā</sub></span> מסתיימת, מחזירים <bdi dir="ltr">false</bdi>.</li>
-</ul>
-<p>כל קלט נמצא ב-<bdi dir="ltr">A</bdi> או ב-<span class="ltr nw">Ā</span>, ולכן אחת מהן תסתיים תמיד. קיבלנו תוכנית הכרעה עבור <bdi dir="ltr">A</bdi>. ∎</p>
-</div></div>
-
-<h3>איך משתמשים בתכונות הסגירות</h3>
-<div class="box example"><div class="box-h"><span class="tag">בדרך החיוב</span> <span class="ht"><span class="ltr nw">HALT∨ ∈ RE</span></span></div><div class="box-body">
-<div class="f ltr">HALT∨ = { (p q d) | ⟦p⟧d↓ or ⟦q⟧d↓ }  =  A ∪ B
-A = { (p q d) | ⟦p⟧d↓ }
-B = { (p q d) | ⟦q⟧d↓ }</div>
-<p><bdi dir="ltr">A</bdi> ו-<bdi dir="ltr">B</bdi> ב-<bdi dir="ltr">RE</bdi> (מריצים את <bdi dir="ltr">p</bdi>, או את <bdi dir="ltr">q</bdi>, במפרש). לפי סגירות לאיחוד, <span class="ltr"><span class="ltr nw">HALT∨ ∈ RE</span></span>.</p>
-</div></div>
-<div class="box example"><div class="box-h"><span class="tag">בדרך השלילה</span> <span class="ht">המשלים של <bdi dir="ltr">HALT</bdi> אינו ב-<bdi dir="ltr">RE</bdi></span></div><div class="box-body">
-<div class="f ltr">co-HALT = { (p . d) | ⟦p⟧d↑ }</div>
-<p>נניח בשלילה ש-<span class="ltr nw">co-HALT ∈ RE</span>. ידוע ש-<span class="ltr"><span class="ltr nw">HALT ∈ RE</span></span>. ממשפט המשלים (חלק ב) נובע <span class="ltr"><span class="ltr nw">HALT ∈ R</span></span>. זו סתירה, ולכן <span class="ltr"><span class="ltr nw">co-HALT ∉ RE</span></span>.</p>
-</div></div>
-
-<h2 id="chDec-coRE">המחלקה <bdi dir="ltr">coRE</bdi></h2>
-<div class="box theory"><div class="box-h"><span class="tag">הגדרה</span> <span class="ht">coRE</span></div><div class="box-body">
-<p>התנאים <span class="ltr"><span class="ltr nw">A ∈ R</span></span> ו-<span class="ltr"><span class="ltr nw">Ā ∈ R</span></span> שקולים (משפט המשלים, חלק א). אבל זה <strong>לא</strong> נכון ל-<bdi dir="ltr">RE</bdi>: <span class="ltr"><span class="ltr nw">HALT ∈ RE</span></span> ו-<span class="ltr"><span class="ltr nw">co-HALT ∉ RE</span></span>. לכן מגדירים מחלקה נפרדת:</p>
-<div class="f ltr">coRE = { A ⊆ D | Ā ∈ RE }</div>
-<p>דוגמה: <span class="ltr"><span class="ltr nw">co-HALT ∈ coRE</span></span>.</p>
-</div></div>
-<div class="box theory"><div class="box-h"><span class="tag">משפט</span> <span class="ht"><span class="ltr nw">R = RE ∩ coRE</span></span></div><div class="box-body">
-<p><strong>טענת עזר:</strong> <span class="ltr nw">R ⊆ coRE</span>. אם <span class="ltr"><span class="ltr nw">A ∈ R</span></span>, אז <span class="ltr nw">Ā ∈ R</span> (משפט המשלים א), ולכן <span class="ltr"><span class="ltr nw">Ā ∈ RE</span></span>, כלומר <span class="ltr"><span class="ltr nw">A ∈ coRE</span></span>.</p>
-<p><strong>טענה 1:</strong> <span class="ltr nw">R ⊆ RE ∩ coRE</span>. נובע מהשורה הקודמת ומ-<span class="ltr"><span class="ltr nw">R ⊆ RE</span></span>.</p>
-<p><strong>טענה 2:</strong> <span class="ltr nw">RE ∩ coRE ⊆ R</span>. לפי ההגדרה של <bdi dir="ltr">coRE</bdi>, ואז לפי משפט המשלים (חלק ב):</p>
-<div class="f ltr fl">A ∈ RE ∩ coRE
-  ⟹  A ∈ RE  and  Ā ∈ RE
-  ⟹  A ∈ R</div>
-<p><strong>מסקנה:</strong> <span class="ltr"><span class="ltr nw">R = RE ∩ coRE</span></span>.</p>
-</div></div>
-<figure>
-<svg viewBox="0 0 680 260" width="680" role="img" aria-label="RE ו-coRE נחתכות ב-R">
-  <g font-size="13.5">
-    <rect x="10" y="10" width="660" height="240" rx="14" class="pap"/>
-    <text x="190" y="36" class="txt" font-weight="700" direction="rtl">כל בעיות ההכרעה</text>
-    <ellipse cx="420" cy="140" rx="200" ry="90" class="soft"/>
-    <ellipse cx="260" cy="140" rx="200" ry="90" class="wf" fill-opacity="0.55"/>
-    <text x="560" y="80" class="txt" font-weight="700">RE</text>
-    <text x="100" y="80" class="txt" font-weight="700">coRE</text>
-    <text x="340" y="112" text-anchor="middle" class="txt" font-weight="700">R</text>
-    <text x="340" y="138" text-anchor="middle" class="mtxt">PRIME, TH, D, ∅</text>
-    <text x="520" y="142" text-anchor="middle" class="mtxt">HALT</text>
-    <text x="520" y="164" text-anchor="middle" class="mtxt">HALTany, HALT∧</text>
-    <text x="160" y="142" text-anchor="middle" class="mtxt">co-HALT</text>
-    <text x="160" y="164" text-anchor="middle" class="mtxt">co-HALTany</text>
-    <text x="160" y="192" text-anchor="middle" class="mtxt">N</text>
-  </g>
-</svg>
-<figcaption><bdi dir="ltr">R</bdi> היא בדיוק החיתוך של <bdi dir="ltr">RE</bdi> ו-<bdi dir="ltr">coRE</bdi>. הקבוצה <span class="ltr nw">N = { p | ⟦p⟧p↑ }</span> נמצאת ב-<bdi dir="ltr">coRE</bdi> (המשלים שלה כריע חלקית), אבל לא ב-<bdi dir="ltr">RE</bdi>.</figcaption>
-</figure>
-
-<h2 id="chDec-examples">דוגמאות לסיווג (<bdi dir="ltr">comp-8</bdi>)</h2>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ 1</span> <span class="ht">תאומים ראשוניים</span></div><div class="box-body">
-<div class="f ltr">G = { n | n is the lower of a pair of twin primes }</div>
-<p>(שני ראשוניים הם תאומים אם ההפרש ביניהם 2, למשל 11 ו-13.) הוכיחו <span class="ltr"><span class="ltr nw">G ∈ R</span></span>.</p>
-<details class="sol"><summary>פתרון</summary>
-<div class="f ltr">G = PRIME ∩ { n | n + 2 ∈ PRIME }</div>
-<p>הקבוצה השנייה כריעה: מחשבים <bdi dir="ltr">n+2</bdi> (שתי פעולות <bdi dir="ltr">succ</bdi>) ומריצים את תוכנית ההכרעה של <bdi dir="ltr">PRIME</bdi>. לפי סגירות <bdi dir="ltr">R</bdi> לחיתוך, <span class="ltr nw">G ∈ R</span>. (מעניין: לא ידוע אם <bdi dir="ltr">G</bdi> אינסופית, וזה לא משנה לכריעות שלה.)</p>
-</details>
-</div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ 2</span> <span class="ht">HALT∧</span></div><div class="box-body">
-<div class="f ltr">HALT∧ = { (p q d) | ⟦p⟧d↓ and ⟦q⟧d↓ }</div>
-<p>הראו <span class="ltr"><span class="ltr nw">HALT∧ ∈ RE</span></span>.</p>
-<details class="sol"><summary>פתרון</summary>
-<p><span class="ltr"><span class="ltr nw">HALT∧ = A ∩ B</span></span> עם <bdi dir="ltr">A, B</bdi> מהדוגמה של <span class="ltr nw">HALT∨</span>. שתיהן ב-<bdi dir="ltr">RE</bdi>, ו-<bdi dir="ltr">RE</bdi> סגורה לחיתוך. (ראינו כבר ש-<span class="ltr nw">HALT∧ ∉ R</span>.)</p>
-</details>
-</div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ 3</span> <span class="ht">עצירה אחרי יותר מ-<bdi dir="ltr">n</bdi> צעדים</span></div><div class="box-body">
-<div class="f ltr">A = { (p d n) | p ∈ GOTO-prog,  ⟦p⟧d↓,  time_p(d) > n }</div>
-<p>הוכיחו: <span class="ltr"><span class="ltr nw">A ∈ RE</span></span> ו-<span class="ltr"><span class="ltr nw">A ∉ R</span></span>.</p>
-<details class="sol"><summary>פתרון</summary>
-<p><strong><span class="ltr"><span class="ltr nw">A ∈ RE</span></span>:</strong> מריצים את <bdi dir="ltr">p</bdi> על <bdi dir="ltr">d</bdi> במפרש עם מונה צעדים. אם היא מסתיימת, בודקים אם מספר הצעדים גדול מ-<bdi dir="ltr">n</bdi>, ומחזירים <bdi dir="ltr">true</bdi> או <bdi dir="ltr">false</bdi> (מותר, לפי טענה 2 על <bdi dir="ltr">RE</bdi>). אם היא לא מסתיימת, לא עונים, כנדרש.</p>
-<p><strong><span class="ltr"><span class="ltr nw">A ∉ R</span></span>:</strong> אילו <bdi dir="ltr">A</bdi> הייתה כריעה, היינו מכריעים את <bdi dir="ltr">HALT</bdi>. בהינתן <span class="ltr nw">(p . d)</span>, בונים <bdi dir="ltr">p</bdi>' שהיא <bdi dir="ltr">p</bdi> עם הוראה ריקה נוספת בהתחלה, כך שאם <bdi dir="ltr">p</bdi>' עוצרת אז <span class="ltr nw">time<sub>p'</sub>(d) ≥ 1 > 0</span>. אז <span class="ltr"><span class="ltr nw">(p . d) ∈ HALT</span></span> אם ורק אם <span class="ltr"><span class="ltr nw">(p' d 0) ∈ A</span></span>.</p>
-</details>
-</div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ 4</span> <span class="ht">עצירה על מספר כלשהו, ועל קלט כלשהו</span></div><div class="box-body">
-<div class="f ltr">HALTanyN = { p | ∃ n ∈ ℕ :  ⟦p⟧n↓ }
-HALTany  = { p | ∃ d ∈ D :  ⟦p⟧d↓ }</div>
-<p>הראו ששתיהן ב-<bdi dir="ltr">RE</bdi>.</p>
-<details class="sol"><summary>פתרון</summary>
-<p><strong>הרצה בדירוג</strong> של <bdi dir="ltr">p</bdi> על הקלטים 0, 1, 2, …: בסבב <bdi dir="ltr">i</bdi> מתחילים ריצה על הקלט <bdi dir="ltr">i</bdi>, ומקדמים כל ריצה פתוחה בצעד אחד. אם <bdi dir="ltr">p</bdi> עוצרת על <bdi dir="ltr">n</bdi> כלשהו אחרי <bdi dir="ltr">t</bdi> צעדים, בסבב <span class="ltr"><span class="ltr nw">n + t</span></span> לכל היותר נגלה את זה ונחזיר <bdi dir="ltr">true</bdi>. אם היא לא עוצרת על אף קלט, ממשיכים לנצח, כנדרש.</p>
-<p>ב-<bdi dir="ltr">HALTany</bdi> אותו רעיון, על כל העצים: אפשר לסדר את כל העצים ב-<bdi dir="ltr">D</bdi> ברשימה אינסופית (למשל לפי גודל, ובכל גודל יש מספר סופי של עצים) ולהריץ בדירוג לפי הסדר הזה.</p>
-<p>למה לא פשוט להריץ על 0, ואז על 1, ואז על 2? כי אם <bdi dir="ltr">p</bdi> לא עוצרת על 0, לעולם לא נגיע ל-1.</p>
-</details>
-</div></div>
-
-<div class="box summary"><div class="box-h"><span class="tag">סיכום</span> <span class="ht">מה לקחת מהפרק</span></div><div class="box-body">
-<div class="tbl"><table>
-<tr><th>מחלקה</th><th>יש תוכנית ש…</th><th>דוגמה</th></tr>
-<tr><td><strong>R</strong></td><td>עונה <bdi dir="ltr">true/false</bdi> ועוצרת תמיד</td><td class="mono">PRIME, TH, finite sets</td></tr>
-<tr><td><strong>RE</strong></td><td>עונה <bdi dir="ltr">true</bdi> על איברי <bdi dir="ltr">A</bdi>, ולא עוצרת על השאר</td><td class="mono">HALT, HALTany, HALT∧</td></tr>
-<tr><td><strong>coRE</strong></td><td>כזו עבור המשלים</td><td class="mono">co-HALT, N</td></tr>
-</table></div>
-<ul>
-<li><span class="ltr"><span class="ltr nw">R ⊊ RE</span></span>, ו-<span class="ltr"><span class="ltr nw">R = RE ∩ coRE</span></span>.</li>
-<li><bdi dir="ltr">R</bdi> סגורה לאיחוד, חיתוך, מכפלה ומשלים. <bdi dir="ltr">RE</bdi> סגורה לאיחוד (בהרצה לסירוגין), חיתוך ומכפלה, <strong>לא</strong> למשלים.</li>
-<li>משפט המשלים: <span class="ltr"><span class="ltr nw">A, Ā ∈ RE ⟹ A ∈ R</span></span>. השימוש העיקרי: בדרך השלילה, להראות שבעיה אינה ב-<bdi dir="ltr">RE</bdi>.</li>
-<li>הרצה לסירוגין: כמה תוכניות על אותו קלט. הרצה בדירוג: תוכנית אחת על אינסוף קלטים.</li>
-</ul>
-</div></div>
-<h2 id="chDec-exams">מבחני עבר</h2>
-<p>שאלות ממבחנים קודמים של הקורס שאפשר לפתור עם הכלים של הפרק הזה: אלגוריתם הכרעה, ובעיית העצירה. (שאלות שדורשות רדוקציה נמצאות בסוף הפרק הבא.) נסו לפתור לפני שפותחים את הפתרון.</p>
-<p><strong>בכל השאלות:</strong> יש לקבוע לאיזו מחלקה הבעיה שייכת: <span class="ltr nw">R</span>, <span class="ltr nw">RE \ R</span>, <span class="ltr nw">coRE \ R</span>, או מחוץ ל-<span class="ltr"><span class="ltr nw">RE ∪ coRE</span></span>, ולהוכיח. <span class="ltr nw">time<sub>p</sub>(d)</span> הוא מספר הצעדים של <bdi dir="ltr">p</bdi> על <bdi dir="ltr">d</bdi>, ואם <bdi dir="ltr">p</bdi> לא עוצרת על <bdi dir="ltr">d</bdi> הוא לא מוגדר (אינסופי).</p>
-<div class="box exercise"><div class="box-h"><span class="tag">מבחן 2019/20 מועד א · שאלה 3א</span> <span class="ht">(10 נק')</span></div><div class="box-body">
-<div class="f ltr">A = { (d e n) | ∃ p ∈ GOTO-prog : ( ⟦p⟧d = e  ∧  time_p(d) &gt; n ) }
-d, e ∈ D ;  n ∈ N</div>
-<details class="sol"><summary>רמז</summary><p>בהינתן <bdi dir="ltr">d, e, n</bdi> כלשהם, האם תמיד אפשר לבנות תוכנית כזו? מה אפשר להוסיף לתוכנית כדי שתעבוד לאט יותר בלי לשנות את הפלט?</p></details>
-<details class="sol"><summary>פתרון</summary>
-<p><strong><span class="ltr"><span class="ltr nw">A ∈ R</span></span>.</strong> לכל <bdi dir="ltr">d, e, n</bdi> קיימת תוכנית כזו: התוכנית מתעלמת מהקלט, מבצעת <span class="ltr nw">n+1</span> פעמים הוראה שלא משנה כלום (למשל <span class="ltr nw">Z := Z</span>), ואז מציבה את הקבוע <bdi dir="ltr">e</bdi> במשתנה הפלט. היא מחזירה <bdi dir="ltr">e</bdi> על <bdi dir="ltr">d</bdi>, וזמן הריצה שלה גדול מ-<bdi dir="ltr">n</bdi>.</p>
-<p>לכן <bdi dir="ltr">A</bdi> היא פשוט קבוצת כל השלשות שהרכיב השלישי שלהן הוא מספר. אלגוריתם הכרעה: לבדוק שהקלט הוא רשימה של שלושה איברים, ושהשלישי הוא מספר (רשימה של <bdi dir="ltr">nil</bdi>-ים). הבדיקה עוצרת תמיד.</p>
-</details>
-</div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">מבחן 2019/20 מועד ב · שאלה 3ב</span> <span class="ht">(12 נק')</span></div><div class="box-body">
-<div class="f ltr">B = { (p d) | ∃ q ∈ GOTO-prog : ( time_q(d) &gt; time_p(d) ) }
-p ∈ GOTO-prog ;  d ∈ D</div>
-<details class="sol"><summary>רמז</summary><p>הפרידו לשני מקרים: <bdi dir="ltr">p</bdi> עוצרת על <bdi dir="ltr">d</bdi>, ו-<bdi dir="ltr">p</bdi> לא עוצרת על <bdi dir="ltr">d</bdi>. באיזה מהם <bdi dir="ltr">q</bdi> כזו קיימת? לאיזו בעיה מוכרת <bdi dir="ltr">B</bdi> שווה?</p></details>
-<details class="sol"><summary>פתרון</summary>
-<p><strong><span class="ltr nw">B ∈ RE \ R</span>.</strong></p>
-<ul>
-<li>אם <bdi dir="ltr">p</bdi> עוצרת על <bdi dir="ltr">d</bdi>, אז <span class="ltr nw">time<sub>p</sub>(d)</span> מספר סופי, ויש <bdi dir="ltr">q</bdi> שעובדת יותר זמן (למשל אותה <bdi dir="ltr">p</bdi> עם עוד הוראות ריקות בהתחלה). לכן <span class="ltr"><span class="ltr nw">(p d) ∈ B</span></span>.</li>
-<li>אם <bdi dir="ltr">p</bdi> לא עוצרת על <bdi dir="ltr">d</bdi>, הזמן שלה אינסופי, ושום <bdi dir="ltr">q</bdi> לא עובדת יותר מזה. לכן <span class="ltr"><span class="ltr nw">(p d) ∉ B</span></span>.</li>
-</ul>
-<p>כלומר <bdi dir="ltr">B</bdi> היא בדיוק <bdi dir="ltr">HALT</bdi> (לתוכניות <bdi dir="ltr">GOTO</bdi>), ולכן <span class="ltr nw">B ∈ RE</span> (מריצים את <bdi dir="ltr">p</bdi> על <bdi dir="ltr">d</bdi> במפרש, ואם עצרה מחזירים <bdi dir="ltr">true</bdi>) ו-<span class="ltr"><span class="ltr nw">B ∉ R</span></span>.</p>
-</details>
-</div></div>
+<div class="pager" data-static><a class="prev" href="chcomp-exams.html">הקודם: 8.4 · מבחני עבר</a><a class="next" href="chdec-re.html">הבא: 9.2 · RE ותכונות סגירות</a></div>
 </section>
 
 <div class="foot">מבוסס על כל מצגות הקורס חישוביות. התרגילים והפתרונות נכתבו לפי השאלות הפתוחות שבשקפים; את תוכניות הדוגמה אפשר להריץ במעבדות.</div>

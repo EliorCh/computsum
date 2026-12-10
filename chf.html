@@ -1,6 +1,27 @@
 <!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="comp" data-fam="rail" data-footer="body"></script><!-- /mta-theme -->
+<style id="learn-template">:root{--defc:var(--theory);--surface:var(--paper)}
+.box.summary li{margin:.3em 0}
+dl.defs{font-size:16px}
+dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
+dl.defs dt{font-weight:800;color:var(--defc);white-space:nowrap}
+dl.defs dd{margin:0;min-width:0}
+@media (max-width:640px){dl.defs{grid-template-columns:1fr}dl.defs dt{white-space:normal}dl.defs dd{margin-bottom:6px}}
+details.ctx{margin:10px 0 18px;border:1px dashed var(--line);border-radius:10px;padding:8px 14px;color:var(--muted);font-size:.95em}
+details.ctx summary{cursor:pointer;font-weight:700;list-style:none}
+details.ctx summary::-webkit-details-marker{display:none}
+details.ctx summary::before{content:"◂ ";display:inline-block;transition:transform .15s}
+details.ctx[open] summary::before{transform:rotate(-90deg)}
+details.ctx[open]{color:inherit}
+details.ctx p{margin:.5em 0}
+.box.summary li{margin:.3em 0}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.subnav a{font-size:14px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--muted);background:var(--surface)}
+.subnav a.here{color:#fff;background:var(--defc);border-color:var(--defc)}
+.fline.mathl{display:block;direction:ltr;unicode-bidi:isolate;text-align:center;font-family:"JetBrains Mono",monospace;margin:10px 0;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table.unit td:first-child{white-space:nowrap;font-weight:700}
+</style>
 </head><body>
-<title>שפת F: תכנות פונקציונלי · חישוביות</title>
+<title>שפת F: תחביר וזמן ריצה · חישוביות</title>
 <script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -288,12 +309,19 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
     
   </div>
 </aside>
+<script>(function(){var M={"chF-examples": "chf-examples", "chF-variants": "chf-examples", "chF-compile": "chf-compile", "chF-int": "chf-int", "chF-lab": "chf-int", "flab": "chf-int", "fl-preset": "chf-int", "fl-src": "chf-int", "fl-in": "chf-int", "fl-run": "chf-int", "fl-comp": "chf-int", "fl-save": "chf-int", "fl-stats": "chf-int", "fl-out": "chf-int", "fl-code": "chf-int", "chF-exams": "chf-int"};var h=decodeURIComponent(location.hash.slice(1));if(M[h])location.replace(M[h]+".html#"+h);})();</script>
 <main><div class="col">
-<section class="chapter" id="chF" data-title="שפת F: תכנות פונקציונלי">
-<div class="eyebrow">פרק 6 · מצגת <span class="ltr nw">6 + comp-6a</span> · בספר פרקים 5, 7</div>
-<h1>שפת <bdi dir="ltr">F</bdi>: תכנות פונקציונלי</h1>
-<p class="hook">אחרי שפה מבנית (<bdi dir="ltr">WHILE</bdi>) ושפה לא מבנית (<bdi dir="ltr">GOTO</bdi>), מגיע הסוג השלישי: שפה פונקציונלית, בלי פקודות ובלי השמות, רק ביטויים ורקורסיה. בסוף הפרק נוכיח ש-<bdi dir="ltr">F</bdi> שקולה ל-<bdi dir="ltr">WHILE</bdi>, וכך נשלים את המשולש <span class="ltr nw">WHILE ≡ GOTO ≡ F</span>. במבחן מבקשים לכתוב תוכניות קצרות ב-<bdi dir="ltr">F</bdi>, לנתח זמן ריצה לפי מספר הקריאות, ולהסביר את טבלת הקומפילציה ל-<bdi dir="ltr">GOTO</bdi>.</p>
-
+<section class="chapter" id="chF" data-title="שפת F: תחביר וזמן ריצה">
+<div class="eyebrow">פרק 6 · שפת <bdi dir="ltr">F</bdi> · חלק 1 מתוך 4</div>
+<h1>שפת <bdi dir="ltr">F</bdi>: תחביר וזמן ריצה</h1>
+<p class="hook">הסוג השלישי של שפות: בלי פקודות ובלי השמות, רק ביטויים ורקורסיה. בעמוד הזה: ביטוי מותנה, פונקציית העזר, התחביר, ואיך סופרים זמן ריצה.</p>
+<div class="box theory def"><div class="box-h"><span class="tag">📘 הגדרות</span></div><div class="box-body"><dl class="defs">
+<dt>שפה פונקציונלית</dt><dd>שפה בלי פקודות והשמות. יש בה רק ביטויים ורקורסיה.</dd>
+<dt>פרמטר</dt><dd>משתנה הקלט. ערכו לא משתנה לעולם, כי אין השמות.</dd>
+<dt>ביטוי מותנה</dt><dd>בוחר איזה ערך יהיה לביטוי, לפי תנאי.</dd>
+<dt>פונקציית העזר</dt><dd>הפונקציה היחידה שמותר להגדיר ב-<bdi dir="ltr">F</bdi>. היא יכולה לקרוא לעצמה.</dd>
+</dl><p style="margin:12px 0 0">תוכנית <bdi dir="ltr">F</bdi>:</p><span class="fline mathl">read X ; write E   where f(X1, …, Xk) = B</span><p style="margin:12px 0 0">ביטוי מותנה:</p><span class="fline mathl">if E then E1 else E2</span></div></div>
+<details class="ctx"><summary>📅 מהקורס: מצגת <span class="ltr nw">6 + comp-6a</span> · בספר פרקים 5, 7</summary></details>
 <h2 id="chF-what">מה זו שפה פונקציונלית</h2>
 <div class="tbl"><table>
 <tr><th>שפה</th><th>ממה בנויה תוכנית</th></tr>
@@ -438,507 +466,16 @@ X, X1,…,Xk ∈ Parameter        d ∈ D</pre>
 <p>על רשימה באורך <bdi dir="ltr">n</bdi> מתבצעות <span class="ltr nw">n+1</span> קריאות ל-<bdi dir="ltr">f</bdi>: אחת לכל איבר, ועוד אחת על <bdi dir="ltr">nil</bdi>. לכן זמן הריצה <span class="ltr nw">Θ(n)</span>. המעבדה מציגה את מספר הקריאות.</p>
 </div></div>
 
-<h2 id="chF-examples">תוכניות לדוגמה, ותרגילים</h2>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ תרגיל</span> <span class="ht">חיבור מספרים אונריים</span></div><div class="box-body">
-<p>כתבו תוכנית ב-<bdi dir="ltr">F</bdi> לחיבור מספרים אונריים, לפי האפיון:</p>
-<div class="f ltr">∀ n, m ∈ ℕ :   ⟦add⟧ (n . m) = n + m</div>
-<details class="sol"><summary>פתרון (<bdi dir="ltr">comp-6a</bdi>)</summary>
-<pre class="wh">read x
-write f(hd x, tl x)
-  where f(x, y) = if x then cons nil f(tl x, y)
-                  else y</pre>
-<p>הרעיון זהה ל-<bdi dir="ltr">add</bdi> ב-<bdi dir="ltr">WHILE</bdi>: מורידים 1 מ-<bdi dir="ltr">x</bdi> ומוסיפים 1 לתוצאה, עד ש-<bdi dir="ltr">x</bdi> מתאפס, ואז מחזירים את <bdi dir="ltr">y</bdi>. מספר הקריאות <span class="ltr nw">n+1</span>, כלומר <span class="ltr nw">Θ(n)</span>. בדקתי: על <span class="ltr nw">(3 . 4)</span> הפלט <span class="ltr nw">nil<sup>7</sup></span>.</p>
-<p><strong>הרצה יבשה מהשיעור</strong>, "פתיחה וקיפול", על <span class="ltr nw">(2 . 3)</span>:</p>
-<div class="f ltr fl">add(2, 3)  =  cons nil add(1, 3)
-           =  cons nil cons nil add(0, 3)
-           =  cons nil cons nil 3
-           =  5</div>
-<p>האינטואיציה שהמרצה כתב: "כתבתי משהו פשוט בצורה מסובכת", אבל מבחינה רקורסיבית זה חיבור של מספרים קטנים יותר:</p>
-<div class="f ltr">n + m  =  1 + ((n − 1) + m)</div>
-</details>
-</div></div>
 
-<div class="box example"><div class="box-h"><span class="tag">דוגמה</span> <span class="ht">גודל של עץ, בפונקציה אחת (<bdi dir="ltr">comp-6a</bdi>)</span></div><div class="box-body">
-<pre class="wh">read x
-write f(x, nil)
-  where f(x, N) = if x then cons nil f(tl x, f(hd x, N))
-                  else cons nil N</pre>
-<p>הפרמטר <bdi dir="ltr">N</bdi> הוא "צובר": כמה צמתים כבר נספרו. על עץ <span class="ltr nw">(h . t)</span>: קודם סופרים את <bdi dir="ltr">h</bdi> (הקריאה הפנימית <span class="ltr nw">f(hd x, N)</span>), את התוצאה מעבירים כצובר לספירת <bdi dir="ltr">t</bdi>, ומוסיפים 1 עבור צומת הזוג. על <bdi dir="ltr">nil</bdi> מוסיפים 1 לצובר. בדקתי: על <code>((nil) (nil nil))</code> הפלט באורך 11, והגודל של העץ אכן 11.</p>
-<p><strong>האפיון של פונקציית העזר</strong> (המרצה ניסח אותו במפורש בשיעור 10): הצובר מתווסף לגודל.</p>
-<div class="f ltr">∀ x ∈ D, ∀ n ∈ ℕ :   f(x, nil^n) = nil^(|x| + n)</div>
-<p>לכן <span class="ltr nw">f(x, nil)</span> מחזירה בדיוק את <span class="ltr nw">|x|</span>. (נבדק במפרש על כמה עצים וערכי <bdi dir="ltr">n</bdi>.)</p>
-<p>המרצה קרא לצורה <span class="ltr nw">f(tl x, f(hd x, N))</span> <strong>"רקורסיה מסדר שני"</strong>: קריאה רקורסיבית שנמצאת בתוך ארגומנט של קריאה רקורסיבית אחרת.</p>
-</div></div>
-<div class="box example"><div class="box-h"><span class="tag">מהשיעור</span> <span class="ht">הרצה יבשה של <bdi dir="ltr">size</bdi> על עץ עם 5 צמתים</span></div><div class="box-body">
-<p>הקלט <span class="ltr nw">(nil nil)</span>, כלומר <span class="ltr nw">(nil . (nil . nil))</span>: 3 עלים ו-2 זוגות. כותבים את המספרים בקיצור: 1 במקום <span class="ltr nw">(nil)</span> וכו'.</p>
-<div class="f ltr fl">f(x, 0)     =  cons nil f(tl x, f(hd x, 0))     hd x = nil
-f(nil, 0)   =  1                                tl x = (nil . nil)
-f(tl x, 1)  =  cons nil f(nil, f(nil, 1))
-            =  cons nil f(nil, 2)
-            =  cons nil 3
-            =  4
-f(x, 0)     =  cons nil 4  =  5</div>
-<p>הצובר עובר דרך כל העלים לפי הסדר (1, 2, 3), וכל זוג מוסיף 1 בקיפול (4, 5). (בתמלול לא ברור לגמרי איזה עץ צויר בלוח; העץ כאן נותן בדיוק את הסדר 1 עד 5 שנכתב, ונבדק במפרש.)</p>
-</div></div>
-<div class="box theory"><div class="box-h"><span class="tag">מהשיעור</span> <span class="ht">איטרציה ב-<bdi dir="ltr">WHILE</bdi> מול רקורסיה ב-<bdi dir="ltr">F</bdi></span></div><div class="box-body">
-<p>"פה אין לי לולאה, אבל יש לי פה רקורסיה." אותן תוכניות בשתי השפות:</p>
-<div class="tbl"><table>
-<tr><th>תוכנית</th><th><bdi dir="ltr">WHILE</bdi>: לולאה ומשתנים</th><th><bdi dir="ltr">F</bdi>: רקורסיה ופרמטרים</th></tr>
-<tr><td><bdi dir="ltr">len</bdi></td><td>בכל סיבוב <code>Y := cons nil Y</code> ו-<code>X := tl X</code></td><td><span class="ltr nw">f(Y) = cons nil f(tl Y)</span>, ובסוף <bdi dir="ltr">nil</bdi></td></tr>
-<tr><td><bdi dir="ltr">add</bdi></td><td>בכל סיבוב מורידים 1 מ-<bdi dir="ltr">n</bdi> ומוסיפים 1 ל-<bdi dir="ltr">m</bdi></td><td><span class="ltr nw">f(x, y) = cons nil f(tl x, y)</span>, ובסוף <bdi dir="ltr">y</bdi></td></tr>
-<tr><td><bdi dir="ltr">size</bdi></td><td>מסובבים את העץ עד שהראש <bdi dir="ltr">nil</bdi> (עם <bdi dir="ltr">case</bdi>)</td><td>צובר: <span class="ltr nw">f(tl x, f(hd x, N))</span></td></tr>
-</table></div>
-<p>מה שהיה מצב שמשתנה בכל סיבוב (ערכי המשתנים) הופך לארגומנטים של הקריאה הבאה. סדר הגודל של זמן הריצה נקבע לפי מספר הקריאות הרקורסיביות, כמו מספר האיטרציות ב-<bdi dir="ltr">WHILE</bdi>.</p>
-</div></div>
+<div class="box summary"><div class="box-h"><span class="tag">📌 סיכום</span> <span class="ht">סיכום החלק</span></div><div class="box-body"><ul>
+<li>המילה <bdi dir="ltr">if</bdi> מופיעה בשלוש השפות, ובכל אחת היא משהו אחר: פקודה ב-<bdi dir="ltr">WHILE</bdi>, קפיצה ב-<bdi dir="ltr">GOTO</bdi>, ביטוי ב-<bdi dir="ltr">F</bdi>.</li>
+<li>רקורסיה היא התחליף של <bdi dir="ltr">F</bdi> ללולאות.</li>
+<li>בין שתי קריאות לפונקציית העזר מתבצע רק מספר קבוע של פעולות, ולכן מספיק לספור קריאות.</li>
+<li>ב-<bdi dir="ltr">len</bdi> יש קריאה לכל איבר ועוד אחת על <bdi dir="ltr">nil</bdi>, ולכן זמן הריצה ליניארי.</li>
+</ul></div></div>
 
-<h3>ממתיקים תחביריים ב-<bdi dir="ltr">F</bdi></h3>
-<ul>
-<li><strong>list</strong>: בניית רשימה, מוגדר בדיוק כמו ב-<bdi dir="ltr">WHILE</bdi>.</li>
-<li><strong>case</strong>: התאמת תבניות, אבל כאן הוא <strong>ביטוי</strong> ולא פקודה. בכל ענף יש ביטוי, והערך של ה-<bdi dir="ltr">case</bdi> כולו הוא הערך של הענף הראשון שהתאים:</li>
-</ul>
-<pre class="wh">case E of
-  Pattern1 => E1;
-  Pattern2 => E2;
-  …
-  Patternn => En</pre>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ תרגיל</span> <span class="ht">האיבר האחרון ברשימה</span></div><div class="box-body">
-<p>כתבו תוכנית ב-<bdi dir="ltr">F</bdi> שמחזירה את האיבר האחרון ברשימה. אם הרשימה ריקה, התוכנית לא תחזיר פלט בכלל.</p>
-<details class="sol"><summary>פתרון (<bdi dir="ltr">comp-6a</bdi>)</summary>
-<pre class="wh">read L
-write last(L)
-  where last(L) = case L of {
-    (x)     => x;
-    (h . t) => last(t);
-    ()      => last(L)
-  }</pre>
-<ul>
-<li>רשימה עם איבר אחד, <code>(x)</code>: הוא האחרון.</li>
-<li>אחרת, אם יש ראש וזנב: ממשיכים ברקורסיה על הזנב. הסדר חשוב: התבנית <code>(x)</code> נבדקת קודם, כי גם היא מתאימה ל-<code>(h . t)</code>.</li>
-<li>רשימה ריקה: <code>last(L)</code> קוראת לעצמה עם אותו קלט בדיוק, ולכן לא עוצרת. זו הדרך לממש "אין פלט", כלומר ⊥. המרצה הדגיש: זה לא "לולאה" (אין לולאות ב-<bdi dir="ltr">F</bdi>), אלא <strong>חישוב רקורסיבי אינסופי</strong>.</li>
-</ul>
-<p>בדקתי במעבדה: על <code>(1 2 3)</code> הפלט <span class="ltr nw">nil<sup>3</sup></span>, ועל <bdi dir="ltr">nil</bdi> התוכנית לא עוצרת.</p>
-</details>
-</div></div>
 
-<h2 id="chF-variants">גרסאות של <bdi dir="ltr">F</bdi>: פרמטר אחד, וכמה פונקציות (<bdi dir="ltr">comp-6a</bdi>)</h2>
-<div class="box theory"><div class="box-h"><span class="tag">טענה</span> <span class="ht"><span class="ltr">F ≡ <span class="ltr nw">F<sup>1prm</sup></span></span></span></div><div class="box-body">
-<p><span class="ltr nw">F<sup>1prm</sup></span> היא <bdi dir="ltr">F</bdi> שבה לפונקציית העזר יש <strong>פרמטר אחד בלבד</strong>. (המרצה קורא לה "F one par", <span class="ltr nw">F<sup>1par</sup></span>: זה אותו דבר.)</p>
-<p>המרצה הדגיש: הארגומנט היחיד, הרשימה, מחושב לפני הקריאה. האריזה ברשימה קורית בכל קריאה, גם בקריאות הרקורסיביות שבתוך <bdi dir="ltr">B</bdi>.</p>
-<p><strong>כיוון אחד</strong> ברור: כל תוכנית <span class="ltr nw">F<sup>1prm</sup></span> היא תוכנית <bdi dir="ltr">F</bdi>.</p>
-<p><strong>הכיוון השני</strong>: קומפיילר שאורז את כל הפרמטרים לרשימה אחת, כמו שארזנו את כל המשתנים ב-<span class="ltr nw">WHILE<sup>1VAR</sup></span>:</p>
-<div class="tbl"><table>
-<tr><th>קלט (<bdi dir="ltr">F</bdi>)</th><th>פלט (<span class="ltr nw">F<sup>1prm</sup></span>)</th></tr>
-<tr><td class="mono">read X; write E where f(X1,…,Xk) = B</td><td class="mono">read X; write E' where f(X) = B'</td></tr>
-<tr><td class="mono">Xi    (inside B)</td><td class="mono">hd tl^(i−1) X</td></tr>
-<tr><td class="mono">f(E1,…,Ek)</td><td class="mono">f(list E1' … Ek')</td></tr>
-<tr><td class="mono">d, hd E, tl E, cons, if</td><td class="mono">unchanged (recursively)</td></tr>
-</table></div>
-<p>דוגמה, <bdi dir="ltr">add</bdi> אחרי התרגום:</p>
-<pre class="wh">read x
-write f(list (hd x) (tl x))
-  where f(X) = if hd X then cons nil f(list (tl (hd X)) (hd (tl X)))
-               else hd (tl X)</pre>
-<p>בדקתי במפרש שהגרסה הזו נותנת את אותו פלט כמו <bdi dir="ltr">add</bdi> המקורית על כמה קלטים.</p>
-</div></div>
-
-<div class="box theory"><div class="box-h"><span class="tag">טענה</span> <span class="ht"><span class="ltr">F ≡ <span class="ltr nw">F<sup>+</sup></span></span></span></div><div class="box-body">
-<p><span class="ltr"><span class="ltr nw">F<sup>+</sup></span></span> היא <bdi dir="ltr">F</bdi> עם <strong>כמה</strong> פונקציות עזר:</p>
-<pre class="wh">read x; write E
-  where f1(x1, …, xm1) = B1
-  and   f2(x1, …, xm2) = B2
-  …
-  and   fn(x1, …, xmn) = Bn</pre>
-<p>דוגמה: גודל של עץ בעזרת שתי פונקציות, <bdi dir="ltr">size</bdi> ו-<bdi dir="ltr">add</bdi>:</p>
-<pre class="wh">read x; write size(x)
-  where size(x) = if x then cons nil add(size(hd x), size(tl x))
-                  else "(nil)"
-  and   add(x, y) = if x then cons nil add(tl x, y)
-                    else y</pre>
-<ul>
-<li>ב-<span class="ltr nw">F<sup>+</sup></span> מותרת גם <strong>רקורסיה הדדית</strong>: <bdi dir="ltr">f1</bdi> מוגדרת בעזרת <bdi dir="ltr">f2</bdi>, ו-<bdi dir="ltr">f2</bdi> בעזרת <bdi dir="ltr">f1</bdi>.</li>
-<li><strong>למה ב-<bdi dir="ltr">F</bdi> צריך צובר ב-<bdi dir="ltr">size</bdi>, וב-<span class="ltr nw">F<sup>+</sup></span> לא:</strong> ב-<span class="ltr nw">F<sup>+</sup></span> אפשר לכתוב ישר את ההגדרה המתמטית, כי החיבור הוא פונקציה נפרדת:</li>
-</ul>
-<div class="f ltr">size(nil) = 1          size((h . t)) = 1 + size(h) + size(t)</div>
-<p>ב-<bdi dir="ltr">F</bdi> יש פונקציה אחת בלבד, ואין "פונקציית חיבור" לקרוא לה. לכן הגרסה עם פונקציה אחת מעבירה את התוצאה החלקית כצובר. זו בדיוק הסיבה לגרסה המסובכת יותר של <bdi dir="ltr">size</bdi> למעלה.</p>
-<div class="box warn"><div class="box-h"><span class="tag">יהיה בתרגיל</span> <span class="ht">הוכחה מדויקת של <span class="ltr nw">F ≡ F<sup>+</sup></span></span></div><div class="box-body">
-<p>המרצה (שיעור 10): "יש לכם שאלה בתרגיל הבא שבה אתם מתבקשים להראות" את השקילות במדויק. בשיעור הוא הציג רק את הרעיון.</p>
-</div></div>
-<p><strong>הכיוון הקשה</strong>, <span class="ltr"><span class="ltr nw">F ⪰ F<sup>+</sup></span></span>. המרצה קרא לזה "אלגוריתם קומפילציה" ולא "קומפיילר", כי יש בו שני שלבים:</p>
-<ol>
-<li><strong>אריזת פרמטרים:</strong> כמו ב-<span class="ltr nw">F<sup>1prm</sup></span>, לכל פונקציה פרמטר יחיד <bdi dir="ltr">x</bdi>.</li>
-<li><strong>מיזוג הפונקציות:</strong> פונקציה אחת <bdi dir="ltr">f</bdi> עם פרמטר נוסף <bdi dir="ltr">i</bdi>. לפי המרצה, האינדקס אומר "איזה ביטוי לחשב", ולא ממש "לאיזו פונקציה לקרוא". כל קריאה <span class="ltr nw">fi(X)</span> מוחלפת ב-<span class="ltr nw">f(i, X)</span>:</li>
-</ol>
-<pre class="wh">read x; write E'
-  where f(i, x) = case i of
-    1 => B1'
-    …
-    n => Bn'</pre>
-<p><bdi dir="ltr">size</bdi> ו-<bdi dir="ltr">add</bdi> אחרי שני השלבים:</p>
-<pre class="wh">read x; write f(1, x)
-  where f(i, x) = case i of
-    1 => if x then cons nil f(2, list f(1, hd x) f(1, tl x)) else "(nil)";
-    2 => if hd x then cons nil f(2, list (tl (hd x)) (hd (tl x))) else hd (tl x)</pre>
-<p>בדקתי במפרש שהתוכנית הממוזגת מחזירה את אותו גודל כמו הגרסה עם שתי הפונקציות, על חמישה עצים שונים.</p>
-</div></div>
-
-<h2 id="chF-compile">קומפילציה מ-<bdi dir="ltr">F</bdi> ל-<bdi dir="ltr">GOTO</bdi></h2>
-<p><strong>הרעיון:</strong> ב-<bdi dir="ltr">GOTO</bdi> אין רקורסיה ואין ביטויים מקוננים. לכן התוכנית המתורגמת משתמשת בשתי <strong>מחסניות</strong>:</p>
-<div class="box warn"><div class="box-h"><span class="tag">מהשיעור</span> <span class="ht">מה האתגר האמיתי כאן</span></div><div class="box-body">
-<ul>
-<li><strong>האתגר העיקרי הוא שבירת הרקורסיה</strong>, לא הביטויים המקוננים. ביטויים כבר יודעים לפרק בעזרת משתני עזר (כמו ב-<span class="ltr nw">WHILE<sup>OP1</sup></span>).</li>
-<li><strong>למה שתי מחסניות:</strong> מחסנית הערכים שומרת תוצאות ביניים. מחסנית כתובות החזרה אומרת לאן לחזור בסוף קריאה. יש כמה מקומות בתוכנית שקוראים לפונקציה, ובקריאות מקוננות צריך לחזור אליהם בסדר הפוך (<bdi dir="ltr">LIFO</bdi>), ולכן משתנה אחד לא מספיק. ("כמו באסמבלי": קריאה דוחפת, חזרה מוציאה.)</li>
-<li><strong>push ו-pop חוקיות ב-<bdi dir="ltr">GOTO</bdi></strong>, כי כל השמה בהן משתמשת באופרטור אחד בלבד: <bdi dir="ltr">cons</bdi> ב-push, ו-<bdi dir="ltr">hd</bdi> ואז <bdi dir="ltr">tl</bdi> ב-pop.</li>
-<li><strong>האינווריאנטה:</strong> בסוף התרגום של כל ביטוי <bdi dir="ltr">E</bdi>, הערך של <bdi dir="ltr">E</bdi> נמצא בראש מחסנית הערכים. המרצה חזר על זה בכל שורה בטבלה.</li>
-<li>המרצה לא נכנס לכל הפרטים של הטבלה בשיעור, וביקש לעבור עליה בבית מהחוברת ומהשקפים: "יש פה הרבה נקודות עדינות". צריך להבין את הרעיון ולדעת לקרוא את הטבלה.</li>
-</ul>
-</div></div>
-<ol>
-<li><strong><bdi dir="ltr">Val</bdi>, מחסנית הערכים:</strong> כל ערך שמחושב נדחף אליה. כל תרגום של ביטוי <bdi dir="ltr">E</bdi> משאיר את הערך של <bdi dir="ltr">E</bdi> בראש <bdi dir="ltr">Val</bdi>.</li>
-<li><strong><bdi dir="ltr">Ret</bdi>, מחסנית כתובות החזרה:</strong> לפני קריאה לפונקציה דוחפים אליה את התווית שאליה צריך לחזור.</li>
-</ol>
-<p>מימוש פעולות המחסנית ב-<bdi dir="ltr">GOTO</bdi>:</p>
-<div class="f ltr">push x, stack   ≡   stack := cons x stack
-pop x, stack    ≡   x := hd stack;  stack := tl stack</div>
-
-<div class="tbl"><table>
-<tr><th>קלט (<bdi dir="ltr">F</bdi>)</th><th>פלט (<bdi dir="ltr">GOTO</bdi>)</th></tr>
-<tr><td class="mono">read X
-write E
-where f(X1,…,Xk) = B</td><td class="mono">read X
-<u>E</u>
-goto END
-FUNC: pop Xk, Val      // function entry
-      ⋮
-      pop X1, Val
-      <u>B</u>
-      pop L, Ret
-      goto L           // syntactic sugar
-END:  pop Y, Val
-write Y</td></tr>
-<tr><td class="mono">d</td><td class="mono">push d, Val</td></tr>
-<tr><td class="mono">X</td><td class="mono">push X, Val</td></tr>
-<tr><td class="mono">hd E</td><td class="mono"><u>E</u>
-pop Tmp, Val
-Tmp := hd Tmp
-push Tmp, Val</td></tr>
-<tr><td class="mono">tl E</td><td class="mono"><u>E</u>
-pop Tmp, Val
-Tmp := tl Tmp
-push Tmp, Val</td></tr>
-<tr><td class="mono">cons E1 E2</td><td class="mono"><u>E1</u> ; <u>E2</u>
-pop Tmp2, Val
-pop Tmp1, Val
-Tmp := cons Tmp1 Tmp2
-push Tmp, Val</td></tr>
-<tr><td class="mono">if E then E1 else E2</td><td class="mono"><u>E</u>
-pop Test, Val
-if Test then IF1 else IF2
-IF1: <u>E1</u>
-     goto IF2 + |<u>E2</u>|
-IF2: <u>E2</u></td></tr>
-<tr><td class="mono">f(E1,…,Ek)</td><td class="mono"><u>E1</u> ; … ; <u>Ek</u>
-push Ncall, Ret        // call-site Ncall
-goto FUNC</td></tr>
-</table></div>
-<p>קו תחתון = הטיפול הרקורסיבי באותה טבלה (כמו בפרק 3). כמה פרטים שכדאי לשים לב אליהם:</p>
-<ul>
-<li><strong>cons:</strong> מחשבים קודם את <bdi dir="ltr">E1</bdi> ואחר כך את <bdi dir="ltr">E2</bdi>, ולכן <bdi dir="ltr">E2</bdi> נמצא בראש המחסנית. מוציאים קודם את <bdi dir="ltr">Tmp2</bdi> ורק אז את <bdi dir="ltr">Tmp1</bdi>. ב-<bdi dir="ltr">comp-6a</bdi>, וגם בהרצאה (שיעור 10), הסדר הפוך: "קודם כל מחשבים את <bdi dir="ltr">E2</bdi>", כך ש-<bdi dir="ltr">E1</bdi> נמצא בראש המחסנית ומוציאים אותו ראשון. שתי הגרסאות נכונות, כל עוד ה-pop מתאים לסדר ה-push. במבחן כדאי לכתוב כמו בשקף.</li>
-<li><strong>קריאה:</strong> הארגומנטים נדחפים לפי הסדר, ולכן בכניסה לפונקציה מוציאים אותם בסדר <strong>הפוך</strong>: קודם <bdi dir="ltr">Xk</bdi> ובסוף <bdi dir="ltr">X1</bdi>.</li>
-<li><strong>Ncall</strong> הוא מספר ההוראה שאחרי ה-<bdi dir="ltr">goto FUNC</bdi>, כלומר המקום שאליו חוזרים. הקומפיילר יודע אותו כי הוא ממספר את ההוראות.</li>
-<li><strong><span class="ltr nw">goto L</span></strong>, כש-<bdi dir="ltr">L</bdi> הוא משתנה ולא מספר קבוע, הוא ממתיק: ב-<bdi dir="ltr">GOTO</bdi> אפשר לקפוץ רק לתווית קבועה. מממשים אותו כשרשרת של <bdi dir="ltr">if</bdi>-ים שבודקת את <bdi dir="ltr">L</bdi> מול כל אחת מכתובות החזרה האפשריות (יש מספר סופי של קריאות בתוכנית).</li>
-</ul>
-
-<div class="box example"><div class="box-h"><span class="tag">הרצה</span> <span class="ht"><bdi dir="ltr">len</bdi> על הקלט (<bdi dir="ltr">nil</bdi>), אחרי הקומפילציה</span></div><div class="box-body">
-<p>הקוד שיצא מהטבלה (<bdi dir="ltr">L1, L5</bdi> הן כתובות החזרה):</p>
-<pre class="wh">  push X, Val
-  push L1, Ret
-  goto FUNC
-L1:
-  goto END
-FUNC:
-  pop P_Y, Val
-  push P_Y, Val
-  pop Test, Val
-  if Test then L2 else L3
-L2:
-  push nil, Val
-  push P_Y, Val
-  pop Tmp, Val
-  Tmp := tl Tmp
-  push Tmp, Val
-  push L5, Ret
-  goto FUNC
-L5:
-  pop Tmp2, Val
-  pop Tmp1, Val
-  Tmp := cons Tmp1 Tmp2
-  push Tmp, Val
-  goto L4
-L3:
-  push nil, Val
-L4:
-  pop L, Ret
-  goto L
-END:
-  pop Y, Val</pre>
-<p>המחסניות אחרי כל הוראה:</p>
-<div class="tbl"><table>
-<tr><th>#</th><th>הוראה</th><th><bdi dir="ltr">Val</bdi> (ראש המחסנית מימין)</th><th>Ret</th></tr>
-<tr><td class="c">0</td><td class="mono">push X, Val</td><td class="mono">[(nil)]</td><td class="mono">[]</td></tr>
-<tr><td class="c">1</td><td class="mono">push L1, Ret</td><td class="mono">[(nil)]</td><td class="mono">[L1]</td></tr>
-<tr><td class="c">2</td><td class="mono">goto FUNC</td><td class="mono">[(nil)]</td><td class="mono">[L1]</td></tr>
-<tr><td class="c">3</td><td class="mono">pop P_Y, Val</td><td class="mono">[]</td><td class="mono">[L1]</td></tr>
-<tr><td class="c">4</td><td class="mono">push P_Y, Val</td><td class="mono">[(nil)]</td><td class="mono">[L1]</td></tr>
-<tr><td class="c">5</td><td class="mono">pop Test, Val</td><td class="mono">[]</td><td class="mono">[L1]</td></tr>
-<tr><td class="c">6</td><td class="mono">if Test then L2 else L3</td><td class="mono">[]</td><td class="mono">[L1]</td></tr>
-<tr><td class="c">7</td><td class="mono">push nil, Val</td><td class="mono">[nil]</td><td class="mono">[L1]</td></tr>
-<tr><td class="c">8</td><td class="mono">push P_Y, Val</td><td class="mono">[nil, (nil)]</td><td class="mono">[L1]</td></tr>
-<tr><td class="c">9</td><td class="mono">pop Tmp, Val</td><td class="mono">[nil]</td><td class="mono">[L1]</td></tr>
-<tr><td class="c">10</td><td class="mono">Tmp := tl Tmp</td><td class="mono">[nil]</td><td class="mono">[L1]</td></tr>
-<tr><td class="c">11</td><td class="mono">push Tmp, Val</td><td class="mono">[nil, nil]</td><td class="mono">[L1]</td></tr>
-<tr><td class="c">12</td><td class="mono">push L5, Ret</td><td class="mono">[nil, nil]</td><td class="mono">[L1, L5]</td></tr>
-<tr><td class="c">13</td><td class="mono">goto FUNC</td><td class="mono">[nil, nil]</td><td class="mono">[L1, L5]</td></tr>
-<tr><td class="c">14</td><td class="mono">pop P_Y, Val</td><td class="mono">[nil]</td><td class="mono">[L1, L5]</td></tr>
-<tr><td class="c">15</td><td class="mono">push P_Y, Val</td><td class="mono">[nil, nil]</td><td class="mono">[L1, L5]</td></tr>
-<tr><td class="c">16</td><td class="mono">pop Test, Val</td><td class="mono">[nil]</td><td class="mono">[L1, L5]</td></tr>
-<tr><td class="c">17</td><td class="mono">if Test then L2 else L3</td><td class="mono">[nil]</td><td class="mono">[L1, L5]</td></tr>
-<tr><td class="c">18</td><td class="mono">push nil, Val</td><td class="mono">[nil, nil]</td><td class="mono">[L1, L5]</td></tr>
-<tr><td class="c">19</td><td class="mono">pop L, Ret; goto L</td><td class="mono">[nil, nil]</td><td class="mono">[L1]</td></tr>
-<tr><td class="c">20</td><td class="mono">pop Tmp2, Val</td><td class="mono">[nil]</td><td class="mono">[L1]</td></tr>
-<tr><td class="c">21</td><td class="mono">pop Tmp1, Val</td><td class="mono">[]</td><td class="mono">[L1]</td></tr>
-<tr><td class="c">22</td><td class="mono">Tmp := cons Tmp1 Tmp2</td><td class="mono">[]</td><td class="mono">[L1]</td></tr>
-<tr><td class="c">23</td><td class="mono">push Tmp, Val</td><td class="mono">[(nil)]</td><td class="mono">[L1]</td></tr>
-<tr><td class="c">24</td><td class="mono">goto L4</td><td class="mono">[(nil)]</td><td class="mono">[L1]</td></tr>
-<tr><td class="c">25</td><td class="mono">pop L, Ret; goto L</td><td class="mono">[(nil)]</td><td class="mono">[]</td></tr>
-<tr><td class="c">26</td><td class="mono">goto END</td><td class="mono">[(nil)]</td><td class="mono">[]</td></tr>
-<tr><td class="c">27</td><td class="mono">pop Y, Val</td><td class="mono">[]</td><td class="mono">[]</td></tr>
-</table></div>
-
-<p>שימו לב לשורות 12–19: הקריאה הרקורסיבית דוחפת את <bdi dir="ltr">L5</bdi> ל-<bdi dir="ltr">Ret</bdi>, והחזרה ממנה מוציאה את <bdi dir="ltr">L5</bdi>. בשורה 25 חוזרים לקריאה הראשונה (<bdi dir="ltr">L1</bdi>). בסוף נשאר ב-<bdi dir="ltr">Val</bdi> הערך <code>(nil)</code>, וזה הפלט.</p>
-</div></div>
-
-<div class="box warn"><div class="box-h"><span class="tag">נקודה עדינה</span> <span class="ht">פרמטר שנקרא אחרי קריאה רקורסיבית</span></div><div class="box-body">
-<p>בטבלה, הפרמטרים <bdi dir="ltr">X1</bdi>…<bdi dir="ltr">Xk</bdi> הם <strong>משתני <bdi dir="ltr">GOTO</bdi> רגילים</strong>, משותפים לכל הקריאות. קריאה רקורסיבית מבצעת <span class="ltr nw">pop Xk … pop X1</span> ודורסת את הערכים של הקריאה שמעליה. אם אחרי החזרה הגוף קורא שוב פרמטר, הוא יקבל ערך שגוי.</p>
-<p>דוגמה שבדקתי במפרש של המעבדה:</p>
-<pre class="wh">read x; write f(x)
-  where f(x) = if x then cons f(tl x) x else nil</pre>
-<p>ב-<span class="ltr nw">cons f(tl x) x</span>, את <bdi dir="ltr">x</bdi> קוראים <strong>אחרי</strong> הקריאה <span class="ltr nw">f(tl x)</span>. על הקלט <code>(nil)</code> התוכנית המקורית מחזירה <code>(nil nil)</code>, אבל התרגום לפי הטבלה מחזיר <code>(nil)</code>.</p>
-<p><strong>התיקון:</strong> לפני כל קריאה מתוך גוף הפונקציה דוחפים את ערכי הפרמטרים הנוכחיים למחסנית (למשל ל-<bdi dir="ltr">Ret</bdi>, מתחת לכתובת החזרה), ואחרי החזרה מוציאים אותם בחזרה. עם התיקון התרגום נותן את הפלט הנכון בכל הדוגמאות שבדקתי. בכל התוכניות בשקפים (<bdi dir="ltr">len, add, size</bdi>) הבעיה לא מתעוררת, כי אחרי כל קריאה לא קוראים יותר פרמטרים.</p>
-</div></div>
-
-<div class="box exercise"><div class="box-h"><span class="tag">✍ תרגיל</span> <span class="ht">השלימו את ההוכחה</span></div><div class="box-body">
-<p><strong>משפט:</strong> <span class="ltr"><span class="ltr nw">WHILE ⪰ F</span></span>. הוכחה: הראינו כעת כי ______, ומוקדם יותר הראינו כי ______, ולכן <span class="ltr"><span class="ltr nw">WHILE ⪰ F</span></span>. ושאלה: האם <span class="ltr"><span class="ltr nw">F ⪰ WHILE</span></span>?</p>
-<details class="sol"><summary>פתרון</summary>
-<p>הראינו כעת קומפיילר מ-<bdi dir="ltr">F</bdi> ל-<bdi dir="ltr">GOTO</bdi>, ולכן <span class="ltr"><span class="ltr nw">GOTO ⪰ F</span></span>. מוקדם יותר הראינו ש-<span class="ltr nw">WHILE ⪰ GOTO</span> (בפרק 5: <span class="ltr nw">WHILE ≡ GOTO</span>). לפי טרנזיטיביות <span class="ltr"><span class="ltr nw">WHILE ⪰ F</span></span>.</p>
-<p>והתשובה לשאלה היא כן, <span class="ltr"><span class="ltr nw">F ⪰ WHILE</span></span>. ההוכחה בחלק הבא, בעזרת מפרש.</p>
-</details>
-</div></div>
-
-<div class="box summary"><div class="box-h"><span class="tag">המסקנה החשובה</span> <span class="ht"><span class="ltr nw">WHILE ≡ GOTO ≡ F</span></span></div><div class="box-body">
-<p>המרצה (שיעור 10): "מה שחשוב בעיקר זה המסקנה". מבנה ההוכחה:</p>
-<ol>
-<li><strong>טענת עזר 1:</strong> <span class="ltr nw">GOTO ⪰ F</span>, בקומפיילר עם שתי המחסניות. יחד עם <span class="ltr nw">WHILE ≡ GOTO</span> מקבלים <span class="ltr nw">WHILE ⪰ F</span>.</li>
-<li><strong>טענת עזר 2:</strong> <span class="ltr nw">F ⪰ WHILE</span>, בעזרת מפרש ל-<span class="ltr nw">WHILE<sup>1VAR</sup></span> שכתוב ב-<bdi dir="ltr">F</bdi> (החלק הבא; בכיתה הוא מוצג בשיעור 11).</li>
-</ol>
-<p><strong>למה זה חשוב:</strong> ל-<bdi dir="ltr">WHILE</bdi> יש רק ארבע פקודות, והיא יודעת לעשות כל מה ששפת סף עם קפיצות (<bdi dir="ltr">GOTO</bdi>) ושפה רקורסיבית (<bdi dir="ltr">F</bdi>) יודעות. זה הבסיס לבחירה ב-<bdi dir="ltr">WHILE</bdi> כמודל החישובי של הקורס.</p>
-<p>לא כל שפה היא כזו: שפת <bdi dir="ltr">FOR</bdi> ממטלה 2 (לולאה שרצה מספר פעמים קבוע מראש) חלשה ממש מ-<bdi dir="ltr">WHILE</bdi>, כי תוכניות <bdi dir="ltr">FOR</bdi> תמיד עוצרות. ראו גם את שאלת המבחן עליה ב<a href="chcomp.html#chComp-exams">פרק 8</a>.</p>
-</div></div>
-
-<h2 id="chF-int">מפרש ל-<span class="ltr nw">WHILE<sup>1VAR</sup></span> שכתוב ב-<bdi dir="ltr">F</bdi></h2>
-<p><strong>הרעיון:</strong> פונקציה רקורסיבית אחת, <bdi dir="ltr">Int</bdi>, שמפרשת גם ביטויים וגם פקודות של <span class="ltr nw">WHILE<sup>1VAR</sup></span>. המשתנה היחיד בתוכנית הוא <bdi dir="ltr">X</bdi>, ולכן "מצב התוכנית" הוא פשוט הערך של <bdi dir="ltr">X</bdi>.</p>
-<ul>
-<li>אם <bdi dir="ltr">E</bdi> ביטוי: <span class="ltr nw">Int(E, X)</span> מחזירה את <strong>הערך של <bdi dir="ltr">E</bdi></strong> כש-<bdi dir="ltr">X</bdi> הוא הערך הנוכחי של המשתנה.</li>
-<li>אם <bdi dir="ltr">C</bdi> פקודה: <span class="ltr nw">Int(C, X)</span> מחזירה את <strong>הערך של המשתנה אחרי ביצוע <bdi dir="ltr">C</bdi></strong>.</li>
-</ul>
-<p>על קלט <span class="ltr nw">(p . d)</span>, כש-<span class="ltr"><span class="ltr nw">p = ((var 1) Cp (var 1))</span></span>, המפרש קורא ל-<span class="ltr nw">Int(Cp, d)</span> ומחזיר את התוצאה.</p>
-<pre class="wh">read PD
-write Int(hd tl hd PD, tl PD)
-  where Int(S, X) = case S of
-    (quote D)      => D;
-    (var 1)        => X;
-    (hd E)         => hd Int(E, X);
-    (tl E)         => tl Int(E, X);
-    (cons E1 E2)   => cons Int(E1, X) Int(E2, X);
-    (:= (var 1) E) => Int(E, X);
-    (; C1 C2)      => Int(C2, Int(C1, X));
-    (if E C1 C2)   => if Int(E, X) then Int(C1, X) else Int(C2, X);
-    (while E C)    => if Int(E, X) then Int(S, Int(C, X)) else X</pre>
-<div class="box theory"><div class="box-h"><span class="tag">הסבר</span> <span class="ht">השורות החשובות</span></div><div class="box-body">
-<ul>
-<li><code>hd tl hd PD</code>: <span class="ltr">PD = <span class="ltr nw">(p . d)</span></span>, אז <code>hd PD</code> היא <bdi dir="ltr">p</bdi>, ו-<code>hd tl p</code> היא האיבר השני ברשימה <bdi dir="ltr">p</bdi>, כלומר הגוף <bdi dir="ltr">Cp</bdi>.</li>
-<li><strong>השמה:</strong> הערך החדש של <bdi dir="ltr">X</bdi> הוא פשוט הערך של <bdi dir="ltr">E</bdi>.</li>
-<li><strong>שרשור:</strong> קודם מבצעים <bdi dir="ltr">C1</bdi> על <bdi dir="ltr">X</bdi>, ואת התוצאה (הערך של <bdi dir="ltr">X</bdi> אחרי <bdi dir="ltr">C1</bdi>) מעבירים כ-<bdi dir="ltr">X</bdi> ל-<bdi dir="ltr">C2</bdi>.</li>
-<li><strong>while:</strong> זו השורה המעניינת. אם התנאי מתקיים, מבצעים את הגוף פעם אחת ו<strong>מפרשים שוב את כל פקודת ה-<bdi dir="ltr">while</bdi></strong> (<bdi dir="ltr">S</bdi> עצמה) על התוצאה. הרקורסיה מחליפה את הלולאה. אם התנאי לא מתקיים, <bdi dir="ltr">X</bdi> לא משתנה.</li>
-<li><strong>if:</strong> חישוב התנאי <span class="ltr nw">Int(E, X)</span> לא משנה את <bdi dir="ltr">X</bdi>, ולכן <bdi dir="ltr">C1</bdi> או <bdi dir="ltr">C2</bdi> רצות על ה-<bdi dir="ltr">X</bdi> המקורי. סטודנט שאל את זה בשיעור 11, והמרצה: "האיקס לא משתנה כאן". ביטוי רק מחשב ערך. <bdi dir="ltr">X</bdi> יכול להשתנות רק בתוך פקודה.</li>
-</ul>
-<div class="box warn"><div class="box-h"><span class="tag">דגש מהשיעור</span> <span class="ht"><bdi dir="ltr">C</bdi> מול <bdi dir="ltr">C*</bdi> בשורת ה-<bdi dir="ltr">while</bdi></span></div><div class="box-body">
-<p>המרצה כתב בלוח את השורה עם שני שמות שונים, וביקש: "הבדילו בין <bdi dir="ltr">C</bdi> ל-<bdi dir="ltr">C*</bdi>".</p>
-<div class="f ltr fl">C  = (while E C*)        the whole while command
-C* = the body
-
-Int(C, X) = if Int(E, X) then Int(C, Int(C*, X)) else X</div>
-<ul>
-<li>הקריאה <strong>הפנימית</strong>, <span class="ltr nw">Int(C*, X)</span>, מבצעת את הגוף פעם אחת.</li>
-<li>הקריאה <strong>החיצונית</strong>, <span class="ltr nw">Int(C, …)</span>, היא שוב על <strong>כל</strong> פקודת ה-<bdi dir="ltr">while</bdi>, כדי לבדוק שוב את התנאי.</li>
-</ul>
-<p>בקוד למעלה <bdi dir="ltr">S</bdi> הוא <bdi dir="ltr">C</bdi> של המרצה, ו-<bdi dir="ltr">C</bdi> שבתבנית <span class="ltr nw">(while E C)</span> הוא <bdi dir="ltr">C*</bdi>. המרצה: "המקרה הכי מורכב ... יש לנו שתי רקורסיות".</p>
-</div></div>
-
-<div class="box example"><div class="box-h"><span class="tag">דוגמה מהשיעור</span> <span class="ht">הרצה יבשה של <bdi dir="ltr">Int</bdi> על ביטוי</span></div><div class="box-body">
-<p>המרצה חישב בלוח את <code>hd tl X</code> בשיטת "פתיחה וקיפול": קודם פותחים את הרקורסיה עד <span class="ltr nw">(var 1)</span>, ואז מקפלים חזרה. הקלט בתמלול לא ברור, ולכן כאן נבחר:</p>
-<div class="f ltr">X = (nil nil) = (nil . (nil . nil))</div>
-<div class="f ltr fl">Int((hd (tl (var 1))), X)
-  = hd Int((tl (var 1)), X)
-  = hd tl Int((var 1), X)
-  = hd tl (nil . (nil . nil))
-  = hd (nil . nil)
-  = nil</div>
-<p>ההמשך בשיעור: התוכנית <code>read X; X := hd tl X; write X</code> בתחביר קונקרטי, והמפרש קורא ל-<bdi dir="ltr">Int</bdi> על הגוף שלה:</p>
-<div class="f ltr fl">p  = ((var 1) (:= (var 1) (hd (tl (var 1)))) (var 1))
-Cp = hd tl p = (:= (var 1) (hd (tl (var 1))))
-
-Int(Cp, X) = Int((hd (tl (var 1))), X) = nil</div>
-</div></div>
-
-<div class="box example"><div class="box-h"><span class="tag">דוגמה</span> <span class="ht">הרצה יבשה של <bdi dir="ltr">while</bdi>: שתי הרקורסיות</span></div><div class="box-body">
-<p>(דוגמה משלנו, שממחישה את <bdi dir="ltr">C</bdi> מול <bdi dir="ltr">C*</bdi>.) התוכנית מורידה איבר מ-<bdi dir="ltr">X</bdi> כל עוד הוא לא <bdi dir="ltr">nil</bdi>:</p>
-<div class="f ltr fl">C  = (while (var 1) (:= (var 1) (tl (var 1))))
-C* = (:= (var 1) (tl (var 1)))
-X  = (nil nil)</div>
-<div class="f ltr fl">Int(C, (nil nil))         condition (nil nil) ≠ nil
-  = Int(C, Int(C*, (nil nil)))
-  = Int(C, (nil))             condition (nil) ≠ nil
-  = Int(C, Int(C*, (nil)))
-  = Int(C, nil)               condition nil
-  = nil</div>
-<p>כל סיבוב של הלולאה המקורית הוא קריאה פנימית (מבצעת את הגוף) וקריאה חיצונית (בודקת שוב את התנאי). הרצנו את שתי ההרצות היבשות במפרש: התוצאה <bdi dir="ltr">nil</bdi> בשתיהן, ובקלט <span class="ltr nw">(nil nil nil)</span> יש 4 קריאות על <bdi dir="ltr">C</bdi>.</p>
-</div></div>
-
-<p>בדקתי את המפרש הזה במפרש <bdi dir="ltr">F</bdi> של המעבדה: על שלוש תוכניות <span class="ltr nw">WHILE<sup>1VAR</sup></span> שונות, כולל <bdi dir="ltr">reverse</bdi> מפרק 5, ועל שלושה קלטים לכל אחת, הוא נותן בדיוק את מה שמפרש ה-<bdi dir="ltr">WHILE</bdi> נותן.</p>
-</div></div>
-
-<div class="box summary"><div class="box-h"><span class="tag">יהיה בתרגיל</span> <span class="ht">תבנית לשאלות <bdi dir="ltr">F</bdi> במטלה 3</span></div><div class="box-body">
-<p>המרצה בשיעור 11: מבנה המפרש "יעזור לכם בשאלות בתרגיל 3 שמתייחסות לשפת <bdi dir="ltr">F</bdi>". מטלה 3 היא האחרונה על המודל החישובי. התבנית:</p>
-<ol>
-<li><strong>פונקציה אחת</strong> שמקבלת את הקלט ואת "המצב".</li>
-<li>בתוכה <code>case</code> על <strong>כל סוגי הקלט</strong>: שורה לכל צורה בתחביר הקונקרטי (ביטויים ופקודות).</li>
-<li>בכל שורה, קריאה רקורסיבית על <strong>החלקים</strong> של הקלט, ואחר כך הרכבה של התוצאה.</li>
-<li>במבנה חוזר (כמו <bdi dir="ltr">while</bdi>): קריאה פנימית על הגוף, וקריאה חיצונית שוב על כל המבנה.</li>
-</ol>
-</div></div>
-
-<div class="box theory"><div class="box-h"><span class="tag">משפט</span> <span class="ht"><span class="ltr">F ⪰ <span class="ltr nw">WHILE<sup>1VAR</sup></span></span></span></div><div class="box-body">
-<p><strong>הוכחה:</strong> תהי <bdi dir="ltr">p</bdi> תוכנית ב-<span class="ltr nw">WHILE<sup>1VAR</sup></span>, כלומר <span class="ltr"><span class="ltr nw">p = ((var 1) Cp (var 1))</span></span>. נכתוב תוכנית <bdi dir="ltr">q</bdi> ב-<bdi dir="ltr">F</bdi>, שבה <bdi dir="ltr">Cp</bdi> מופיע כ<strong>קבוע</strong>:</p>
-<pre class="wh">read X
-write Int("Cp", X)
-  where Int(S, X) = …   // the interpreter's helper function</pre>
-<p>אז לכל <bdi dir="ltr">d</bdi> מתקיים:</p>
-<div class="f ltr">⟦q⟧ d  =  ⟦int⟧ (p . d)  =  ⟦p⟧ d</div>
-<p>כלומר <bdi dir="ltr">q</bdi> שקולה ל-<bdi dir="ltr">p</bdi>. ∎</p>
-<p>שימו לב: כאן לא צריך מצמצם (כמו במשפט "מפרש ב-<bdi dir="ltr">WHILE</bdi> מוכיח כוח" בפרק 4). את "הקיבוע" של <bdi dir="ltr">p</bdi> עושים ישירות, כי מחליפים את <code>hd tl hd PD</code> בקבוע. המרצה על כתיבת מצמצם ב-<bdi dir="ltr">F</bdi>: "אל תדאגו, לא נעשה את זה".</p>
-</div></div>
-
-<div class="box summary"><div class="box-h"><span class="tag">מסקנה</span> <span class="ht"><span class="ltr nw">F ≡ WHILE ≡ GOTO</span></span></div><div class="box-body">
-<p>מוכיחים בשני שלבים:</p>
-<ol>
-<li><span class="ltr nw">GOTO ⪰ F</span> (קומפיילר מ-<bdi dir="ltr">F</bdi> ל-<bdi dir="ltr">GOTO</bdi>), ומכיוון ש-<span class="ltr"><span class="ltr nw">WHILE ≡ GOTO</span></span> מקבלים <span class="ltr"><span class="ltr nw">WHILE ⪰ F</span></span>.</li>
-<li><span class="ltr nw">F ⪰ WHILE<sup>1VAR</sup></span> (מפרש ב-<bdi dir="ltr">F</bdi>), ומכיוון ש-<span class="ltr"><span class="ltr nw">WHILE ≡ WHILE<sup>1VAR</sup></span></span> מקבלים <span class="ltr"><span class="ltr nw">F ⪰ WHILE</span></span>.</li>
-</ol>
-<p>שלוש גישות שונות לתכנות (מבנית, לא מבנית, פונקציונלית) נותנות שפות שקולות.</p>
-</div></div>
-
-<h2 id="chF-lab">מעבדה: הריצו <bdi dir="ltr">F</bdi></h2>
-<div class="widget" id="flab">
-<h4>מפרש <bdi dir="ltr">F</bdi> בדפדפן, וקומפילציה ל-<bdi dir="ltr">GOTO</bdi> עם מחסניות</h4>
-<div class="row">
-  <label for="fl-preset">דוגמה:</label>
-  <select id="fl-preset"></select>
-</div>
-<textarea id="fl-src" spellcheck="false" aria-label="קוד F" style="margin-top:8px"></textarea>
-<div class="row" style="margin-top:6px">
-  <label for="fl-in">קלט:</label>
-  <input type="text" id="fl-in" aria-label="קלט">
-  <button class="primary" id="fl-run">הרץ</button>
-  <button id="fl-comp">קמפל ל-<bdi dir="ltr">GOTO</bdi> והרץ</button>
-  <label style="display:flex;gap:6px;align-items:center;font-size:14px"><input type="checkbox" id="fl-save"> עם שמירת פרמטרים</label>
-</div>
-<div class="stats" id="fl-stats"></div>
-<div class="out" id="fl-out"></div>
-<pre class="wh" id="fl-code" hidden></pre>
-<p style="font-size:14px;color:var(--muted);margin:8px 0 0">תחביר: <code>read X; write E where f(X1, …, Xk) = B</code>, ואפשר להוסיף פונקציות עם <code>and</code> (שפת <span class="ltr nw">F<sup>+</sup></span>). יש <code>if … then … else</code>, <code>list</code>, ו-<code>case E of P1 => E1; P2 => E2</code>. "קמפל ל-<bdi dir="ltr">GOTO</bdi>" עובד על תוכניות עם פונקציית עזר אחת ובלי <bdi dir="ltr">case</bdi>, לפי הטבלה שלמעלה.</p>
-</div>
-
-<div class="box summary"><div class="box-h"><span class="tag">סיכום</span> <span class="ht">מה לקחת מהפרק</span></div><div class="box-body">
-<ul>
-<li>ב-<bdi dir="ltr">F</bdi> יש רק ביטויים: אין השמה, אין משתנים, רק פרמטרים. <span class="ltr nw">if</span> הוא ביטוי.</li>
-<li>פונקציית עזר אחת, והיא מאפשרת רקורסיה במקום לולאות. זמן ריצה = מספר הקריאות (בסדר גודל).</li>
-<li>F ≡ <span class="ltr nw">F<sup>1prm</sup></span> (אריזת פרמטרים לרשימה) ו-<bdi dir="ltr">F</bdi> ≡ <span class="ltr nw">F<sup>+</sup></span> (אריזה, ואז מיזוג לפונקציה אחת עם פרמטר "תווית").</li>
-<li><bdi dir="ltr">F</bdi> ל-<bdi dir="ltr">GOTO</bdi>: מחסנית ערכים <bdi dir="ltr">Val</bdi> ומחסנית כתובות חזרה <bdi dir="ltr">Ret</bdi>. כל ביטוי משאיר את ערכו בראש <bdi dir="ltr">Val</bdi>.</li>
-<li><span class="ltr nw">WHILE<sup>1VAR</sup></span> ב-<bdi dir="ltr">F</bdi>: פונקציה רקורסיבית <bdi dir="ltr">Int</bdi>; <bdi dir="ltr">while</bdi> מפורש ע"י קריאה חוזרת על <bdi dir="ltr">S</bdi> עצמה.</li>
-<li><span class="ltr nw">WHILE ≡ GOTO ≡ F</span>.</li>
-</ul>
-</div></div>
-<h2 id="chF-exams">מבחני עבר</h2>
-<p>שאלה ממבחן קודם של הקורס, שמשלבת קומפילציה (פרק 5) עם מימוש ב-<bdi dir="ltr">F</bdi>. כל הנתונים מופיעים בשאלה. לכל סעיף יש רמז ופתרון משלו.</p>
-<div class="box exercise"><div class="box-h"><span class="tag">מבחן 2024/25 מועד א · שאלה 1</span> <span class="ht">קומפיילר מ-<bdi dir="ltr">DoWhile</bdi> ל-<bdi dir="ltr">While</bdi> (35 נק')</span></div><div class="box-body">
-<p><strong>שפת <bdi dir="ltr">DoWhile</bdi>:</strong> זהה ל-<bdi dir="ltr">WHILE</bdi> בתחביר המופשט ובתחביר הקונקרטי, אבל יש לה פקודה נוספת:</p>
-<pre class="wh">do C while E</pre>
-<p>משמעות הפקודה: מבצעים את <bdi dir="ltr">C</bdi>, ואחר כך מעריכים את <bdi dir="ltr">E</bdi>. אם הערך שונה מ-<bdi dir="ltr">nil</bdi>, מבצעים שוב את <bdi dir="ltr">C</bdi> ומעריכים שוב את <bdi dir="ltr">E</bdi>, וחוזר חלילה, עד שהערך של <bdi dir="ltr">E</bdi> הוא <bdi dir="ltr">nil</bdi>. כשהערך <bdi dir="ltr">nil</bdi> ממשיכים לפקודה הבאה. (בפתרון נניח שהתחביר הקונקרטי של הפקודה הוא <span class="ltr nw">(do C E)</span>.)</p>
-<p><strong>התחביר הקונקרטי של <bdi dir="ltr">WHILE</bdi></strong> (תזכורת):</p>
-<div class="tbl"><table>
-<tr><th>תחביר מופשט</th><th>תחביר קונקרטי</th></tr>
-<tr><td class="mono">read Vi; C; write Vj</td><td class="mono">((var i) C (var j))</td></tr>
-<tr><td class="mono">C ; D</td><td class="mono">(; C D)</td></tr>
-<tr><td class="mono">while E do C</td><td class="mono">(while E C)</td></tr>
-<tr><td class="mono">Vi := E</td><td class="mono">(:= (var i) E)</td></tr>
-<tr><td class="mono">if E then C else D</td><td class="mono">(if E C D)</td></tr>
-</table></div>
-
-<div class="part"><p class="ph">סעיף א: משוואה סמנטית (10 נק')</p>
-<p>כתבו <strong>משוואה סמנטית</strong> המתארת קומפיילר <bdi dir="ltr">comp</bdi> משפת <bdi dir="ltr">DoWhile</bdi> לשפת <bdi dir="ltr">While</bdi> הממומש בשפת <bdi dir="ltr">F</bdi>.</p>
-<details class="sol"><summary>רמז</summary><p>שלוש שפות מעורבות: באיזו שפה רץ <bdi dir="ltr">comp</bdi>, באיזו שפה הקלט שלו, ובאיזו שפה הפלט? הסוגריים הסמנטיים צריכים לציין כל אחת.</p></details>
-<details class="sol"><summary>פתרון</summary>
-<div class="f ltr">∀ p ∈ DoWhile-prog :   ⟦ ⟦comp⟧F p ⟧While = ⟦p⟧DoWhile</div>
-</details>
-</div>
-
-<div class="part"><p class="ph">סעיף ב: טבלה תחבירית (13 נק')</p>
-<p>כתבו <strong>טבלה תחבירית</strong> לתרגום (רקורסיבי) של תוכניות ב-<bdi dir="ltr">DoWhile</bdi> לתוכניות ב-<bdi dir="ltr">While</bdi>.</p>
-<details class="sol"><summary>רמז</summary><p>איך מבצעים "<bdi dir="ltr">do C while E</bdi>" בעזרת <bdi dir="ltr">while</bdi> רגיל? <bdi dir="ltr">C</bdi> תמיד רץ לפחות פעם אחת. בשאר השורות: בכל פקודה שיש בתוכה פקודות, מתרגמים את תתי-הפקודות.</p></details>
-<details class="sol"><summary>פתרון</summary>
-<p><bdi dir="ltr">C</bdi>' הוא התרגום של <bdi dir="ltr">C</bdi>:</p>
-<div class="tbl"><table>
-<tr><th>DoWhile</th><th>While</th></tr>
-<tr><td class="mono">read X; C; write Y</td><td class="mono">read X; C'; write Y</td></tr>
-<tr><td class="mono">X := E</td><td class="mono">X := E</td></tr>
-<tr><td class="mono">C ; D</td><td class="mono">C' ; D'</td></tr>
-<tr><td class="mono">while E do C</td><td class="mono">while E do C'</td></tr>
-<tr><td class="mono">if E then C else D</td><td class="mono">if E then C' else D'</td></tr>
-<tr><td class="mono">do C while E</td><td class="mono">C' ; while E do C'</td></tr>
-</table></div>
-<p>השורה האחרונה היא העיקר: <bdi dir="ltr">C</bdi> רץ פעם אחת בלי תנאי, ואחר כך כל עוד <bdi dir="ltr">E</bdi> לא <bdi dir="ltr">nil</bdi>.</p>
-</details>
-</div>
-
-<div class="part"><p class="ph">סעיף ג: השלמת המימוש ב-<bdi dir="ltr">F</bdi> (12 נק')</p>
-<p>להלן מימוש בשפת <bdi dir="ltr">F</bdi> של קומפיילר מ-<bdi dir="ltr">DoWhile</bdi> ל-<bdi dir="ltr">While</bdi>. השלימו את שלוש השורות החסרות.</p>
-<pre class="wh">read P write list (hd P) comp(hd tl P) (hd tl tl P)
-where comp(C) =
-  case C of
-    (";" C D) => list ";" comp(C) comp(D) ;
-    ________  => ______________________ ;
-    ________  => ______________________ ;
-    ________  => ______________________ ;
-    C         => C</pre>
-<details class="sol"><summary>רמז</summary><p>שלוש השורות מתאימות לשלוש הפקודות שעוד לא טופלו ושיש בהן תתי-פקודות. השורה הראשונה, עם <span class="ltr nw">";"</span>, היא דוגמה לצורה. ביטויים לא משתנים, והשורה האחרונה <span class="ltr"><span class="ltr nw">C =&gt; C</span></span> תופסת השמות.</p></details>
-<details class="sol"><summary>פתרון</summary>
-<pre class="wh">("while" E C)  => list "while" E comp(C) ;
-("if" E C D)   => list "if" E comp(C) comp(D) ;
-("do" C E)     => list ";" comp(C) (list "while" E comp(C)) ;</pre>
-<p>השורה הראשונה של התוכנית מפרקת את התוכנית <span class="ltr nw">((var i) C (var j))</span>: משאירה את משתני הקלט והפלט, ומקמפלת רק את <bdi dir="ltr">C</bdi>.</p>
-</details>
-</div>
-</div></div>
+<div class="pager" data-static><a class="prev" href="ch5-1var.html">הקודם: 5.4 · משתנה אחד, לולאה אחת ו-stop</a><a class="next" href="chf-examples.html">הבא: 6.2 · תוכניות לדוגמה וגרסאות של F</a></div>
 </section>
 
 <div class="foot">מבוסס על כל מצגות הקורס חישוביות. התרגילים והפתרונות נכתבו לפי השאלות הפתוחות שבשקפים; את תוכניות הדוגמה אפשר להריץ במעבדות.</div>

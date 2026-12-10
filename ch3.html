@@ -1,6 +1,27 @@
 <!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="comp" data-fam="rail" data-footer="body"></script><!-- /mta-theme -->
+<style id="learn-template">:root{--defc:var(--theory);--surface:var(--paper)}
+.box.summary li{margin:.3em 0}
+dl.defs{font-size:16px}
+dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
+dl.defs dt{font-weight:800;color:var(--defc);white-space:nowrap}
+dl.defs dd{margin:0;min-width:0}
+@media (max-width:640px){dl.defs{grid-template-columns:1fr}dl.defs dt{white-space:normal}dl.defs dd{margin-bottom:6px}}
+details.ctx{margin:10px 0 18px;border:1px dashed var(--line);border-radius:10px;padding:8px 14px;color:var(--muted);font-size:.95em}
+details.ctx summary{cursor:pointer;font-weight:700;list-style:none}
+details.ctx summary::-webkit-details-marker{display:none}
+details.ctx summary::before{content:"◂ ";display:inline-block;transition:transform .15s}
+details.ctx[open] summary::before{transform:rotate(-90deg)}
+details.ctx[open]{color:inherit}
+details.ctx p{margin:.5em 0}
+.box.summary li{margin:.3em 0}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.subnav a{font-size:14px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--muted);background:var(--surface)}
+.subnav a.here{color:#fff;background:var(--defc);border-color:var(--defc)}
+.fline.mathl{display:block;direction:ltr;unicode-bidi:isolate;text-align:center;font-family:"JetBrains Mono",monospace;margin:10px 0;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table.unit td:first-child{white-space:nowrap;font-weight:700}
+</style>
 </head><body>
-<title>מטה-תכנות · חישוביות</title>
+<title>מטה-תוכניות: קומפיילר ותיאור רקורסיבי · חישוביות</title>
 <script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -288,12 +309,19 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
     
   </div>
 </aside>
+<script>(function(){var M={"ch3-int": "ch3-int", "ch3-fix": "ch3-int", "ch3-spec": "ch3-int", "meta": "ch3-int", "mt-prog": "ch3-int", "mt-mode": "ch3-int", "mt-sd": "ch3-int", "mt-x": "ch3-int", "mt-go": "ch3-int", "mt-q": "ch3-int", "mt-out": "ch3-int", "ch3-exams": "ch3-int"};var h=decodeURIComponent(location.hash.slice(1));if(M[h])location.replace(M[h]+".html#"+h);})();</script>
 <main><div class="col">
-<section class="chapter" id="ch3" data-title="מטה-תכנות">
-<div class="eyebrow">פרק 3 · מצגת 3 · בספר פרק 4</div>
-<h1>מטה-תכנות: תוכניות שפועלות על תוכניות</h1>
-<p class="hook">קומפיילר, מפרש, מקבע ומצמצם הם כולם תוכניות שהקלט או הפלט שלהן הוא תוכנית. בפרק הזה לומדים לכתוב לכל אחד מהם <strong>אפיון פונקציונלי</strong> אחד, בשורה אחת. השורות האלה הן הכלי שבו מוכיחים את כל המשפטים של פרק 4, ולכן כדאי לדעת אותן בעל פה.</p>
-
+<section class="chapter" id="ch3" data-title="מטה-תוכניות: קומפיילר ותיאור רקורסיבי">
+<div class="eyebrow">פרק 3 · מטה-תכנות · חלק 1 מתוך 2</div>
+<h1>מטה-תוכניות: קומפיילר ותיאור רקורסיבי</h1>
+<p class="hook">תוכניות שהקלט או הפלט שלהן הוא תוכנית. בעמוד הזה: סימונים כשיש כמה שפות, האפיון של קומפיילר, ואיך מתארים מטה-תוכנית בטבלה רקורסיבית.</p>
+<div class="box theory def"><div class="box-h"><span class="tag">📘 הגדרות</span></div><div class="box-body"><dl class="defs">
+<dt>מטה-תוכנית</dt><dd>תוכנית שהקלט או הפלט שלה הוא תוכנית.</dd>
+<dt>קומפיילר</dt><dd>מקבל תוכנית בשפה <bdi dir="ltr">S</bdi> ומחזיר תוכנית בשפה <bdi dir="ltr">T</bdi> שמחשבת אותה פונקציה.</dd>
+<dt>שקילות סמנטית</dt><dd>שתי תוכניות שמחשבות אותה פונקציה.</dd>
+<dt>תיאור רקורסיבי</dt><dd>טבלה שאומרת לכל סוג יחידה תחבירית מה כותבים במקומה. קו תחתון מסמן טיפול רקורסיבי בחלק.</dd>
+</dl><p style="margin:12px 0 0">קומפיילר מ-<bdi dir="ltr">S</bdi> ל-<bdi dir="ltr">T</bdi>:</p><span class="fline mathl">∀ p ∈ S-prog :   <span class="fline mathl">⟦comp</span> <bdi dir="ltr">p</bdi> ⟧<bdi dir="ltr">T</bdi> = <span class="fline mathl">p</span><bdi dir="ltr">S</bdi></span></div></div>
+<details class="ctx"><summary>📅 מהקורס: מצגת 3 · בספר פרק 4</summary></details>
 <h2 id="ch3-idea">מהי מטה-תוכנית</h2>
 <p>מטה-תוכנית היא תוכנית שהקלט או הפלט שלה הוא תוכנית. דוגמאות מוכרות:</p>
 <div class="tbl"><table>
@@ -462,214 +490,16 @@ write Y</pre>
 </details>
 </div></div>
 
-<h2 id="ch3-int">מפרש</h2>
-<p>מפרש מקבל תוכנית וקלט, ומספק את תוצאת ההרצה של התוכנית על הקלט.</p>
-<div class="box formula"><div class="box-h"><span class="tag">אפיון סמנטי</span> <span class="ht"><bdi dir="ltr">int</bdi> היא מפרש ל-<bdi dir="ltr">S</bdi> (כתוב ב-<bdi dir="ltr">I</bdi>) אם</span></div><div class="box-body">
-<div class="f ltr">∀ p ∈ S-prog  ∀ d ∈ S-data :   ⟦int⟧<sup>I</sup> (p . d)  =  ⟦p⟧<sup>S</sup> d</div>
-<p>המפרש מקבל קלט אחד, הזוג (<bdi dir="ltr">p . d</bdi>). כך פותרים את "הבעיה" שתוכנית מקבלת איבר יחיד.</p>
-</div></div>
-<div class="box warn"><div class="box-h"><span class="tag">חשוב</span> <span class="ht">מפרש מול קומפיילר</span></div><div class="box-body">
-<ul>
-<li><strong>מפרש לא תמיד עוצר.</strong> הוא מחזיר את תוצאת ההרצה של <bdi dir="ltr">p</bdi> על <bdi dir="ltr">d</bdi>, ואם <bdi dir="ltr">p</bdi> לא עוצרת על <bdi dir="ltr">d</bdi>, גם המפרש לא עוצר. קומפיילר, לעומת זאת, רק מתרגם, ולכן אמור לעצור על כל תוכנית.</li>
-<li>בקומפיילר משתמשים <strong>פעם אחת</strong> לכל תוכנית, ואז מריצים את קוד היעד כמה שרוצים. במערכת מבוססת מפרש, המפרש פועל <strong>בכל הרצה</strong>.</li>
-<li>יתרונות המפרש: ביצוע מיידי, שליטה בהרצה, גמישות. החיסרון: תקורה בכל ריצה.</li>
-</ul>
-</div></div>
 
-<h3>מימוש שפת תכנות</h3>
-<p>לממש שפה = להפוך את התוכניות בה לניתנות להרצה. שלוש דרכים מקובלות:</p>
-<ol>
-<li>קומפיילר לשפת מכונה.</li>
-<li>מפרש.</li>
-<li>שילוב של השניים: <bdi dir="ltr">JIT (Just-In-Time)</bdi>.</li>
-</ol>
-<p>בשקף 84 יש סרטון שמשווה בין מימוש בקומפיילר לבין מימוש במפרש: <a href="https://youtu.be/qaj7nO1HUqA">צפייה ביוטיוב</a>.</p>
+<div class="box summary"><div class="box-h"><span class="tag">📌 סיכום</span> <span class="ht">סיכום החלק</span></div><div class="box-body"><ul>
+<li>כשיש כמה שפות, מציינים ליד הסוגריים הסמנטיים באיזו שפה מריצים.</li>
+<li>הפלט של קומפיילר חייב להיות תוכנית בשפת היעד.</li>
+<li>היעילות של הקומפיילר עצמו, והיעילות של התוכנית שהוא מייצר, הן שתי שאלות נפרדות.</li>
+<li>מטה-תוכנית מתארים בשתי דרכים: משוואות סמנטיות, או טבלה רקורסיבית.</li>
+</ul></div></div>
 
-<h2 id="ch3-fix">מקבע (<bdi dir="ltr">fixer</bdi>)</h2>
-<div class="box formula"><div class="box-h"><span class="tag">אפיון סמנטי</span> <span class="ht"><bdi dir="ltr">fix</bdi> היא מקבע ל-<bdi dir="ltr">L</bdi> (כתוב ב-<bdi dir="ltr">I</bdi>) אם</span></div><div class="box-body">
-<div class="f ltr">∀ p ∈ L-prog  ∀ d, x ∈ L-data :   ⟦ ⟦fix⟧<sup>I</sup> (p . d) ⟧<sup>L</sup> x  =  ⟦p⟧<sup>L</sup> d</div>
-</div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ תרגיל</span> <span class="ht">מה הדרישה מ-<bdi dir="ltr">q</bdi>, ודוגמה</span></div><div class="box-body">
-<p>נסמן <span class="ltr">q = <span class="ltr nw">⟦fix⟧(p . d)</span></span>. א. מה הדרישה מ-<bdi dir="ltr">q</bdi>? ב. חשבו:</p>
-<div class="f ltr">⟦ ⟦fix⟧ (len . nil³) ⟧ nil¹⁷ = ?</div>
-<details class="sol"><summary>פתרון</summary>
-<p>א. <bdi dir="ltr">q</bdi> היא תוכנית ב-<bdi dir="ltr">L</bdi> שמתעלמת מהקלט שלה ותמיד מתנהגת כמו <bdi dir="ltr">p</bdi> על <bdi dir="ltr">d</bdi>:</p>
-<div class="f ltr">∀ x :   ⟦q⟧ x = ⟦p⟧ d</div>
-<p>ב. הקלט <span class="ltr nw">nil<sup>17</sup></span> לא משנה. התוצאה היא <span class="ltr nw">⟦len⟧nil<sup>3</sup></span>. האורך של <span class="ltr nw">nil<sup>3</sup></span> הוא 3, ולכן התשובה <strong><span class="ltr nw">nil<sup>3</sup></span></strong>.</p>
-</details>
-</div></div>
 
-<h3>דרך א': לחשב מראש (לא נכון!)</h3>
-<p><bdi dir="ltr">fix</bdi> מחשבת <span class="ltr">e = <span class="ltr nw">⟦p⟧d</span></span> בעצמה, ומחזירה תוכנית שמתעלמת מהקלט ומחזירה את <bdi dir="ltr">e</bdi>:</p>
-<pre class="wh">read X;
-Y := "e";
-write Y</pre>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ תרגיל</span> <span class="ht">מתי דרך א' אינה פתרון נכון?</span></div><div class="box-body">
-<details class="sol"><summary>פתרון</summary>
-<p>כש-<bdi dir="ltr">p</bdi> <strong>לא עוצרת</strong> על <bdi dir="ltr">d</bdi>, כלומר <span class="ltr"><span class="ltr nw">⟦p⟧d = ⊥</span></span>. אז <bdi dir="ltr">fix</bdi> עצמה נתקעת בניסיון לחשב את <bdi dir="ltr">e</bdi>, ולא מחזירה שום תוכנית. האפיון דורש ש-<span class="ltr nw">⟦fix⟧(p . d)</span> תהיה מוגדרת תמיד (תוכנית <bdi dir="ltr">q</bdi> שלא עוצרת על אף קלט), אבל כאן צד שמאל אינו מוגדר כלל.</p>
-<p>לקח כללי: מטה-תוכנית שאמורה להחזיר תוכנית <strong>לא מריצה</strong> את התוכנית שקיבלה. היא עובדת על התחביר בלבד.</p>
-</details>
-</div></div>
-
-<h3>דרך ב': מניפולציה תחבירית (נכון)</h3>
-<p><bdi dir="ltr">fix</bdi> מייצרת תוכנית זהה ל-<bdi dir="ltr">p</bdi>, חוץ מזה שהיא תמיד רצה על <bdi dir="ltr">d</bdi> ולא על הקלט שקיבלה. אם <bdi dir="ltr">p</bdi> היא <code>read X; Cp; write Y</code>, הפלט הוא:</p>
-<pre class="wh">read X;
-X := "d";        // overwrite the input
-Cp;
-write Y</pre>
-<p>צריך לפרק את <bdi dir="ltr">p</bdi> לחלקים ולבנות אותה מחדש עם פקודה נוספת, כלומר מניפולציה על עץ התחביר המופשט. כדי לממש את זה בפועל עוברים לתחביר הקונקרטי:</p>
-<div class="f ltr">p = ((var i) Cp (var j))
-q = ((var i) (; (:= (var i) (quote d)) Cp) (var j))</div>
-
-<div class="box example"><div class="box-h"><span class="tag">מימוש</span> <span class="ht">המקבע ב-<bdi dir="ltr">WHILE</bdi></span></div><div class="box-body">
-<pre class="wh">read Input;
-P      := hd Input;
-D      := tl Input;
-InVar  := hd P;                       // (var i)
-Cp     := hd tl P;                    // program body
-OutVar := hd tl tl P;                 // (var j)
-Asgn   := list ":=" InVar (list "quote" D);
-Cq     := list ";" Asgn Cp;
-Q      := list InVar Cq OutVar;
-write Q</pre>
-<p>שימו לב ל-<code>hd tl P</code>: זה האיבר השני ברשימה <bdi dir="ltr">P</bdi>, ו-<code>hd tl tl P</code> הוא השלישי. כך ניגשים לאיבר ה-<bdi dir="ltr">k</bdi>: <bdi dir="ltr">k</bdi>−1 פעמים <bdi dir="ltr">tl</bdi> ואז <bdi dir="ltr">hd</bdi>.</p>
-</div></div>
-
-<h2 id="ch3-spec">מצמצם (<bdi dir="ltr">specializer</bdi>)</h2>
-<div class="box formula"><div class="box-h"><span class="tag">אפיון סמנטי</span> <span class="ht"><bdi dir="ltr">spec</bdi> היא מצמצם ל-<bdi dir="ltr">L</bdi> (כתוב ב-<bdi dir="ltr">I</bdi>) אם</span></div><div class="box-body">
-<div class="f ltr">∀ p ∈ L-prog  ∀ s, d ∈ L-data :   ⟦ ⟦spec⟧<sup>I</sup> (p . s) ⟧<sup>L</sup> d  =  ⟦p⟧<sup>L</sup> (s . d)</div>
-<p>הדרישה מ-<span class="ltr">q = <span class="ltr nw">⟦spec⟧(p . s)</span></span>: לכל <span class="ltr">d, <span class="ltr nw">⟦q⟧d = ⟦p⟧(s . d)</span></span>. כלומר <bdi dir="ltr">q</bdi> "קיבעה" את החלק הראשון של הקלט, ומחכה לשני.</p>
-</div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ תרגיל</span> <span class="ht"><bdi dir="ltr">add</bdi> מצומצמת</span></div><div class="box-body">
-<p>תהי <bdi dir="ltr">add</bdi> התוכנית לחיבור מספרים, ו-<span class="ltr">q = <span class="ltr nw">⟦spec⟧(add . 3)</span></span>. מה האפיון של <bdi dir="ltr">q</bdi>?</p>
-<details class="sol"><summary>פתרון</summary>
-<div class="f ltr">⟦q⟧ d = ⟦add⟧ (3 . d)
-⟦q⟧ n = n + 3</div>
-<p>השורה השנייה מתקיימת לכל טבעי <bdi dir="ltr">n</bdi>.</p>
-<p><bdi dir="ltr">q</bdi> היא "התוכנית שמוסיפה 3". למשל <span class="ltr"><span class="ltr nw">⟦q⟧5 = 8</span></span>.</p>
-</details>
-</div></div>
-<div class="box theory"><div class="box-h"><span class="tag">שימושים</span> <span class="ht">קלט סטטי וקלט דינמי</span></div><div class="box-body">
-<p>ההנחה: לתוכנית יש שני סוגי קלט. את הסוג הראשון, <bdi dir="ltr">s</bdi> <bdi dir="ltr">(static)</bdi>, לא משנים לעיתים קרובות. השני הוא <bdi dir="ltr">d</bdi> <bdi dir="ltr">(dynamic)</bdi>.</p>
-<ul>
-<li>במעבד תמלילים: שפת הממשק, שם המשתמש, הגדרות.</li>
-<li>בתוכנית תקשורת: מפתח ההצפנה.</li>
-</ul>
-<p><strong>מה מרוויחים?</strong> מצמצם חכם יכול לבצע מראש כל חישוב שתלוי רק ב-<bdi dir="ltr">s</bdi>, ולהשאיר ב-<bdi dir="ltr">q</bdi> רק את מה שתלוי ב-<bdi dir="ltr">d</bdi>. <bdi dir="ltr">q</bdi> מהירה יותר מ-<bdi dir="ltr">p</bdi> על כל הרצה. (המצמצם הפשוט שלמטה לא עושה את זה; הוא רק מראה שמצמצם <strong>קיים</strong>, וזה מה שצריך להוכחות.)</p>
-</div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ תרגיל</span> <span class="ht">מצמצם פשוט ל-<bdi dir="ltr">WHILE</bdi></span></div><div class="box-body">
-<p>הרעיון דומה מאוד ל-<bdi dir="ltr">fix</bdi>: במקום לדרוס את <bdi dir="ltr">X</bdi>, מצמידים את <bdi dir="ltr">s</bdi> לפניו.</p>
-<pre class="wh">p = read X; Cp; write Y
-q = read X; X := cons "s" X; Cp; write Y</pre>
-<p>רשמו את הטרנספורמציה בתחביר קונקרטי.</p>
-<details class="sol"><summary>פתרון</summary>
-<div class="f ltr">p = ((var i) Cp (var j))
-q = ((var i) (; (:= (var i) (cons (quote s) (var i))) Cp) (var j))</div>
-<p>ההבדל היחיד מהמקבע: במקום <code>(quote d)</code> מופיע <code>(cons (quote s) (var i))</code>, כך ש-<bdi dir="ltr">X</bdi> מקבל את (<bdi dir="ltr">s . d</bdi>).</p>
-</details>
-</div></div>
-
-<div class="widget" id="meta">
-<h4>נסו בעצמכם: מקבע ומצמצם על תוכנית מהמעבדה</h4>
-<div class="row">
-  <label for="mt-prog">תוכנית <bdi dir="ltr">p</bdi>:</label>
-  <select id="mt-prog"></select>
-  <label for="mt-mode">פעולה:</label>
-  <select id="mt-mode"><option value="fix">fix(p . d)</option><option value="spec">spec(p . s)</option></select>
-</div>
-<div class="row" style="margin-top:6px">
-  <label for="mt-sd"><bdi dir="ltr">d</bdi> או <bdi dir="ltr">s</bdi>:</label><input type="text" id="mt-sd" value="(1 2)">
-  <label for="mt-x">קלט ל-<bdi dir="ltr">q</bdi>:</label><input type="text" id="mt-x" value="(3 4 5)">
-  <button class="primary" id="mt-go">צור <bdi dir="ltr">q</bdi> והרץ</button>
-</div>
-<pre class="wh" id="mt-q"></pre>
-<div class="out" id="mt-out"></div>
-</div>
-
-<div class="box summary"><div class="box-h"><span class="tag">סיכום</span> <span class="ht">ארבעת האפיונים</span></div><div class="box-body">
-<div class="tbl"><table>
-<tr><th>מטה-תוכנית</th><th>אפיון</th></tr>
-<tr><td>קומפיילר מ-<bdi dir="ltr">S</bdi> ל-<bdi dir="ltr">T</bdi>, כתוב ב-<bdi dir="ltr">I</bdi></td><td class="mono"><span class="ltr nw">⟦⟦comp⟧^I p⟧^T = ⟦p⟧^S</span></td></tr>
-<tr><td>מפרש ל-<bdi dir="ltr">S</bdi> ב-<bdi dir="ltr">I</bdi></td><td class="mono"><span class="ltr nw">⟦int⟧^I (p.d) = ⟦p⟧^S d</span></td></tr>
-<tr><td>מקבע ל-<bdi dir="ltr">L</bdi></td><td class="mono"><span class="ltr nw">⟦⟦fix⟧(p.d)⟧ x = ⟦p⟧ d</span></td></tr>
-<tr><td>מצמצם ל-<bdi dir="ltr">L</bdi></td><td class="mono"><span class="ltr">⟦⟦spec⟧(p.s)⟧ d = ⟦p⟧ (s.d)</span></td></tr>
-</table></div>
-<p>מטה-תוכנית שמחזירה תוכנית עובדת על תחביר ולא מריצה את מה שקיבלה. זו בדיוק הסיבה שדרך א' של המקבע נכשלת.</p>
-</div></div>
-<h2 id="ch3-exams">מבחני עבר</h2>
-<p>שאלות ממבחנים קודמים של הקורס על החומר של הפרק. כל הנתונים מופיעים בשאלה. לכל סעיף יש רמז ופתרון משלו. נסו לפתור לפני שפותחים.</p>
-<div class="box exercise"><div class="box-h"><span class="tag">מבחן 2019/20 מועד ב · שאלה 2</span> <span class="ht">מטה-תוכניות לשפות זעירות (30 נק')</span></div><div class="box-body">
-<p>לפניכם 4 שפות תכנות. בכל שפה יש רק תוכנית אחת או שתיים, כתובות בתחביר של שפת <bdi dir="ltr">F</bdi> (התחביר הקונקרטי והסמנטיקה הם של <bdi dir="ltr">F</bdi>):</p>
-<div class="tbl"><table>
-<tr><th>שפה</th><th>התוכניות בשפה</th></tr>
-<tr><td class="c"><span class="ltr nw">L1</span></td><td>רק <bdi dir="ltr">p1</bdi></td></tr>
-<tr><td class="c"><span class="ltr nw">L2</span></td><td>רק <bdi dir="ltr">p2</bdi></td></tr>
-<tr><td class="c"><span class="ltr nw">L3</span></td><td>רק <bdi dir="ltr">p3</bdi></td></tr>
-<tr><td class="c"><span class="ltr nw">L4</span></td><td>שתי תוכניות: <bdi dir="ltr">p1</bdi> ו-<bdi dir="ltr">p4</bdi></td></tr>
-</table></div>
-<pre class="wh">p1: read X write f(X)    where f(X) = tl f(X)
-p2: read X write f(X)    where f(X) = X
-p3: read X write hd f(X) where f(X) = X
-p4: read X write tl f(X) where f(X) = X</pre>
-<p><strong>תזכורת להגדרות</strong> (כל הקלטים הם עצים ב-<bdi dir="ltr">D</bdi>):</p>
-<div class="f ltr">fix  for L in M:   ⟦ ⟦fix⟧M (p . d) ⟧L x  = ⟦p⟧L d
-spec for L in M:   ⟦ ⟦spec⟧M (p . s) ⟧L x = ⟦p⟧L (s . x)
-int  for L in M:   ⟦int⟧M (p . d)          = ⟦p⟧L d
-comp from S to T in M:   ⟦ ⟦comp⟧M p ⟧T  = ⟦p⟧S</div>
-<details class="sol"><summary>רמז לכל השאלה</summary>
-<p>קודם כתבו לכל תוכנית איזו פונקציה היא מחשבת. כל ה"כוח" של כל שפה הוא רשימה קצרה של פונקציות. מטה-תוכנית עבור <bdi dir="ltr">L</bdi> הממומשת ב-<bdi dir="ltr">M</bdi> מקבלת רק את התוכניות של <bdi dir="ltr">L</bdi> (יש מעט מאוד), וצריכה להחזיר תשובה שאחת התוכניות של <bdi dir="ltr">M</bdi> יודעת לחשב.</p>
-</details>
-<details class="sol"><summary>שלב מקדים: מה כל תוכנית מחשבת</summary>
-<div class="tbl"><table>
-<tr><th>תוכנית</th><th>הפונקציה</th><th>למה</th></tr>
-<tr><td class="mono">p1</td><td>⊥ לכל קלט</td><td><bdi dir="ltr">f</bdi> קוראת לעצמה בלי תנאי עצירה: רקורסיה אינסופית</td></tr>
-<tr><td class="mono">p2</td><td>הזהות: <span class="ltr nw">x ↦ x</span></td><td><bdi dir="ltr">f</bdi> מחזירה את הקלט</td></tr>
-<tr><td class="mono">p3</td><td><span class="ltr nw">x ↦ hd x</span></td><td></td></tr>
-<tr><td class="mono">p4</td><td><span class="ltr nw">x ↦ tl x</span></td><td></td></tr>
-</table></div>
-</details>
-
-<div class="part"><p class="ph">סעיף א: השלימו את המשפטים (20 נק', 5 לכל משפט)</p>
-<p>בכל משבצת אחת מהשפות <span class="ltr nw">L1 / L2 / L3 / L4</span>.</p>
-<ol>
-<li>קיים <strong>מקבע</strong> עבור ___ הממומש ב-___.</li>
-<li>קיים <strong>מצמצם</strong> עבור ___ הממומש ב-___.</li>
-<li>קיים <strong>מפרש</strong> עבור ___ הממומש ב-___.</li>
-<li>קיים <strong>קומפיילר</strong> מ-___ ל-___ הממומש ב-___.</li>
-</ol>
-<details class="sol"><summary>רמז</summary><p>התחילו מ-<bdi dir="ltr">L1</bdi>: יש בה רק תוכנית אחת, והיא מחשבת ⊥. איזו תוכנית מחזירה את <bdi dir="ltr">p1</bdi> כשהיא מקבלת את הזוג <span class="ltr nw">(p1 . d)</span>?</p></details>
-<details class="sol"><summary>פתרון</summary>
-<p>תשובה אפשרית (יש עוד תשובות נכונות):</p>
-<div class="tbl"><table>
-<tr><th>#</th><th>המשפט</th><th>נימוק קצר</th></tr>
-<tr><td class="c">1</td><td>מקבע עבור <bdi dir="ltr">L1</bdi> הממומש ב-<bdi dir="ltr">L3</bdi></td><td>הקלט תמיד <span class="ltr nw">(p1 . d)</span>; התשובה <bdi dir="ltr">p1</bdi> עצמה, ו-<bdi dir="ltr">hd</bdi> מחזיר אותה.</td></tr>
-<tr><td class="c">2</td><td>מצמצם עבור <bdi dir="ltr">L1</bdi> הממומש ב-<bdi dir="ltr">L3</bdi></td><td>אותו נימוק: <span class="ltr"><span class="ltr nw">⟦p1⟧(s . x) = ⊥ = ⟦p1⟧x</span></span>.</td></tr>
-<tr><td class="c">3</td><td>מפרש עבור <bdi dir="ltr">L2</bdi> הממומש ב-<bdi dir="ltr">L4</bdi></td><td>הקלט <span class="ltr nw">(p2 . d)</span>, והתשובה <span class="ltr"><span class="ltr nw">⟦p2⟧d = d</span></span>, וזה בדיוק <bdi dir="ltr">tl</bdi>. (גם "מפרש עבור <bdi dir="ltr">L1</bdi> הממומש ב-<bdi dir="ltr">L1</bdi>" נכון: <bdi dir="ltr">p1</bdi> מחזירה ⊥, כמו שצריך.)</td></tr>
-<tr><td class="c">4</td><td>קומפיילר מ-<bdi dir="ltr">L1</bdi> ל-<bdi dir="ltr">L4</bdi> הממומש ב-<bdi dir="ltr">L2</bdi></td><td><bdi dir="ltr">p1</bdi> שייכת גם ל-<bdi dir="ltr">L4</bdi>, אז הקומפיילר מחזיר את הקלט כמו שהוא, וזו הזהות.</td></tr>
-</table></div>
-</details>
-</div>
-
-<div class="part"><p class="ph">סעיף ב: הוכיחו בקצרה את משפט 1 (5 נק')</p>
-<details class="sol"><summary>רמז</summary><p>כתבו מה הקלט היחיד האפשרי של המקבע, מה <bdi dir="ltr">p3</bdi> מחזירה עליו, ובדקו שהתוצאה מקיימת את הגדרת המקבע לכל <bdi dir="ltr">x</bdi>.</p></details>
-<details class="sol"><summary>פתרון</summary>
-<p>התוכנית היחידה ב-<bdi dir="ltr">L1</bdi> היא <bdi dir="ltr">p1</bdi>, ולכן כל קלט של המקבע הוא <span class="ltr nw">(p1 . d)</span>. נשתמש ב-<bdi dir="ltr">p3</bdi>:</p>
-<div class="f ltr">⟦p3⟧ (p1 . d) = hd (p1 . d) = p1</div>
-<p>והתוצאה עומדת בהגדרה של מקבע, לכל <bdi dir="ltr">x</bdi>:</p>
-<div class="f ltr">⟦p1⟧ x = ⊥ = ⟦p1⟧ d</div>
-</details>
-</div>
-
-<div class="part"><p class="ph">סעיף ג: הוכיחו בקצרה את משפט 4 (5 נק')</p>
-<details class="sol"><summary>רמז</summary><p>מה הקלט היחיד האפשרי של הקומפיילר? האם הוא כבר שייך לשפת היעד?</p></details>
-<details class="sol"><summary>פתרון</summary>
-<p>כל קלט של הקומפיילר הוא <bdi dir="ltr">p1</bdi>. נשתמש ב-<bdi dir="ltr">p2</bdi>:</p>
-<div class="f ltr">⟦p2⟧ p1 = p1 ∈ L4-prog        ⟦p1⟧L4 = ⟦p1⟧L1</div>
-</details>
-</div>
-</div></div>
-
-<a class="mta-enrich" href="meta.html"><span class="dir">העשרה · עמוד עזר</span><span class="nm">משוואות מטה-תוכניות, לאט: איך קוראים את הסוגריים הסמנטיים, פירוק צעד-צעד של כל הגדרה, ובונה משוואות</span></a>
+<div class="pager" data-static><a class="prev" href="ch2-concrete.html">הקודם: 2.5 · תחביר קונקרטי ומעבדה</a><a class="next" href="ch3-int.html">הבא: 3.2 · מפרש, מקבע ומצמצם</a></div>
 </section>
 
 <div class="foot">מבוסס על כל מצגות הקורס חישוביות. התרגילים והפתרונות נכתבו לפי השאלות הפתוחות שבשקפים; את תוכניות הדוגמה אפשר להריץ במעבדות.</div>

@@ -1,6 +1,27 @@
 <!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="comp" data-fam="rail" data-footer="body"></script><!-- /mta-theme -->
+<style id="learn-template">:root{--defc:var(--theory);--surface:var(--paper)}
+.box.summary li{margin:.3em 0}
+dl.defs{font-size:16px}
+dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
+dl.defs dt{font-weight:800;color:var(--defc);white-space:nowrap}
+dl.defs dd{margin:0;min-width:0}
+@media (max-width:640px){dl.defs{grid-template-columns:1fr}dl.defs dt{white-space:normal}dl.defs dd{margin-bottom:6px}}
+details.ctx{margin:10px 0 18px;border:1px dashed var(--line);border-radius:10px;padding:8px 14px;color:var(--muted);font-size:.95em}
+details.ctx summary{cursor:pointer;font-weight:700;list-style:none}
+details.ctx summary::-webkit-details-marker{display:none}
+details.ctx summary::before{content:"◂ ";display:inline-block;transition:transform .15s}
+details.ctx[open] summary::before{transform:rotate(-90deg)}
+details.ctx[open]{color:inherit}
+details.ctx p{margin:.5em 0}
+.box.summary li{margin:.3em 0}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.subnav a{font-size:14px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--muted);background:var(--surface)}
+.subnav a.here{color:#fff;background:var(--defc);border-color:var(--defc)}
+.fline.mathl{display:block;direction:ltr;unicode-bidi:isolate;text-align:center;font-family:"JetBrains Mono",monospace;margin:10px 0;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table.unit td:first-child{white-space:nowrap;font-weight:700}
+</style>
 </head><body>
-<title>שפות מלאות-סבירות · חישוביות</title>
+<title>התזה של צ׳רץ׳ וטיורינג, ושפה מלאה-סבירה · חישוביות</title>
 <script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -288,12 +309,20 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
     
   </div>
 </aside>
+<script>(function(){var M={"chRC-props": "chrc-props", "ahRC": "chrc-props", "chRC-exams": "chrc-props"};var h=decodeURIComponent(location.hash.slice(1));if(M[h])location.replace(M[h]+".html#"+h);})();</script>
 <main><div class="col">
-<section class="chapter" id="chRC" data-title="שפות מלאות-סבירות">
-<div class="eyebrow">פרק 7 · מצגת <span class="ltr nw">7 + comp-6b</span> · בספר פרקים 5, 7</div>
-<h1>שפות מלאות-סבירות</h1>
-<p class="hook">ראינו ש-<bdi dir="ltr">WHILE, GOTO</bdi> ו-<bdi dir="ltr">F</bdi> שקולות, ושקשה לחשוב על תוספת לשפה שאי אפשר לממש ב-<bdi dir="ltr">GOTO</bdi>. הפרק הזה הופך את התחושה הזו להגדרה: "שפה מלאה-סבירה" (מ"ס). מכאן והלאה כל משפט בקורס מנוסח לשפה מ"ס כלשהי, ולכן חשוב להבין את ההגדרה ואת שלוש התכונות שמוכיחים עליה: מפרש עצמי, קומפיילר בין כל שתי שפות, ומקבע ומצמצם.</p>
-
+<section class="chapter" id="chRC" data-title="התזה של צ׳רץ׳ וטיורינג, ושפה מלאה-סבירה">
+<div class="eyebrow">פרק 7 · שפות מלאות-סבירות · חלק 1 מתוך 2</div>
+<h1>התזה של צ׳רץ׳ וטיורינג, ושפה מלאה-סבירה</h1>
+<p class="hook">ראינו ש-<bdi dir="ltr">WHILE, GOTO</bdi> ו-<bdi dir="ltr">F</bdi> שקולות. כאן התחושה הזו הופכת להגדרה: שפה מלאה-סבירה. מכאן והלאה כל משפט בקורס מנוסח לשפה כזו.</p>
+<div class="box theory def"><div class="box-h"><span class="tag">📘 הגדרות</span></div><div class="box-body"><dl class="defs">
+<dt>התזה של צ׳רץ׳ וטיורינג</dt><dd><bdi dir="ltr">WHILE</bdi>, או כל שפה ששקולה לה, היא מודל הולם למושג האלגוריתם.</dd>
+<dt>שפה מלאה (לפי טיורינג)</dt><dd>שפה שחזקה לפחות כמו <bdi dir="ltr">WHILE</bdi>.</dd>
+<dt>שפה מלאה-סבירה (מ"ס)</dt><dd>יש קומפיילר מ-<bdi dir="ltr">GOTO</bdi> אליה, ויש קומפיילר ממנה ל-<bdi dir="ltr">GOTO</bdi>, שניהם כתובים ב-<bdi dir="ltr">GOTO</bdi>.</dd>
+<dt>תנאי המלאות</dt><dd>יש קומפיילר מ-<bdi dir="ltr">GOTO</bdi> לשפה, שכתוב ב-<bdi dir="ltr">GOTO</bdi>.</dd>
+<dt>תנאי הסבירות</dt><dd>יש קומפיילר מהשפה ל-<bdi dir="ltr">GOTO</bdi>, שכתוב ב-<bdi dir="ltr">GOTO</bdi>.</dd>
+</dl></div></div>
+<details class="ctx"><summary>📅 מהקורס: מצגת <span class="ltr nw">7 + comp-6b</span> · בספר פרקים 5, 7</summary></details>
 <h2 id="chRC-thesis">התזה של צ'רץ' וטיורינג</h2>
 <p><strong>סיכום ביניים:</strong></p>
 <ul>
@@ -358,161 +387,15 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </details>
 </div></div>
 
-<h2 id="chRC-props">תכונות של שפות מ"ס</h2>
-<p>אפשר להוכיח טענות רבות על <strong>כל</strong> שפה מ"ס, וזה נותן להן תוקף כללי: הן נכונות לכל שפת תכנות סבירה. נראה שלוש.</p>
 
-<h3>המפרש העצמי</h3>
-<div class="box theory"><div class="box-h"><span class="tag">הגדרה</span> <span class="ht">מפרש עצמי</span></div><div class="box-body">
-<p><strong>מפרש עצמי</strong> לשפה <bdi dir="ltr">L</bdi> הוא מפרש ל-<bdi dir="ltr">L</bdi> שכתוב ב-<bdi dir="ltr">L</bdi>. נקרא גם <strong>תוכנית אוניברסלית</strong>: תוכנית אחת שיודעת להריץ כל תוכנית בשפה.</p>
-<p><strong>דוגמה:</strong> ראינו בפרק 5 מפרש ל-<bdi dir="ltr">GOTO</bdi> שכתוב ב-<bdi dir="ltr">WHILE</bdi>. לכל תוכנית <bdi dir="ltr">WHILE</bdi> יש תוכנית שקולה ב-<bdi dir="ltr">GOTO</bdi> (כי <span class="ltr nw">WHILE ≡ GOTO</span>). לכן יש מפרש ל-<bdi dir="ltr">GOTO</bdi> שכתוב ב-<bdi dir="ltr">GOTO</bdi>.</p>
-</div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ תרגיל</span> <span class="ht">הראו שלא לכל שפה יש מפרש עצמי</span></div><div class="box-body">
-<details class="sol"><summary>פתרון</summary>
-<p>ניקח את השפה <bdi dir="ltr">L1</bdi> מפרק 4: יש בה תוכנית אחת בלבד, <span class="ltr nw">p<sub>1</sub></span>, והיא מחשבת את הזהות. אם הייתה ל-<bdi dir="ltr">L1</bdi> מפרש עצמי, הוא היה חייב להיות <span class="ltr nw">p<sub>1</sub></span> (אין אחרת), ולכן היה צריך להתקיים:</p>
-<div class="f ltr">⟦p1⟧ (p1 . d) = ⟦p1⟧ d     for every d</div>
-<p>צד שמאל הוא <span class="ltr nw">(p1 . d)</span> וצד ימין הוא <bdi dir="ltr">d</bdi>, ואלה עצים שונים (לעץ <span class="ltr nw">(p1 . d)</span> יש גודל גדול מזה של <bdi dir="ltr">d</bdi>). סתירה, ולכן ל-<bdi dir="ltr">L1</bdi> אין מפרש עצמי.</p>
-</details>
-</div></div>
+<div class="box summary"><div class="box-h"><span class="tag">📌 סיכום</span> <span class="ht">סיכום החלק</span></div><div class="box-body"><ul>
+<li>התזה היא טענה על מושג לא פורמלי, אלגוריתם, ולכן היא לא משפט שמוכיחים.</li>
+<li>תנאי המלאות חזק יותר ממלאות לפי טיורינג: לא רק שהשפה חזקה מספיק, אלא שהתרגום עצמו הוא תוכנית שאפשר להריץ.</li>
+<li>כמעט כל שפת תכנות בשימוש היא מלאה.</li>
+</ul></div></div>
 
-<div class="box theory"><div class="box-h"><span class="tag">משפט</span> <span class="ht">לכל שתי שפות מ"ס, יש מפרש לאחת שכתוב בשנייה</span></div><div class="box-body">
-<p>אם <bdi dir="ltr">L</bdi> ו-<bdi dir="ltr">M</bdi> הן שתי שפות מ"ס, אז קיים מפרש ל-<bdi dir="ltr">M</bdi> שממומש ב-<bdi dir="ltr">L</bdi>.</p>
-<p><strong>הוכחה:</strong> <bdi dir="ltr">M</bdi> מ"ס, ולכן לפי ההגדרה קיים קומפיילר <span class="ltr nw">comp<sub>M→GOTO</sub></span> שכתוב ב-<bdi dir="ltr">GOTO</bdi>. יהי <bdi dir="ltr">int</bdi> המפרש העצמי של <bdi dir="ltr">GOTO</bdi>. נבנה תוכנית <bdi dir="ltr">GOTO</bdi> לפי המתווה:</p>
-<figure>
-<svg viewBox="0 0 700 170" width="700" role="img" aria-label="int1: קומפילציה ואז הרצה">
-  <defs><marker id="ahRC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="accf"/></marker></defs>
-  <g font-size="14">
-    <rect x="10" y="10" width="680" height="150" rx="10" class="soft" stroke-dasharray="6 5"/>
-    <text x="30" y="34" class="mtxt" font-weight="600">int1  (written in GOTO)</text>
-    <text x="40" y="92" text-anchor="middle" class="mtxt">p</text>
-    <line x1="55" y1="88" x2="138" y2="88" class="acc" stroke-width="2" marker-end="url(#ahRC)"/>
-    <rect x="140" y="64" width="160" height="48" rx="8" class="wf"/>
-    <text x="220" y="93" text-anchor="middle" class="mtxt" font-weight="600">comp M→GOTO</text>
-    <line x1="302" y1="88" x2="438" y2="88" class="acc" stroke-width="2" marker-end="url(#ahRC)"/>
-    <text x="370" y="80" text-anchor="middle" class="mtxt">q</text>
-    <text x="370" y="140" text-anchor="middle" class="mtxt">d</text>
-    <line x1="385" y1="136" x2="438" y2="104" class="acc" stroke-width="2" marker-end="url(#ahRC)"/>
-    <rect x="440" y="64" width="110" height="48" rx="8" class="exf"/>
-    <text x="495" y="93" text-anchor="middle" class="mtxt" font-weight="600">int</text>
-    <line x1="552" y1="88" x2="598" y2="88" class="acc" stroke-width="2" marker-end="url(#ahRC)"/>
-    <text x="640" y="93" text-anchor="middle" class="mtxt">⟦q⟧d</text>
-  </g>
-</svg>
-<figcaption>קודם מתרגמים את <bdi dir="ltr">p</bdi> לתוכנית <bdi dir="ltr">GOTO q</bdi>, ואז מריצים את <bdi dir="ltr">q</bdi> על <bdi dir="ltr">d</bdi> במפרש העצמי של <bdi dir="ltr">GOTO</bdi>.</figcaption>
-</figure>
-<pre class="wh">int1: read (P . D);
-      Q   := compMGOTO(P);
-      Out := int(Q . D);
-      write Out</pre>
-<p>נראה ש-<bdi dir="ltr">int1</bdi> היא מפרש ל-<bdi dir="ltr">M</bdi> (כתוב ב-<bdi dir="ltr">GOTO</bdi>). מפעילים אותה על <span class="ltr nw">(p . d)</span> כש-<span class="ltr nw">p ∈ M-prog</span>, ותהי <bdi dir="ltr">q</bdi> התוכנית שנוצרת בשלב הראשון:</p>
-<div class="f ltr">⟦q⟧GOTO = ⟦p⟧M                      (compiler equation)
-⟦int⟧GOTO (q . d) = ⟦q⟧GOTO d        (interpreter definition)
-⟦int1⟧GOTO (p . d) = ⟦int⟧GOTO (q . d) = ⟦q⟧GOTO d = ⟦p⟧M d</div>
-<p><bdi dir="ltr">L</bdi> מ"ס, ולכן אפשר לתרגם את <bdi dir="ltr">int1</bdi> מ-<bdi dir="ltr">GOTO</bdi> ל-<bdi dir="ltr">L</bdi> ולקבל תוכנית <bdi dir="ltr">int2</bdi>, שהיא מפרש ל-<bdi dir="ltr">M</bdi> שכתוב ב-<bdi dir="ltr">L</bdi>. ∎</p>
-</div></div>
-<div class="keypoint">מסקנה (המקרה <bdi dir="ltr">L = M</bdi>): לכל שפה מלאה-סבירה יש מפרש עצמי.</div>
-<div class="box warn"><div class="box-h"><span class="tag">טעות נפוצה</span> <span class="ht">כיוון הגרירה: שפת <bdi dir="ltr">FOR</bdi></span></div><div class="box-body">
-<p>המשפט אומר:</p>
-<div class="f ltr">L is reasonably complete   ⟹   L has a self-interpreter</div>
-<p>לשפת <bdi dir="ltr">FOR</bdi> (<bdi dir="ltr">WHILE</bdi> עם לולאת מונה במקום <bdi dir="ltr">while</bdi>, ממטלה 2) <strong>אין</strong> מפרש עצמי. אבל המרצה הדגיש בשיעור 11: "זה נכון שאין לה, אבל זה לא נובע מהטענה הזאת". המשפט לא אומר שום דבר על שפות שאינן מ"ס.</p>
-<div class="tbl"><table>
-<tr><th>מה ידוע</th><th>מה מותר להסיק</th></tr>
-<tr><td>השפה מ"ס</td><td>יש לה מפרש עצמי (המשפט)</td></tr>
-<tr><td>לשפה אין מפרש עצמי</td><td>היא לא מ"ס (השלילה של המסקנה גוררת את השלילה של ההנחה)</td></tr>
-<tr><td>השפה לא מ"ס</td><td><strong>כלום</strong>. צריך הוכחה נפרדת, כמו ל-<bdi dir="ltr">FOR</bdi></td></tr>
-</table></div>
-<p><strong>למה באמת אין ל-<bdi dir="ltr">FOR</bdi> מפרש עצמי:</strong> כל תוכנית <bdi dir="ltr">FOR</bdi> עוצרת תמיד, ולכן מפרש עצמי היה מחשב פונקציה מלאה שמסכימה עם הפונקציה האוניברסלית של <bdi dir="ltr">FOR</bdi>. אפשר לבנות ממנו פונקציה שמקיימת את תנאי הלכסון ביחס ל-<bdi dir="ltr">FOR</bdi> וגם חשיבה ב-<bdi dir="ltr">FOR</bdi>, וזו סתירה (פרק 8, <a href="chcomp.html#chComp-diag">שיטת הלכסון</a>).</p>
-</div></div>
 
-<h3>שרשור קומפיילרים</h3>
-<div class="box theory"><div class="box-h"><span class="tag">טענת עזר</span> <span class="ht">שרשור</span></div><div class="box-body">
-<p>תהי <bdi dir="ltr">I</bdi> שפה שקולה ל-<bdi dir="ltr">WHILE</bdi>. אם יש ב-<bdi dir="ltr">I</bdi> קומפיילר מ-<bdi dir="ltr">L1</bdi> ל-<bdi dir="ltr">L2</bdi>, ויש ב-<bdi dir="ltr">I</bdi> קומפיילר מ-<bdi dir="ltr">L2</bdi> ל-<bdi dir="ltr">L3</bdi>, אז יש ב-<bdi dir="ltr">I</bdi> קומפיילר מ-<bdi dir="ltr">L1</bdi> ל-<bdi dir="ltr">L3</bdi>.</p>
-<p><strong>הוכחה:</strong> נכתוב ב-<bdi dir="ltr">WHILE</bdi> את התוכנית</p>
-<pre class="wh">read P;
-Q := comp12(P);     // quotation of (a WHILE version of) the first compiler
-R := comp23(Q);     // quotation of the second
-write R</pre>
-<p>לכל <span class="ltr"><span class="ltr nw">p ∈ L1-prog</span></span>: <span class="ltr"><span class="ltr nw">⟦R⟧<sup>L3</sup> = ⟦Q⟧<sup>L2</sup> = ⟦p⟧<sup>L1</sup></span></span>, לפי משוואת הקומפיילר פעמיים. את התוכנית מתרגמים מ-<bdi dir="ltr">WHILE</bdi> ל-<bdi dir="ltr">I</bdi> (כי <span class="ltr nw">I ≡ WHILE</span>). ∎</p>
-</div></div>
-<div class="box theory"><div class="box-h"><span class="tag">משפט</span> <span class="ht">קומפיילר בין כל שתי שפות מ"ס</span></div><div class="box-body">
-<p>אם <bdi dir="ltr">S</bdi> ו-<bdi dir="ltr">T</bdi> הן שתי שפות מ"ס, אז קיים קומפיילר מ-<bdi dir="ltr">S</bdi> ל-<bdi dir="ltr">T</bdi>, הממומש בשפה מ"ס (ב-<bdi dir="ltr">GOTO</bdi>).</p>
-<p><strong>הוכחה:</strong> <bdi dir="ltr">S</bdi> מ"ס, ולכן יש ב-<bdi dir="ltr">GOTO</bdi> קומפיילר מ-<bdi dir="ltr">S</bdi> ל-<bdi dir="ltr">GOTO</bdi>. <bdi dir="ltr">T</bdi> מ"ס, ולכן יש ב-<bdi dir="ltr">GOTO</bdi> קומפיילר מ-<bdi dir="ltr">GOTO</bdi> ל-<bdi dir="ltr">T</bdi>. לפי טענת העזר (עם <bdi dir="ltr">I = GOTO, L1 = S, L2 = GOTO, L3 = T</bdi>), יש ב-<bdi dir="ltr">GOTO</bdi> קומפיילר מ-<bdi dir="ltr">S</bdi> ל-<bdi dir="ltr">T</bdi>. ∎</p>
-<p><strong>למה זה חשוב:</strong> המרצה קרא לזה "לא טענה עמוקה מדי, אבל טענה מאוד שימושית". בזכותה, בכל הוכחה על שפה מ"ס אפשר לקפוץ ישר ל-<bdi dir="ltr">WHILE</bdi> (שבה כבר יש מקבע, מצמצם ומפרש), בלי לעבור דרך <bdi dir="ltr">GOTO</bdi>. כך בדיוק בנויה ההוכחה של המקבע והמצמצם למטה.</p>
-</div></div>
-
-<h3>מקבע ומצמצם</h3>
-<div class="box theory"><div class="box-h"><span class="tag">משפט</span> <span class="ht">לכל שפה מ"ס יש מקבע ומצמצם</span></div><div class="box-body">
-<p>(ממומשים בשפה מ"ס.)</p>
-<p><strong>הוכחה עבור מקבע:</strong> תהי <bdi dir="ltr">L</bdi> שפה מ"ס. ב-<bdi dir="ltr">WHILE</bdi> כבר יש מקבע <bdi dir="ltr">fix</bdi> (פרק 3). נרכיב את ה"שרשרת":</p>
-<pre class="wh">read (P . D);
-Pwhile := compLWHILE(P);        // translate to WHILE
-Qwhile := fix(Pwhile . D);      // fix in WHILE
-Q      := compWHILEL(Qwhile);   // translate back to L
-write Q</pre>
-<p>נכונות: לכל <bdi dir="ltr">x</bdi>,</p>
-<div class="f ltr">⟦Q⟧L x = ⟦Qwhile⟧ x = ⟦Pwhile⟧ d = ⟦P⟧L d</div>
-<p>(השוויון הראשון והשלישי הם משוואות הקומפיילר, והשני הוא תכונת המקבע.)</p>
-<p><strong>מצמצם:</strong> בדיוק אותה שרשרת, עם <bdi dir="ltr">spec</bdi> במקום <bdi dir="ltr">fix</bdi>:</p>
-<pre class="wh">read (P . D);
-Pwhile := compLWHILE(P);
-Qwhile := spec(Pwhile . D);
-Q      := compWHILEL(Qwhile);
-write Q</pre>
-<p>התוכנית הזו כתובה ב-<bdi dir="ltr">WHILE</bdi>. מתרגמים אותה ל-<bdi dir="ltr">L</bdi>, ומקבלים מצמצם ל-<bdi dir="ltr">L</bdi> שכתוב ב-<bdi dir="ltr">L</bdi>. ∎</p>
-</div></div>
-
-<div class="box exercise"><div class="box-h"><span class="tag">✍ שאלה</span> <span class="ht">"דוגמה פשוטה (?)"</span></div><div class="box-body">
-<p>טענה: אם בשפה מ"ס כלשהי יש תוכנית <bdi dir="ltr">p</bdi>, אז יש בה גם תוכנית אחרת <bdi dir="ltr">q</bdi>, שקולה סמנטית ל-<bdi dir="ltr">p</bdi> (כלומר <span class="ltr"><span class="ltr nw">q ≠ p</span></span> אבל <span class="ltr nw">⟦q⟧ = ⟦p⟧</span>). למה בשקף כתוב "פשוטה (?)" עם סימן שאלה?</p>
-<details class="sol"><summary>פתרון</summary>
-<p>ב-<bdi dir="ltr">WHILE</bdi> זה באמת קל: מוסיפים לתחילת התוכנית פקודה שלא משפיעה, למשל <code>Z := Z</code> עם משתנה חדש <bdi dir="ltr">Z</bdi>. אבל בשפה מ"ס <strong>כלשהי</strong> אנחנו לא יודעים איך התוכניות נראות. אפשר לנסות: לתרגם את <bdi dir="ltr">p</bdi> ל-<bdi dir="ltr">GOTO</bdi>, להוסיף שם הוראה מיותרת, ולתרגם בחזרה ל-<bdi dir="ltr">L</bdi>. אבל אין שום הבטחה שהקומפיילר בחזרה לא יחזיר בדיוק את <bdi dir="ltr">p</bdi> עצמה.</p>
-<p>ההוכחה הכללית מגיעה רק בפרק על משפט רייס: קבוצת התוכניות השקולות ל-<bdi dir="ltr">p</bdi> היא תכונה סמנטית לא טריוויאלית, ולכן היא לא כריעה. כל קבוצה סופית כריעה, ולכן הקבוצה הזו <strong>אינסופית</strong>. כלומר יש אפילו אינסוף תוכניות שקולות ל-<bdi dir="ltr">p</bdi>.</p>
-</details>
-</div></div>
-
-<div class="box summary"><div class="box-h"><span class="tag">סיכום</span> <span class="ht">מה לקחת מהפרק</span></div><div class="box-body">
-<ul>
-<li>התזה של צ'רץ'-טיורינג: <bdi dir="ltr">WHILE</bdi> היא מודל הולם לאלגוריתם. לא ניתנת להוכחה.</li>
-<li>מלאה: <span class="ltr"><span class="ltr nw">L ⪰ WHILE</span></span>. מלאה-סבירה: קומפיילרים מ-<bdi dir="ltr">GOTO</bdi> ל-<bdi dir="ltr">L</bdi> ומ-<bdi dir="ltr">L</bdi> ל-<bdi dir="ltr">GOTO</bdi>, <strong>שכתובים ב-<bdi dir="ltr">GOTO</bdi></strong>.</li>
-<li>לכל שתי שפות מ"ס <bdi dir="ltr">L, M</bdi>: יש מפרש ל-<bdi dir="ltr">M</bdi> שכתוב ב-<bdi dir="ltr">L</bdi> (בפרט מפרש עצמי), ויש קומפיילר מ-<bdi dir="ltr">M</bdi> ל-<bdi dir="ltr">L</bdi>.</li>
-<li>לכל שפה מ"ס יש מקבע ומצמצם: שרשרת של "תרגם ל-<bdi dir="ltr">WHILE</bdi>, הפעל, תרגם בחזרה".</li>
-<li>כל התכונות המהותיות מבחינת חישוביות משותפות לכל השפות המ"ס. לכן מעכשיו מדברים על "שפה מ"ס כלשהי".</li>
-</ul>
-</div></div>
-<h2 id="chRC-exams">מבחני עבר</h2>
-<p>שאלה ממבחן קודם של הקורס. כל הנתונים מופיעים בשאלה. לכל סעיף יש רמז ופתרון משלו.</p>
-<div class="box exercise"><div class="box-h"><span class="tag">מבחן 2020/21 מועד א, חלק שני · שאלה 1</span> <span class="ht"><bdi dir="ltr">F</bdi> בלי <bdi dir="ltr">if</bdi> (36 נק')</span></div><div class="box-body">
-<p>תהי <span class="ltr nw">F<sup>no-if</sup></span> שפה זהה לשפה <bdi dir="ltr">F</bdi>, אבל בלי ביטוי <bdi dir="ltr">if</bdi>. כלומר תוכנית נראית כך:</p>
-<pre class="wh">read X; write E where f(X1,…,Xk) = B</pre>
-<p>כש-<bdi dir="ltr">E</bdi> ו-<bdi dir="ltr">B</bdi> ביטויים שבנויים רק מ: קבוע <bdi dir="ltr">d</bdi>, משתנה, <bdi dir="ltr">hd, tl, cons</bdi>, וקריאה <span class="ltr nw">f(E1,…,Ek)</span>.</p>
-<p>קבעו אילו מהטענות הבאות נכונות, ונמקו (9 נק' לכל סעיף).</p>
-<details class="sol"><summary>רמז לכל השאלה</summary>
-<p>מה קורה בהרצה של תוכנית בלי <bdi dir="ltr">if</bdi>, אם הגוף <bdi dir="ltr">B</bdi> קורא ל-<bdi dir="ltr">f</bdi>? האם ההרצה יכולה לעצור על קלט אחד ולא לעצור על אחר? מה זה אומר על הפונקציות ש-<span class="ltr nw">F<sup>no-if</sup></span> יכולה לחשב?</p>
-</details>
-<details class="sol"><summary>האבחנה המרכזית (משמשת בכל הסעיפים)</summary>
-<p>בלי <bdi dir="ltr">if</bdi> אין הסתעפות. אם בחישוב של <bdi dir="ltr">E</bdi> מגיעים לקריאה ל-<bdi dir="ltr">f</bdi>, וב-<bdi dir="ltr">B</bdi> יש קריאה ל-<bdi dir="ltr">f</bdi>, החישוב קורא ל-<bdi dir="ltr">f</bdi> שוב ושוב בלי סוף, <strong>על כל קלט</strong>. אחרת, החישוב הוא הרכבה קבועה של <bdi dir="ltr">hd, tl, cons</bdi> וקבועים, והוא עוצר על כל קלט. לכן כל תוכנית <span class="ltr nw">F<sup>no-if</sup></span> מחשבת פונקציה שהיא <strong>מלאה</strong> או <strong>לא מוגדרת בשום מקום</strong>.</p>
-</details>
-
-<div class="part"><p class="ph">סעיף א: שפת <bdi dir="ltr">WHILE</bdi> חזקה לפחות כמו <span class="ltr nw">F<sup>no-if</sup></span></p>
-<details class="sol"><summary>רמז</summary><p>מה הקשר בין <span class="ltr nw">F<sup>no-if</sup></span> לבין <bdi dir="ltr">F</bdi>, ובין <bdi dir="ltr">F</bdi> ל-<bdi dir="ltr">WHILE</bdi>?</p></details>
-<details class="sol"><summary>פתרון</summary><p><strong>נכונה.</strong> כל תוכנית <span class="ltr nw">F<sup>no-if</sup></span> היא תוכנית <bdi dir="ltr">F</bdi>, ו-<span class="ltr"><span class="ltr nw">WHILE ≡ F</span></span>. לכן יש לה תוכנית <bdi dir="ltr">WHILE</bdi> שקולה.</p></details>
-</div>
-
-<div class="part"><p class="ph">סעיף ב: שפת <span class="ltr nw">F<sup>no-if</sup></span> חזקה לפחות כמו <bdi dir="ltr">WHILE</bdi></p>
-<details class="sol"><summary>רמז</summary><p>חפשו תוכנית <bdi dir="ltr">WHILE</bdi> שמחשבת פונקציה שהיא לא מלאה, אבל גם לא ⊥ בכל מקום.</p></details>
-<details class="sol"><summary>פתרון</summary><p><strong>לא נכונה.</strong> ב-<bdi dir="ltr">WHILE</bdi> יש פונקציה שמוגדרת רק על חלק מהקלטים, למשל:</p>
-<pre class="wh">read X; while X do X := X; write X</pre>
-<p>היא מוגדרת על <bdi dir="ltr">nil</bdi>, ו-⊥ על כל השאר. לפי האבחנה, אין לה תוכנית שקולה ב-<span class="ltr nw">F<sup>no-if</sup></span>.</p></details>
-</div>
-
-<div class="part"><p class="ph">סעיף ג: שפת <span class="ltr nw">F<sup>no-if</sup></span> מלאה-סבירה</p>
-<details class="sol"><summary>רמז</summary><p>מה צריך להתקיים בין שפה מלאה-סבירה לבין <bdi dir="ltr">WHILE</bdi>?</p></details>
-<details class="sol"><summary>פתרון</summary><p><strong>לא נכונה.</strong> שפה מלאה-סבירה שקולה ל-<bdi dir="ltr">WHILE</bdi>, וזה סותר את סעיף ב.</p></details>
-</div>
-
-<div class="part"><p class="ph">סעיף ד: לשפת <span class="ltr nw">F<sup>no-if</sup></span> יש מפרש עצמי</p>
-<details class="sol"><summary>רמז</summary><p>מפרש עצמי הוא בעצמו תוכנית <span class="ltr nw">F<sup>no-if</sup></span>. מה האבחנה אומרת עליו? ומה הוא צריך להחזיר על תוכנית שלא עוצרת, ועל תוכנית שמחשבת את הזהות?</p></details>
-<details class="sol"><summary>פתרון</summary><p><strong>לא נכונה.</strong> מפרש עצמי <bdi dir="ltr">int</bdi> היה תוכנית <span class="ltr nw">F<sup>no-if</sup></span>, ולכן מלא או ⊥ בכל מקום. אבל <span class="ltr nw">⟦int⟧(p . d)</span> חייב להיות ⊥ עבור <bdi dir="ltr">p</bdi> שלא עוצרת (למשל <span class="ltr nw">f(X) = f(X)</span>) ומוגדר עבור <bdi dir="ltr">p</bdi> שמחשבת את הזהות. סתירה.</p></details>
-</div>
-</div></div>
+<div class="pager" data-static><a class="prev" href="chf-int.html">הקודם: 6.4 · מפרש ב-F, מעבדה ומבחנים</a><a class="next" href="chrc-props.html">הבא: 7.2 · תכונות של שפות מ"ס</a></div>
 </section>
 
 <div class="foot">מבוסס על כל מצגות הקורס חישוביות. התרגילים והפתרונות נכתבו לפי השאלות הפתוחות שבשקפים; את תוכניות הדוגמה אפשר להריץ במעבדות.</div>

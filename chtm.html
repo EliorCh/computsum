@@ -1,6 +1,27 @@
 <!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="comp" data-fam="rail" data-footer="body"></script><!-- /mta-theme -->
+<style id="learn-template">:root{--defc:var(--theory);--surface:var(--paper)}
+.box.summary li{margin:.3em 0}
+dl.defs{font-size:16px}
+dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
+dl.defs dt{font-weight:800;color:var(--defc);white-space:nowrap}
+dl.defs dd{margin:0;min-width:0}
+@media (max-width:640px){dl.defs{grid-template-columns:1fr}dl.defs dt{white-space:normal}dl.defs dd{margin-bottom:6px}}
+details.ctx{margin:10px 0 18px;border:1px dashed var(--line);border-radius:10px;padding:8px 14px;color:var(--muted);font-size:.95em}
+details.ctx summary{cursor:pointer;font-weight:700;list-style:none}
+details.ctx summary::-webkit-details-marker{display:none}
+details.ctx summary::before{content:"◂ ";display:inline-block;transition:transform .15s}
+details.ctx[open] summary::before{transform:rotate(-90deg)}
+details.ctx[open]{color:inherit}
+details.ctx p{margin:.5em 0}
+.box.summary li{margin:.3em 0}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.subnav a{font-size:14px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--muted);background:var(--surface)}
+.subnav a.here{color:#fff;background:var(--defc);border-color:var(--defc)}
+.fline.mathl{display:block;direction:ltr;unicode-bidi:isolate;text-align:center;font-family:"JetBrains Mono",monospace;margin:10px 0;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table.unit td:first-child{white-space:nowrap;font-weight:700}
+</style>
 </head><body>
-<title>מכונות טיורינג · חישוביות</title>
+<title>מכונת טיורינג: הגדרה, חשיבות והכרעה · חישוביות</title>
 <script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -288,12 +309,20 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
     
   </div>
 </aside>
+<script>(function(){var M={"chTM-var": "chtm-var", "chTM-enc": "chtm-var", "chTM-eq": "chtm-var", "chTM-analog": "chtm-var", "chTM-classes": "chtm-var", "chTM-exs": "chtm-exs", "chTM-exams": "chtm-exs"};var h=decodeURIComponent(location.hash.slice(1));if(M[h])location.replace(M[h]+".html#"+h);})();</script>
 <main><div class="col">
-<section class="chapter" id="chTM" data-title="מכונות טיורינג">
-<div class="eyebrow">פרק <bdi dir="ltr">11 · comp-10</bdi>, חלקים 1–4</div>
-<h1>מודל מכונות טיורינג</h1>
-<p class="hook">עד עכשיו כל התאוריה נבנתה על שפות תכנות (<bdi dir="ltr">WHILE, GOTO, F</bdi>). מכונת טיורינג היא המודל הנפוץ ביותר בספרות לחישוביות ולסיבוכיות. בפרק הזה נראה שהיא שקולה לשפות המ"ס, ולכן כל מה שהוכחנו (<bdi dir="ltr">R, RE</bdi>, רדוקציות, רייס) עובר אליה כמעט מילה במילה. משתנים רק השמות והסימונים.</p>
-
+<section class="chapter" id="chTM" data-title="מכונת טיורינג: הגדרה, חשיבות והכרעה">
+<div class="eyebrow">פרק 11 · מכונות טיורינג · חלק 1 מתוך 3</div>
+<h1>מכונת טיורינג: הגדרה, חשיבות והכרעה</h1>
+<p class="hook">המודל הנפוץ ביותר בספרות. בעמוד הזה: ההגדרה הפורמלית, איך מכונה רצה, דוגמאות, ומה זה חשיב וכריע לפי טיורינג.</p>
+<div class="box theory def"><div class="box-h"><span class="tag">📘 הגדרות</span></div><div class="box-body"><dl class="defs">
+<dt>מכונת טיורינג</dt><dd>מצבים, א"ב קלט, א"ב עבודה ופונקציית מעברים, עם סרט אינסופי וראש קורא-כותב.</dd>
+<dt>פונקציית המעברים</dt><dd>לפי המצב והתו שמתחת לראש: לאיזה מצב לעבור, מה לכתוב, ולאן להזיז את הראש.</dd>
+<dt>מצב סופי</dt><dd>כשהמכונה מגיעה אליו, הריצה נגמרת והפלט הוא תוכן הסרט.</dd>
+<dt>חשיבה לפי טיורינג</dt><dd>יש מכונת טיורינג שמחשבת את הפונקציה.</dd>
+<dt>מכונת הכרעה</dt><dd>מכונה עם שני מצבים סופיים: מקבל ודוחה.</dd>
+</dl><p style="margin:12px 0 0">המכונה:</p><span class="fline mathl">M = ( Q, F, Σ, Γ, δ )</span><p style="margin:12px 0 0">מעבר:</p><span class="fline mathl">δ : Q × Γ → Q × Γ × {L, R}</span><p style="margin:12px 0 0">זמן ומקום:</p><span class="fline mathl">space_M(x) ≤ time_M(x)</span></div></div>
+<details class="ctx"><summary>📅 מהקורס: comp-10</bdi>, חלקים <bdi dir="ltr">1–4</bdi></summary></details>
 <h2 id="chTM-intro">הקדמה ותיאור כללי</h2>
 <ul>
 <li>הומצאה ע"י אלן טיורינג ("אבי מדעי המחשב") ב-1936, הרבה לפני שהיו מחשבים פיזיים, כדי לתאר בעיות מתמטיות שאינן ניתנות להכרעה.</li>
@@ -477,294 +506,16 @@ write x</pre>
 <p>בסימולטור יוצא בדיוק <span class="ltr nw">(n+1)(n+2)/2</span> צעדים במקרה הגרוע לקלט באורך <bdi dir="ltr">n</bdi>: כל סיבוב עובר על כל מה שנשאר מהקלט, פעמיים.</p>
 </div></div>
 
-<h2 id="chTM-var">וריאציות של המודל</h2>
-<p>כמו בשפות <span class="ltr">(<span class="ltr nw">WHILE ≡ WHILE1var</span>, <span class="ltr nw">F ≡ F+</span>)</span>, גם כאן מראים שווריאציות של המודל שקולות למקורי. במקום קומפיילרים, בונים לכל מכונה מכונה שקולה בווריאנט השני, ומראים <span class="ltr"><span class="ltr nw">⟦M1⟧(x) = ⟦M2⟧(x)</span></span> לכל <bdi dir="ltr">x</bdi>.</p>
-<div class="box theory"><div class="box-h"><span class="tag">וריאנט 1</span> <span class="ht">הראש יכול להישאר במקום</span></div><div class="box-body">
-<div class="f ltr">δ : Q × Γ  →  Q × Γ × {L, R, S}</div>
-<p><strong>סטנדרטית ⟸ עם <bdi dir="ltr">S</bdi>:</strong> טריוויאלי. מכונה סטנדרטית היא בפרט מכונה מהסוג הזה (שלא משתמשת ב-<bdi dir="ltr">S</bdi>).</p>
-<p><strong>עם <bdi dir="ltr">S</bdi> ⟸ סטנדרטית:</strong> כל מעבר <span class="ltr nw">γ/α,S</span> מ-<bdi dir="ltr">q</bdi> ל-<bdi dir="ltr">p</bdi> מוחלף בשני מעברים, דרך מצב חדש <span class="ltr nw">p<sub>stay</sub></span>: קודם <span class="ltr nw">γ/α,R</span> מ-<bdi dir="ltr">q</bdi> ל-<span class="ltr nw">p<sub>stay</sub></span>, ואז <span class="ltr nw">β/β,L</span> מ-<span class="ltr nw">p<sub>stay</sub></span> ל-<bdi dir="ltr">p</bdi> לכל <span class="ltr nw">β ∈ Γ</span>. זזים ימינה וחוזרים מיד, בלי לשנות את התא.</p>
-</div></div>
-<div class="box theory"><div class="box-h"><span class="tag">וריאנט 2</span> <span class="ht"><bdi dir="ltr">k</bdi> סרטים</span></div><div class="box-body">
-<div class="f ltr">δ : Q × Γ^k  →  Q × Γ^k × {L, R}^k</div>
-<p>בכל צעד המכונה קוראת <bdi dir="ltr">k</bdi> תווים (אחד מכל סרט), כותבת <bdi dir="ltr">k</bdi> תווים, ומזיזה כל ראש בנפרד. בהתחלה הקלט על הסרט הראשון, הראש שלו על התו השמאלי, ושאר הסרטים ריקים.</p>
-<p><strong>דוגמה (צעד אחד, 3 סרטים):</strong></p>
-<div class="f ltr">δ(q, a, B, b) = (q', B, b, a, R, L, R)</div>
-<p>קוראים <bdi dir="ltr">a</bdi> מסרט 1, <bdi dir="ltr">B</bdi> מסרט 2, ו-<bdi dir="ltr">b</bdi> מסרט 3. כותבים <bdi dir="ltr">B, b, a</bdi> בהתאמה, ומזיזים את הראשים ימינה, שמאלה, ימינה.</p>
-<p><strong>טענה:</strong> פונקציה חשיבה במכונה סטנדרטית ⟺ חשיבה במכונה עם <bdi dir="ltr">k</bdi> סרטים. את הכיוון הלא טריוויאלי מוכיחים בשני שלבים: קודם שקילות למודל ביניים שבו כל הראשים זזים יחד, ואז הכללה לראשים שזזים בנפרד (ההוכחה בספרות).</p>
-</div></div>
 
-<h2 id="chTM-enc">תחביר קונקרטי למכונות טיורינג</h2>
-<p><strong>מטרה:</strong> לתת מכונת טיורינג כ(חלק מ)קלט למכונת טיורינג. צריך ייצוג חח"ע ובר-פענוח של מכונה כמחרוזת מעל <span class="ltr nw">{0,1}</span>. הסימון: <span class="ltr"><span class="ltr nw">&lt;M&gt;</span></span>.</p>
-<div class="box theory"><div class="box-h"><span class="tag">אופן הקידוד</span> <span class="ht">שרשור של 5 חלקים</span></div><div class="box-body">
-<div class="tbl"><table>
-<tr><th>#</th><th>חלק</th><th>צורה</th></tr>
-<tr><td class="c">1</td><td>מספר המצבים, באונרי, ואחריו 0</td><td class="mono">1^|Q| 0</td></tr>
-<tr><td class="c">2</td><td>מספר התווים בא"ב הקלט, באונרי, ואחריו 0</td><td class="mono">1^|Σ| 0</td></tr>
-<tr><td class="c">3</td><td>מספר תווי העבודה שאינם בא"ב הקלט, באונרי, ואחריו 0</td><td class="mono">1^|Γ\Σ| 0</td></tr>
-<tr><td class="c">4</td><td>שמות המצבים הסופיים, בבינארי, ובסוף רצף אפסים באורך <span class="ltr nw">⌊log₂|Q|⌋ + 1</span></td><td class="mono">F … 00</td></tr>
-<tr><td class="c">5</td><td>δ כרשימת חמישיות בבינארי: מצב נוכחי, תו נוכחי, מצב הבא, תו לכתיבה, כיוון <span class="ltr nw">(0 = L, 1 = R)</span></td><td class="mono">q a p b d …</td></tr>
-</table></div>
-</div></div>
-<div class="box example"><div class="box-h"><span class="tag">דוגמה</span> <span class="ht">קידוד המכונה שמכריעה את <span class="ltr nw">{ε}</span></span></div><div class="box-body">
-<p>בתחביר אבסטרקטי:</p>
-<div class="f ltr">Σ = {1}    Γ = {1, B}    Q = {qstart, qaccept, qreject}    F = {qaccept, qreject}</div>
-<p>משנים שמות למספרים: <span class="ltr"><span class="ltr nw">qstart = 1</span>, <span class="ltr nw">qreject = 2</span>, <span class="ltr nw">qaccept = 3</span></span>, התו 1 הוא 1 והתו <bdi dir="ltr">B</bdi> הוא 2:</p>
-<div class="f ltr">Σ = {1}    Γ = {1, 2}    Q = {1, 2, 3}    F = {2, 3}
-δ(1, 2) = (3, 2, L)
-δ(1, 1) = (2, 1, L)</div>
-<p>כל מספר נכתב בבינארי ברוחב 2 ביטים. הפירוק של הקידוד:</p>
-<div class="tbl"><table>
-<tr><th>חלק</th><th>ביטים</th><th>משמעות</th></tr>
-<tr><td>1</td><td class="mono">1110</td><td><span class="ltr"><span class="ltr nw">|Q| = 3</span></span></td></tr>
-<tr><td>2</td><td class="mono">10</td><td><span class="ltr nw">|Σ| = 1</span></td></tr>
-<tr><td>3</td><td class="mono">10</td><td><span class="ltr nw">|Γ\Σ| = 1</span></td></tr>
-<tr><td>4</td><td class="mono">10 11 00</td><td><span class="ltr nw">F = {2, 3}</span>, ואז 00 (<span class="ltr nw">⌊log₂3⌋+1 = 2</span>)</td></tr>
-<tr><td>5</td><td class="mono">01 10 11 10 0</td><td><span class="ltr nw">(q=1, 2) → (q=3, 2, L)</span></td></tr>
-<tr><td>5</td><td class="mono">01 01 10 01 0</td><td><span class="ltr nw">(q=1, 1) → (q=2, 1, L)</span></td></tr>
-</table></div>
-<div class="f ltr">&lt;M&gt; = 11101010101100011011100010110010</div>
-</div></div>
+<div class="box summary"><div class="box-h"><span class="tag">📌 סיכום</span> <span class="ht">סיכום החלק</span></div><div class="box-body"><ul>
+<li>המעבר מעצים למחרוזות הוא טכני בלבד, כי עצים, מספרים ומחרוזות שקולים.</li>
+<li>גם מכונת טיורינג מחשבת פונקציה חלקית: היא לא חייבת להגיע למצב סופי.</li>
+<li>פונקציה חשיבה בדיוק כשהיא חשיבה לפי טיורינג.</li>
+<li>כל כתיבה לתא דורשת צעד, ולכן המקום לא גדול מהזמן.</li>
+</ul></div></div>
 
-<h2 id="chTM-eq">שקילות המודלים</h2>
-<div class="box theory"><div class="box-h"><span class="tag">משפט</span> <span class="ht">מכונות טיורינג ≡ <bdi dir="ltr">GOTO</bdi></span></div><div class="box-body">
-<p><strong>סימון:</strong> לעץ <span class="ltr"><span class="ltr nw">d ∈ D</span></span> נסמן ב-<span class="ltr nw">d̄</span> את המחרוזת שמקודדת אותו, ולמחרוזת <span class="ltr nw">x ∈ {0,1}*</span> נסמן ב-<span class="ltr nw">x̄</span> את העץ שמקודד אותה.</p>
-<ul>
-<li>לפונקציה <span class="ltr nw">f : D → D</span> מתאימים פונקציה על מחרוזות: אם <span class="ltr"><span class="ltr nw">f(d) = e</span></span> אז <span class="ltr nw">f̄(d̄) = ē</span>.</li>
-<li>ולהפך, לפונקציה על מחרוזות מתאימים פונקציה על עצים.</li>
-</ul>
-<p>מראים:</p>
-<ul>
-<li>לכל תוכנית <bdi dir="ltr">GOTO p</bdi> יש מכונת טיורינג <span class="ltr nw">M<sub>p</sub></span> עם <span class="ltr"><span class="ltr nw">⟦Mp⟧ = ⟦p⟧</span></span>.</li>
-<li>לכל מכונת טיורינג <bdi dir="ltr">M</bdi> (מעל <span class="ltr nw">{0,1}*</span>) יש תוכנית <bdi dir="ltr">GOTO</bdi> <span class="ltr nw">p<sub>M</sub></span> עם <span class="ltr"><span class="ltr nw">⟦pM⟧ = ⟦M⟧</span></span>.</li>
-</ul>
-<p><strong>דרך ההוכחה</strong>, באמצעות שלוש אנלוגיות:</p>
-<div class="tbl"><table>
-<tr><th>במכונת טיורינג</th><th>בתוכנית <bdi dir="ltr">GOTO</bdi></th></tr>
-<tr><td>סרטים (במכונה רב-סרטית)</td><td>משתנים</td></tr>
-<tr><td>מצבי המכונה</td><td>הוראות (מספרי שורות)</td></tr>
-<tr><td>תת-מכונות על קידודי עצים</td><td>הפעולות <bdi dir="ltr">hd, tl, cons</bdi></td></tr>
-</table></div>
-</div></div>
-<div class="box example"><div class="box-h"><span class="tag">דוגמה</span> <span class="ht">הפעולה <bdi dir="ltr">Head</bdi> על קידוד של עץ</span></div><div class="box-body">
-<div class="f ltr">⟦Head⟧(x) = H     if x = (H . T)
-⟦Head⟧(x) = nil   if x = nil</div>
-<div class="f ltr">(((nil.nil).nil).nil)   ↦   ((nil.nil).nil)</div>
-<p><strong>תיאור החישוב:</strong></p>
-<ol start="0">
-<li>(מצב התחלתי) אם הקלט הוא <bdi dir="ltr">nil</bdi>, עוברים למצב מסיים. אחרת מוחקים את הסוגר הפותח השמאלי וממשיכים ימינה.</li>
-<li>זזים ימינה עד שמספר הסוגרים הפותחים משתווה למספר הסוגרים הסוגרים (סופרים על סרט מונה).</li>
-<li>מחליפים את התו הבא (הנקודה) בתו הריק, ומשם עד הסוף. חוזרים לתחילת הקלט.</li>
-</ol>
-</div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ תרגילים</span> <span class="ht">מהשקפים</span></div><div class="box-body">
-<ol>
-<li>ממשו את התיאור של <bdi dir="ltr">Head</bdi> ע"י מכונת טיורינג (אפשר עם כמה סרטים).</li>
-<li>תארו מימושים דומים של <bdi dir="ltr">Tail</bdi> ושל <bdi dir="ltr">Cons</bdi>.</li>
-</ol>
-<details class="sol"><summary>רמז ל-<bdi dir="ltr">Tail</bdi></summary>
-<p>אותה ספירה של סוגריים מוצאת את הנקודה שמפרידה בין <bdi dir="ltr">H</bdi> ל-<bdi dir="ltr">T</bdi>. ב-<bdi dir="ltr">Tail</bdi> מוחקים את כל מה שמשמאל לנקודה (כולל הסוגר הפותח והנקודה עצמה), ואת הסוגר הסוגר האחרון בסוף הקלט.</p>
-</details>
-<details class="sol"><summary>רמז ל-<bdi dir="ltr">Cons</bdi></summary>
-<p>עם שני סרטים, אחד לכל ארגומנט: כותבים "(", מעתיקים את הסרט הראשון, כותבים ".", מעתיקים את הסרט השני, וכותבים ")".</p>
-</details>
-</div></div>
 
-<h2 id="chTM-analog">אנלוגיה בין המושגים</h2>
-<p>השקילות משרה התאמה בין המושגים הבסיסיים של שתי התאוריות. ההבדלים הם רק בשמות ובסימונים:</p>
-<div class="tbl"><table>
-<tr><th>מושג</th><th>מודל שפות מ"ס</th><th>מודל מכונות טיורינג</th></tr>
-<tr><td>להכריע קלט</td><td>ריצת התוכנית עוצרת ומחזירה <bdi dir="ltr">true</bdi> או <bdi dir="ltr">false</bdi></td><td>המכונה עוצרת במצב מקבל או דוחה</td></tr>
-<tr><td>בעיית הכרעה</td><td>תת-קבוצה של <bdi dir="ltr">D</bdi></td><td>תת-קבוצה של <span class="ltr nw">Σ*</span> (נקראת גם <strong>שפה</strong>)</td></tr>
-<tr><td>הפונקציה האופיינית של <bdi dir="ltr">A</bdi></td><td>העץ <bdi dir="ltr">true</bdi> אם <span class="ltr"><span class="ltr nw">d ∈ A</span></span>, אחרת <bdi dir="ltr">false</bdi></td><td>המחרוזת <bdi dir="ltr">true</bdi> אם <span class="ltr"><span class="ltr nw">x ∈ A</span></span>, אחרת <bdi dir="ltr">false</bdi></td></tr>
-<tr><td>הפונקציה האוניברסלית</td><td><span class="ltr"><span class="ltr nw">U(p . d) = ⟦p⟧d</span></span></td><td><span class="ltr"><span class="ltr nw">U(M, x) = ⟦M⟧x</span></span></td></tr>
-<tr><td>חישוב <bdi dir="ltr">U</bdi></td><td>מפרש עצמי <span class="ltr nw">intL</span></td><td>מכונת טיורינג אוניברסלית <span class="ltr nw">MU</span></td></tr>
-<tr><td><bdi dir="ltr">A</bdi> כריעה</td><td>יש תוכנית הכרעה (עוצרת תמיד) לפונקציה האופיינית</td><td>יש מכונת הכרעה שעוצרת על כל קלט ו-<span class="ltr"><span class="ltr nw">L(M) = A</span></span></td></tr>
-<tr><td><bdi dir="ltr">A</bdi> כריעה חלקית</td><td>יש תוכנית הכרעה חלקית</td><td>יש מכונת הכרעה <bdi dir="ltr">M</bdi> עם <span class="ltr"><span class="ltr nw">L(M) = A</span></span></td></tr>
-</table></div>
-<div class="box theory"><div class="box-h"><span class="tag">מכונת טיורינג אוניברסלית</span> <span class="ht"><span class="ltr nw">MU</span></span></div><div class="box-body">
-<div class="f ltr">∀ M Turing, ∀ x ∈ Σ* :   ⟦MU⟧(M, x) = ⟦M⟧x</div>
-<p>הבנייה דומה למפרש עצמי: במקום עץ שמקודד תוכנית, מקבלים את הקידוד <span class="ltr nw">&lt;M&gt;</span>. במקום לסמלץ פקודות ולעדכן מספר פקודה וערכי משתנים, מסמלצים את <bdi dir="ltr">M</bdi> בעזרת פונקציית המעברים שלה.</p>
-<p><strong>מימוש:</strong> מכונה עם 5 סרטים:</p>
-<div class="tbl"><table>
-<tr><th>סרט</th><th>תפקיד</th></tr>
-<tr><td>קלט</td><td>עליו כתוב הקלט (<bdi dir="ltr">M, x</bdi>)</td></tr>
-<tr><td>מכונה</td><td>אליו <bdi dir="ltr">MU</bdi> מעתיקה בהתחלה את הקידוד של <bdi dir="ltr">M</bdi></td></tr>
-<tr><td>עבודה</td><td>עליו <bdi dir="ltr">MU</bdi> "מחקה" את הסרט של <bdi dir="ltr">M</bdi></td></tr>
-<tr><td>מצב</td><td>המצב הנוכחי של <bdi dir="ltr">M</bdi> בריצה</td></tr>
-<tr><td>אורך תו</td><td>אורך הקידוד ב-<span class="ltr nw">{0,1}</span> של תו מהא"ב המקורי של <bdi dir="ltr">M</bdi></td></tr>
-</table></div>
-</div></div>
-
-<h2 id="chTM-classes">מחלקות חישוביות במודל טיורינג</h2>
-<div class="box theory"><div class="box-h"><span class="tag">הגדרות</span> <span class="ht">R, RE, coRE</span></div><div class="box-body">
-<p><strong>סימון:</strong> למכונת הכרעה <bdi dir="ltr">M</bdi> מעל Σ, <span class="ltr nw">L(M)</span> היא השפה ש-<bdi dir="ltr">M</bdi> מזהה:</p>
-<div class="f ltr">L(M) = { x ∈ Σ* | M accepts x }</div>
-<div class="f ltr">R    = { A ⊆ Σ* | some Turing machine decides A }
-     = { A ⊆ Σ* | L(M) = A for some decision machine M that halts on every input }
-RE   = { A ⊆ Σ* | some Turing machine partially decides A }
-     = { A ⊆ Σ* | L(M) = A for some decision machine M }
-coRE = { A ⊆ Σ* | Ā ∈ RE }</div>
-</div></div>
-<div class="box theory"><div class="box-h"><span class="tag">סיווג</span> <span class="ht">אותן שלוש דרכים</span></div><div class="box-body">
-<ol>
-<li><strong>ישירות:</strong> תיאור מכונת הכרעה (חלקית).</li>
-<li><strong>תכונות סגירות:</strong> כל משפטי הסגירות מפרק 9 תקפים גם כאן.</li>
-<li><strong>רדוקציה:</strong> רדוקציית התאמה (רדוקציית מיפוי) מ-<span class="ltr nw">A ⊆ Σ*</span> ל-<span class="ltr nw">B ⊆ Σ*</span> היא פונקציה <bdi dir="ltr">f</bdi> <strong>מלאה וחשיבה</strong> עם</li>
-</ol>
-<div class="f ltr">∀ x ∈ Σ* :   x ∈ A  ⟺  f(x) ∈ B</div>
-<p>(במקום פונקציה אפשר לדבר על תוכנית <bdi dir="ltr">r</bdi> שמחשבת את <bdi dir="ltr">f</bdi> ועוצרת תמיד. במודל טיורינג נוהגים לדבר על פונקציות, כי זה מודל מתמטי בלי "תוכניות".) משפט הרדוקציה ומסקנותיו מפרק 10 תקפים כלשונם.</p>
-</div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ תרגיל</span> <span class="ht">משפט הרדוקציה במודל טיורינג</span></div><div class="box-body">
-<p>הוכיחו: אם <span class="ltr"><span class="ltr nw">A ≤rec B</span></span> ו-<span class="ltr"><span class="ltr nw">B ∈ R</span></span>, אז <span class="ltr"><span class="ltr nw">A ∈ R</span></span>, הפעם במודל מכונות טיורינג.</p>
-<details class="sol"><summary>פתרון</summary>
-<p><bdi dir="ltr">f</bdi> מלאה וחשיבה, ולכן יש מכונה <span class="ltr nw">M<sub>f</sub></span> שמחשבת אותה ועוצרת תמיד. לפי הטענה על ראש בתחילת הפלט, אפשר להניח שבסיום הראש בתחילת <span class="ltr nw">f(x)</span>. תהי <span class="ltr nw">M<sub>B</sub></span> מכונת הכרעה ל-<bdi dir="ltr">B</bdi>. ההרכבה (מאחדים את האוטומטים ומפנים את המצבים הסופיים של <span class="ltr nw">M<sub>f</sub></span> למצב ההתחלתי של <span class="ltr nw">M<sub>B</sub></span>) עוצרת תמיד, ומגיעה ל-<bdi dir="ltr">qaccept</bdi> ⟺ <span class="ltr"><span class="ltr nw">f(x) ∈ B</span></span> ⟺ <span class="ltr"><span class="ltr nw">x ∈ A</span></span>.</p>
-</details>
-</div></div>
-
-<h2 id="chTM-exs">דוגמאות סיווג במודל טיורינג</h2>
-<p>אלו וריאציות של טענות שכבר הוכחנו במודל השפות.</p>
-<div class="box example"><div class="box-h"><span class="tag">טענות</span> <span class="ht"></span></div><div class="box-body">
-<ul>
-<li><strong><span class="ltr"><span class="ltr nw">R ⊆ RE</span></span>:</strong> מכונה שמכריעה את <bdi dir="ltr">A</bdi> גם מכריעה אותה חלקית.</li>
-<li><strong>כל בעיה סופית כריעה:</strong> בונים לכל איבר של <bdi dir="ltr">A</bdi> מכונה שמזהה אותו בדיוק (תרגיל: כתבו מכונה שמכריעה מחרוזת ספציפית), ומשרשרים את המכונות.</li>
-<li><strong><span class="ltr">HALT = { <span class="ltr nw">&lt;M, x&gt; | M(x)↓</span> } ∈ RE</span>:</strong> מריצים מכונה אוניברסלית על הקלט, ועוצרים במצב מקבל כשהיא מסיימת.</li>
-</ul>
-</div></div>
-<div class="box theory"><div class="box-h"><span class="tag">טענה</span> <span class="ht"><span class="ltr"><span class="ltr nw">HALT ∉ R</span></span>, הוכחה ישירה</span></div><div class="box-body">
-<p>(דרך א: לשחזר את ההוכחה ממודל השפות. דרך ב, ישירה:)</p>
-<p>נניח בשלילה שיש מכונה <span class="ltr nw">M<sub>HALT</sub></span> שמכריעה את <bdi dir="ltr">HALT</bdi>. נבנה מכונה <bdi dir="ltr">M</bdi>:</p>
-<ol>
-<li><bdi dir="ltr">M</bdi> מקבלת קלט <span class="ltr nw">x ∈ Σ*</span> ומריצה את <span class="ltr nw">M<sub>HALT</sub></span> על <span class="ltr nw">(x, x)</span>.</li>
-<li>אם <span class="ltr nw">M<sub>HALT</sub></span> עצרה במצב מקבל, <bdi dir="ltr">M</bdi> נכנסת ללולאה אינסופית. אחרת <bdi dir="ltr">M</bdi> עוצרת במצב מקבל.</li>
-</ol>
-<p><strong>האם <bdi dir="ltr">M</bdi> עוצרת על <span class="ltr nw">&lt;M&gt;</span>?</strong></p>
-<ul>
-<li>אם כן, <span class="ltr nw">M<sub>HALT</sub></span> מקבלת את <span class="ltr"><span class="ltr nw">(&lt;M&gt;, &lt;M&gt;)</span></span>, ולכן <bdi dir="ltr">M</bdi> נכנסת ללולאה. סתירה.</li>
-<li>אם לא, <span class="ltr nw">M<sub>HALT</sub></span> דוחה, ולכן <bdi dir="ltr">M</bdi> עוצרת. סתירה.</li>
-</ul>
-<p>בשני המקרים יש סתירה, ולכן אין מכונה שמכריעה את <bdi dir="ltr">HALT</bdi>. ∎</p>
-</div></div>
-
-<div class="box exercise"><div class="box-h"><span class="tag">✍ שאלות</span> <span class="ht">להיכן שייכת כל קבוצה?</span></div><div class="box-body">
-<p><strong>סימון:</strong> <span class="ltr"><span class="ltr nw">|&lt;M&gt;|</span></span> הוא אורך הקידוד של <bdi dir="ltr">M</bdi>.</p>
-<div class="f ltr">1.  A|k|  = { &lt;M,x&gt; | &lt;M,x&gt; ∈ HALT  and  |&lt;M,x&gt;| &lt; k }        (k fixed)
-2.  A     = { &lt;M,x&gt; | &lt;M,x&gt; ∈ HALT  and  ∃ k ∈ N : |&lt;M,x&gt;| &lt; k }
-3.  L≠∅   = { &lt;M&gt; | L(M) ≠ ∅ }
-4.  LΣ*   = { &lt;M&gt; | L(M) = Σ* }
-5.  LINF  = { &lt;M&gt; | L(M) is infinite }</div>
-<details class="sol"><summary>פתרון 1–2</summary>
-<p><strong>1.</strong> יש רק מספר סופי של מחרוזות באורך קטן מ-<bdi dir="ltr">k</bdi>, ולכן <span class="ltr nw">A|k|</span> סופית, ולכן <span class="ltr nw">∈ R</span>. (לא צריך לדעת <em>איזו</em> קבוצה סופית זו: מספיק שקיימת מכונה שמכריעה אותה.)</p>
-<p><strong>2.</strong> לכל מחרוזת יש אורך סופי, ולכן התנאי "<span class="ltr nw">∃k</span>" תמיד מתקיים. כלומר <span class="ltr"><span class="ltr nw">A = HALT</span></span>, ולכן <span class="ltr nw">A ∈ RE \ R</span>.</p>
-</details>
-<details class="sol"><summary>פתרון 3: <span class="ltr nw">L≠∅ ∈ RE \ R</span></summary>
-<p><strong>ב-<bdi dir="ltr">RE</bdi>:</strong> משתמשים ב-<strong>stepper</strong>: מכונה שמקבלת שלשה <span class="ltr nw">(M, x, n)</span> ועוצרת במצב מקבל ⟺ <bdi dir="ltr">M</bdi> עוצרת על <bdi dir="ltr">x</bdi> במצב מקבל אחרי <bdi dir="ltr">n</bdi> צעדים לכל היותר. מכונת ההכרעה החלקית מריצה את <bdi dir="ltr">M</bdi> על כל הקלטים <strong>בדירוג ולסירוגין</strong> (פרק 9), ומקבלת ברגע שאחת הריצות מקבלת.</p>
-<p><strong>לא ב-<bdi dir="ltr">R</bdi>:</strong> לפי משפט רייס. <strong>הגדרה במודל טיורינג:</strong> קבוצה <bdi dir="ltr">A</bdi> של קידודי מכונות היא תכונה סמנטית אם לכל שתי מכונות <bdi dir="ltr">N, M</bdi> מעל <span class="ltr nw">Σ*</span>:</p>
-<div class="f ltr">⟦M⟧ = ⟦N⟧   ⟹   ( &lt;M&gt; ∈ A  ⟺  &lt;N&gt; ∈ A )</div>
-<p><strong>משפט רייס:</strong> כל בעיית הכרעה סמנטית לא טריוויאלית אינה כריעה. <span class="ltr"><span class="ltr nw">L≠∅</span></span> סמנטית ולא טריוויאלית.</p>
-</details>
-<details class="sol"><summary>פתרון 4: <span class="ltr nw">LΣ* ∉ RE ∪ coRE</span></summary>
-<p>נשכתב: <span class="ltr">LΣ* = { <span class="ltr nw">&lt;M&gt; | ∀ x</span> ∈ {0,1}* : <span class="ltr nw">x ∈ L(M)</span> }</span>, מכונות שעוצרות במצב מקבל על כל קלט. זו הקבוצה האנלוגית ל-<bdi dir="ltr">HALTall</bdi>.</p>
-<p><strong>לא ב-<bdi dir="ltr">coRE</bdi>:</strong> אותה רדוקציה מ-<bdi dir="ltr">HALT</bdi> כמו קודם (המקבע: <bdi dir="ltr">M</bdi>' מתעלמת מהקלט, מריצה את <bdi dir="ltr">M</bdi> על <bdi dir="ltr">x</bdi> ומקבלת).</p>
-<p><strong>לא ב-<bdi dir="ltr">RE</bdi>:</strong> רדוקציה מ-<span class="ltr nw">co-HALT</span>. <bdi dir="ltr">f</bdi> חשיבה ומלאה עם <span class="ltr"><span class="ltr">f(&lt;M,x&gt;) = &lt;M'&gt;</span></span>, כאשר <bdi dir="ltr">M</bdi>' על קלט <bdi dir="ltr">y</bdi> מריצה <bdi dir="ltr">stepper</bdi> על <span class="ltr nw">(M, x, |y|)</span>. אם ה-<bdi dir="ltr">stepper</bdi> קיבל, <bdi dir="ltr">M</bdi>' נכנסת ללולאה. אחרת <bdi dir="ltr">M</bdi>' מקבלת.</p>
-<ul>
-<li><span class="ltr"><span class="ltr nw">&lt;M,x&gt; ∉ HALT</span> ⟸ <span class="ltr nw">⟦M⟧x↑</span> ⟸</span> לכל <bdi dir="ltr">t</bdi>, <span class="ltr nw">stepper(M,x,t)</span> דוחה ⟸ לכל <bdi dir="ltr">y, M</bdi>' מקבלת את <bdi dir="ltr">y</bdi>.</li>
-<li><span class="ltr"><span class="ltr nw">&lt;M,x&gt; ∈ HALT</span> ⟸ <span class="ltr nw">⟦M⟧x↓</span> ⟸</span> יש <bdi dir="ltr">t</bdi>' שעבורו <span class="ltr nw">stepper(M,x,t')</span> מקבל ⟸ על <bdi dir="ltr">y</bdi> עם <span class="ltr"><span class="ltr nw">|y| = t'</span>, M'</span> לא עוצרת.</li>
-</ul>
-</details>
-<details class="sol"><summary>פתרון 5: <span class="ltr"><span class="ltr nw">LINF ∉ RE ∪ coRE</span></span></summary>
-<p>נשכתב: <span class="ltr">LINF = { <span class="ltr">&lt;M&gt; | ⟦M⟧x = true for infinitely many x</span> }</span>. רדוקציה מ-<span class="ltr nw">LΣ*</span>: <bdi dir="ltr">f</bdi> חשיבה ומלאה עם <span class="ltr"><span class="ltr nw">f(&lt;M&gt;) = &lt;M'&gt;</span></span>, כך ש:</p>
-<ol>
-<li>אם <bdi dir="ltr">M</bdi> מקבלת כל מחרוזת, <span class="ltr nw">L(M')</span> אינסופית.</li>
-<li>אם יש מחרוזת ש-<bdi dir="ltr">M</bdi> לא מקבלת, <span class="ltr nw">L(M')</span> סופית.</li>
-</ol>
-<p>מסדרים את <span class="ltr nw">Σ*</span> בסדר כלשהו (ראינו שאפשר). <bdi dir="ltr">M</bdi>' על קלט <bdi dir="ltr">x</bdi>, שנמצא במקום ה-<bdi dir="ltr">i</bdi> בסידור, מריצה ברצף את <bdi dir="ltr">M</bdi> על <bdi dir="ltr">i</bdi> הקלטים הראשונים (כולל <bdi dir="ltr">x</bdi>). אם <bdi dir="ltr">M</bdi> דחתה אחד מהם, <bdi dir="ltr">M</bdi>' דוחה. אחרת <bdi dir="ltr">M</bdi>' מקבלת.</p>
-<ul>
-<li>אם <bdi dir="ltr">M</bdi> מקבלת הכל: <bdi dir="ltr">M</bdi>' מקבלת הכל, ולכן <span class="ltr nw">L(M')</span> אינסופית.</li>
-<li>אם <bdi dir="ltr">M</bdi> לא מקבלת את הקלט ה-<bdi dir="ltr">j</bdi> (דוחה, או לא עוצרת): כל <bdi dir="ltr">x</bdi> במקום <span class="ltr"><span class="ltr nw">i ≥ j</span></span> לא מתקבל ב-<bdi dir="ltr">M</bdi>' (נדחה, או ש-<bdi dir="ltr">M</bdi>' נתקעת עליו). רק קלטים לפני <bdi dir="ltr">j</bdi> יכולים להתקבל, ולכן <span class="ltr nw">L(M')</span> סופית.</li>
-</ul>
-<p>לפי <span class="ltr nw">LΣ* ∉ RE ∪ coRE</span>, גם <span class="ltr nw">LINF ∉ RE ∪ coRE</span>. (תרגיל מהשקף: לוודא ש-<bdi dir="ltr">f</bdi> חשיבה ומלאה ושמתקיים תנאי הרדוקציה.)</p>
-</details>
-</div></div>
-<figure>
-<svg viewBox="0 0 640 300" width="640" role="img" aria-label="מפת המחלקות במודל טיורינג">
-  <g font-size="14">
-    <rect x="10" y="10" width="620" height="280" rx="14" class="pap"/>
-    <ellipse cx="400" cy="140" rx="185" ry="110" class="soft"/>
-    <ellipse cx="240" cy="140" rx="185" ry="110" class="wf" fill-opacity="0.55"/>
-    <text x="530" y="62" class="txt" font-weight="700">RE</text>
-    <text x="70" y="62" class="txt" font-weight="700">coRE</text>
-    <text x="320" y="80" text-anchor="middle" class="txt" font-weight="700">R</text>
-    <text x="320" y="112" text-anchor="middle" class="txt" direction="rtl">קבוצות סופיות</text>
-    <text x="320" y="136" text-anchor="middle" class="mtxt">Σ*, ∅</text>
-    <text x="500" y="130" text-anchor="middle" class="mtxt">L≠∅</text>
-    <text x="500" y="154" text-anchor="middle" class="mtxt">HALT</text>
-    <text x="140" y="130" text-anchor="middle" class="mtxt">co-L≠∅</text>
-    <text x="140" y="154" text-anchor="middle" class="mtxt">co-HALT</text>
-    <text x="320" y="272" text-anchor="middle" class="mtxt">LΣ*,  LINF</text>
-  </g>
-</svg>
-<figcaption>הסיכום מהשקף האחרון של <bdi dir="ltr">comp-10</bdi>. <span class="ltr nw">LΣ*</span> ו-<span class="ltr nw">LINF</span> נמצאות מחוץ ל-<span class="ltr"><span class="ltr nw">RE ∪ coRE</span></span>, ו-<span class="ltr"><span class="ltr nw">co-L≠∅</span></span> היא קבוצת המכונות עם <span class="ltr"><span class="ltr nw">L(M) = ∅</span></span>.</figcaption>
-</figure>
-
-<div class="box summary"><div class="box-h"><span class="tag">סיכום</span> <span class="ht"></span></div><div class="box-body">
-<ul>
-<li>מכונה: <span class="ltr nw">(Q, F, Σ, Γ, δ)</span>, עם <span class="ltr">δ : <span class="ltr nw">Q ×</span> Γ → <span class="ltr nw">Q ×</span> Γ × {L,R}</span>. הפלט הוא תוכן הסרט כשמגיעים למצב סופי.</li>
-<li>מכונת הכרעה: <bdi dir="ltr">qaccept</bdi> ו-<bdi dir="ltr">qreject</bdi>. <span class="ltr nw">L(M)</span> היא קבוצת הקלטים שמתקבלים.</li>
-<li>וריאציות שקולות: ראש שנשאר במקום, <bdi dir="ltr">k</bdi> סרטים.</li>
-<li>מכונות טיורינג ≡ <span class="ltr nw">GOTO ≡ WHILE</span>. סרטים ⇔ משתנים, מצבים ⇔ הוראות.</li>
-<li>כל התאוריה עוברת: <bdi dir="ltr">U</bdi> ומכונה אוניברסלית, <bdi dir="ltr">R/RE/coRE</bdi>, רדוקציות, רייס. משתנים רק השמות.</li>
-<li>הכלי שחוזר בכל ההוכחות: <strong>stepper</strong>, הרצה מוגבלת ל-<bdi dir="ltr">n</bdi> צעדים, שתמיד עוצרת.</li>
-</ul>
-</div></div>
-<h2 id="chTM-exams">מבחני עבר</h2>
-<p>שאלות ממבחנים קודמים של הקורס במודל מכונות טיורינג. כל הנתונים מופיעים בשאלה. <span class="ltr"><span class="ltr nw">&lt;M&gt;</span></span> הוא הקידוד (בתחביר קונקרטי) של מכונת טיורינג <bdi dir="ltr">M</bdi>, ו-<span class="ltr nw">|x|</span> הוא אורך המחרוזת <bdi dir="ltr">x</bdi>.</p>
-<div class="box exercise"><div class="box-h"><span class="tag">מבחן 2024/25 מועד א · שאלה סגורה</span> <span class="ht">הרצת מכונה (8 נק')</span></div><div class="box-body">
-<p>תהא <bdi dir="ltr">M</bdi> מכונת הכרעה עם קבוצת מצבים <span class="ltr">{qstart, q1, q2, q3, q4, q5, qF}</span>, קבוצת מצבים סופיים <span class="ltr nw">F = {qF}</span>, א"ב קלט <span class="ltr nw">{0}</span>, א"ב עבודה <span class="ltr nw">{0, B}</span>, ופונקציית מעברים:</p>
-<div class="tbl"><table>
-<tr><th class="mono">δ</th><th class="mono">0</th><th class="mono">B</th></tr>
-<tr><td class="mono">qstart</td><td class="mono">(q1, B, R)</td><td class="mono">(qF, B, R)</td></tr>
-<tr><td class="mono">q1</td><td class="mono">(q1, 0, R)</td><td class="mono">(q2, B, R)</td></tr>
-<tr><td class="mono">q2</td><td class="mono">(q2, 0, R)</td><td class="mono">(q3, 0, R)</td></tr>
-<tr><td class="mono">q3</td><td class="mono">(q3, 0, R)</td><td class="mono">(q4, 0, L)</td></tr>
-<tr><td class="mono">q4</td><td class="mono">(q4, 0, L)</td><td class="mono">(q5, B, L)</td></tr>
-<tr><td class="mono">q5</td><td class="mono">(q5, 0, L)</td><td class="mono">(qstart, B, R)</td></tr>
-</table></div>
-<p>נתונות הטענות:</p>
-<div class="f ltr">i.   M(000) = 000000
-ii.  M(ε) = ε
-iii. M(0000) = 0000</div>
-<p>אילו נכונות? (בטופס המקורי אותיות התשובות כפולות, וכאן הן סודרו מחדש.)</p><ol style="list-style-type:hebrew"><li>רק טענה <bdi dir="ltr">i</bdi> נכונה.</li><li>רק טענה <bdi dir="ltr">ii</bdi> נכונה.</li><li>רק טענה <bdi dir="ltr">iii</bdi> נכונה.</li><li>טענות <bdi dir="ltr">i</bdi> ו-<bdi dir="ltr">ii</bdi> נכונות.</li><li>טענות <bdi dir="ltr">ii</bdi> ו-<bdi dir="ltr">iii</bdi> נכונות.</li><li>טענות <bdi dir="ltr">i</bdi> ו-<bdi dir="ltr">iii</bdi> נכונות.</li></ol>
-<details class="sol"><summary>רמז</summary><p>עקבו אחרי סיבוב אחד מ-<bdi dir="ltr">qstart</bdi> בחזרה ל-<bdi dir="ltr">qstart</bdi>: מה קרה לתו הראשון, ומה נכתב בסוף? אפשר גם להעתיק את המעברים <a href="#tmlab">לסימולטור</a> בפורמט <span class="ltr"><span class="ltr nw">q a -&gt; p b D</span></span>.</p></details>
-<details class="sol"><summary>פתרון</summary>
-<p><strong>תשובה ד (<bdi dir="ltr">i</bdi> ו-<bdi dir="ltr">ii</bdi>).</strong> בכל סיבוב המכונה מוחקת 0 אחד משמאל (<bdi dir="ltr">qstart</bdi>), רצה ימינה עד אחרי התו הריק המפריד (<bdi dir="ltr">q1, q2</bdi>), כותבת שני אפסים בסוף (<bdi dir="ltr">q2, q3</bdi>), וחוזרת שמאלה עד תחילת הקלט שנשאר (<bdi dir="ltr">q4, q5</bdi>). כשהקלט נגמר, <bdi dir="ltr">qstart</bdi> רואה <bdi dir="ltr">B</bdi> ועוצרת. לכן <span class="ltr"><span class="ltr nw">M(0<sup>n</sup>) = 0<sup>2n</sup></span></span>:</p>
-<div class="f ltr">M(ε) = ε        M(000) = 000000        M(0000) = 00000000 ≠ 0000</div>
-<p>(נבדק בסימולטור של האתר: על 000 המכונה עוצרת אחרי 40 צעדים עם 000000.)</p>
-</details>
-</div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">מבחן 2025/26 מועד א · שאלה 3</span> <span class="ht">(15 נק')</span></div><div class="box-body">
-<p>(יש לפתור במסגרת מודל מכונות טיורינג.) לאיזו מחלקת חישוביות שייכת:</p>
-<div class="f ltr">A = { &lt;M&gt; | there exists an input x on which M does not halt }</div>
-<details class="sol"><summary>רמז</summary><p>מה המשלים של <bdi dir="ltr">A</bdi>? הוא מופיע בפרק.</p></details>
-<details class="sol"><summary>פתרון</summary>
-<p><strong><bdi dir="ltr">A</bdi> מחוץ ל-<span class="ltr"><span class="ltr nw">RE ∪ coRE</span></span>.</strong> המשלים של <bdi dir="ltr">A</bdi> (בתוך קבוצת קידודי המכונות) הוא קבוצת המכונות שעוצרות על <strong>כל</strong> קלט, האנלוגית ל-<bdi dir="ltr">HALTall</bdi>, ואותה הראינו מחוץ ל-<span class="ltr nw">RE ∪ coRE</span> (באותה שיטה כמו <span class="ltr nw">L<sub>Σ*</sub></span>: רדוקציה מ-<bdi dir="ltr">HALT</bdi> עם מקבע, ומ-<bdi dir="ltr">co-HALT</bdi> עם <bdi dir="ltr">stepper</bdi>). אם <bdi dir="ltr">A</bdi> הייתה ב-<bdi dir="ltr">RE</bdi>, המשלים היה ב-<bdi dir="ltr">coRE</bdi>, ואם <bdi dir="ltr">A</bdi> הייתה ב-<bdi dir="ltr">coRE</bdi>, המשלים היה ב-<bdi dir="ltr">RE</bdi>. שתי האפשרויות נפסלות.</p>
-</details>
-</div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">מבחן 2024/25 מועד א · שאלה 3</span> <span class="ht">(15 נק')</span></div><div class="box-body">
-<p>(יש לפתור במסגרת מודל מכונות טיורינג.) לאיזו מחלקת חישוביות שייכת:</p>
-<div class="f ltr">L = { &lt;M&gt;x | ( |x| &gt; 2 |&lt;M&gt;| )  and  ( M halts on x ) }</div>
-<details class="sol"><summary>רמז</summary><p>ב-<bdi dir="ltr">RE</bdi> זה קל. ל"לא ב-<bdi dir="ltr">R</bdi>": ברדוקציה מ-<bdi dir="ltr">HALT</bdi> מותר לבחור את הקלט החדש. איך מבטיחים שהוא ארוך מספיק?</p></details>
-<details class="sol"><summary>פתרון</summary>
-<p><strong><span class="ltr nw">L ∈ RE \ R</span>.</strong></p>
-<p><strong>ב-<bdi dir="ltr">RE</bdi>:</strong> בודקים את תנאי האורך (תמיד עוצר). אם מתקיים, מריצים את <bdi dir="ltr">M</bdi> על <bdi dir="ltr">x</bdi> במכונה אוניברסלית, ומקבלים אם עצרה.</p>
-<p><strong>לא ב-<bdi dir="ltr">R</bdi>:</strong> <span class="ltr"><span class="ltr nw">HALT ≤rec L</span></span>. בהינתן <span class="ltr"><span class="ltr nw">&lt;M, x&gt;</span></span>:</p>
-<ol>
-<li>בונים מכונה <bdi dir="ltr">M</bdi>' שמתעלמת מהקלט שלה ומריצה את <bdi dir="ltr">M</bdi> על <bdi dir="ltr">x</bdi> (<bdi dir="ltr">x</bdi> כתוב בתוכה).</li>
-<li>מחשבים את <span class="ltr"><span class="ltr nw">|&lt;M'&gt;|</span></span> ובוחרים קלט <bdi dir="ltr">x</bdi>' כלשהו באורך <span class="ltr"><span class="ltr nw">2|&lt;M'&gt;| + 1</span></span>.</li>
-<li>מחזירים <span class="ltr"><span class="ltr nw">&lt;M'&gt;x'</span></span>.</li>
-</ol>
-<p>תנאי האורך מתקיים תמיד, ו-<bdi dir="ltr">M</bdi>' עוצרת על <bdi dir="ltr">x</bdi>' ⟺ <bdi dir="ltr">M</bdi> עוצרת על <bdi dir="ltr">x</bdi>. הבנייה חשיבה ועוצרת תמיד.</p>
-</details>
-</div></div>
+<div class="pager" data-static><a class="prev" href="chred-exams.html">הקודם: 10.3 · מבחני עבר</a><a class="next" href="chtm-var.html">הבא: 11.2 · וריאציות, קידוד ושקילות</a></div>
 </section>
 
 <div class="foot">מבוסס על כל מצגות הקורס חישוביות. התרגילים והפתרונות נכתבו לפי השאלות הפתוחות שבשקפים; את תוכניות הדוגמה אפשר להריץ במעבדות.</div>

@@ -1,6 +1,27 @@
 <!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="comp" data-fam="rail" data-footer="body"></script><!-- /mta-theme -->
+<style id="learn-template">:root{--defc:var(--theory);--surface:var(--paper)}
+.box.summary li{margin:.3em 0}
+dl.defs{font-size:16px}
+dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
+dl.defs dt{font-weight:800;color:var(--defc);white-space:nowrap}
+dl.defs dd{margin:0;min-width:0}
+@media (max-width:640px){dl.defs{grid-template-columns:1fr}dl.defs dt{white-space:normal}dl.defs dd{margin-bottom:6px}}
+details.ctx{margin:10px 0 18px;border:1px dashed var(--line);border-radius:10px;padding:8px 14px;color:var(--muted);font-size:.95em}
+details.ctx summary{cursor:pointer;font-weight:700;list-style:none}
+details.ctx summary::-webkit-details-marker{display:none}
+details.ctx summary::before{content:"◂ ";display:inline-block;transition:transform .15s}
+details.ctx[open] summary::before{transform:rotate(-90deg)}
+details.ctx[open]{color:inherit}
+details.ctx p{margin:.5em 0}
+.box.summary li{margin:.3em 0}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.subnav a{font-size:14px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--muted);background:var(--surface)}
+.subnav a.here{color:#fff;background:var(--defc);border-color:var(--defc)}
+.fline.mathl{display:block;direction:ltr;unicode-bidi:isolate;text-align:center;font-family:"JetBrains Mono",monospace;margin:10px 0;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table.unit td:first-child{white-space:nowrap;font-weight:700}
+</style>
 </head><body>
-<title>פונקציות חשיבות ולא חשיבות · חישוביות</title>
+<title>הפונקציה האוניברסלית ושיטת הלכסון · חישוביות</title>
 <script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -288,12 +309,19 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
     
   </div>
 </aside>
+<script>(function(){var M={"chComp-indirect": "chcomp-halt", "chComp-completion": "chcomp-halt", "chComp-halt": "chcomp-halt", "chComp-ex": "chcomp-ex", "chComp-exams": "chcomp-exams"};var h=decodeURIComponent(location.hash.slice(1));if(M[h])location.replace(M[h]+".html#"+h);})();</script>
 <main><div class="col">
-<section class="chapter" id="chComp" data-title="פונקציות חשיבות ולא חשיבות">
-<div class="eyebrow">פרק 8 · מצגת <span class="ltr nw">8 + comp-7</span> · בספר פרק 8</div>
-<h1>פונקציות חשיבות ולא חשיבות</h1>
-<p class="hook">זה הרגע שבשבילו בנינו את כל הכלים: הוכחה שיש פונקציות שאף תוכנית לא מחשבת. הפרק נותן שלוש שיטות להוכיח שפונקציה אינה חשיבה (לכסון, השלמה של הפונקציה האוניברסלית, ודרך השלילה), ומסיים בבעיית העצירה. במבחן נותנים פונקציה ושואלים אם היא חשיבה, ומצפים לזהות איזו שיטה מתאימה.</p>
-
+<section class="chapter" id="chComp" data-title="הפונקציה האוניברסלית ושיטת הלכסון">
+<div class="eyebrow">פרק 8 · פונקציות חשיבות ולא חשיבות · חלק 1 מתוך 4</div>
+<h1>הפונקציה האוניברסלית ושיטת הלכסון</h1>
+<p class="hook">כאן מוכיחים לראשונה שיש פונקציות שאף תוכנית לא מחשבת. בעמוד הזה: הפונקציה האוניברסלית, ושיטת הלכסון.</p>
+<div class="box theory def"><div class="box-h"><span class="tag">📘 הגדרות</span></div><div class="box-body"><dl class="defs">
+<dt>פונקציה חשיבה</dt><dd>יש תוכנית בשפה מ"ס שמחשבת אותה.</dd>
+<dt>עוצרת</dt><dd>התוכנית מגיעה לסוף ומחזירה ערך על הקלט.</dd>
+<dt>הפונקציה האוניברסלית</dt><dd>מקבלת תוכנית וקלט, ומחזירה את מה שהתוכנית מחזירה על הקלט.</dd>
+<dt>תנאי הלכסון</dt><dd>הפונקציה שונה מכל תוכנית בנקודה אחת לפחות: על הקלט שהוא התוכנית עצמה.</dd>
+</dl><p style="margin:12px 0 0">עוצרת / לא עוצרת:</p><span class="fline mathl"><span class="fline mathl">p</span><bdi dir="ltr">d</bdi>↓   ⟺   <span class="fline mathl">p</span><bdi dir="ltr">d</bdi> ≠ ⊥ ,     <span class="fline mathl">p</span><bdi dir="ltr">d</bdi>↑   ⟺   <span class="fline mathl">p</span><bdi dir="ltr">d</bdi> = ⊥</span><p style="margin:12px 0 0">הפונקציה האוניברסלית:</p><span class="fline mathl">U(p, d) = <span class="fline mathl">p</span> <bdi dir="ltr">d</bdi></span><p style="margin:12px 0 0">תנאי הלכסון:</p><span class="fline mathl">∀ p ∈ L-prog :   f(p) ≠ <span class="fline mathl">p</span> <bdi dir="ltr">p</bdi></span></div></div>
+<details class="ctx"><summary>📅 מהקורס: מצגת <span class="ltr nw">8 + comp-7</span> · בספר פרק 8</summary></details>
 <h2 id="chComp-def">חשיבות, ותזכורת</h2>
 <ul>
 <li>פונקציה חלקית <bdi dir="ltr">f</bdi> נקראת <strong>חשיבה בשפה <bdi dir="ltr">L</bdi></strong> אם יש תוכנית <bdi dir="ltr">p</bdi> ב-<bdi dir="ltr">L</bdi> כך ש-<span class="ltr"><span class="ltr nw">⟦p⟧<sup>L</sup> = f</span></span>.</li>
@@ -445,307 +473,15 @@ f(p) ≠ ⟦p⟧p</div>
 </div></div>
 <div class="keypoint">ההבדל בין ניסיון 2 לניסיון 3 הוא כל הסיפור: ב-3 הפונקציה צריכה "לדעת" אם <bdi dir="ltr">p</bdi> עוצרת על <bdi dir="ltr">p</bdi>, כדי להחזיר <bdi dir="ltr">x</bdi>. זה מה שאף תוכנית לא יכולה לעשות.</div>
 
-<h2 id="chComp-indirect">הוכחות עקיפות (בדרך השלילה)</h2>
-<p>מה עושים עם פונקציה שלא מקיימת לכסון? דוגמה:</p>
-<div class="f ltr">g(p, d) = (nil . ⟦p⟧d)    if ⟦p⟧d ≠ ⊥
-g(p, d) = nil              if ⟦p⟧d = ⊥</div>
-<p><bdi dir="ltr">g</bdi> מקבלת שני ארגומנטים, ולכן תנאי הלכסון לא חל עליה ישירות. במקום זה:</p>
-<ol>
-<li>נניח בשלילה שיש תוכנית <code>compute-g</code> שמחשבת את <bdi dir="ltr">g</bdi>.</li>
-<li>נשתמש בה כדי לעשות משהו שידוע שאי אפשר לעשות.</li>
-</ol>
-<p>נכתוב את התוכנית <strong>trick</strong>:</p>
-<pre class="wh">read P;
-Y := compute-g(P . P);
-write Y</pre>
-<p>על קלט <bdi dir="ltr">p</bdi> יש שני מקרים:</p>
-<ul>
-<li>אם <span class="ltr"><span class="ltr nw">⟦p⟧p↓</span></span>: התוכנית מחזירה <span class="ltr nw">(nil . ⟦p⟧p)</span>.</li>
-<li>אם <span class="ltr"><span class="ltr nw">⟦p⟧p↑</span></span>: התוכנית מחזירה <bdi dir="ltr">nil</bdi>.</li>
-</ul>
-<div class="f ltr">⟦trick⟧ p = (nil . ⟦p⟧p)    if ⟦p⟧p ≠ ⊥
-⟦trick⟧ p = nil              if ⟦p⟧p = ⊥</div>
-<p>זו בדיוק הפונקציה מניסיון 3 (עם <bdi dir="ltr">x = nil</bdi>), שמקיימת לכסון. ויש תוכנית שמחשבת אותה?! זה לא ייתכן, ולכן ההנחה שגויה: <strong><bdi dir="ltr">g</bdi> אינה חשיבה</strong>.</p>
-<div class="box summary"><div class="box-h"><span class="tag">מתכון</span> <span class="ht">הוכחה בדרך השלילה</span></div><div class="box-body">
-<ol>
-<li>רוצים להראות שפונקציה <bdi dir="ltr">g</bdi> אינה חשיבה.</li>
-<li>מניחים שיש תוכנית המחשבת אותה.</li>
-<li>ממציאים שימוש "ערמומי" בתוכנית הזו, כדי לחשב פונקציה שידוע שאינה חשיבה.</li>
-<li>מסיקים שההנחה שגויה.</li>
-</ol>
-</div></div>
-<div class="box warn"><div class="box-h"><span class="tag">טעות נפוצה</span> <span class="ht">איפה בדיוק הסתירה?</span></div><div class="box-body">
-<p>השאלה הזו חזרה בשני שיעורים (12 ו-13). סטודנטים לא הבינו את "הקפיצה האחרונה", ושאלו: "אולי יש תוכנית אחרת שמחשבת את <bdi dir="ltr">g</bdi>, בדרך אחרת?"</p>
-<ul>
-<li>התוכנית שבנינו (<bdi dir="ltr">trick</bdi> או <bdi dir="ltr">Q</bdi>) היא <strong>חוקית לגמרי</strong>: השמות, קריאה לתוכנית אחרת, <bdi dir="ltr">hd</bdi>. אין בה שום דבר בעייתי.</li>
-<li>הדבר היחיד שבעייתי הוא <strong>ההנחה</strong> שיש תוכנית <code>compute-g</code>. המרצה: "מה הדבר היחידי שיכול להיות בעייתי ... זו הנחה בשלילה".</li>
-<li>הסתירה לא תלויה באיזו תוכנית בחרנו בשביל <bdi dir="ltr">g</bdi>. היא מראה שאם יש <strong>תוכנית כלשהי</strong> שמחשבת את <bdi dir="ltr">g</bdi>, אז יש תוכנית שמחשבת פונקציה לא חשיבה. לכן אין אף תוכנית כזו. המרצה: "זאת הסתירה, לא התוכנית עצמה".</li>
-</ul>
-</div></div>
 
-<h2 id="chComp-completion">השלמות של הפונקציה האוניברסלית</h2>
-<p>תזכורת: <bdi dir="ltr">g</bdi> היא השלמה של <bdi dir="ltr">f</bdi> אם <bdi dir="ltr">g</bdi> מלאה ומסכימה עם <bdi dir="ltr">f</bdi> בכל מקום ש-<bdi dir="ltr">f</bdi> מוגדרת. השלמה של <bdi dir="ltr">U</bdi> שונה מ-<bdi dir="ltr">U</bdi> רק באותם מקרים שבהם <span class="ltr"><span class="ltr nw">U(p, d) = ⊥</span></span>, כלומר כש-<bdi dir="ltr">p</bdi> לא עוצרת על <bdi dir="ltr">d</bdi>.</p>
-<div class="box theory"><div class="box-h"><span class="tag">משפט</span> <span class="ht">שום השלמה של <bdi dir="ltr">U</bdi> אינה חשיבה</span></div><div class="box-body">
-<p><strong>הוכחה בדרך השלילה.</strong> נניח שיש השלמה <bdi dir="ltr">g</bdi> של <bdi dir="ltr">U</bdi>, ותוכנית <span class="ltr nw">p<sub>g</sub></span> שמחשבת אותה. נגדיר:</p>
-<div class="f ltr">h(p) = (⟦p⟧p . nil)     if ⟦p⟧p ≠ ⊥
-h(p) = (g(p, p) . nil)  if ⟦p⟧p = ⊥</div>
-<p><strong>טענת עזר 1:</strong> <bdi dir="ltr">h</bdi> מקיימת לכסון, ולכן אינה חשיבה. אם <bdi dir="ltr">p</bdi> עוצרת על <bdi dir="ltr">p</bdi> עם ערך <bdi dir="ltr">v</bdi>, אז <span class="ltr"><span class="ltr nw">h(p) = (v . nil) ≠ v</span></span>. אם לא, <span class="ltr"><span class="ltr nw">h(p) = (g(p,p) . nil)</span></span> מוגדר (<bdi dir="ltr">g</bdi> מלאה), ושונה מ-⊥.</p>
-<p><strong>טענת עזר 2:</strong> בהנחות שלנו אפשר לחשב את <bdi dir="ltr">h</bdi>, בעזרת התוכנית</p>
-<pre class="wh">read P;
-Y := pg(P . P);
-write (Y . nil)</pre>
-<p><span class="ltr nw">p<sub>g</sub></span> עוצרת תמיד (<bdi dir="ltr">g</bdi> מלאה). אם <bdi dir="ltr">p</bdi> עוצרת על <bdi dir="ltr">p</bdi>, אז <span class="ltr nw">g(p,p) = U(p,p) = ⟦p⟧p</span> (השלמה מסכימה עם <bdi dir="ltr">U</bdi> איפה שהיא מוגדרת), ולכן הפלט הוא <span class="ltr nw">(⟦p⟧p . nil)</span>. אחרת הפלט הוא <span class="ltr nw">(g(p,p) . nil)</span>. בשני המקרים זה <span class="ltr nw">h(p)</span>.</p>
-<p>קיבלנו סתירה, ולכן המשפט נכון. ∎</p>
-<p>דרך אחרת להגיע לסתירה (<bdi dir="ltr">comp-7</bdi>): נקרא לתוכנית למעלה <bdi dir="ltr">Q</bdi>, ונריץ אותה על עצמה. היא עוצרת תמיד, ולכן <span class="ltr"><span class="ltr">⟦Q⟧Q = (g(Q,Q) . nil) = (⟦Q⟧Q . nil)</span></span>, ועץ לא יכול להיות שווה לזוג שהוא עצמו החלק השמאלי שלו.</p>
-</div></div>
-<div class="keypoint">משמעות המשפט: יש אלגוריתמים שעלולים לא לעצור (מחשבים פונקציה חלקית), כך שאין שום אלגוריתם ש"משלים" אותם ומבטיח עצירה.</div>
+<div class="box summary"><div class="box-h"><span class="tag">📌 סיכום</span> <span class="ht">סיכום החלק</span></div><div class="box-body"><ul>
+<li>כל פונקציה חשיבה היא שורה בטבלה של <bdi dir="ltr">U</bdi>: השורה של התוכנית שמחשבת אותה.</li>
+<li>פונקציה שמקיימת את תנאי הלכסון אינה חשיבה, כי היא שונה מכל תוכנית.</li>
+<li>שונה כולל גם את המקרה שבו אחת מוגדרת והשנייה לא.</li>
+</ul></div></div>
 
-<h2 id="chComp-halt">בעיית העצירה</h2>
-<div class="box theory"><div class="box-h"><span class="tag">מסקנה</span> <span class="ht">בעיית העצירה של תוכניות בשפה מ"ס אינה חשיבה</span></div><div class="box-body">
-<div class="f ltr">halt(p, d) = true     if ⟦p⟧d↓
-halt(p, d) = false    if ⟦p⟧d↑</div>
-<p><strong>אין תוכנית שמחשבת את <bdi dir="ltr">halt</bdi>.</strong> כלומר: לא ניתן לקבוע, בהינתן תוכנית כלשהי בשפה מ"ס וקלט כלשהו עבורה, אם התוכנית תעצור על הקלט.</p>
-<p><strong>למה זה נובע מהמשפט:</strong> אם הייתה תוכנית <bdi dir="ltr">H</bdi> שמחשבת את <bdi dir="ltr">halt</bdi>, היינו מחשבים השלמה של <bdi dir="ltr">U</bdi>:</p>
-<pre class="wh">read (P . D);
-if H(P . D) then Y := int(P . D)    // safe: P halts on D
-else Y := nil;
-write Y</pre>
-<p>התוכנית הזו עוצרת תמיד, ומחזירה את <span class="ltr nw">⟦p⟧d</span> בכל מקום שהוא מוגדר. זו השלמה של <bdi dir="ltr">U</bdi>, ולפי המשפט היא לא חשיבה. סתירה.</p>
-<p>בשיעור 13 אותה הוכחה הופיעה כ"<bdi dir="ltr">F6</bdi> אינה חשיבה, ברדוקציה מ-<bdi dir="ltr">F1</bdi>" (<a href="#chComp-ex">ראו f6 למטה</a>). זו <strong>אותה תוכנית</strong>: <bdi dir="ltr">F1</bdi> היא בדיוק השלמה של <bdi dir="ltr">U</bdi>.</p>
-</div></div>
-<div class="box warn"><div class="box-h"><span class="tag">דגש מהשיעור</span> <span class="ht">"לכל תוכנית ולכל קלט"</span></div><div class="box-body">
-<p>לתוכניות מסוימות קל מאוד לדעת אם הן עוצרות. למשל, תוכנית שתמיד מחזירה 2 עוצרת על כל קלט. המרצה: "יש תוכניות קונקרטיות שקל להחליט אם הן עוצרות".</p>
-<p>הטענה היא שאין <strong>אלגוריתם אחד</strong> שעונה נכון <strong>לכל</strong> זוג של תוכנית וקלט.</p>
-<p>עוד הערה מהשיעור: ההסבר בלוח עם תרשים של <bdi dir="ltr">Q</bdi> "לא ממש הוכחה". ההוכחה המלאה היא דרך המשפט על השלמות של <bdi dir="ltr">U</bdi>, כמו למעלה. על ההוכחות בפרק המרצה אמר: "תחזרו על זה בבית".</p>
-</div></div>
 
-<h2 id="chComp-ex">בדיקת חישוביות: עשר דוגמאות (<bdi dir="ltr">comp-7</bdi>, שיעור 13)</h2>
-<p>בכל הדוגמאות <span class="ltr nw">p ∈ WHILE-prog</span> ו-<span class="ltr nw">d ∈ D</span>. לכל אחת: האם היא חשיבה, ובאיזו שיטה? המספור של f1 עד f5 זהה למספור במצגת ובשיעור 13 (30/11). את f6 עד f10 המרצה הוסיף בשיעור.</p>
-<div class="box warn"><div class="box-h"><span class="tag">המסר המרכזי של השיעור</span> <span class="ht">הקושי הוא לזהות באיזה מקרה אנחנו</span></div><div class="box-body">
-<p>בכל הפונקציות כאן הפעולות עצמן טריוויאליות: להוסיף <bdi dir="ltr">nil</bdi>, להוריד <bdi dir="ltr">nil</bdi>, להחזיר קבוע. המרצה: "הקושי הוא לא החישוב עצמו של הפונקציה, אלא זיהוי באיזה מקרה" אנחנו.</p>
-<ul>
-<li>אם במקרה של אי-עצירה הפונקציה היא ⊥, <strong>לא צריך לזהות</strong> את המקרה. מריצים במפרש "בלי חשש": אם <bdi dir="ltr">p</bdi> לא עוצרת, גם המפרש לא עוצר, וזה בדיוק ⊥. המרצה: "דווקא החלקיות ... היא זו שמאפשרת".</li>
-<li>אם במקרה של אי-עצירה הפונקציה מחזירה ערך (למשל <bdi dir="ltr">nil</bdi>), צריך לזהות שהתוכנית לא עוצרת. זו מהות בעיית העצירה, ולכן בדרך כלל הפונקציה לא חשיבה.</li>
-</ul>
-</div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ f1</span> <span class="ht"></span></div><div class="box-body">
-<div class="f ltr">f1(p, d) = ⟦p⟧d    if ⟦p⟧d↓
-f1(p, d) = nil     if ⟦p⟧d↑</div>
-<details class="sol"><summary>פתרון</summary><p><strong>לא חשיבה.</strong> <bdi dir="ltr">f1</bdi> מלאה ומסכימה עם <bdi dir="ltr">U</bdi> איפה ש-<bdi dir="ltr">U</bdi> מוגדרת, כלומר היא השלמה של <bdi dir="ltr">U</bdi>.</p></details>
-</div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ f2</span> <span class="ht"></span></div><div class="box-body">
-<div class="f ltr">f2(p, d) = (⟦p⟧d . nil)    if ⟦p⟧d↓
-f2(p, d) = nil             if ⟦p⟧d↑</div>
-<details class="sol"><summary>פתרון</summary>
-<p><strong>לא חשיבה</strong>, בדרך השלילה. אם תוכנית <span class="ltr nw">p<sub>2</sub></span> מחשבת את <bdi dir="ltr">f2</bdi>, אז התוכנית הבאה מחשבת את <bdi dir="ltr">f1</bdi>:</p>
-<pre class="wh">read X; Y := p2(X); Y := hd Y; write Y</pre>
-<p>כשהתוכנית עוצרת: <span class="ltr"><span class="ltr nw">hd (⟦p⟧d . nil) = ⟦p⟧d</span></span>. כשלא: <span class="ltr"><span class="ltr nw">hd nil = nil</span></span>. וזו <bdi dir="ltr">f1</bdi>, שאינה חשיבה. סתירה.</p>
-</details>
-</div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ f3</span> <span class="ht"></span></div><div class="box-body">
-<div class="f ltr">f3(p) = (⟦p⟧p . nil)    if ⟦p⟧p↓
-f3(p) = nil             if ⟦p⟧p↑</div>
-<details class="sol"><summary>פתרון</summary><p><strong>לא חשיבה</strong>, כי היא מקיימת את תנאי הלכסון: כשעוצרת, <span class="ltr"><span class="ltr nw">(v . nil) ≠ v</span></span>; כשלא עוצרת, <span class="ltr"><span class="ltr nw">nil ≠ ⊥</span></span>.</p></details>
-</div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ f4</span> <span class="ht"></span></div><div class="box-body">
-<div class="f ltr">f4(p, d) = (⟦p⟧d . nil)    if ⟦p⟧d↓
-f4(p, d) = ⊥               if ⟦p⟧d↑</div>
-<details class="sol"><summary>פתרון</summary>
-<p><strong>חשיבה.</strong> (שימו לב ש-<bdi dir="ltr">f2</bdi> היא השלמה של <bdi dir="ltr">f4</bdi>. ההבדל: כאן לא צריך לזהות אי-עצירה.)</p>
-<pre class="wh">read (P . D); X := int(P . D); Y := cons X nil; write Y</pre>
-<p>אם <bdi dir="ltr">p</bdi> לא עוצרת על <bdi dir="ltr">d</bdi>, גם המפרש לא עוצר, וזה בדיוק ⊥.</p>
-</details>
-</div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ f5</span> <span class="ht"></span></div><div class="box-body">
-<div class="f ltr">f5(p, d) = ⟦p⟧nil    if ⟦p⟧d↓
-f5(p, d) = ⊥         if ⟦p⟧d↑</div>
-<details class="sol"><summary>פתרון</summary>
-<p><strong>חשיבה:</strong></p>
-<pre class="wh">read (P . D); X := int(P . D); Y := int(P . nil); write Y</pre>
-<p>אם <bdi dir="ltr">p</bdi> לא עוצרת על <bdi dir="ltr">d</bdi>, השורה הראשונה לא מסתיימת (⊥, כנדרש). אחרת מריצים את <bdi dir="ltr">p</bdi> על <bdi dir="ltr">nil</bdi>, ומחזירים את התוצאה. אם גם הריצה הזו לא עוצרת, אז <span class="ltr"><span class="ltr nw">⟦p⟧nil = ⊥</span></span>, וזה עדיין מה ש-<bdi dir="ltr">f5</bdi> מגדירה.</p>
-<p><strong>טעות נפוצה מהשיעור:</strong> לנסות "להחליף" את <bdi dir="ltr">d</bdi> ב-<bdi dir="ltr">nil</bdi>, או לחשוב שצריך לבדוק עצירה על <bdi dir="ltr">nil</bdi>. <bdi dir="ltr">d</bdi> קבוע, הערך מוגדר בנקודה <span class="ltr nw">(p . d)</span>, ואין בעיה להריץ את המפרש פעמיים.</p>
-</details>
-</div></div>
-
-<div class="box exercise"><div class="box-h"><span class="tag">✍ f6</span> <span class="ht">בעיית העצירה</span></div><div class="box-body">
-<div class="f ltr fl">f6(p, d) = true     if ⟦p⟧d↓
-f6(p, d) = false    if ⟦p⟧d↑</div>
-<details class="sol"><summary>פתרון</summary>
-<p><strong>לא חשיבה</strong>, ברדוקציה מ-<bdi dir="ltr">f1</bdi>. נניח בשלילה שיש תוכנית <span class="ltr nw">p<sub>6</sub></span> שמחשבת את <bdi dir="ltr">f6</bdi>. התוכנית הבאה מחשבת את <bdi dir="ltr">f1</bdi>:</p>
-<pre class="wh">read (P . D);
-if p6(P . D) then Y := int(P . D)    // safe: P halts on D
-else Y := nil;
-write Y</pre>
-<p>אם <bdi dir="ltr">p</bdi> עוצרת על <bdi dir="ltr">d</bdi>, הפלט הוא <span class="ltr nw">⟦p⟧d</span>. אם לא, הפלט הוא <bdi dir="ltr">nil</bdi>. זו <bdi dir="ltr">f1</bdi>, שאינה חשיבה. סתירה. (זו אותה תוכנית כמו ב-<a href="#chComp-halt">בעיית העצירה</a>.)</p>
-</details>
-</div></div>
-
-<div class="box exercise"><div class="box-h"><span class="tag">✍ f7</span> <span class="ht">צריך מקבע</span></div><div class="box-body">
-<div class="f ltr fl">f7(p, d) = ⟦p⟧nil    if ⟦p⟧d↓
-f7(p, d) = nil       if ⟦p⟧d↑</div>
-<details class="sol"><summary>רמז</summary><p><span class="ltr nw">p<sub>7</sub></span> מחזירה את הערך על <bdi dir="ltr">nil</bdi>, ואנחנו רוצים את הערך על <bdi dir="ltr">d</bdi>. איזו מטה-תוכנית יודעת להפוך את <span class="ltr nw">(p, d)</span> לתוכנית שמחזירה <span class="ltr nw">⟦p⟧d</span> על <strong>כל</strong> קלט? (<a href="ch3.html#ch3-fix">פרק 3: מקבע</a>)</p></details>
-<details class="sol"><summary>פתרון</summary>
-<p><strong>לא חשיבה</strong>, ברדוקציה מ-<bdi dir="ltr">f1</bdi> בעזרת מקבע. נניח בשלילה שיש תוכנית <span class="ltr nw">p<sub>7</sub></span> שמחשבת את <bdi dir="ltr">f7</bdi>. נבנה <bdi dir="ltr">Q</bdi>:</p>
-<pre class="wh">read (P . D);
-QP := fix(P . D);        // QP satisfies ⟦QP⟧x = ⟦P⟧D for every x
-Y  := p7(QP . D);
-write Y</pre>
-<p><strong>הרעיון:</strong> המקבע בונה תוכנית <bdi dir="ltr">QP</bdi> שמתעלמת מהקלט שלה ומחזירה תמיד את <span class="ltr nw">⟦p⟧d</span>. לכן "הערך על <bdi dir="ltr">nil</bdi>" שלה הוא בדיוק הערך שאנחנו רוצים. המרצה: "זה בדיוק הפלט של" המקבע.</p>
-<p><strong>מקרה 1:</strong> <bdi dir="ltr">p</bdi> עוצרת על <bdi dir="ltr">d</bdi>.</p>
-<div class="f ltr fl">⟦QP⟧x = ⟦p⟧d ≠ ⊥    for every x
-in particular ⟦QP⟧d↓
-⟦Q⟧(p . d) = f7(QP, d) = ⟦QP⟧nil = ⟦p⟧d</div>
-<p><strong>מקרה 2:</strong> <bdi dir="ltr">p</bdi> לא עוצרת על <bdi dir="ltr">d</bdi>.</p>
-<div class="f ltr fl">⟦QP⟧x = ⊥    for every x
-in particular ⟦QP⟧d↑
-⟦Q⟧(p . d) = f7(QP, d) = nil</div>
-<p>בשני המקרים <bdi dir="ltr">Q</bdi> מחשבת את <bdi dir="ltr">f1</bdi>, שהיא השלמה של <bdi dir="ltr">U</bdi> ולכן אינה חשיבה. סתירה. (<bdi dir="ltr">Q</bdi> עוצרת תמיד: המקבע עוצר, ו-<span class="ltr nw">p<sub>7</sub></span> מחשבת פונקציה מלאה.)</p>
-</details>
-</div></div>
-
-<div class="box exercise"><div class="box-h"><span class="tag">✍ f8 ו-f9</span> <span class="ht">זמן ריצה</span></div><div class="box-body">
-<p>כאן <span class="ltr nw">p ∈ GOTO-prog</span>, ו-<span class="ltr nw">time<sub>p</sub>(d)</span> הוא מספר ההוראות ש-<bdi dir="ltr">p</bdi> מבצעת על <bdi dir="ltr">d</bdi>, כמספר <span class="ltr nw">nil<sup>n</sup></span>.</p>
-<div class="f ltr fl">f8(p, d) = time_p(d)    if ⟦p⟧d↓
-f8(p, d) = ⊥            if ⟦p⟧d↑
-
-f9(p, d) = time_p(d)    if ⟦p⟧d↓
-f9(p, d) = nil          if ⟦p⟧d↑</div>
-<div class="part"><p class="ph">f8</p>
-<details class="sol"><summary>פתרון</summary>
-<p><strong>חשיבה.</strong> מריצים את המפרש ל-<bdi dir="ltr">GOTO</bdi> מפרק 5 עם <strong>מונה</strong>: מאפסים אותו בהתחלה, ומגדילים ב-1 בכל איטרציה של הלולאה הראשית (כל איטרציה מבצעת הוראה אחת). בסוף מחזירים את המונה במקום את הפלט. אם <bdi dir="ltr">p</bdi> לא עוצרת, גם המפרש לא עוצר, וזה ⊥ כנדרש. זה עוד מקרה של "החלקיות מאפשרת".</p>
-</details>
-</div>
-<div class="part"><p class="ph">f9</p>
-<details class="sol"><summary>פתרון</summary>
-<p><strong>לא חשיבה</strong>, ברדוקציה מ-<bdi dir="ltr">f6</bdi>. נניח שיש <span class="ltr nw">p<sub>9</sub></span>. התוכנית הבאה מחשבת את <bdi dir="ltr">f6</bdi>:</p>
-<pre class="wh">read (P . D);
-P1 := add-skip(P);        // P with one extra instruction at the start
-C  := p9(P1 . D);
-if C then Y := true else Y := false;
-write Y</pre>
-<p>אם <bdi dir="ltr">p</bdi> עוצרת, <bdi dir="ltr">C</bdi> הוא מספר הצעדים, שונה מ-<bdi dir="ltr">nil</bdi>, ו-<bdi dir="ltr">Q</bdi> מחזירה <bdi dir="ltr">true</bdi>. אם לא, <span class="ltr nw">C = nil</span>, ו-<bdi dir="ltr">Q</bdi> מחזירה <bdi dir="ltr">false</bdi>. סתירה.</p>
-<p><strong>למה <code>add-skip</code>? נקודה עדינה שלא עלתה בשיעור.</strong> תוכנית <bdi dir="ltr">GOTO</bdi> בלי הוראות עוצרת אחרי 0 צעדים, ו-0 מקודד כ-<bdi dir="ltr">nil</bdi>. בלי התיקון, <bdi dir="ltr">Q</bdi> הייתה מחזירה <bdi dir="ltr">false</bdi> על תוכנית שעוצרת. מוסיפים ל-<bdi dir="ltr">p</bdi> הוראה ריקה בהתחלה (כמו בדוגמה 3 של <a href="chdec.html#chDec-examples">דוגמאות לסיווג</a>), וכך כל ריצה שעוצרת לוקחת לפחות צעד אחד. ההוראה הנוספת לא משנה אם <bdi dir="ltr">p</bdi> עוצרת.</p>
-</details>
-</div>
-</div></div>
-
-<div class="box exercise"><div class="box-h"><span class="tag">✍ f10</span> <span class="ht">מלכודת</span></div><div class="box-body">
-<div class="f ltr fl">f10(p) = #p    if ⟦p⟧p↓        (p ∈ GOTO-prog or WHILE-prog)
-f10(p) = 3     if ⟦p⟧p↑</div>
-<details class="sol"><summary>רמז</summary><p>מה האורך של תוכנית בתחביר קונקרטי, כרשימה?</p></details>
-<details class="sol"><summary>פתרון</summary>
-<p><strong>חשיבה!</strong> כל תוכנית <bdi dir="ltr">WHILE</bdi> או <bdi dir="ltr">GOTO</bdi> בתחביר קונקרטי היא רשימה של 3 איברים: משתנה קלט, גוף, משתנה פלט.</p>
-<div class="f ltr fl">#p = 3          for every p
-f10(p) = 3      in both cases</div>
-<p>לכן <bdi dir="ltr">f10</bdi> היא הפונקציה הקבועה 3, ותוכנית שמחשבת אותה: <code>read X; X := 3; write X</code>.</p>
-</details>
-</div></div>
-<div class="box warn"><div class="box-h"><span class="tag">אזהרה</span> <span class="ht">"מוגדרת לפי עצירה" זו אינטואיציה, לא הוכחה</span></div><div class="box-body">
-<p>ההגדרה של <bdi dir="ltr">f10</bdi> "נראית" תלויה בעצירה, אבל יש לה ייצוג אחר שלא תלוי בעצירה. המרצה: "לפעמים האינטואיציה מתעתעת".</p>
-<p>לכן במבחן לא כותבים "הפונקציה תלויה בשאלה אם <bdi dir="ltr">p</bdi> עוצרת, ולכן לא חשיבה". צריך הוכחה: לכסון, השלמה של <bdi dir="ltr">U</bdi>, או רדוקציה.</p>
-</div></div>
-
-<div class="box summary"><div class="box-h"><span class="tag">סיכום</span> <span class="ht">שלוש שיטות להוכיח שפונקציה אינה חשיבה</span></div><div class="box-body">
-<ol>
-<li><strong>לכסון:</strong> <span class="ltr"><span class="ltr nw">f(p) ≠ ⟦p⟧p</span></span> לכל <bdi dir="ltr">p</bdi>. מתאים לפונקציות עם ארגומנט אחד (תוכנית).</li>
-<li><strong>השלמה של <bdi dir="ltr">U</bdi>:</strong> <bdi dir="ltr">f</bdi> מלאה ומסכימה עם <span class="ltr nw">⟦p⟧d</span> בכל מקום שהוא מוגדר.</li>
-<li><strong>דרך השלילה:</strong> "נניח שאפשר לחשב את <bdi dir="ltr">g</bdi>, אז אפשר לחשב גם את <bdi dir="ltr">h</bdi>, אבל <bdi dir="ltr">h</bdi> ידועה כלא חשיבה".</li>
-</ol>
-<p>וסימן מהיר לחשיבות: אם בכל מקרה שבו התוכנית לא עוצרת, גם הפונקציה היא ⊥ (כמו <bdi dir="ltr">f4, f5, f8</bdi>), כנראה שמספיק להריץ במפרש.</p>
-<p><strong>הרדוקציה היא הטכניקה הנפוצה ביותר</strong>, כי רוב הפונקציות לא "נופלות בדיוק" על הלכסון או על ההשלמה של <bdi dir="ltr">U</bdi>. המרצה: "לא חייבים להגיע לאף אחת כל הזמן". מספיק להגיע לפונקציה כלשהי שכבר ידוע שהיא לא חשיבה, כמו ש-<bdi dir="ltr">f9</bdi> מגיעה ל-<bdi dir="ltr">f6</bdi>.</p>
-<p><strong>פונקציה ושיטה</strong> (המרצה סיכם את ארבע הראשונות: "<bdi dir="ltr">F1</bdi> בדיוק טענה 2, <bdi dir="ltr">F2</bdi> רדוקציה מ-<bdi dir="ltr">F1</bdi>, <bdi dir="ltr">F3</bdi> טענה 1"):</p>
-<div class="tbl"><table>
-<tr><th>פונקציה</th><th>חשיבה?</th><th>שיטה</th></tr>
-<tr><td>f1</td><td>לא</td><td>השלמה של <bdi dir="ltr">U</bdi> (טענה 2)</td></tr>
-<tr><td>f2</td><td>לא</td><td>רדוקציה מ-f1</td></tr>
-<tr><td>f3</td><td>לא</td><td>לכסון (טענה 1)</td></tr>
-<tr><td>f4</td><td>כן</td><td>מפרש</td></tr>
-<tr><td>f5</td><td>כן</td><td>מפרש, פעמיים</td></tr>
-<tr><td>f6</td><td>לא</td><td>רדוקציה מ-f1 (בעיית העצירה)</td></tr>
-<tr><td>f7</td><td>לא</td><td>רדוקציה מ-f1, בעזרת מקבע</td></tr>
-<tr><td>f8</td><td>כן</td><td>מפרש עם מונה</td></tr>
-<tr><td>f9</td><td>לא</td><td>רדוקציה מ-f6</td></tr>
-<tr><td>f10</td><td>כן</td><td>פונקציה קבועה: <span class="ltr nw">#p = 3</span></td></tr>
-</table></div>
-</div></div>
-<h2 id="chComp-exams">מבחני עבר</h2>
-<p>שאלות ממבחנים קודמים של הקורס על החומר של הפרק. כל הנתונים מופיעים בשאלה. נסו לפתור לפני שפותחים את הפתרון.</p>
-<div class="box exercise"><div class="box-h"><span class="tag">מבחן 2019/20 מועד ב · שאלה 1</span> <span class="ht">השלמות של <bdi dir="ltr">U</bdi> (20 נק')</span></div><div class="box-body">
-<p>הוכיחו שכל השלמה של הפונקציה האוניברסלית עבור שפה מלאה-סבירה <bdi dir="ltr">L</bdi> אינה חשיבה ב-<bdi dir="ltr">L</bdi>.</p>
-<p><strong>תזכורת:</strong></p>
-<div class="f ltr">U(p . d) = ⟦p⟧L d        (for every p ∈ L-prog, d ∈ D)
-g is a completion of U  :  g is total, and g(p . d) = U(p . d) wherever U(p . d) ≠ ⊥</div>
-<details class="sol"><summary>רמז</summary>
-<p>הניחו בשלילה ש-<bdi dir="ltr">g</bdi> חשיבה. בנו בעזרתה תוכנית <bdi dir="ltr">q</bdi> שעוצרת תמיד ומחזירה על <bdi dir="ltr">p</bdi> משהו ששונה בוודאות מ-<span class="ltr nw">g(p . p)</span>. מה קורה כשמריצים את <bdi dir="ltr">q</bdi> על עצמה?</p>
-</details>
-<details class="sol"><summary>פתרון</summary>
-<p>נניח בשלילה ש-<bdi dir="ltr">g</bdi> השלמה של <bdi dir="ltr">U</bdi>, ושיש תוכנית ב-<bdi dir="ltr">L</bdi> שמחשבת אותה. <bdi dir="ltr">g</bdi> מלאה, ולכן גם הפונקציה הבאה מלאה וחשיבה (<bdi dir="ltr">L</bdi> מלאה-סבירה, אז אפשר לשלב קריאה לתוכנית של <bdi dir="ltr">g</bdi>):</p>
-<div class="f ltr">h(p) = ( nil . g(p . p) )</div>
-<p>תהי <bdi dir="ltr">q</bdi> תוכנית <bdi dir="ltr">L</bdi> שמחשבת את <bdi dir="ltr">h</bdi>. <bdi dir="ltr">q</bdi> עוצרת על כל קלט, ובפרט <span class="ltr nw">⟦q⟧q</span> מוגדר. לכן <span class="ltr nw">U(q . q)</span> מוגדר, ו-<bdi dir="ltr">g</bdi> מסכימה איתו:</p>
-<div class="f ltr">g(q . q) = U(q . q) = ⟦q⟧q = h(q) = ( nil . g(q . q) )</div>
-<p>אבל אף עץ אינו שווה לזוג שהוא תת-העץ הימני שלו (הגודל של הזוג גדול יותר). סתירה. ∎</p>
-</details>
-</div></div>
-
-<div class="box exercise"><div class="box-h"><span class="tag">מבחן 2019/20 מועד א · שאלה 2</span> <span class="ht">ארבע פונקציות, <bdi dir="ltr">WHILE</bdi> מול <bdi dir="ltr">FOR</bdi> (36 נק')</span></div><div class="box-body">
-<p><strong>תזכורת:</strong> #<bdi dir="ltr">p</bdi> הוא אורך הרשימה שמייצגת את התוכנית <bdi dir="ltr">p</bdi> בתחביר הקונקרטי של השפה הרלוונטית. הייצוגים:</p>
-<div class="tbl"><table>
-<tr><th>שפה</th><th>תוכנית</th><th>בתחביר קונקרטי</th></tr>
-<tr><td><bdi dir="ltr">WHILE</bdi> ו-<bdi dir="ltr">FOR</bdi></td><td class="mono">read Vi; C; write Vj</td><td class="mono">((var i) C (var j))</td></tr>
-<tr><td>F</td><td class="mono">read X; write E where f(…) = B</td><td class="mono">(E B)</td></tr>
-</table></div>
-<p><strong>שפת <bdi dir="ltr">FOR</bdi>:</strong> זהה ל-<bdi dir="ltr">WHILE</bdi> בתחביר המופשט ובקונקרטי, אבל במקום פקודת <bdi dir="ltr">while</bdi> יש פקודת <span class="ltr nw">for E do C</span>. משמעותה: מחשבים את הביטוי <bdi dir="ltr">E</bdi> ומקבלים עץ <bdi dir="ltr">d</bdi>, ואז מבצעים את <bdi dir="ltr">C</bdi> בדיוק #<bdi dir="ltr">d</bdi> פעמים.</p>
-<div class="f ltr">∀ p ∈ WHILE-prog :   f1(p) = #p   if ⟦p⟧p↑      f1(p) = 3   otherwise
-∀ p ∈ F-prog :       f2(p) = #p   if ⟦p⟧p↑      f2(p) = 3   otherwise
-∀ p ∈ WHILE-prog :   f3(p) = #p   if ⟦p⟧p↑      f3(p) = ⊥   otherwise
-∀ p ∈ FOR-prog :     f4(p) = #p   if ⟦p⟧p↑      f4(p) = ⊥   otherwise</div>
-
-<div class="part"><p class="ph">סעיף א: השלימו את הטבלה (24 נק', 3 לכל משבצת)</p>
-<p>לכל פונקציה: האם היא חשיבה ב-<bdi dir="ltr">WHILE</bdi>, והאם היא חשיבה ב-<bdi dir="ltr">FOR</bdi> (כן/לא).</p>
-<div class="tbl"><table>
-<tr><th>פונקציה</th><th>חשיבה ב-<bdi dir="ltr">WHILE</bdi>?</th><th>חשיבה ב-<bdi dir="ltr">FOR</bdi>?</th></tr>
-<tr><td class="mono">f1</td><td></td><td></td></tr>
-<tr><td class="mono">f2</td><td></td><td></td></tr>
-<tr><td class="mono">f3</td><td></td><td></td></tr>
-<tr><td class="mono">f4</td><td></td><td></td></tr>
-</table></div>
-<details class="sol"><summary>רמז</summary>
-<p>שני דברים לבדוק לפני כל חישוב: (1) מה #<bdi dir="ltr">p</bdi> לכל תוכנית בשפה, לפי טבלת התחביר הקונקרטי? אחרי שמציבים, חלק מהפונקציות מתפשטות מאוד. (2) האם תוכנית <bdi dir="ltr">FOR</bdi> יכולה לא לעצור?</p>
-</details>
-<details class="sol"><summary>פתרון</summary>
-<p><strong>שתי אבחנות:</strong></p>
-<ul>
-<li>כל תוכנית <bdi dir="ltr">WHILE</bdi> (וכל תוכנית <bdi dir="ltr">FOR</bdi>) היא רשימה של 3 איברים, אז <span class="ltr"><span class="ltr nw">#p = 3</span></span>. כל תוכנית <bdi dir="ltr">F</bdi> היא רשימה של 2 איברים, אז <span class="ltr"><span class="ltr nw">#p = 2</span></span>.</li>
-<li>תוכנית <bdi dir="ltr">FOR</bdi> עוצרת תמיד: כל לולאה רצה מספר פעמים שנקבע מראש. לכן <bdi dir="ltr">FOR</bdi> מחשבת רק פונקציות מלאות, ו-<span class="ltr"><span class="ltr nw">⟦p⟧p↑</span></span> לא קורה אף פעם עבור <span class="ltr"><span class="ltr nw">p ∈ FOR-prog</span></span>.</li>
-</ul>
-<div class="tbl"><table>
-<tr><th>פונקציה</th><th>אחרי ההצבה</th><th>WHILE</th><th>FOR</th></tr>
-<tr><td class="mono">f1</td><td>3 תמיד</td><td>כן</td><td>כן</td></tr>
-<tr><td class="mono">f2</td><td>2 אם <bdi dir="ltr">p</bdi> לא עוצרת על עצמה, אחרת 3</td><td>לא</td><td>לא</td></tr>
-<tr><td class="mono">f3</td><td>3 אם <bdi dir="ltr">p</bdi> לא עוצרת על עצמה, אחרת ⊥</td><td>לא</td><td>לא</td></tr>
-<tr><td class="mono">f4</td><td>⊥ תמיד</td><td>כן</td><td>לא</td></tr>
-</table></div>
-<ul>
-<li><strong>f1:</strong> פונקציה קבועה. תוכנית שמחזירה 3 קיימת בשתי השפות.</li>
-<li><strong>f2:</strong> מכריעה אם תוכנית <bdi dir="ltr">F</bdi> עוצרת על עצמה. <span class="ltr"><span class="ltr nw">F ≡ WHILE</span></span>, ולכן זו בעיית העצירה האלכסונית, שאינה כריעה. <bdi dir="ltr">FOR</bdi> חלשה מ-<bdi dir="ltr">WHILE</bdi>, אז גם בה לא.</li>
-<li><strong>f3:</strong> אם הייתה חשיבה, היינו מקבלים הכרעה חלקית לקבוצה <span class="ltr">{ <span class="ltr nw">p | ⟦p⟧p↑</span> }</span> (מריצים, ועוצרים עם <bdi dir="ltr">true</bdi> כשהחישוב מסתיים). אבל המשלים שלה, <span class="ltr">{ <span class="ltr nw">p | ⟦p⟧p↓</span> }</span>, ב-<bdi dir="ltr">RE</bdi> ולא ב-<bdi dir="ltr">R</bdi>, ולכן היא לא ב-<bdi dir="ltr">RE</bdi>.</li>
-<li><strong>f4:</strong> ראו סעיף ב.</li>
-</ul>
-</details>
-</div>
-
-<div class="part"><p class="ph">סעיף ב: הוכיחו בקצרה את התשובות לגבי <bdi dir="ltr">f4</bdi> (12 נק', 6 לכל הוכחה)</p>
-<p>הוכיחו את התשובה לשאלה האם <bdi dir="ltr">f4</bdi> ניתנת לחישוב ב-<bdi dir="ltr">WHILE</bdi>, ואת התשובה לשאלה האם <bdi dir="ltr">f4</bdi> ניתנת לחישוב ב-<bdi dir="ltr">FOR</bdi>.</p>
-<details class="sol"><summary>רמז</summary><p>תוכניות <bdi dir="ltr">FOR</bdi> עוצרות תמיד. מה זה אומר על <span class="ltr nw">⟦p⟧p</span> כש-<bdi dir="ltr">p</bdi> תוכנית <bdi dir="ltr">FOR</bdi>, ולכן על <bdi dir="ltr">f4</bdi>?</p></details>
-<details class="sol"><summary>פתרון</summary>
-<p>כל תוכנית <bdi dir="ltr">FOR</bdi> עוצרת על כל קלט, ולכן <span class="ltr"><span class="ltr nw">⟦p⟧p↑</span></span> לא מתקיים לאף <span class="ltr"><span class="ltr nw">p ∈ FOR-prog</span></span>. כלומר <bdi dir="ltr">f4</bdi> היא הפונקציה שלא מוגדרת בשום מקום.</p>
-<ul>
-<li><strong>ב-<bdi dir="ltr">WHILE</bdi>: כן.</strong> התוכנית <span class="ltr">read X; while true do X := X; write X</span> לא עוצרת על אף קלט, ולכן מחשבת את <bdi dir="ltr">f4</bdi>.</li>
-<li><strong>ב-<bdi dir="ltr">FOR</bdi>: לא.</strong> כל תוכנית <bdi dir="ltr">FOR</bdi> עוצרת על כל קלט, ולכן לא יכולה לחשב פונקציה שלא מוגדרת בשום מקום.</li>
-</ul>
-</details>
-</div>
-</div></div>
+<div class="pager" data-static><a class="prev" href="sum-langs.html">הקודם: 📌 סיכום: שפות ותכנות</a><a class="next" href="chcomp-halt.html">הבא: 8.2 · דרך השלילה ובעיית העצירה</a></div>
 </section>
 
 <div class="foot">מבוסס על כל מצגות הקורס חישוביות. התרגילים והפתרונות נכתבו לפי השאלות הפתוחות שבשקפים; את תוכניות הדוגמה אפשר להריץ במעבדות.</div>

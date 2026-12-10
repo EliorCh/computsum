@@ -296,9 +296,9 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 
 <div class="box summary"><div class="box-h"><span class="tag">כלים</span> <span class="ht">איך לבדוק את עצמכם בלי לראות פתרון</span></div><div class="box-body">
 <ul>
-<li><strong>שאלה 1:</strong> <a href="ch1.html#ch1-lists">בדיקת תשובה במעבדת העצים</a> אומרת רק אם שני עצים זהים. <a href="ch1.html#drill">המאמן</a> נותן עצים אקראיים לתרגול באותו סגנון.</li>
-<li><strong>שאלה 3:</strong> כתבו את התוכנית <a href="ch2.html#ch2-lab">במעבדת <bdi dir="ltr">WHILE</bdi></a> ולחצו "הרץ בדיקות". היא משווה את הפלט לאפיון מהמטלה על כמה קלטים, כולל מקרי קצה, ומראה זמן ריצה.</li>
-<li><strong>שאלות 5 ו-6:</strong> אפשר להקליד במעבדה את התוכנית בתחביר מופשט ולהריץ על קלטים לבחירתכם. במעבדה אין ציטוט תוכניות, אז את <bdi dir="ltr">len</bdi> צריך לשתול בעצמכם. לשאלה 6 יש גם <a href="ch2.html#matcher">בודק התאמת תבניות</a>.</li>
+<li><strong>שאלה 1:</strong> <a href="ch1-trees.html#ch1-lists">בדיקת תשובה במעבדת העצים</a> אומרת רק אם שני עצים זהים. <a href="ch1-cons.html#drill">המאמן</a> נותן עצים אקראיים לתרגול באותו סגנון.</li>
+<li><strong>שאלה 3:</strong> כתבו את התוכנית <a href="ch2-concrete.html#ch2-lab">במעבדת <bdi dir="ltr">WHILE</bdi></a> ולחצו "הרץ בדיקות". היא משווה את הפלט לאפיון מהמטלה על כמה קלטים, כולל מקרי קצה, ומראה זמן ריצה.</li>
+<li><strong>שאלות 5 ו-6:</strong> אפשר להקליד במעבדה את התוכנית בתחביר מופשט ולהריץ על קלטים לבחירתכם. במעבדה אין ציטוט תוכניות, אז את <bdi dir="ltr">len</bdi> צריך לשתול בעצמכם. לשאלה 6 יש גם <a href="ch2-case.html#matcher">בודק התאמת תבניות</a>.</li>
 </ul>
 </div></div>
 
@@ -601,15 +601,15 @@ write Y</pre>
 <li>לפניו: משתנה הקלט החדש מקבל את <bdi dir="ltr">E</bdi>, וכל שאר המשתנים החדשים מקבלים <bdi dir="ltr">nil</bdi> (אתחול).</li>
 <li>אחריו: <bdi dir="ltr">Y</bdi> מקבל את משתנה הפלט החדש.</li>
 </ol>
-<p><strong>אם הנושא עוד לא יושב:</strong> בסיכום יש <a href="ch2.html#ch2-pattern">הסבר על קריאת תבניות</a> עם ציורים, ו<a href="ch2.html#ch2-desugar">דוגמה מלאה</a> על תוכנית אחרת, <bdi dir="ltr">P</bdi>, באותו מבנה בדיוק: שלוש תבניות, ציטוט תוכנית, <bdi dir="ltr">list</bdi> ולולאה בענף האחרון. השלבים למטה ממוספרים כמו שם.</p>
+<p><strong>אם הנושא עוד לא יושב:</strong> בסיכום יש <a href="ch2-case.html#ch2-pattern">הסבר על קריאת תבניות</a> עם ציורים, ו<a href="ch2-desugar.html#ch2-desugar">דוגמה מלאה</a> על תוכנית אחרת, <bdi dir="ltr">P</bdi>, באותו מבנה בדיוק: שלוש תבניות, ציטוט תוכנית, <bdi dir="ltr">list</bdi> ולולאה בענף האחרון. השלבים למטה ממוספרים כמו שם.</p>
 </div></div>
 <h3>סעיף א: הסבר במילים</h3>
 <div class="box exercise"><div class="box-h"><span class="tag">שלב א1</span> <span class="ht">כל תבנית בכתיב עצים</span></div><div class="box-body">
-<p>כתבו את <span class="ltr nw">(X)</span> ואת <span class="ltr nw">(X Z)</span> בכתיב עצים, לפי <a href="ch2.html#ch2-pattern">שלושת השלבים לקריאת תבנית</a>.</p>
+<p>כתבו את <span class="ltr nw">(X)</span> ואת <span class="ltr nw">(X Z)</span> בכתיב עצים, לפי <a href="ch2-case.html#ch2-pattern">שלושת השלבים לקריאת תבנית</a>.</p>
 <p><strong>בדיקה עצמית:</strong> כמה נקודות יש בכל אחת, וכמה <bdi dir="ltr">nil</bdi>? (התשובה צריכה להתאים לשורות של <span class="ltr nw">(A)</span> ו-<span class="ltr nw">(A B)</span> בטבלה שבסיכום.)</p>
 </div></div>
 <div class="box exercise"><div class="box-h"><span class="tag">שלב א2</span> <span class="ht">מי תופס מה</span></div><div class="box-body">
-<p>מלאו טבלה כמו <a href="ch2.html#ch2-firstwins">בדוגמה "התבנית הראשונה מנצחת"</a>: שורה לכל קלט, עמודה לכל תבנית.</p>
+<p>מלאו טבלה כמו <a href="ch2-case.html#ch2-firstwins">בדוגמה "התבנית הראשונה מנצחת"</a>: שורה לכל קלט, עמודה לכל תבנית.</p>
 <div class="tbl"><table>
 <tr><th>הקלט <bdi dir="ltr">X</bdi></th><th class="mono">(X)</th><th class="mono">(X Z)</th><th class="mono">Z</th></tr>
 <tr><td class="mono">nil</td><td></td><td></td><td></td></tr>
@@ -617,7 +617,7 @@ write Y</pre>
 <tr><td class="mono">(a b)</td><td></td><td></td><td></td></tr>
 <tr><td class="mono">(a b c)</td><td></td><td></td><td></td></tr>
 </table></div>
-<p><strong>כלי בדיקה:</strong> ב<a href="ch2.html#matcher">בודק התאמת תבניות</a> בחרו "מטלה 1, שאלה 6" והזינו כל אחד מהקלטים. הבודק מראה איזו תבנית תופסת, ולמה האחרות נכשלות.</p>
+<p><strong>כלי בדיקה:</strong> ב<a href="ch2-case.html#matcher">בודק התאמת תבניות</a> בחרו "מטלה 1, שאלה 6" והזינו כל אחד מהקלטים. הבודק מראה איזו תבנית תופסת, ולמה האחרות נכשלות.</p>
 <p>אחרי שהטבלה מלאה, נסחו לכל תבנית משפט אחד: "התבנית תופסת רשימות ש…". לענף של <bdi dir="ltr">Z</bdi> כתבו במפורש <strong>אילו</strong> קלטים מגיעים אליו.</p>
 </div></div>
 <div class="box exercise"><div class="box-h"><span class="tag">שלב א3</span> <span class="ht">מה קורה בכל ענף</span></div><div class="box-body">
@@ -630,7 +630,7 @@ write Y</pre>
 <details class="sol"><summary>רמז לענף השני</summary><p>אותה שאלה: איזה מהאיברים של הרשימה נמצא ב-<bdi dir="ltr">X</bdi> אחרי ההתאמה? ומה <bdi dir="ltr">list</bdi> עושה עם שלושה ביטויים?</p></details>
 </div></div>
 <div class="box exercise"><div class="box-h"><span class="tag">שלב א4</span> <span class="ht">הלולאה בענף האחרון</span></div><div class="box-body">
-<p>השתמשו בשתי השאלות מהתיבה <a href="ch2.html#ch2-desugar">"איך מנתחים לולאה בענף"</a>:</p>
+<p>השתמשו בשתי השאלות מהתיבה <a href="ch2-desugar.html#ch2-desugar">"איך מנתחים לולאה בענף"</a>:</p>
 <ol>
 <li>איזה משתנה התנאי בודק?</li>
 <li>איזה משתנה הגוף משנה? האם זה אותו משתנה?</li>
@@ -639,10 +639,10 @@ write Y</pre>
 </div></div>
 
 <h3>סעיף ב: תרגום ל-<bdi dir="ltr">WHILE</bdi> טהור</h3>
-<p>עבדו לפי שבעת השלבים של <a href="ch2.html#ch2-desugar">המתכון</a>. לכל שלב יש כאן מה להכין ושאלת בדיקה.</p>
+<p>עבדו לפי שבעת השלבים של <a href="ch2-desugar.html#ch2-desugar">המתכון</a>. לכל שלב יש כאן מה להכין ושאלת בדיקה.</p>
 <div class="box exercise"><div class="box-h"><span class="tag">שלב 1</span> <span class="ht">משתנה עזר</span></div><div class="box-body">
 <p>הכניסו משתנה עזר חדש (שם שלא מופיע בתוכנית) שמקבל את <bdi dir="ltr">X</bdi>.</p>
-<p><strong>בדיקה עצמית:</strong> למה כאן זה לא רק "סגנון" אלא הכרח? (רמז: <a href="ch2.html#ch2-desugar">מלכודת 2</a>, ומה שמות המשתנים בתבניות.)</p>
+<p><strong>בדיקה עצמית:</strong> למה כאן זה לא רק "סגנון" אלא הכרח? (רמז: <a href="ch2-desugar.html#ch2-desugar">מלכודת 2</a>, ומה שמות המשתנים בתבניות.)</p>
 </div></div>
 <div class="box exercise"><div class="box-h"><span class="tag">שלב 2</span> <span class="ht">טבלת דרישות</span></div><div class="box-body">
 <p>מלאו (העתיקו לדף). בשורת התבנית <bdi dir="ltr">Z</bdi> הדרישות ריקות.</p>
@@ -655,7 +655,7 @@ write Y</pre>
 <p><strong>בדיקה עצמית:</strong> מספר הדרישות של כל תבנית = מספר הנקודות + מספר ה-<bdi dir="ltr">nil</bdi> בכתיב העצים שלה. המסלולים (<span class="ltr nw">tl T</span>, <span class="ltr nw">hd (tl T)</span>…) צריכים להיות אותם מסלולים שהבודק מציג כשתבנית נכשלת או מציבה.</p>
 </div></div>
 <div class="box exercise"><div class="box-h"><span class="tag">שלב 3</span> <span class="ht">שרשרת <bdi dir="ltr">if</bdi></span></div><div class="box-body">
-<p>בנו טבלה כמו <a href="ch2.html#ch2-desugar">בשלב 3 של הדוגמה</a>: שורה לכל בדיקה, ומה קורה אם היא לא <bdi dir="ltr">nil</bdi> ואם היא <bdi dir="ltr">nil</bdi>.</p>
+<p>בנו טבלה כמו <a href="ch2-desugar.html#ch2-desugar">בשלב 3 של הדוגמה</a>: שורה לכל בדיקה, ומה קורה אם היא לא <bdi dir="ltr">nil</bdi> ואם היא <bdi dir="ltr">nil</bdi>.</p>
 <ul>
 <li>כמה נקודות כישלון יש, כלומר כמה פעמים הקוד של ענף <bdi dir="ltr">Z</bdi> יופיע בתרגום?</li>
 <li>כשמגיעים לבדיקות של <span class="ltr nw">(X Z)</span>, אילו דרישות כבר ידועות מהבדיקות של <span class="ltr nw">(X)</span> ואין צורך לבדוק שוב?</li>
@@ -666,7 +666,7 @@ write Y</pre>
 <p>פתחו את <span class="ltr nw">list X X X</span> לפי <span class="ltr"><span class="ltr">list E1 E2 E3 = cons E1 (cons E2 (cons E3 nil))</span></span>.</p>
 </div></div>
 <div class="box exercise"><div class="box-h"><span class="tag">שלב 5</span> <span class="ht">ציטוט <bdi dir="ltr">len</bdi></span></div><div class="box-body">
-<p>מלאו את הטבלה, כמו <a href="ch2.html#ch2-desugar">בשלב 5 של הדוגמה</a> (שם עם <bdi dir="ltr">reverse</bdi>):</p>
+<p>מלאו את הטבלה, כמו <a href="ch2-desugar.html#ch2-desugar">בשלב 5 של הדוגמה</a> (שם עם <bdi dir="ltr">reverse</bdi>):</p>
 <div class="tbl"><table>
 <tr><th>שלב הציטוט</th><th>מה כותבים כאן</th></tr>
 <tr><td>שינוי שמות</td><td>למשתנים של <bdi dir="ltr">len</bdi> (<bdi dir="ltr">X</bdi> ו-<bdi dir="ltr">Y</bdi>) תנו שמות חדשים. <strong>שימו לב:</strong> גם בתוכנית הראשית יש <bdi dir="ltr">X</bdi> ו-<bdi dir="ltr">Y</bdi>.</td></tr>
@@ -678,7 +678,7 @@ write Y</pre>
 <p><strong>בדיקה עצמית:</strong> אחרי הציטוט, האם יש בקוד משתנה שמשמש גם את <bdi dir="ltr">len</bdi> וגם את התוכנית הראשית? אם כן, השמות לא שונו כמו שצריך.</p>
 </div></div>
 <div class="box exercise"><div class="box-h"><span class="tag">שלב 6</span> <span class="ht">ממתיקים שנשארו</span></div><div class="box-body">
-<p>עברו על הקוד שלכם: <bdi dir="ltr">if</bdi> בלי <bdi dir="ltr">else</bdi>? <bdi dir="ltr">true/false</bdi>? מספרים? קבועים במרכאות? הטבלה <a href="ch2.html#ch2-desugar">"שאר הממתיקים"</a> אומרת לאן כל אחד מתורגם. ה-<code>while</code> בענף האחרון כבר <bdi dir="ltr">WHILE</bdi> טהור.</p>
+<p>עברו על הקוד שלכם: <bdi dir="ltr">if</bdi> בלי <bdi dir="ltr">else</bdi>? <bdi dir="ltr">true/false</bdi>? מספרים? קבועים במרכאות? הטבלה <a href="ch2-desugar.html#ch2-desugar">"שאר הממתיקים"</a> אומרת לאן כל אחד מתורגם. ה-<code>while</code> בענף האחרון כבר <bdi dir="ltr">WHILE</bdi> טהור.</p>
 </div></div>
 <div class="box exercise"><div class="box-h"><span class="tag">שלב 7</span> <span class="ht">בדיקה במעבדה</span></div><div class="box-body">
 <ol>

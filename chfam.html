@@ -1,4 +1,25 @@
 <!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="comp" data-fam="rail" data-footer="body"></script><!-- /mta-theme -->
+<style id="learn-template">:root{--defc:var(--theory);--surface:var(--paper)}
+.box.summary li{margin:.3em 0}
+dl.defs{font-size:16px}
+dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
+dl.defs dt{font-weight:800;color:var(--defc);white-space:nowrap}
+dl.defs dd{margin:0;min-width:0}
+@media (max-width:640px){dl.defs{grid-template-columns:1fr}dl.defs dt{white-space:normal}dl.defs dd{margin-bottom:6px}}
+details.ctx{margin:10px 0 18px;border:1px dashed var(--line);border-radius:10px;padding:8px 14px;color:var(--muted);font-size:.95em}
+details.ctx summary{cursor:pointer;font-weight:700;list-style:none}
+details.ctx summary::-webkit-details-marker{display:none}
+details.ctx summary::before{content:"◂ ";display:inline-block;transition:transform .15s}
+details.ctx[open] summary::before{transform:rotate(-90deg)}
+details.ctx[open]{color:inherit}
+details.ctx p{margin:.5em 0}
+.box.summary li{margin:.3em 0}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.subnav a{font-size:14px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--muted);background:var(--surface)}
+.subnav a.here{color:#fff;background:var(--defc);border-color:var(--defc)}
+.fline.mathl{display:block;direction:ltr;unicode-bidi:isolate;text-align:center;font-family:"JetBrains Mono",monospace;margin:10px 0;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table.unit td:first-child{white-space:nowrap;font-weight:700}
+</style>
 </head><body>
 <title>בעיות הכרעה מפורסמות · חישוביות</title>
 <script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -290,10 +311,16 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </aside>
 <main><div class="col">
 <section class="chapter" id="chFam" data-title="בעיות הכרעה מפורסמות">
-<div class="eyebrow">פרק <bdi dir="ltr">12 · comp-11</bdi></div>
+<div class="eyebrow">פרק 12 · בעיות הכרעה מפורסמות</div>
 <h1>בעיות הכרעה מפורסמות</h1>
-<p class="hook">כל הבעיות הלא-כריעות שראינו עד עכשיו הן וריאציות על בעיית העצירה, כלומר שאלות על תוכניות. כאן נראה שאי-כריעות מופיעה גם במתמטיקה "רגילה": משוואות במספרים שלמים, ומערכות הוכחה. נראה גם בעיה דומה מאוד שדווקא כן כריעה.</p>
-
+<p class="hook">אי-כריעות מופיעה גם במתמטיקה „רגילה”: משוואות במספרים שלמים, ומערכות הוכחה. נראה גם בעיה דומה מאוד שדווקא כן כריעה.</p>
+<div class="box theory def"><div class="box-h"><span class="tag">📘 הגדרות</span></div><div class="box-body"><dl class="defs">
+<dt>משוואה דיופנטית</dt><dd>שוויון בין שני פולינומים עם מקדמים טבעיים, שמחפשים לו פתרון בטבעיים.</dd>
+<dt>הבעיה העשירית של הילברט</dt><dd>האם יש אלגוריתם שמכריע אם למשוואה דיופנטית יש פתרון.</dd>
+<dt>אריתמטיקת פרסבורגר</dt><dd>האריתמטיקה של הטבעיים עם חיבור בלבד, בלי כפל.</dd>
+<dt>מערכת הוכחה אפקטיבית</dt><dd>אוסף אקסיומות וכללי היסק, שבו אפשר להכריע אם נוסחה היא אקסיומה.</dd>
+</dl></div></div>
+<details class="ctx"><summary>📅 מהקורס: comp-11</bdi></summary></details>
 <h2 id="chFam-hilbert">הבעיה העשירית של הילברט</h2>
 <div class="box theory"><div class="box-h"><span class="tag">הגדרה</span> <span class="ht">משוואה דיופנטית</span></div><div class="box-body">
 <p><strong>משוואה דיופנטית</strong> היא משוואה אלגברית (שוויון בין שני פולינומים) עם מקדמים טבעיים בלבד, שמחפשים לה פתרון בטבעיים.</p>
@@ -392,6 +419,10 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </table></div>
 <p>התבנית שחוזרת: "<span class="ltr"><span class="ltr nw">∈ RE</span></span>" מוכיחים בחיפוש שיטתי על מרחב אינסופי של עדים (פתרונות, הוכחות, מספרי צעדים). "<span class="ltr"><span class="ltr nw">∉ R</span></span>" מוכיחים ברדוקציה מ-<bdi dir="ltr">HALT</bdi>.</p>
 </div></div>
+
+
+
+<div class="pager" data-static><a class="prev" href="chtm-exs.html">הקודם: 11.3 · דוגמאות סיווג ומבחנים</a><a class="next" href="sum-decide.html">הבא: 📌 סיכום: חשיבות והכרעה</a></div>
 </section>
 
 <div class="foot">מבוסס על כל מצגות הקורס חישוביות. התרגילים והפתרונות נכתבו לפי השאלות הפתוחות שבשקפים; את תוכניות הדוגמה אפשר להריץ במעבדות.</div>
