@@ -457,6 +457,11 @@ R ⊆ RE   ⟹   N ∉ R</div>
 </ol>
 <p>"המחלקה <bdi dir="ltr">R</bdi> סגורה לפעולת החיתוך" פירושו: חיתוך של שתי קבוצות מ-<bdi dir="ltr">R</bdi> נשאר ב-<bdi dir="ltr">R</bdi>. שימו לב שזה <strong>לא</strong> אומר שאם החיתוך ב-<bdi dir="ltr">R</bdi> אז <bdi dir="ltr">A</bdi> ו-<bdi dir="ltr">B</bdi> ב-<bdi dir="ltr">R</bdi>.</p>
 </div></div>
+<div class="box warn"><div class="box-h"><span class="tag">טעות נפוצה</span> <span class="ht">"החיתוך מוכל ב-<bdi dir="ltr">A</bdi>, ולכן הוא כריע"</span></div><div class="box-body">
+<p>בשיעור 15 (7/12) סטודנט הציע להוכיח את הסגירות לחיתוך כך: <span class="ltr nw">A ∩ B ⊆ A</span>, ו-<bdi dir="ltr">A</bdi> כריעה, אז גם החיתוך כריע. המרצה: "זו טענה לא נכונה". אם יודעים להכריע קבוצה, לא בהכרח יודעים להכריע קבוצה חלקית שלה.</p>
+<p><strong>דוגמה נגדית:</strong> <span class="ltr nw">D ∈ R</span> (התוכנית מחזירה <bdi dir="ltr">true</bdi> תמיד). אבל <bdi dir="ltr">HALT</bdi> היא תת-קבוצה של <bdi dir="ltr">D</bdi>, ו-<span class="ltr nw">HALT ∉ R</span>.</p>
+<p>ההוכחה הנכונה בונה תוכנית הכרעה לחיתוך מתוך <span class="ltr nw">p<sub>A</sub></span> ו-<span class="ltr nw">p<sub>B</sub></span>, כמו למטה.</p>
+</div></div>
 <div class="box example"><div class="box-h"><span class="tag">הוכחה</span> <span class="ht">חלק 1, חיתוך</span></div><div class="box-body">
 <p>יש תוכניות הכרעה <span class="ltr nw">p<sub>A</sub></span> ו-<span class="ltr nw">p<sub>B</sub></span> (בלי הגבלת הכלליות ב-<bdi dir="ltr">WHILE</bdi>):</p>
 <pre class="wh">read X;
@@ -473,10 +478,28 @@ YA := pA(X);
 YB := pB(X);
 Y  := true;
 write Y</pre>
-<p>אם <span class="ltr"><span class="ltr nw">X ∈ A ∩ B</span></span>, שתי הריצות מסתיימות ומחזירים <bdi dir="ltr">true</bdi>. אחרת אחת מהן לא מסתיימת, וגם התוכנית לא, כנדרש.</p>
+<p>אם <span class="ltr nw">X ∈ A ∩ B</span>, שתי הריצות מסתיימות ומחזירים <bdi dir="ltr">true</bdi>. אחרת אחת מהן לא מסתיימת, וגם התוכנית לא, כנדרש.</p>
+<p>המרצה הוסיף שאפשר גם להשאיר את השורה <span class="ltr nw">Y := YA and YB</span> מחלק 1 בלי שינוי: מכריעה חלקית מחזירה רק <bdi dir="ltr">true</bdi> או לא עוצרת. ההבדל מחלק 1 הוא רק בהוכחת הנכונות. לא צריך להראות עצירה על כל קלט, כי היא לא נדרשת.</p>
 </div></div>
 <div class="box warn"><div class="box-h"><span class="tag">הבעיה</span> <span class="ht">איחוד ב-<bdi dir="ltr">RE</bdi></span></div><div class="box-body">
 <p>אי אפשר להריץ קודם את <span class="ltr nw">p<sub>A</sub></span> ואז את <span class="ltr nw">p<sub>B</sub></span>: אם <span class="ltr"><span class="ltr nw">X ∈ B</span></span> אבל <span class="ltr"><span class="ltr nw">X ∉ A</span></span>, הריצה של <span class="ltr nw">p<sub>A</sub></span> לא תסתיים לעולם, ולא נגיע ל-<span class="ltr nw">p<sub>B</sub></span>. הפתרון: להריץ אותן <strong>במקביל</strong>.</p>
+</div></div>
+<div class="box warn"><div class="box-h"><span class="tag">דגש מהשיעור</span> <span class="ht">פסאודו-קוד: רק מה שאפשר לממש</span></div><div class="box-body">
+<p>בהוכחות האלה מותר לכתוב פסאודו-קוד, כמו <span class="ltr nw">Y := YA and YB</span>. המרצה הזהיר: "צריך מאוד להיזהר לא ליפול". כל שורה צריכה להיות משהו שאפשר באמת לממש. למשל השורה הבאה <strong>אסורה</strong>, כי בדיקת עצירה היא בדיוק מה שאי אפשר לעשות:</p>
+<div class="f ltr fl">if p halts on X then …</div>
+</div></div>
+<div class="box theory"><div class="box-h"><span class="tag">הערה מהשיעור</span> <span class="ht">איחוד סופי כן, איחוד אינסופי לא</span></div><div class="box-body">
+<p><strong>מספר סופי של קבוצות:</strong> אם <span class="ltr nw">A<sub>1</sub>, …, A<sub>n</sub> ∈ R</span>, אז גם האיחוד שלהן ב-<bdi dir="ltr">R</bdi>. ההוכחה באינדוקציה על <bdi dir="ltr">n</bdi>: הבסיס <span class="ltr nw">n = 2</span> הוא המשפט, ובצעד מאחדים את האיחוד של <bdi dir="ltr">k</bdi> הקבוצות הראשונות, שכבר ב-<bdi dir="ltr">R</bdi>, עם הקבוצה הבאה.</p>
+<p><strong>מספר אינסופי של קבוצות:</strong> זה כבר לא נכון. הדוגמה הנגדית מהשיעור:</p>
+<div class="f ltr fl">A_i = { (p . d) | time_p(d) = i }        for every natural i</div>
+<ul>
+<li>כל <span class="ltr nw">A<sub>i</sub></span> כריעה: מריצים את <bdi dir="ltr">p</bdi> על <bdi dir="ltr">d</bdi> במפרש עם מונה, לכל היותר <span class="ltr nw">i + 1</span> צעדים, ובודקים אם היא נעצרה בדיוק בצעד ה-<bdi dir="ltr">i</bdi>.</li>
+<li>האיחוד של כל ה-<span class="ltr nw">A<sub>i</sub></span> הוא בדיוק הזוגות שבהם <bdi dir="ltr">p</bdi> עוצרת על <bdi dir="ltr">d</bdi> אחרי מספר <em>כלשהו</em> של צעדים, כלומר <bdi dir="ltr">HALT</bdi>, ו-<span class="ltr nw">HALT ∉ R</span>.</li>
+</ul>
+<p>המרצה: "זו לא פעם ראשונה שעוברים לאינסוף ומקבלים דברים שההתנהגות משתנה".</p>
+</div></div>
+<div class="box summary"><div class="box-h"><span class="tag">יהיה בתרגיל</span> <span class="ht">תרגיל 4</span></div><div class="box-body">
+<p>בשיעור 15 (7/12) המרצה הודיע שתרגיל 4, על חישוביות של פונקציות ועל בעיות הכרעה, כבר באתר, עם הגשה בסוף השבוע שאחרי. הוא ציין שיופיעו בו: הסגירות למכפלה קרטזית, שאלה על שימוש במשפטי הסגירות לסיווג (<a href="chdec-dovetail.html#chDec-examples">הדוגמאות בחלק הבא</a>), והטרנזיטיביות של רדוקציה (<a href="chred.html">פרק 10</a>).</p>
 </div></div>
 
 

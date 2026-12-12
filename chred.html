@@ -372,7 +372,30 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <div class="f ltr">(1)  B ∈ R     ⟹  A ∈ R
 (2)  B ∈ RE    ⟹  A ∈ RE
 (3)  B ∈ coRE  ⟹  A ∈ coRE</div>
-<p><strong>הוכחה של (1):</strong> אם <span class="ltr nw">p<sub>B</sub></span> מכריעה את <bdi dir="ltr">B</bdi>, אז "הרץ את <bdi dir="ltr">r</bdi>, ועל התוצאה הרץ את <span class="ltr nw">p<sub>B</sub></span>" מכריעה את <bdi dir="ltr">A</bdi>: היא עוצרת תמיד (שתיהן עוצרות), ועונה <bdi dir="ltr">true</bdi> בדיוק כש-<span class="ltr"><span class="ltr nw">r(d) ∈ B</span></span>, כלומר כש-<span class="ltr"><span class="ltr nw">d ∈ A</span>. (2)</span> זהה עם הכרעה חלקית. (3) נובע מ-(2) ומטענה 1.</p>
+<p><strong>הוכחה בקצרה:</strong> אם <span class="ltr nw">p<sub>B</sub></span> מכריעה את <bdi dir="ltr">B</bdi>, אז "הרץ את <bdi dir="ltr">r</bdi>, ועל התוצאה הרץ את <span class="ltr nw">p<sub>B</sub></span>" מכריעה את <bdi dir="ltr">A</bdi>. סעיף (2) זהה עם הכרעה חלקית, וסעיף (3) נובע מסעיף (2) ומטענה 1.</p>
+<details class="sol"><summary>ההוכחה המלאה, כמו בשיעור 16 (10/12)</summary>
+<p><strong>סעיף (1).</strong> נתון: <span class="ltr nw">B ∈ R</span>, כלומר יש תוכנית הכרעה <span class="ltr nw">p<sub>B</sub></span>. ונתונה רדוקציה <bdi dir="ltr">r</bdi> מ-<bdi dir="ltr">A</bdi> ל-<bdi dir="ltr">B</bdi>. נגדיר את <span class="ltr nw">p<sub>A</sub></span>:</p>
+<pre class="wh">read X;
+Z := r(X);       // translate the input
+Y := pB(Z);      // the answer of pB is the answer
+write Y</pre>
+<p><strong>עצירה:</strong> <span class="ltr nw">p<sub>A</sub></span> מריצה שתי תוכניות, וכל אחת עוצרת תמיד, מסיבה אחרת. <bdi dir="ltr">r</bdi> עוצרת כי היא רדוקציה (תוכנית המרה חייבת תמיד להצליח). <span class="ltr nw">p<sub>B</sub></span> עוצרת כי היא תוכנית הכרעה.</p>
+<p><strong>נכונות</strong>, בשני מקרים:</p>
+<div class="f ltr fl">d ∈ A
+  ⟹  r(d) ∈ B             (r is a reduction)
+  ⟹  pB(r(d)) = true      (pB decides B)
+  ⟹  pA(d) = true
+
+d ∉ A
+  ⟹  r(d) ∉ B             (r is a reduction)
+  ⟹  pB(r(d)) = false     (pB decides B)
+  ⟹  pA(d) = false</div>
+<p><strong>סעיף (2).</strong> אותה תוכנית בדיוק, רק ש-<span class="ltr nw">p<sub>B</sub></span> מכריעה <em>חלקית</em>. אין צורך להראות עצירה. הנכונות:</p>
+<div class="f ltr fl">d ∈ A  ⟹  r(d) ∈ B  ⟹  pB(r(d)) = true  ⟹  pA(d) = true
+d ∉ A  ⟹  r(d) ∉ B  ⟹  pB(r(d)) = ⊥     ⟹  pA(d) = ⊥</div>
+<p><strong>סעיף (3).</strong> נובע מסעיף (2). <span class="ltr nw">B ∈ coRE</span> פירושו <span class="ltr nw">B̄ ∈ RE</span>. לפי טענה 1, אותה <bdi dir="ltr">r</bdi> היא גם רדוקציה מ-<span class="ltr nw">Ā</span> ל-<span class="ltr nw">B̄</span>. לכן לפי סעיף (2) <span class="ltr nw">Ā ∈ RE</span>, כלומר <span class="ltr nw">A ∈ coRE</span>. ∎</p>
+</details>
+<p><strong>המשמעות של <span class="ltr nw">≤</span>:</strong> זה אי-שוויון של <strong>קושי חישובי</strong>, לא של גודל הקבוצות. המרצה: רדוקציה מ-<bdi dir="ltr">A</bdi> ל-<bdi dir="ltr">B</bdi> נותנת דרך עוקפת לפתור את <bdi dir="ltr">A</bdi> בעזרת <bdi dir="ltr">B</bdi>. לכן <bdi dir="ltr">A</bdi> לא יכולה להיות קשה יותר מ-<bdi dir="ltr">B</bdi>, אבל היא יכולה להיות קלה יותר: אם <span class="ltr nw">B ∈ RE</span>, אז <bdi dir="ltr">A</bdi> יכולה להיות ב-<span class="ltr nw">RE \ R</span> או כבר ב-<bdi dir="ltr">R</bdi>, אבל לא מחוץ ל-<bdi dir="ltr">RE</bdi>.</p>
 <p><strong>מסקנות</strong> (אותו משפט, בניסוח השלילה). אם <span class="ltr"><span class="ltr nw">A ≤rec B</span></span>, אז:</p>
 <div class="f ltr">(1)  A ∉ R     ⟹  B ∉ R
 (2)  A ∉ RE    ⟹  B ∉ RE
@@ -410,7 +433,7 @@ write Y</pre>
 <p>(<bdi dir="ltr">good</bdi> ו-<bdi dir="ltr">bad</bdi> מופיעות כקבועים, בתחביר קונקרטי.) <bdi dir="ltr">X = nil</bdi> נשלח ל-<span class="ltr"><span class="ltr nw">(good . nil) ∈ HALT</span></span>, וכל השאר ל-<span class="ltr"><span class="ltr nw">(bad . nil) ∉ HALT</span></span>. זו דוגמה לרדוקציה בין בעיות מרמות קושי שונות: מותר לצמצם בעיה קלה לקשה. זה פשוט לא מלמד שום דבר.</p>
 </details>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ 3</span> <span class="ht">HALT∧</span></div><div class="box-body">
+<div class="box exercise"><div class="box-h"><span class="tag">✍ 3</span> <span class="ht"><bdi dir="ltr">HALT∧</bdi></span></div><div class="box-body">
 <div class="f ltr">HALT∧ = { (p q d) | ⟦p⟧d↓ and ⟦q⟧d↓ }</div>
 <p>הוכיחו <span class="ltr"><span class="ltr nw">HALT∧ ∉ R</span></span>.</p>
 <details class="sol"><summary>פתרון</summary>

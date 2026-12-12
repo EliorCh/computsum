@@ -417,19 +417,42 @@ B = { (p q d) | ⟦q⟧d↓ }</div>
 <p>הקבוצה השנייה כריעה: מחשבים <bdi dir="ltr">n+2</bdi> (שתי פעולות <bdi dir="ltr">succ</bdi>) ומריצים את תוכנית ההכרעה של <bdi dir="ltr">PRIME</bdi>. לפי סגירות <bdi dir="ltr">R</bdi> לחיתוך, <span class="ltr nw">G ∈ R</span>. (מעניין: לא ידוע אם <bdi dir="ltr">G</bdi> אינסופית, וזה לא משנה לכריעות שלה.)</p>
 </details>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ 2</span> <span class="ht">HALT∧</span></div><div class="box-body">
+<div class="box exercise"><div class="box-h"><span class="tag">✍ 2</span> <span class="ht"><bdi dir="ltr">HALT∧</bdi></span></div><div class="box-body">
 <div class="f ltr">HALT∧ = { (p q d) | ⟦p⟧d↓ and ⟦q⟧d↓ }</div>
 <p>הראו <span class="ltr"><span class="ltr nw">HALT∧ ∈ RE</span></span>.</p>
 <details class="sol"><summary>פתרון</summary>
 <p><span class="ltr"><span class="ltr nw">HALT∧ = A ∩ B</span></span> עם <bdi dir="ltr">A, B</bdi> מהדוגמה של <span class="ltr nw">HALT∨</span>. שתיהן ב-<bdi dir="ltr">RE</bdi>, ו-<bdi dir="ltr">RE</bdi> סגורה לחיתוך. (ראינו כבר ש-<span class="ltr nw">HALT∧ ∉ R</span>.)</p>
+<p><strong>טעות נפוצה מהשיעור:</strong> לכתוב <span class="ltr nw">HALT∧ = HALT ∩ HALT</span>, כלומר חיתוך של "עצירה של <bdi dir="ltr">p</bdi>" עם "עצירה של <bdi dir="ltr">q</bdi>". המרצה: "הרבה נופלים בזה". שתי בעיות:</p>
+<ul>
+<li>זו <strong>אותה קבוצה</strong> פעמיים. שינוי שם המשתנה מ-<bdi dir="ltr">p</bdi> ל-<bdi dir="ltr">q</bdi> לא משנה את הקבוצה.</li>
+<li>חיתוך של קבוצות של <strong>זוגות</strong> נותן זוגות, ולא שלשות. "אי אפשר לחתוך תפוחים ולקבל אגסים".</li>
+</ul>
+<p>הפתרון הנכון מגדיר שתי קבוצות <strong>שונות</strong> של <strong>שלשות</strong>:</p>
+<div class="f ltr fl">A = { (p q d) | ⟦p⟧d↓ }        (q is ignored)
+B = { (p q d) | ⟦q⟧d↓ }        (p is ignored)</div>
+<p>כל אחת מהן היא בעיית העצירה, "רק שהפכתי אותה במונחים של שלשות". החיתוך שלהן הוא בדיוק השלשות שבהן גם <bdi dir="ltr">p</bdi> וגם <bdi dir="ltr">q</bdi> עוצרות על <bdi dir="ltr">d</bdi>.</p>
 </details>
 </div></div>
 <div class="box exercise"><div class="box-h"><span class="tag">✍ 3</span> <span class="ht">עצירה אחרי יותר מ-<bdi dir="ltr">n</bdi> צעדים</span></div><div class="box-body">
 <div class="f ltr">A = { (p d n) | p ∈ GOTO-prog,  ⟦p⟧d↓,  time_p(d) > n }</div>
 <p>הוכיחו: <span class="ltr"><span class="ltr nw">A ∈ RE</span></span> ו-<span class="ltr"><span class="ltr nw">A ∉ R</span></span>.</p>
 <details class="sol"><summary>פתרון</summary>
-<p><strong><span class="ltr"><span class="ltr nw">A ∈ RE</span></span>:</strong> מריצים את <bdi dir="ltr">p</bdi> על <bdi dir="ltr">d</bdi> במפרש עם מונה צעדים. אם היא מסתיימת, בודקים אם מספר הצעדים גדול מ-<bdi dir="ltr">n</bdi>, ומחזירים <bdi dir="ltr">true</bdi> או <bdi dir="ltr">false</bdi> (מותר, לפי טענה 2 על <bdi dir="ltr">RE</bdi>). אם היא לא מסתיימת, לא עונים, כנדרש.</p>
-<p><strong><span class="ltr"><span class="ltr nw">A ∉ R</span></span>:</strong> אילו <bdi dir="ltr">A</bdi> הייתה כריעה, היינו מכריעים את <bdi dir="ltr">HALT</bdi>. בהינתן <span class="ltr nw">(p . d)</span>, בונים <bdi dir="ltr">p</bdi>' שהיא <bdi dir="ltr">p</bdi> עם הוראה ריקה נוספת בהתחלה, כך שאם <bdi dir="ltr">p</bdi>' עוצרת אז <span class="ltr nw">time<sub>p'</sub>(d) ≥ 1 > 0</span>. אז <span class="ltr"><span class="ltr nw">(p . d) ∈ HALT</span></span> אם ורק אם <span class="ltr"><span class="ltr nw">(p' d 0) ∈ A</span></span>.</p>
+<p><strong>דרך ישירה.</strong> <strong>שייכות ל-RE:</strong> מריצים את <bdi dir="ltr">p</bdi> על <bdi dir="ltr">d</bdi> במפרש עם מונה צעדים. אם היא מסתיימת, בודקים אם מספר הצעדים גדול מ-<bdi dir="ltr">n</bdi>, ומחזירים <bdi dir="ltr">true</bdi> או <bdi dir="ltr">false</bdi> (מותר, לפי טענה 2 על <bdi dir="ltr">RE</bdi>). אם היא לא מסתיימת, לא עונים, כנדרש.</p>
+<p><strong>אי-שייכות ל-R:</strong> אילו <bdi dir="ltr">A</bdi> הייתה כריעה, היינו מכריעים את <bdi dir="ltr">HALT</bdi>. בהינתן <span class="ltr nw">(p . d)</span>, בונים <span class="ltr nw">p'</span> שהיא <bdi dir="ltr">p</bdi> עם הוראה ריקה נוספת בהתחלה, כך שאם <span class="ltr nw">p'</span> עוצרת אז <span class="ltr nw">time<sub>p'</sub>(d) ≥ 1 > 0</span>. אז <span class="ltr"><span class="ltr nw">(p . d) ∈ HALT</span></span> אם ורק אם <span class="ltr"><span class="ltr nw">(p' d 0) ∈ A</span></span>.</p>
+<p><strong>ההוכחה בשיעור 15, בעזרת משפטי הסגירות.</strong> נגדיר עוד שתי קבוצות של שלשות. <bdi dir="ltr">TH</bdi> היא עצירה בזמן קצוב מ-<a href="chdec.html">חלק 9.1</a>, ו-<bdi dir="ltr">H</bdi> היא עצירה רגילה, עם רכיב <bdi dir="ltr">n</bdi> שמתעלמים ממנו:</p>
+<div class="f ltr fl">H  = { (p d n) | ⟦p⟧d↓ }
+TH = { (p d n) | ⟦p⟧d↓  and  time_p(d) ≤ n }</div>
+<p><strong>שייכות ל-RE:</strong> עצירה אחרי יותר מ-<bdi dir="ltr">n</bdi> צעדים פירושה "עוצרת", וגם "לא עוצרת בתוך <bdi dir="ltr">n</bdi> צעדים":</p>
+<div class="f ltr fl">A = H ∩ co-TH</div>
+<p><span class="ltr nw">H ∈ RE</span> (זו בעיית העצירה). <span class="ltr nw">TH ∈ R</span>, ולכן גם <span class="ltr nw">co-TH ∈ R ⊆ RE</span> (משפט המשלים, חלק א). <bdi dir="ltr">RE</bdi> סגורה לחיתוך, ולכן <span class="ltr nw">A ∈ RE</span>.</p>
+<p><strong>אי-שייכות ל-R:</strong> הפעם מבטאים את <bdi dir="ltr">H</bdi> בעזרת השתיים האחרות. תוכנית שעוצרת, עוצרת בתוך <bdi dir="ltr">n</bdi> צעדים או אחרי יותר מ-<bdi dir="ltr">n</bdi> צעדים:</p>
+<div class="f ltr fl">H = A ∪ TH</div>
+<p>אילו <span class="ltr nw">A ∈ R</span>, אז לפי הסגירות של <bdi dir="ltr">R</bdi> לאיחוד גם <span class="ltr nw">H ∈ R</span>. אבל <span class="ltr nw">H ∉ R</span>: מתוכנית שמכריעה את <bdi dir="ltr">H</bdi> היינו מכריעים את <bdi dir="ltr">HALT</bdi>, פשוט מתעלמים מ-<bdi dir="ltr">n</bdi>. סתירה, ולכן <span class="ltr nw">A ∉ R</span>.</p>
+<p><strong>שתי נקודות שהמרצה הדגיש:</strong></p>
+<ul>
+<li><strong>אינטואיציה:</strong> כאן אין "נקודת החלטה" כמו ב-<bdi dir="ltr">TH</bdi>. אם עוד לא נעצרנו אחרי <bdi dir="ltr">n</bdi> צעדים, עדיין לא יודעים אם התוכנית תעצור עוד מעט או לעולם לא.</li>
+<li><strong>משפטי הסגירות מוכיחים גם אי-שייכות.</strong> המשפטים מנוסחים "בכיוון החיובי", אבל כאן הם הראו ש-<span class="ltr nw">A ∉ R</span>. זה "אחד השימושים הכי חשובים של המשפטים האלה", כי אלגוריתם ישיר יכול להראות רק שייכות.</li>
+</ul>
 </details>
 </div></div>
 <div class="box exercise"><div class="box-h"><span class="tag">✍ 4</span> <span class="ht">עצירה על מספר כלשהו, ועל קלט כלשהו</span></div><div class="box-body">
@@ -440,6 +463,14 @@ HALTany  = { p | ∃ d ∈ D :  ⟦p⟧d↓ }</div>
 <p><strong>הרצה בדירוג</strong> של <bdi dir="ltr">p</bdi> על הקלטים 0, 1, 2, …: בסבב <bdi dir="ltr">i</bdi> מתחילים ריצה על הקלט <bdi dir="ltr">i</bdi>, ומקדמים כל ריצה פתוחה בצעד אחד. אם <bdi dir="ltr">p</bdi> עוצרת על <bdi dir="ltr">n</bdi> כלשהו אחרי <bdi dir="ltr">t</bdi> צעדים, בסבב <span class="ltr"><span class="ltr nw">n + t</span></span> לכל היותר נגלה את זה ונחזיר <bdi dir="ltr">true</bdi>. אם היא לא עוצרת על אף קלט, ממשיכים לנצח, כנדרש.</p>
 <p>ב-<bdi dir="ltr">HALTany</bdi> אותו רעיון, על כל העצים: אפשר לסדר את כל העצים ב-<bdi dir="ltr">D</bdi> ברשימה אינסופית (למשל לפי גודל, ובכל גודל יש מספר סופי של עצים) ולהריץ בדירוג לפי הסדר הזה.</p>
 <p>למה לא פשוט להריץ על 0, ואז על 1, ואז על 2? כי אם <bdi dir="ltr">p</bdi> לא עוצרת על 0, לעולם לא נגיע ל-1.</p>
+<p><strong>מהשיעור (16, 10/12):</strong> אינטואיטיבית <bdi dir="ltr">HALTanyN</bdi> נראית <em>קשה</em> לפחות כמו <bdi dir="ltr">HALT</bdi>: ב-<bdi dir="ltr">HALT</bdi> נותנים קלט אחד לבדוק, וכאן יש אינסוף מועמדים. ובכל זאת היא ב-<bdi dir="ltr">RE</bdi>. שני הניסיונות הראשונים בכיתה נכשלו:</p>
+<div class="tbl"><table>
+<tr><th>ניסיון</th><th>למה הוא נכשל</th></tr>
+<tr><td>להריץ על 1, ואז על 2, וכן הלאה</td><td>נתקעים על הקלט הראשון שעליו <bdi dir="ltr">p</bdi> לא עוצרת</td></tr>
+<tr><td>להריץ על כל הקלטים במקביל</td><td>יש אינסוף ריצות, ואי אפשר אפילו לבצע צעד אחד בכל אחת</td></tr>
+<tr><td><strong>הרצה בדירוג</strong></td><td>בכל סבב יש מספר <strong>סופי</strong> של ריצות פתוחות, ולכן כל סבב לוקח זמן סופי</td></tr>
+</table></div>
+<p>המשלימות, כל התוכניות שלא עוצרות על אף מספר או על אף עץ, נמצאות לכן ב-<bdi dir="ltr">coRE</bdi>.</p>
 </details>
 </div></div>
 
