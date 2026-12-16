@@ -320,7 +320,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <dt>פעולה בסיסית</dt><dd>גישה למשתנה או לקבוע, הפעלת <bdi dir="ltr">hd, tl</bdi> או <bdi dir="ltr">cons</bdi>, השמה, ובדיקת תנאי.</dd>
 <dt>ממתיק תחבירי</dt><dd>קיצור כתיבה שאפשר לתרגם ל-<bdi dir="ltr">WHILE</bdi> טהור. לא מוסיף כוח לשפה.</dd>
 <dt>ציטוט תוכנית</dt><dd>שימוש בתוכנית אחרת כמו בפונקציה. מתורגם בארבעה שלבים: שינוי שמות, קלט, אתחול ופלט.</dd>
-</dl><p style="margin:12px 0 0"><bdi dir="ltr">reverse</bdi>:</p><span class="fline mathl"><span class="fline mathl">reverse</span> (<bdi dir="ltr">d1</bdi> … <bdi dir="ltr">dn</bdi>) = (<bdi dir="ltr">dn</bdi> … <bdi dir="ltr">d1</bdi>)</span><p style="margin:12px 0 0"><bdi dir="ltr">len</bdi>:</p><span class="fline mathl"><span class="fline mathl">len</span> <bdi dir="ltr">d</bdi> = <bdi dir="ltr">nil</bdi>^(#<bdi dir="ltr">d</bdi>)</span><p style="margin:12px 0 0">זמן הריצה של <bdi dir="ltr">len</bdi> על רשימה באורך <bdi dir="ltr">n</bdi>:</p><span class="fline mathl">time(d) = 9n + 4</span></div></div>
+</dl><p style="margin:12px 0 0"><bdi dir="ltr">reverse</bdi>:</p><span class="fline mathl">⟦reverse⟧ (d1 … dn) = (dn … d1)</span><p style="margin:12px 0 0"><bdi dir="ltr">len</bdi>:</p><span class="fline mathl">⟦len⟧ d = nil^(#d)</span><p style="margin:12px 0 0">זמן הריצה של <bdi dir="ltr">len</bdi> על רשימה באורך <bdi dir="ltr">n</bdi>:</p><span class="fline mathl">time(d) = 9n + 4</span></div></div>
 
 <h2 id="ch2-ast">עץ התחביר המופשט ותוכנית <bdi dir="ltr">reverse</bdi></h2>
 <p>עץ התחביר המופשט מתאר את מבנה התוכנית בלי להתעסק בכתיב ובסוגריים. יש בו צומת לכל יחידה תחבירית. הנה התוכנית <code>reverse</code> והעץ שלה:</p>
