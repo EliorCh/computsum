@@ -342,6 +342,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <p>בכל מחלקה יש "הבעיות הקשות ביותר": מכל בעיה במחלקה יש רדוקציה אליהן.</p>
 <p>בעיה <bdi dir="ltr">A</bdi> נקראת <strong>שלמה ב-<bdi dir="ltr">RE</bdi></strong> <bdi dir="ltr">(RE-complete)</bdi> אם <span class="ltr"><span class="ltr nw">A ∈ RE</span></span>, ולכל <span class="ltr"><span class="ltr nw">B ∈ RE</span></span> מתקיים <span class="ltr"><span class="ltr nw">B ≤rec A</span></span>. באופן דומה מגדירים <bdi dir="ltr">coRE-complete</bdi>.</p>
 <p>דוגמאות: <bdi dir="ltr">HALT</bdi> ו-<bdi dir="ltr">HALTnil</bdi> שלמות ב-<bdi dir="ltr">RE</bdi>. <bdi dir="ltr">co-HALT</bdi> שלמה ב-<bdi dir="ltr">coRE</bdi>.</p>
+<p><strong>קשה ב-<bdi dir="ltr">RE</bdi></strong> <span class="ltr nw">(RE-hard)</span>: בעיה שמקיימת רק את התנאי השני, כלומר מכל בעיה ב-<bdi dir="ltr">RE</bdi> יש רדוקציה אליה. היא עצמה לא חייבת להיות ב-<bdi dir="ltr">RE</bdi>. כך שלמה ב-<bdi dir="ltr">RE</bdi> פירושו: קשה ב-<bdi dir="ltr">RE</bdi>, ובנוסף שייכת ל-<bdi dir="ltr">RE</bdi>.</p>
 </div></div>
 <div class="box exercise"><div class="box-h"><span class="tag">✍ טענה</span> <span class="ht"><bdi dir="ltr">HALT</bdi> שלמה ב-<bdi dir="ltr">RE</bdi></span></div><div class="box-body">
 <details class="sol"><summary>הוכחה</summary>
@@ -363,6 +364,17 @@ EQ      = { (p . q) | ⟦p⟧ = ⟦q⟧ }</div>
 </details>
 </div></div>
 
+<div class="box theory"><div class="box-h"><span class="tag">טענה מהשיעור</span> <span class="ht">מספיקה רדוקציה אחת מ-<bdi dir="ltr">HALT</bdi></span></div><div class="box-body">
+<p>בשיעור 18 (17/12): אם <span class="ltr nw">HALT ≤rec B</span>, אז:</p>
+<ol>
+<li><bdi dir="ltr">B</bdi> קשה ב-<bdi dir="ltr">RE</bdi>.</li>
+<li>אם בנוסף <span class="ltr nw">B ∈ RE</span>, אז <bdi dir="ltr">B</bdi> שלמה ב-<bdi dir="ltr">RE</bdi>.</li>
+</ol>
+<p><strong>הוכחה:</strong> תהי <span class="ltr nw">A ∈ RE</span>. <bdi dir="ltr">HALT</bdi> שלמה ב-<bdi dir="ltr">RE</bdi>, ולכן <span class="ltr nw">A ≤rec HALT</span>. היחס טרנזיטיבי, ולכן <span class="ltr nw">A ≤rec B</span>. זה התנאי השני לכל <bdi dir="ltr">A</bdi>, כלומר <bdi dir="ltr">B</bdi> קשה. אם <span class="ltr nw">B ∈ RE</span>, מתקיים גם התנאי הראשון.</p>
+<p><strong>דוגמה:</strong> <bdi dir="ltr">HALTall</bdi> קשה ב-<bdi dir="ltr">RE</bdi>, כי <span class="ltr nw">HALT ≤rec HALTall</span> (דוגמה 5 ב-<a href="chred.html#chRed-ex">10.1</a>), אבל היא <strong>לא</strong> שלמה, כי <span class="ltr nw">HALTall ∉ RE</span>.</p>
+<p><strong>למה אין בעיה שלמה ב-<bdi dir="ltr">RE</bdi> שגם כריעה:</strong> אילו <bdi dir="ltr">A</bdi> שלמה ב-<bdi dir="ltr">RE</bdi> וגם <span class="ltr nw">A ∈ R</span>, אז <span class="ltr nw">HALT ≤rec A</span>, ולפי משפט הרדוקציה <span class="ltr nw">HALT ∈ R</span>. סתירה. לכן הבעיות השלמות ב-<bdi dir="ltr">RE</bdi> זרות ל-<bdi dir="ltr">R</bdi>. המרצה תיאר אותן כ"חור שחור ששואב את כל הבעיות שב-<bdi dir="ltr">RE</bdi>".</p>
+<p><strong>"למה בכלל לדרג?"</strong> סטודנט שאל, והמרצה ענה: רוצים לדעת איפה בעיה נמצאת "באופן אובייקטיבי", וגם לדעת אם אפשר להיעזר בבעיות אחרות כדי לפתור אותה, באופן מלא או חלקי.</p>
+</div></div>
 <h2 id="chRed-rice">משפט רייס</h2>
 <p><strong>מוטיבציה:</strong> ראינו כמה תכונות לא כריעות של תוכניות: <bdi dir="ltr">HALTnil</bdi> (עוצרות על <bdi dir="ltr">nil</bdi>), <bdi dir="ltr">HALTany</bdi> (עוצרות על קלט כלשהו), <bdi dir="ltr">HALTall</bdi> (עוצרות על כל קלט). המשותף לכולן: הן נובעות <strong>מהסמנטיקה</strong> של התוכניות, בניגוד לתכונות תחביריות כמו מספר המשתנים או הלולאות. משפט רייס מכליל: כל תכונה סמנטית לא טריוויאלית אינה כריעה.</p>
 <div class="box theory"><div class="box-h"><span class="tag">הגדרות</span> <span class="ht">תכונה, טריוויאלית, סמנטית</span></div><div class="box-body">

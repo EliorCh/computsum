@@ -411,7 +411,21 @@ d ∉ A  ⟹  r(d) ∉ B  ⟹  pB(r(d)) = ⊥     ⟹  pA(d) = ⊥</div>
 </ol>
 </div></div>
 
+<div class="box summary"><div class="box-h"><span class="tag">יהיה בתרגיל</span> <span class="ht">תרגילים 4 ו-5</span></div><div class="box-body">
+<p>בסוף שיעור 17 (14/12) המרצה הבהיר: בתרגיל 4 (סיווגים, הגשה עד יום שישי, 18/12) <strong>לא</strong> משתמשים ברדוקציות. מוכיחים ישירות, או בעזרת משפטי השלמות והסגירות. "רדוקציה זה כבר יהיה בתרגיל" הבא.</p>
+</div></div>
 <h2 id="chRed-ex">דוגמאות לרדוקציות</h2>
+<div class="box summary"><div class="box-h"><span class="tag">שיטת עבודה</span> <span class="ht">איך בונים רדוקציה, כמו בשיעור 17 (14/12)</span></div><div class="box-body">
+<p>המרצה עבד בכל הדוגמאות באותם שלבים. את שלב הניתוח הוא כתב בלוח בצבע אחר: "זה לא חלק מההוכחה, זו אנליזה בשבילנו".</p>
+<ol>
+<li><strong>כיוון:</strong> מה רוצים להוכיח? שייכות למחלקה: רדוקציה <em>מהבעיה שלנו</em> לבעיה שכבר במחלקה. אי-שייכות: רדוקציה <em>מבעיה שכבר ידוע שאינה במחלקה</em> לבעיה שלנו. רדוקציה לא סימטרית, ולכן הכיוון קובע הכול.</li>
+<li><strong>ניתוח</strong> (טיוטה): מה הקלט של <bdi dir="ltr">r</bdi>, מה הפלט, ומה צריך להתקיים ביניהם. למשל: "<bdi dir="ltr">r</bdi> מקבלת <bdi dir="ltr">x</bdi>, מחזירה זוג <span class="ltr nw">(p . d)</span>, כך ש-<span class="ltr nw">x = nil</span> אם ורק אם <bdi dir="ltr">p</bdi> עוצרת על <bdi dir="ltr">d</bdi>".</li>
+<li><strong>בנייה:</strong> מתארים מה <bdi dir="ltr">r</bdi> עושה. לא חייבים לכתוב את הקוד שלה. "הרבה פעמים נעשה את זה: לא לכתוב את הרדוקציה, אלא לתאר מה היא צריכה לעשות".</li>
+<li><strong>עצירה:</strong> <bdi dir="ltr">r</bdi> רק בונה עצים. היא לא מריצה את התוכניות שהיא בונה, ולכן היא עוצרת תמיד.</li>
+<li><strong>נכונות:</strong> שרשרת של "אם ורק אם" מ-<span class="ltr nw">d ∈ A</span> עד <span class="ltr nw">⟦r⟧d ∈ B</span>.</li>
+</ol>
+<p>והתזכורת שחזרה בכל דוגמה: הרדוקציה לא פותרת אף אחת מהבעיות. "היא לא בודקת אם הקלט שייך ל-<bdi dir="ltr">A</bdi>. היא רק עושה טרנספורמציה".</p>
+</div></div>
 <div class="box exercise"><div class="box-h"><span class="tag">✍ 1</span> <span class="ht">רדוקציה בין שתי בעיות קלות</span></div><div class="box-body">
 <div class="f ltr">A = {nil}
 B = {(nil . nil)}</div>
@@ -431,6 +445,16 @@ B = HALT = { (p . d) | ⟦p⟧d↓ }</div>
 if X then Y := (bad . nil) else Y := (good . nil);
 write Y</pre>
 <p>(<bdi dir="ltr">good</bdi> ו-<bdi dir="ltr">bad</bdi> מופיעות כקבועים, בתחביר קונקרטי.) <bdi dir="ltr">X = nil</bdi> נשלח ל-<span class="ltr"><span class="ltr nw">(good . nil) ∈ HALT</span></span>, וכל השאר ל-<span class="ltr"><span class="ltr nw">(bad . nil) ∉ HALT</span></span>. זו דוגמה לרדוקציה בין בעיות מרמות קושי שונות: מותר לצמצם בעיה קלה לקשה. זה פשוט לא מלמד שום דבר.</p>
+<p><strong>הגרסה מהשיעור, בלי <bdi dir="ltr">if</bdi>.</strong> המרצה קבע תוכנית אחת <bdi dir="ltr">p</bdi> שעוצרת <strong>רק</strong> על <bdi dir="ltr">nil</bdi>, ואינה צריכה לבדוק כלום:</p>
+<pre class="wh">p:  read X;
+    while X do X := X;     // loops forever unless X = nil
+    write X</pre>
+<p>הרדוקציה לוקחת את <bdi dir="ltr">x</bdi> ומחזירה את הזוג <span class="ltr nw">(p . x)</span>, כשהקוד של <bdi dir="ltr">p</bdi> הוא עץ קבוע:</p>
+<div class="f ltr fl">r(x) = (p . x)
+
+x ∈ A  ⟺  x = nil  ⟺  ⟦p⟧x↓  ⟺  (p . x) ∈ HALT</div>
+<p><strong>עצירה:</strong> <bdi dir="ltr">r</bdi> לא מריצה את <bdi dir="ltr">p</bdi>, היא רק עושה <bdi dir="ltr">cons</bdi> של עץ קבוע עם הקלט. המרצה: "אם <bdi dir="ltr">r</bdi> הייתה צריכה להריץ את <bdi dir="ltr">p</bdi>, היא לא הייתה עוצרת. אבל היא לא מריצה כלום".</p>
+<p><strong>אין רדוקציה בכיוון ההפוך:</strong> אילו <span class="ltr nw">HALT ≤rec A</span>, אז כי <span class="ltr nw">A ∈ R</span> היה יוצא <span class="ltr nw">HALT ∈ R</span>. רדוקציה מבעיה קלה לקשה אפשרית, אבל לא להפך.</p>
 </details>
 </div></div>
 <div class="box exercise"><div class="box-h"><span class="tag">✍ 3</span> <span class="ht"><bdi dir="ltr">HALT∧</bdi></span></div><div class="box-body">
@@ -450,6 +474,13 @@ write Y</pre>
 <p><strong><span class="ltr"><span class="ltr nw">HALTnil ∉ R</span></span></strong>, ע"י <span class="ltr"><span class="ltr nw">HALT ≤rec HALTnil</span></span>, וזה פחות אינטואיטיבי. בהינתן <span class="ltr nw">(p . d)</span>, בונים תוכנית <bdi dir="ltr">q</bdi> שמתעלמת מהקלט שלה ומריצה את <bdi dir="ltr">p</bdi> על <bdi dir="ltr">d</bdi>. זה בדיוק <strong>המקבע</strong> מפרק 3:</p>
 <div class="f ltr">(p . d)  ↦  q = ⟦fix⟧(p . d)</div>
 <p><span class="ltr nw">⟦q⟧x = ⟦p⟧d</span> לכל <bdi dir="ltr">x</bdi>, ובפרט: <bdi dir="ltr">q</bdi> עוצרת על <bdi dir="ltr">nil</bdi> ⟺ <bdi dir="ltr">p</bdi> עוצרת על <bdi dir="ltr">d</bdi>. המקבע עוצר תמיד (הוא רק מניפולציה תחבירית).</p>
+<p><strong>מהשיעור:</strong></p>
+<ul>
+<li>את <span class="ltr nw">HALTnil ∈ RE</span> אפשר להוכיח גם ישירות: תוכנית הכרעה חלקית מקבלת <bdi dir="ltr">p</bdi>, מריצה אותה על <bdi dir="ltr">nil</bdi> במפרש, ומחזירה <bdi dir="ltr">true</bdi> אם המפרש עצר. את <span class="ltr nw">HALTnil ∉ R</span> אי אפשר להוכיח ישירות, כי צריך להראות שאין תוכנית. לכן כאן חייבים רדוקציה, או משפטי סגירות.</li>
+<li>הכיוון השני "פחות טריוויאלי": הוא אומר שלבדוק עצירה על קלט מסוים אחד קשה לא פחות מלבדוק עצירה על קלט כלשהו. "ולכן כאן היינו צריכים לעבוד קשה יותר".</li>
+<li>זו דוגמה ל<strong>רדוקציה על ידי מטה-תכנות</strong>: המקבע מפרק 3 "צץ" כאן בתור הרדוקציה עצמה.</li>
+<li><strong>מסקנה:</strong> <span class="ltr nw">HALTnil ∈ RE \ R</span>, ולכן המשלים שלה, התוכניות שלא עוצרות על <bdi dir="ltr">nil</bdi>, נמצא ב-<bdi dir="ltr">coRE</bdi> ולא ב-<bdi dir="ltr">RE</bdi>. אילו גם המשלים היה ב-<bdi dir="ltr">RE</bdi>, לפי משפט המשלים <span class="ltr nw">HALTnil ∈ R</span>.</li>
+</ul>
 </details>
 </div></div>
 <div class="box exercise"><div class="box-h"><span class="tag">✍ 5</span> <span class="ht">HALTall</span></div><div class="box-body">
