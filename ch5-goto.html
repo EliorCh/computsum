@@ -310,17 +310,10 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
   </div>
 </aside>
 <main><div class="col">
-<section class="chapter" id="ch5" data-title="שפת GOTO, וקומפילציה בינה לבין WHILE">
-<div class="eyebrow">פרק 5 · אלגוריתמי קומפילציה · חלק 2 מתוך 4</div>
+<section class="chapter" data-title="שפת GOTO, וקומפילציה בינה לבין WHILE" id="ch5">
+<div class="chaprow"><div class="eyebrow">פרק 5 · אלגוריתמי קומפילציה · חלק 2 מתוך 4</div><p class="src">מצגת 5 · בספר פרקים 4–5</p></div>
 <h1>שפת <bdi dir="ltr">GOTO</bdi>, וקומפילציה בינה לבין <bdi dir="ltr">WHILE</bdi></h1>
-<p class="hook">שפה לא מבנית: רשימת הוראות ממוספרות וקפיצות. בעמוד הזה מתרגמים מ-<bdi dir="ltr">WHILE</bdi> ל-<bdi dir="ltr">GOTO</bdi> ומ-<bdi dir="ltr">GOTO</bdi> ל-<bdi dir="ltr">WHILE</bdi>, ומוכיחים ש-<bdi dir="ltr">goto</bdi> לא מוסיף כוח.</p>
-<div class="box theory def"><div class="box-h"><span class="tag">📘 הגדרות</span></div><div class="box-body"><dl class="defs">
-<dt><bdi dir="ltr">GOTO</bdi></dt><dd>שפה לא מבנית: תוכנית היא רשימת הוראות ממוספרות, וכל הוראה מבצעת פעולה פשוטה אחת.</dd>
-<dt>הוראה</dt><dd>השמה פשוטה אחת, או קפיצה מותנית.</dd>
-<dt>קפיצה מותנית</dt><dd>בוחרת לאיזו הוראה לעבור, לפי משתנה.</dd>
-<dt>סיום</dt><dd>קפיצה להוראה שאחרי האחרונה.</dd>
-<dt>מונה תוכנית</dt><dd>משתנה שמחזיק את מספר ההוראה התורנית. כך <bdi dir="ltr">WHILE</bdi> מחקה קפיצות.</dd>
-</dl><p style="margin:12px 0 0">תוכנית <bdi dir="ltr">GOTO</bdi>:</p><span class="fline mathl">read X ; I1 ; … ; Im ; write Y</span><p style="margin:12px 0 0">קפיצה מותנית:</p><span class="fline mathl">if X then L1 else L2   ,   L1, L2 ∈ {1, …, m+1}</span></div></div>
+<p class="hook">האם קפיצות מוסיפות כוח לשפה? לא, ואפשר להוכיח.</p><p class="klead">ב-<strong><bdi dir="ltr">GOTO</bdi></strong> תוכנית היא רשימה של <strong>הוראות ממוספרות</strong>. כל הוראה עושה פעולה אחת, או <strong>קופצת</strong> להוראה אחרת לפי משתנה. כדי לחקות קפיצות ב-<bdi dir="ltr">WHILE</bdi> שומרים את מספר ההוראה הבאה במשתנה, שנקרא <strong>מונה תוכנית</strong>.</p>
 
 <h2 id="ch5-goto">דוגמה 3: שפת <bdi dir="ltr">GOTO</bdi></h2>
 <p><bdi dir="ltr">WHILE</bdi> מבנית. <bdi dir="ltr">GOTO</bdi> לא מבנית: תוכנית היא רשימת <strong>הוראות</strong> ממוספרות, כל הוראה מבצעת פעולה פשוטה אחת, והביצוע ממשיך להוראה הבאה או קופץ לפי הוראת הסתעפות. בשתי השפות טיפוס הנתונים הוא <bdi dir="ltr">D</bdi>.</p>
@@ -334,14 +327,14 @@ I ∈ Instruction ::= X := d
                   | if X then L1 else L2
 
 L1, L2 ∈ {1, …, m+1}</pre>
-<div class="box warn"><div class="box-h"><span class="tag">הערות</span> <span class="ht"></span></div><div class="box-body">
+<div class="kbox warn"><div class="kbox-h"><span>הערות</span></div><div class="kbox-b">
 <ul>
 <li>המחלקות התחביריות שונות מאלה של <bdi dir="ltr">WHILE</bdi>. ב-<bdi dir="ltr">GOTO</bdi> יש <strong>הוראות</strong>, לא פקודות וביטויים מקוננים. אל תערבבו בין השפות.</li>
 <li>קפיצה ל-<span class="ltr nw">m+1</span> פירושה סיום התוכנית.</li>
 <li>מודל הזמן: כל הוראה שמתבצעת = צעד אחד.</li>
 </ul>
 </div></div>
-<div class="box example"><div class="box-h"><span class="tag">דוגמה</span> <span class="ht"><bdi dir="ltr">reverse</bdi> ב-<bdi dir="ltr">GOTO</bdi></span></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>דוגמה:  <span class="ht"><bdi dir="ltr">reverse</bdi> ב-<bdi dir="ltr">GOTO</bdi></span></span></div><div class="kbox-b">
 <pre class="wh">read X;
 1: if X then 2 else 6
 2: Z := hd X
@@ -351,14 +344,13 @@ L1, L2 ∈ {1, …, m+1}</pre>
 6: write Y</pre>
 <p>הוראה 5 היא קפיצה בלתי מותנית: שני הענפים מובילים ל-1.</p>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ תרגיל</span> <span class="ht">זמן הריצה על קלט <bdi dir="ltr">d</bdi></span></div><div class="box-body">
-<details class="sol"><summary>פתרון</summary>
+<div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">זמן הריצה על קלט <bdi dir="ltr">d</bdi></span></span></div><div class="kbox-b">
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p>נסמן <span class="ltr nw">n = #d</span>. כל איטרציה מבצעת את ההוראות 1–5, כלומר 5 צעדים, ובסוף מתבצעת עוד הוראה 1 שקופצת ל-6 (שהיא <bdi dir="ltr">write</bdi> ולא הוראה).</p>
 <div class="f ltr">time(d) = 5n + 1</div>
 <p>הווידג'ט בסוף הפרק מריץ <bdi dir="ltr">GOTO</bdi> וסופר צעדים, ואפשר לבדוק: על <code>(1 2 3)</code> יוצא 16.</p>
-</details>
+</div></details>
 </div></div>
-
 <h3>ממתיקים ב-<bdi dir="ltr">GOTO</bdi></h3>
 <ul>
 <li><code>true</code>, <code>false</code>: כמו ב-<bdi dir="ltr">WHILE</bdi>.</li>
@@ -366,7 +358,6 @@ L1, L2 ∈ {1, …, m+1}</pre>
 <li><strong><bdi dir="ltr">if</bdi> בלי <bdi dir="ltr">else</bdi>:</strong> בהוראה מספר <bdi dir="ltr">i</bdi>, <code>i: if X then L</code> פירושה <code>i: if X then L else i+1</code>. כלומר אם התנאי נכשל, ממשיכים להוראה הבאה.</li>
 <li>ציטוט תוכניות: כסדרת הוראות, כמו ב-<bdi dir="ltr">WHILE</bdi>, ובנוסף <strong>עדכון התוויות</strong> של התוכנית המצוטטת (הזזה במספר ההוראות שלפניה).</li>
 </ul>
-
 <h3>תחביר קונקרטי של <bdi dir="ltr">GOTO</bdi></h3>
 <div class="tbl"><table>
 <tr><th>טקסטואלי</th><th>קונקרטי</th></tr>
@@ -379,7 +370,6 @@ L1, L2 ∈ {1, …, m+1}</pre>
 <tr><td class="mono">if Vi then L1 else L2</td><td class="mono">(if i L1 L2)</td></tr>
 </table></div>
 <p>כאן <bdi dir="ltr">i, k, l</bdi> ו-<bdi dir="ltr">L</bdi> הם מספרים (אונריים), לא <code>(var i)</code>.</p>
-
 <h2 id="ch5-w2g">קומפילציה מ-<bdi dir="ltr">WHILE</bdi> ל-<bdi dir="ltr">GOTO</bdi></h2>
 <p><bdi dir="ltr">WHILE</bdi> מבנית: יש בה פקודות מקוננות וביטויים מקוננים, ואת כולם צריך לפרק. את הביטויים כבר פירקנו בתרגום ל-<span class="ltr nw">WHILE<sup>OP1</sup></span>, ולכן מספיק לתרגם מ-<span class="ltr nw">WHILE<sup>OP1</sup></span> ל-<bdi dir="ltr">GOTO</bdi>. כל השמה הופכת להוראה אחת. המעניין הוא <bdi dir="ltr">if</bdi> ו-<bdi dir="ltr">while</bdi>, שם הקומפיילר מחשב את מספרי ההוראות. |<bdi dir="ltr">C</bdi>| הוא מספר ההוראות בתרגום של <bdi dir="ltr">C</bdi>, ו-<bdi dir="ltr">i</bdi> מספר ההוראה הראשונה של היחידה.</p>
 <div class="tbl"><table>
@@ -395,29 +385,28 @@ i+2+|C|:    D'</td></tr>
 i+1:        C'
 i+1+|C|:    goto i</td></tr>
 </table></div>
-<div class="box warn"><div class="box-h"><span class="tag">איפה טועים</span> <span class="ht">ספירת ההוראות</span></div><div class="box-body">
+<div class="kbox warn"><div class="kbox-h"><span>איפה טועים:  <span class="ht">ספירת ההוראות</span></span></div><div class="kbox-b">
 <p>ב-<bdi dir="ltr">if</bdi>, ה-<bdi dir="ltr">goto</bdi> שאחרי <bdi dir="ltr">C</bdi>' נחוץ כדי לדלג מעל <bdi dir="ltr">D</bdi>'. הוא תופס הוראה אחת, ולכן <bdi dir="ltr">D</bdi>' מתחיל ב-<span class="ltr nw">i+2+|C|</span> ולא ב-<span class="ltr nw">i+1+|C|</span>. ב-<bdi dir="ltr">while</bdi>, ה-<bdi dir="ltr">goto</bdi> חוזר ל-<bdi dir="ltr">i</bdi> (בדיקת התנאי), והיציאה היא ל-<span class="ltr nw">i+2+|C|</span>, ההוראה שאחרי ה-<bdi dir="ltr">goto</bdi>.</p>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ תרגיל</span> <span class="ht">השלימו את ההוכחה</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">השלימו את ההוכחה</span></span></div><div class="kbox-b">
 <p><strong>משפט:</strong> <span class="ltr nw">GOTO ⪰ WHILE</span>. הוכחה: הראינו כעת כי ____, ומוקדם יותר הראינו כי ____, ולכן <span class="ltr nw">GOTO ⪰ WHILE</span>.</p>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p>הראינו כעת קומפיילר מ-<span class="ltr nw">WHILE<sup>OP1</sup></span> ל-<bdi dir="ltr">GOTO</bdi>, ולכן <span class="ltr">GOTO ⪰ <span class="ltr nw">WHILE<sup>OP1</sup></span></span>. מוקדם יותר הראינו קומפיילר מ-<bdi dir="ltr">WHILE</bdi> ל-<span class="ltr nw">WHILE<sup>OP1</sup></span>, ולכן <span class="ltr"><span class="ltr nw">WHILE<sup>OP1</sup></span> ⪰ WHILE</span>. לפי טרנזיטיביות <span class="ltr nw">GOTO ⪰ WHILE</span>.</p>
-</details>
+</div></details>
 </div></div>
-
 <h2 id="ch5-g2w">קומפילציה מ-<bdi dir="ltr">GOTO</bdi> ל-<bdi dir="ltr">WHILE</bdi></h2>
 <p>האם אפשר לחקות קפיצות בין הוראות בשפה מבנית טהורה? כן: מחזיקים משתנה <bdi dir="ltr">PC</bdi> (מונה תוכנית) עם מספר ההוראה התורנית, ולולאה אחת שבכל סיבוב מבצעת את ההוראה ש-<bdi dir="ltr">PC</bdi> מצביע עליה.</p>
-<div class="box example"><div class="box-h"><span class="tag">דוגמה</span> <span class="ht"><bdi dir="ltr">reverse</bdi> של <bdi dir="ltr">GOTO</bdi>, מתורגם ל-<bdi dir="ltr">WHILE</bdi></span></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>דוגמה:  <span class="ht"><bdi dir="ltr">reverse</bdi> של <bdi dir="ltr">GOTO</bdi>, מתורגם ל-<bdi dir="ltr">WHILE</bdi></span></span></div><div class="kbox-b">
 <pre class="wh">read X;
 C := 1;
 while C do
   case C of
-    1 => if X then C := 2 else C := 6
-    2 => { Z := hd X; C := succ C }
-    3 => { Y := cons Z Y; C := succ C }
-    4 => { X := tl X; C := succ C }
-    5 => if X then C := 1 else C := 1
-    6 => C := 0
+    1 =&gt; if X then C := 2 else C := 6
+    2 =&gt; { Z := hd X; C := succ C }
+    3 =&gt; { Y := cons Z Y; C := succ C }
+    4 =&gt; { X := tl X; C := succ C }
+    5 =&gt; if X then C := 1 else C := 1
+    6 =&gt; C := 0
 write Y</pre>
 </div></div>
 <div class="tbl"><table>
@@ -431,33 +420,28 @@ write Y</td><td class="mono">read X;
 PC := 1;
 while PC do
   case PC of
-    1   => PC := 2; I1'
-    2   => PC := 3; I2'
+    1   =&gt; PC := 2; I1'
+    2   =&gt; PC := 3; I2'
     …
-    n   => PC := n+1; In'
-    n+1 => PC := 0
+    n   =&gt; PC := n+1; In'
+    n+1 =&gt; PC := 0
 write Y</td></tr>
 <tr><td class="mono">X := SE</td><td class="mono">X := SE</td></tr>
 <tr><td class="mono">if X then L1 else L2</td><td class="mono">if X then PC := L1 else PC := L2</td></tr>
 </table></div>
 <p>כל הוראת השמה <code>X := SE</code> עוברת כמו שהיא. שימו לב לסדר: קודם <bdi dir="ltr">PC</bdi> := <span class="ltr nw">k+1</span>, ורק אחר כך ההוראה. כך הוראת <bdi dir="ltr">if</bdi> דורסת את ה-<bdi dir="ltr">PC</bdi> כשצריך לקפוץ. <span class="ltr nw">PC = 0</span> פירושו <bdi dir="ltr">nil</bdi>, ולכן הלולאה נגמרת.</p>
-<div class="box theory"><div class="box-h"><span class="tag">סיכום</span> <span class="ht"><span class="ltr nw">WHILE ≡ GOTO</span></span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>סיכום:  <span class="ht"><span class="ltr nw">WHILE ≡ GOTO</span></span></span></div><div class="kbox-b">
 <p>שני הכיוונים הוכחו בקומפילציה. זהו משפט ידוע ב"פולקלור" של מדעי המחשב: שפה לא מבנית אינה חזקה יותר משפה מבנית, ו-<bdi dir="ltr">goto</bdi> לא מוסיף כוח חישובי.</p>
 </div></div>
-
-
-<div class="box summary"><div class="box-h"><span class="tag">📌 סיכום</span> <span class="ht">סיכום החלק</span></div><div class="box-body"><ul>
+<div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
 <li>ב-<bdi dir="ltr">GOTO</bdi> אין פקודות וביטויים מקוננים, רק הוראות. אל תערבבו בין המחלקות התחביריות של שתי השפות.</li>
 <li>מ-<bdi dir="ltr">WHILE</bdi> ל-<bdi dir="ltr">GOTO</bdi>: מפרקים קודם את הביטויים (כמו ב-<bdi dir="ltr">WHILE OP1</bdi>), ואז <bdi dir="ltr">if</bdi> ו-<bdi dir="ltr">while</bdi> הופכים לקפיצות עם מספרי הוראות מחושבים.</li>
 <li>מ-<bdi dir="ltr">GOTO</bdi> ל-<bdi dir="ltr">WHILE</bdi>: לולאה אחת שבכל סיבוב מבצעת את ההוראה שמונה התוכנית מצביע עליה.</li>
 <li><bdi dir="ltr">WHILE</bdi> ו-<bdi dir="ltr">GOTO</bdi> שקולות: שפה לא מבנית לא חזקה יותר משפה מבנית.</li>
 </ul></div></div>
-
-
-<div class="pager" data-static><a class="prev" href="ch5.html">הקודם: 5.1 · טבלאות המרה: DOWHILE ו-OP1</a><a class="next" href="ch5-int.html">הבא: 5.3 · מפרש ל-GOTO ב-WHILE</a></div>
+<div class="pager" data-static=""><a class="prev" href="ch5.html">הקודם: 5.1 · טבלאות המרה: DOWHILE ו-OP1</a><a class="next" href="ch5-int.html">הבא: 5.3 · מפרש ל-GOTO ב-WHILE</a></div>
 </section>
 
-<div class="foot">מבוסס על כל מצגות הקורס חישוביות. התרגילים והפתרונות נכתבו לפי השאלות הפתוחות שבשקפים; את תוכניות הדוגמה אפשר להריץ במעבדות.</div>
 </div></main>
 </div>
 <script>

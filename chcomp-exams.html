@@ -310,36 +310,30 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
   </div>
 </aside>
 <main><div class="col">
-<section class="chapter" id="chComp" data-title="פונקציות חשיבות: מבחני עבר">
-<div class="eyebrow">פרק 8 · פונקציות חשיבות ולא חשיבות · חלק 4 מתוך 4</div>
+<section class="chapter" data-title="פונקציות חשיבות: מבחני עבר" id="chComp">
+<div class="chaprow"><div class="eyebrow">פרק 8 · פונקציות חשיבות ולא חשיבות · חלק 4 מתוך 4</div><p class="src">מצגת 8 + <bdi dir="ltr">comp-7</bdi> · בספר פרק 8</p></div>
 <h1>פונקציות חשיבות: מבחני עבר</h1>
-<p class="hook">שאלות ממבחנים קודמים: נותנים פונקציה ושואלים אם היא חשיבה. מצפים לזהות איזו שיטה מתאימה ולנמק.</p>
-<div class="box theory def"><div class="box-h"><span class="tag">📘 הגדרות</span></div><div class="box-body"><dl class="defs">
-<dt>לכסון</dt><dd>הפונקציה שונה מכל תוכנית על הקלט שהוא התוכנית עצמה.</dd>
-<dt>השלמה של <bdi dir="ltr">U</bdi></dt><dd>הפונקציה מסכימה עם <bdi dir="ltr">U</bdi> בכל מקום שבו <bdi dir="ltr">U</bdi> מוגדרת, ומוגדרת גם בשאר.</dd>
-<dt>דרך השלילה</dt><dd>אם הפונקציה הייתה חשיבה, היינו מחשבים בעזרתה פונקציה שידוע שאינה חשיבה.</dd>
-</dl></div></div>
+<p class="hook">נותנים פונקציה, ושואלים אם היא חשיבה. איך בוחרים שיטה ואיך מנמקים.</p><p class="klead">יש שלוש דרכים להראות שפונקציה אינה חשיבה: <strong>לכסון</strong>, זיהוי של <strong>השלמה של <bdi dir="ltr">U</bdi></strong>, או <strong>דרך השלילה</strong>. כדי להראות שהיא כן חשיבה, כותבים תוכנית.</p>
 
 <h2 id="chComp-exams">מבחני עבר</h2>
 <p>שאלות ממבחנים קודמים של הקורס על החומר של הפרק. כל הנתונים מופיעים בשאלה. נסו לפתור לפני שפותחים את הפתרון.</p>
-<div class="box exercise"><div class="box-h"><span class="tag">מבחן 2019/20 מועד ב · שאלה 1</span> <span class="ht">השלמות של <bdi dir="ltr">U</bdi> (20 נק')</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>מבחן 2019/20 מועד ב · שאלה 1:  <span class="ht">השלמות של <bdi dir="ltr">U</bdi> (20 נק')</span></span></div><div class="kbox-b">
 <p>הוכיחו שכל השלמה של הפונקציה האוניברסלית עבור שפה מלאה-סבירה <bdi dir="ltr">L</bdi> אינה חשיבה ב-<bdi dir="ltr">L</bdi>.</p>
 <p><strong>תזכורת:</strong></p>
 <div class="f ltr">U(p . d) = ⟦p⟧L d        (for every p ∈ L-prog, d ∈ D)
 g is a completion of U  :  g is total, and g(p . d) = U(p . d) wherever U(p . d) ≠ ⊥</div>
-<details class="sol"><summary>רמז</summary>
+<details class="sol"><summary>רמז</summary><div class="ans">
 <p>הניחו בשלילה ש-<bdi dir="ltr">g</bdi> חשיבה. בנו בעזרתה תוכנית <bdi dir="ltr">q</bdi> שעוצרת תמיד ומחזירה על <bdi dir="ltr">p</bdi> משהו ששונה בוודאות מ-<span class="ltr nw">g(p . p)</span>. מה קורה כשמריצים את <bdi dir="ltr">q</bdi> על עצמה?</p>
-</details>
-<details class="sol"><summary>פתרון</summary>
+</div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p>נניח בשלילה ש-<bdi dir="ltr">g</bdi> השלמה של <bdi dir="ltr">U</bdi>, ושיש תוכנית ב-<bdi dir="ltr">L</bdi> שמחשבת אותה. <bdi dir="ltr">g</bdi> מלאה, ולכן גם הפונקציה הבאה מלאה וחשיבה (<bdi dir="ltr">L</bdi> מלאה-סבירה, אז אפשר לשלב קריאה לתוכנית של <bdi dir="ltr">g</bdi>):</p>
 <div class="f ltr">h(p) = ( nil . g(p . p) )</div>
 <p>תהי <bdi dir="ltr">q</bdi> תוכנית <bdi dir="ltr">L</bdi> שמחשבת את <bdi dir="ltr">h</bdi>. <bdi dir="ltr">q</bdi> עוצרת על כל קלט, ובפרט <span class="ltr nw">⟦q⟧q</span> מוגדר. לכן <span class="ltr nw">U(q . q)</span> מוגדר, ו-<bdi dir="ltr">g</bdi> מסכימה איתו:</p>
 <div class="f ltr">g(q . q) = U(q . q) = ⟦q⟧q = h(q) = ( nil . g(q . q) )</div>
 <p>אבל אף עץ אינו שווה לזוג שהוא תת-העץ הימני שלו (הגודל של הזוג גדול יותר). סתירה. ∎</p>
-</details>
+</div></details>
 </div></div>
-
-<div class="box exercise"><div class="box-h"><span class="tag">מבחן 2019/20 מועד א · שאלה 2</span> <span class="ht">ארבע פונקציות, <bdi dir="ltr">WHILE</bdi> מול <bdi dir="ltr">FOR</bdi> (36 נק')</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>מבחן 2019/20 מועד א · שאלה 2:  <span class="ht">ארבע פונקציות, <bdi dir="ltr">WHILE</bdi> מול <bdi dir="ltr">FOR</bdi> (36 נק')</span></span></div><div class="kbox-b">
 <p><strong>תזכורת:</strong> #<bdi dir="ltr">p</bdi> הוא אורך הרשימה שמייצגת את התוכנית <bdi dir="ltr">p</bdi> בתחביר הקונקרטי של השפה הרלוונטית. הייצוגים:</p>
 <div class="tbl"><table>
 <tr><th>שפה</th><th>תוכנית</th><th>בתחביר קונקרטי</th></tr>
@@ -351,7 +345,6 @@ g is a completion of U  :  g is total, and g(p . d) = U(p . d) wherever U(p . d)
 ∀ p ∈ F-prog :       f2(p) = #p   if ⟦p⟧p↑      f2(p) = 3   otherwise
 ∀ p ∈ WHILE-prog :   f3(p) = #p   if ⟦p⟧p↑      f3(p) = ⊥   otherwise
 ∀ p ∈ FOR-prog :     f4(p) = #p   if ⟦p⟧p↑      f4(p) = ⊥   otherwise</div>
-
 <div class="part"><p class="ph">סעיף א: השלימו את הטבלה (24 נק', 3 לכל משבצת)</p>
 <p>לכל פונקציה: האם היא חשיבה ב-<bdi dir="ltr">WHILE</bdi>, והאם היא חשיבה ב-<bdi dir="ltr">FOR</bdi> (כן/לא).</p>
 <div class="tbl"><table>
@@ -361,10 +354,10 @@ g is a completion of U  :  g is total, and g(p . d) = U(p . d) wherever U(p . d)
 <tr><td class="mono">f3</td><td></td><td></td></tr>
 <tr><td class="mono">f4</td><td></td><td></td></tr>
 </table></div>
-<details class="sol"><summary>רמז</summary>
+<details class="sol"><summary>רמז</summary><div class="ans">
 <p>שני דברים לבדוק לפני כל חישוב: (1) מה #<bdi dir="ltr">p</bdi> לכל תוכנית בשפה, לפי טבלת התחביר הקונקרטי? אחרי שמציבים, חלק מהפונקציות מתפשטות מאוד. (2) האם תוכנית <bdi dir="ltr">FOR</bdi> יכולה לא לעצור?</p>
-</details>
-<details class="sol"><summary>פתרון</summary>
+</div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p><strong>שתי אבחנות:</strong></p>
 <ul>
 <li>כל תוכנית <bdi dir="ltr">WHILE</bdi> (וכל תוכנית <bdi dir="ltr">FOR</bdi>) היא רשימה של 3 איברים, אז <span class="ltr"><span class="ltr nw">#p = 3</span></span>. כל תוכנית <bdi dir="ltr">F</bdi> היא רשימה של 2 איברים, אז <span class="ltr"><span class="ltr nw">#p = 2</span></span>.</li>
@@ -383,32 +376,28 @@ g is a completion of U  :  g is total, and g(p . d) = U(p . d) wherever U(p . d)
 <li><strong>f3:</strong> אם הייתה חשיבה, היינו מקבלים הכרעה חלקית לקבוצה <span class="ltr">{ <span class="ltr nw">p | ⟦p⟧p↑</span> }</span> (מריצים, ועוצרים עם <bdi dir="ltr">true</bdi> כשהחישוב מסתיים). אבל המשלים שלה, <span class="ltr">{ <span class="ltr nw">p | ⟦p⟧p↓</span> }</span>, ב-<bdi dir="ltr">RE</bdi> ולא ב-<bdi dir="ltr">R</bdi>, ולכן היא לא ב-<bdi dir="ltr">RE</bdi>.</li>
 <li><strong>f4:</strong> ראו סעיף ב.</li>
 </ul>
-</details>
+</div></details>
 </div>
-
 <div class="part"><p class="ph">סעיף ב: הוכיחו בקצרה את התשובות לגבי <bdi dir="ltr">f4</bdi> (12 נק', 6 לכל הוכחה)</p>
 <p>הוכיחו את התשובה לשאלה האם <bdi dir="ltr">f4</bdi> ניתנת לחישוב ב-<bdi dir="ltr">WHILE</bdi>, ואת התשובה לשאלה האם <bdi dir="ltr">f4</bdi> ניתנת לחישוב ב-<bdi dir="ltr">FOR</bdi>.</p>
-<details class="sol"><summary>רמז</summary><p>תוכניות <bdi dir="ltr">FOR</bdi> עוצרות תמיד. מה זה אומר על <span class="ltr nw">⟦p⟧p</span> כש-<bdi dir="ltr">p</bdi> תוכנית <bdi dir="ltr">FOR</bdi>, ולכן על <bdi dir="ltr">f4</bdi>?</p></details>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>רמז</summary><div class="ans"><p>תוכניות <bdi dir="ltr">FOR</bdi> עוצרות תמיד. מה זה אומר על <span class="ltr nw">⟦p⟧p</span> כש-<bdi dir="ltr">p</bdi> תוכנית <bdi dir="ltr">FOR</bdi>, ולכן על <bdi dir="ltr">f4</bdi>?</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p>כל תוכנית <bdi dir="ltr">FOR</bdi> עוצרת על כל קלט, ולכן <span class="ltr"><span class="ltr nw">⟦p⟧p↑</span></span> לא מתקיים לאף <span class="ltr"><span class="ltr nw">p ∈ FOR-prog</span></span>. כלומר <bdi dir="ltr">f4</bdi> היא הפונקציה שלא מוגדרת בשום מקום.</p>
 <ul>
 <li><strong>ב-<bdi dir="ltr">WHILE</bdi>: כן.</strong> התוכנית <span class="ltr">read X; while true do X := X; write X</span> לא עוצרת על אף קלט, ולכן מחשבת את <bdi dir="ltr">f4</bdi>.</li>
 <li><strong>ב-<bdi dir="ltr">FOR</bdi>: לא.</strong> כל תוכנית <bdi dir="ltr">FOR</bdi> עוצרת על כל קלט, ולכן לא יכולה לחשב פונקציה שלא מוגדרת בשום מקום.</li>
 </ul>
-</details>
+</div></details>
 </div>
 </div></div>
-<div class="box summary"><div class="box-h"><span class="tag">📌 סיכום</span> <span class="ht">סיכום החלק</span></div><div class="box-body"><ul>
+<div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
 <li>שלוש שיטות להוכיח שפונקציה אינה חשיבה: לכסון, השלמה של <bdi dir="ltr">U</bdi>, ודרך השלילה.</li>
 <li>כדי להוכיח שפונקציה חשיבה, כותבים תוכנית. בדרך כלל: מריצים במפרש.</li>
 <li>בתשובה מלאה כותבים גם את השיטה וגם למה התנאי שלה מתקיים.</li>
 </ul></div></div>
-
-
-<div class="pager" data-static><a class="prev" href="chcomp-ex.html">הקודם: 8.3 · עשר דוגמאות</a><a class="next" href="chdec.html">הבא: 9.1 · בעיות הכרעה והמחלקה R</a></div>
+<div class="pager" data-static=""><a class="prev" href="chcomp-ex.html">הקודם: 8.3 · עשר דוגמאות</a><a class="next" href="chdec.html">הבא: 9.1 · בעיות הכרעה והמחלקה R</a></div>
 </section>
 
-<div class="foot">מבוסס על כל מצגות הקורס חישוביות. התרגילים והפתרונות נכתבו לפי השאלות הפתוחות שבשקפים; את תוכניות הדוגמה אפשר להריץ במעבדות.</div>
 </div></main>
 </div>
 <script>

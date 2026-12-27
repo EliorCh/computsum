@@ -311,18 +311,12 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </aside>
 <script>(function(){var M={"chTM-var": "chtm-var", "chTM-enc": "chtm-var", "chTM-eq": "chtm-var", "chTM-analog": "chtm-var", "chTM-classes": "chtm-var", "chTM-exs": "chtm-exs", "chTM-exams": "chtm-exs"};var h=decodeURIComponent(location.hash.slice(1));if(M[h])location.replace(M[h]+".html#"+h);})();</script>
 <main><div class="col">
-<section class="chapter" id="chTM" data-title="מכונת טיורינג: הגדרה, חשיבות והכרעה">
+<section class="chapter" data-title="מכונת טיורינג: הגדרה, חשיבות והכרעה" id="chTM">
 <div class="eyebrow">פרק 11 · מכונות טיורינג · חלק 1 מתוך 3</div>
 <h1>מכונת טיורינג: הגדרה, חשיבות והכרעה</h1>
-<p class="hook">המודל הנפוץ ביותר בספרות. בעמוד הזה: ההגדרה הפורמלית, איך מכונה רצה, דוגמאות, ומה זה חשיב וכריע לפי טיורינג.</p>
-<div class="box theory def"><div class="box-h"><span class="tag">📘 הגדרות</span></div><div class="box-body"><dl class="defs">
-<dt>מכונת טיורינג</dt><dd>מצבים, א"ב קלט, א"ב עבודה ופונקציית מעברים, עם סרט אינסופי וראש קורא-כותב.</dd>
-<dt>פונקציית המעברים</dt><dd>לפי המצב והתו שמתחת לראש: לאיזה מצב לעבור, מה לכתוב, ולאן להזיז את הראש.</dd>
-<dt>מצב סופי</dt><dd>כשהמכונה מגיעה אליו, הריצה נגמרת והפלט הוא תוכן הסרט.</dd>
-<dt>חשיבה לפי טיורינג</dt><dd>יש מכונת טיורינג שמחשבת את הפונקציה.</dd>
-<dt>מכונת הכרעה</dt><dd>מכונה עם שני מצבים סופיים: מקבל ודוחה.</dd>
-</dl><p style="margin:12px 0 0">המכונה:</p><span class="fline mathl">M = ( Q, F, Σ, Γ, δ )</span><p style="margin:12px 0 0">מעבר:</p><span class="fline mathl">δ : Q × Γ → Q × Γ × {L, R}</span><p style="margin:12px 0 0">זמן ומקום:</p><span class="fline mathl">space_M(x) ≤ time_M(x)</span></div></div>
-<p style="color:var(--muted);font-size:.95em;margin:10px 0 18px">📅 מהקורס: <bdi dir="ltr">comp-10</bdi>, חלקים <bdi dir="ltr">1–4</bdi></p>
+<p class="hook">המודל הנפוץ ביותר בספרות: סרט אינסופי, ראש אחד, וטבלה של כללים.</p><p class="klead"><strong>מכונת טיורינג</strong> קוראת תו מהסרט, ולפי המצב שלה מחליטה מה לכתוב, לאן לזוז ולאיזה מצב לעבור. הכללים האלה הם <strong>פונקציית המעברים</strong>. כשהיא מגיעה ל<strong>מצב סופי</strong> היא עוצרת. <strong>מכונת הכרעה</strong> מסיימת באחד משני מצבים: מקבל או דוחה.</p>
+
+
 <h2 id="chTM-intro">הקדמה ותיאור כללי</h2>
 <ul>
 <li>הומצאה ע"י אלן טיורינג ("אבי מדעי המחשב") ב-1936, הרבה לפני שהיו מחשבים פיזיים, כדי לתאר בעיות מתמטיות שאינן ניתנות להכרעה.</li>
@@ -330,25 +324,25 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </ul>
 <p>המכונה היא <strong>סרט אינסופי של תאים</strong> ו<strong>ראש קורא-כותב</strong>. הראש קורא את התא שמתחתיו, כותב בו, וזז תא אחד ימינה או שמאלה. הקלט כתוב על הסרט, והמכונה יכולה לכתוב עליו ולנוע לכל מקום בו.</p>
 <figure>
-<svg viewBox="0 0 520 120" width="520" role="img" aria-label="סרט עם ראש קורא במצב q">
-  <defs><marker id="ahTape" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="accf"/></marker></defs>
-  <g font-size="15">
-    <rect x="20" y="60" width="50" height="40" class="pap"/><text x="45" y="86" text-anchor="middle" class="mut">B</text>
-    <rect x="70" y="60" width="50" height="40" class="pap"/><text x="95" y="86" text-anchor="middle" class="mut">B</text>
-    <rect x="120" y="60" width="50" height="40" class="soft"/><text x="145" y="86" text-anchor="middle" class="mtxt">α1</text>
-    <rect x="170" y="60" width="50" height="40" class="pap"/><text x="195" y="86" text-anchor="middle" class="mtxt">α2</text>
-    <rect x="220" y="60" width="50" height="40" class="pap"/><text x="245" y="86" text-anchor="middle" class="mtxt">…</text>
-    <rect x="270" y="60" width="50" height="40" class="pap"/><text x="295" y="86" text-anchor="middle" class="mtxt">αn</text>
-    <rect x="320" y="60" width="50" height="40" class="pap"/><text x="345" y="86" text-anchor="middle" class="mut">B</text>
-    <rect x="370" y="60" width="50" height="40" class="pap"/><text x="395" y="86" text-anchor="middle" class="mut">B</text>
-    <text x="460" y="86" class="mtxt">…</text>
-    <text x="145" y="22" text-anchor="middle" class="mtxt">qstart</text>
-    <line x1="145" y1="28" x2="145" y2="56" class="acc" stroke-width="2" marker-end="url(#ahTape)"/>
-  </g>
+<svg aria-label="סרט עם ראש קורא במצב q" role="img" viewbox="0 0 520 120" width="520">
+<defs><marker id="ahTape" markerheight="7" markerwidth="7" orient="auto" refx="9" refy="5" viewbox="0 0 10 10"><path class="accf" d="M0,0 L10,5 L0,10 z"></path></marker></defs>
+<g font-size="15">
+<rect class="pap" height="40" width="50" x="20" y="60"></rect><text class="mut" text-anchor="middle" x="45" y="86">B</text>
+<rect class="pap" height="40" width="50" x="70" y="60"></rect><text class="mut" text-anchor="middle" x="95" y="86">B</text>
+<rect class="soft" height="40" width="50" x="120" y="60"></rect><text class="mtxt" text-anchor="middle" x="145" y="86">α1</text>
+<rect class="pap" height="40" width="50" x="170" y="60"></rect><text class="mtxt" text-anchor="middle" x="195" y="86">α2</text>
+<rect class="pap" height="40" width="50" x="220" y="60"></rect><text class="mtxt" text-anchor="middle" x="245" y="86">…</text>
+<rect class="pap" height="40" width="50" x="270" y="60"></rect><text class="mtxt" text-anchor="middle" x="295" y="86">αn</text>
+<rect class="pap" height="40" width="50" x="320" y="60"></rect><text class="mut" text-anchor="middle" x="345" y="86">B</text>
+<rect class="pap" height="40" width="50" x="370" y="60"></rect><text class="mut" text-anchor="middle" x="395" y="86">B</text>
+<text class="mtxt" x="460" y="86">…</text>
+<text class="mtxt" text-anchor="middle" x="145" y="22">qstart</text>
+<line class="acc" marker-end="url(#ahTape)" stroke-width="2" x1="145" x2="145" y1="28" y2="56"></line>
+</g>
 </svg>
 <figcaption>תחילת ריצה: הקלט α1…α<bdi dir="ltr">n</bdi> על הסרט, שאר התאים ריקים (<bdi dir="ltr">B</bdi>), והראש על התו השמאלי של הקלט.</figcaption>
 </figure>
-<div class="box summary"><div class="box-h"><span class="tag">רעיון</span> <span class="ht">למה לומדים עוד מודל?</span></div><div class="box-body">
+<div class="kbox summary"><div class="kbox-h"><span>רעיון:  <span class="ht">למה לומדים עוד מודל?</span></span></div><div class="kbox-b">
 <p>שלוש סיבות:</p>
 <ul>
 <li>זו מסגרת אחרת לחישוב, פשוטה ובסיסית יותר משפת תכנות: "סוג של אסמבלי".</li>
@@ -356,7 +350,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <li>בסוף נראה שהוא <strong>שקול</strong> לשפות שלמדנו. לכן כל מה שהוכחנו נשאר נכון.</li>
 </ul>
 </div></div>
-<div class="box theory"><div class="box-h"><span class="tag">טיפוס הנתונים</span> <span class="ht">מחרוזות סופיות <span class="ltr nw">Σ*</span></span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>טיפוס הנתונים:  <span class="ht">מחרוזות סופיות <span class="ltr nw">Σ*</span></span></span></div><div class="kbox-b">
 <p>המעבר מ-<bdi dir="ltr">D</bdi> ל-<span class="ltr nw">Σ*</span> הוא טכני בלבד, כי <bdi dir="ltr">D, N</bdi> ו-<span class="ltr nw">Σ*</span> שקולות:</p>
 <ul>
 <li>עץ ב-<bdi dir="ltr">D</bdi> מקודד כמחרוזת מעל <span class="ltr nw">Σ = { nil, ·, (, ) }</span>.</li>
@@ -364,9 +358,8 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </ul>
 <p>בלי הגבלת הכלליות אפשר להניח שהקידוד הוא מעל <span class="ltr nw">{0,1}</span>: כל מחרוזת מעל א"ב סופי ניתנת לקידוד כך.</p>
 </div></div>
-
 <h2 id="chTM-def">הגדרה פורמלית</h2>
-<div class="box theory"><div class="box-h"><span class="tag">הגדרה</span> <span class="ht">מכונת טיורינג</span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>הגדרה:  <span class="ht">מכונת טיורינג</span></span></div><div class="kbox-b">
 <div class="f ltr">M = ( Q, F, Σ, Γ, δ )</div>
 <div class="tbl"><table>
 <tr><th>רכיב</th><th>משמעות</th></tr>
@@ -382,14 +375,14 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <tr><td>(המצב הנוכחי, התו שמתחת לראש)</td><td>(המצב הבא, התו שייכתב, לאן לזוז)</td></tr>
 </table></div>
 </div></div>
-<div class="box theory"><div class="box-h"><span class="tag">ריצה</span> <span class="ht">התחלה, צעד, סיום</span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>ריצה:  <span class="ht">התחלה, צעד, סיום</span></span></div><div class="kbox-b">
 <p><strong>התחלה:</strong> הקלט <span class="ltr nw">α1 α2 … αn ∈ Σ*</span> כתוב על הסרט, כל שאר התאים מכילים <bdi dir="ltr">B</bdi>, הראש על התו השמאלי של הקלט, והמצב הוא <bdi dir="ltr">qstart</bdi>.</p>
 <p><strong>צעד:</strong> נקבע לפי δ, לפי המצב הנוכחי והתו שמתחת לראש. למשל אם</p>
 <div class="f ltr">δ(qstart, α1) = (q, β, R)</div>
 <p>אז המכונה כותבת β במקום α1, הראש זז תא אחד ימינה, והמצב הופך ל-<bdi dir="ltr">q</bdi>.</p>
 <p><strong>סיום:</strong> כשהמכונה מגיעה למצב סופי. הפלט הוא תוכן הסרט בסיום.</p>
 </div></div>
-<div class="box warn"><div class="box-h"><span class="tag">שימו לב</span> <span class="ht">דיוקים בהגדרה</span></div><div class="box-body">
+<div class="kbox warn"><div class="kbox-h"><span>שימו לב:  <span class="ht">דיוקים בהגדרה</span></span></div><div class="kbox-b">
 <ul>
 <li><strong>ממצב סופי אין מעברים.</strong> כשמגיעים למצב סופי המכונה עוצרת, ולכן בפועל <span class="ltr nw">δ</span> מוגדרת רק על <span class="ltr nw">(Q \ F) × Γ</span>. בטבלת המעברים אין שורה למצב סופי.</li>
 <li><strong>מספר מצבים סופי לא מבטיח עצירה.</strong> המכונה יכולה לעבור הלוך ושוב בין מצבים, או להישאר באותו מצב, ולא להגיע אף פעם למצב סופי. לכן <span class="ltr nw">⟦M⟧</span> חלקית.</li>
@@ -399,12 +392,11 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <li><strong>מצב הוא לא תוכן הסרט.</strong> תוכן הסרט משתנה מקלט לקלט, אבל המצב ההתחלתי תמיד <bdi dir="ltr">qstart</bdi>.</li>
 </ul>
 </div></div>
-<div class="box theory"><div class="box-h"><span class="tag">סמנטיקה</span> <span class="ht"></span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>סמנטיקה</span></div><div class="kbox-b">
 <p>גם מכונות טיורינג מחשבות <strong>פונקציות חלקיות עם קלט יחיד ופלט יחיד</strong>. הקלט הוא תוכן הסרט בהתחלה והפלט הוא תוכן הסרט בסיום. הפונקציה יכולה להיות חלקית כי המכונה לא חייבת להגיע למצב סופי. הסימון נשאר: <span class="ltr nw">⟦M⟧</span> היא הפונקציה שהמכונה <bdi dir="ltr">M</bdi> מחשבת.</p>
 </div></div>
-
 <h2 id="chTM-ex">דוגמאות</h2>
-<div class="box summary"><div class="box-h"><span class="tag">שיטת עבודה</span> <span class="ht">איך בונים מכונת טיורינג</span></div><div class="box-body">
+<div class="kbox summary"><div class="kbox-h"><span>שיטת עבודה:  <span class="ht">איך בונים מכונת טיורינג</span></span></div><div class="kbox-b">
 <ol>
 <li><strong>משחקים עם דוגמאות.</strong> כותבים כמה קלטים ופלטים ומחפשים מה משתנה על הסרט.</li>
 <li><strong>כותבים את האלגוריתם במילים,</strong> למשל: "אם ריק, עוצרים. אחרת זזים ימינה עד הסוף, וכותבים 0".</li>
@@ -414,7 +406,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </ol>
 <p><strong>כמה מצבים צריך?</strong> אין כלל. כמו בתוכניות, הרבה מכונות שונות מחשבות אותה פונקציה. שואפים למכונה פשוטה, ומותר להוסיף מצב אם הוא מפשט. את <span class="ltr nw">δ</span> אפשר להציג כטבלה או כאוטומט, והשניים שקולים.</p>
 </div></div>
-<div class="box example"><div class="box-h"><span class="tag">דוגמה 1</span> <span class="ht">הכפלה ב-2</span></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>דוגמה 1:  <span class="ht">הכפלה ב-2</span></span></div><div class="kbox-b">
 <p>הקלט <bdi dir="ltr">x</bdi> הוא ייצוג בינארי של מספר (ε היא המחרוזת הריקה):</p>
 <div class="f ltr">⟦M⟧(x) = 2x   if x ≠ ε
 ⟦M⟧(x) = ε    if x = ε</div>
@@ -430,12 +422,12 @@ write x</pre>
 <tr><td class="mono" style="white-space:nowrap">qstart</td><td class="mono" style="white-space:nowrap">(q, 0, R)</td><td class="mono" style="white-space:nowrap">(q, 1, R)</td><td class="mono" style="white-space:nowrap">(qend, B, −)</td><td>זיהוי הקלט</td></tr>
 <tr><td class="mono" style="white-space:nowrap">q</td><td class="mono" style="white-space:nowrap">(q, 0, R)</td><td class="mono" style="white-space:nowrap">(q, 1, R)</td><td class="mono" style="white-space:nowrap">(qend, 0, −)</td><td>תזוזה ימינה והוספת 0</td></tr>
 </table></div>
-<p><strong>דרך 2: תיאור גרפי (אוטומט).</strong> חץ מ-<bdi dir="ltr">q</bdi> ל-<bdi dir="ltr">p</bdi> עם התווית <span class="ltr nw">a/b,D</span> פירושו <span class="ltr nw">δ(q,a) = (p,b,D)</span>: "קוראים <bdi dir="ltr">a</bdi>, כותבים <bdi dir="ltr">b</bdi>, זזים לכיוון <bdi dir="ltr">D</bdi>". (הסימן "−" בשקפים, ו-<bdi dir="ltr">S</bdi> בסימולטור, פירושו "לא זזים". לפי הווריאציה שבהמשך, זה לא משנה את כוח המודל.)</p>
-<figure><svg viewBox="0 0 440 290" width="440" role="img" aria-label="אוטומט של מכונת ההכפלה ב-2"><defs><marker id="ahTM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="accf"/></marker></defs><circle cx="110" cy="110" r="26" class="pap"/><text x="110" y="115" text-anchor="middle" class="mtxt" font-size="12">qstart</text><line x1="50" y1="110" x2="82" y2="110" class="acc" stroke-width="1.6" marker-end="url(#ahTM)"/><circle cx="330" cy="110" r="26" class="pap"/><text x="330" y="115" text-anchor="middle" class="mtxt" font-size="12">q</text><circle cx="220" cy="240" r="26" class="pap"/><circle cx="220" cy="240" r="21" class="ink"/><text x="220" y="245" text-anchor="middle" class="mtxt" font-size="12">qend</text><path d="M137 110 Q219 110 301 110" class="acc" stroke-width="1.6" marker-end="url(#ahTM)"/><text x="219" y="88" text-anchor="middle" class="mtxt" font-size="12">0/0,R</text><text x="219" y="103" text-anchor="middle" class="mtxt" font-size="12">1/1,R</text><path d="M318 87 C300 40, 360 40, 342 86" class="acc" stroke-width="1.6" marker-end="url(#ahTM)"/><text x="330" y="25" text-anchor="middle" class="mtxt" font-size="12">0/0,R</text><text x="330" y="40" text-anchor="middle" class="mtxt" font-size="12">1/1,R</text><path d="M127 131 Q164 174 201 218" class="acc" stroke-width="1.6" marker-end="url(#ahTM)"/><text x="126" y="174" text-anchor="middle" class="mtxt" font-size="12">B/B,S</text><path d="M313 131 Q276 174 239 218" class="acc" stroke-width="1.6" marker-end="url(#ahTM)"/><text x="314" y="174" text-anchor="middle" class="mtxt" font-size="12">B/0,S</text></svg><figcaption>המכונה של דוגמה 1. עיגול כפול הוא מצב סופי.</figcaption></figure>
+<p><strong>דרך 2: תיאור גרפי (אוטומט).</strong> חץ מ-<bdi dir="ltr">q</bdi> ל-<bdi dir="ltr">p</bdi> עם התווית <span class="ltr nw">a/b,D</span> פירושו <span class="ltr nw">δ(q,a) = (p,b,D)</span>: "קוראים <bdi dir="ltr">a</bdi>, כותבים <bdi dir="ltr">b</bdi>, זזים לכיוון <bdi dir="ltr">D</bdi>". (הסימן "−", וגם <bdi dir="ltr">S</bdi> בסימולטור, פירושו "לא זזים". לפי הווריאציה שבהמשך, זה לא משנה את כוח המודל.)</p>
+<figure><svg aria-label="אוטומט של מכונת ההכפלה ב-2" role="img" viewbox="0 0 440 290" width="440"><defs><marker id="ahTM" markerheight="7" markerwidth="7" orient="auto" refx="9" refy="5" viewbox="0 0 10 10"><path class="accf" d="M0,0 L10,5 L0,10 z"></path></marker></defs><circle class="pap" cx="110" cy="110" r="26"></circle><text class="mtxt" font-size="12" text-anchor="middle" x="110" y="115">qstart</text><line class="acc" marker-end="url(#ahTM)" stroke-width="1.6" x1="50" x2="82" y1="110" y2="110"></line><circle class="pap" cx="330" cy="110" r="26"></circle><text class="mtxt" font-size="12" text-anchor="middle" x="330" y="115">q</text><circle class="pap" cx="220" cy="240" r="26"></circle><circle class="ink" cx="220" cy="240" r="21"></circle><text class="mtxt" font-size="12" text-anchor="middle" x="220" y="245">qend</text><path class="acc" d="M137 110 Q219 110 301 110" marker-end="url(#ahTM)" stroke-width="1.6"></path><text class="mtxt" font-size="12" text-anchor="middle" x="219" y="88">0/0,R</text><text class="mtxt" font-size="12" text-anchor="middle" x="219" y="103">1/1,R</text><path class="acc" d="M318 87 C300 40, 360 40, 342 86" marker-end="url(#ahTM)" stroke-width="1.6"></path><text class="mtxt" font-size="12" text-anchor="middle" x="330" y="25">0/0,R</text><text class="mtxt" font-size="12" text-anchor="middle" x="330" y="40">1/1,R</text><path class="acc" d="M127 131 Q164 174 201 218" marker-end="url(#ahTM)" stroke-width="1.6"></path><text class="mtxt" font-size="12" text-anchor="middle" x="126" y="174">B/B,S</text><path class="acc" d="M313 131 Q276 174 239 218" marker-end="url(#ahTM)" stroke-width="1.6"></path><text class="mtxt" font-size="12" text-anchor="middle" x="314" y="174">B/0,S</text></svg><figcaption>המכונה של דוגמה 1. עיגול כפול הוא מצב סופי.</figcaption></figure>
 <p><strong>למה צריך לבדוק קלט ריק?</strong> בלי הבדיקה, על <span class="ltr nw">ε</span> המכונה הייתה פוגשת מיד <bdi dir="ltr">B</bdi>, כותבת 0, ומחזירה 0 במקום <span class="ltr nw">ε</span>.</p>
 <p><strong>מה פירוש "−"?</strong> לא משנה לאן זזים (<bdi dir="ltr">don't care</bdi>). החישוב נגמר, ולכן מיקום הראש לא חשוב. ברגע שמחברים שתי מכונות זה כן משנה (ראו <a href="#chTM-comp">הרכבה</a>).</p>
 </div></div>
-<div class="box example"><div class="box-h"><span class="tag">דוגמה 2</span> <span class="ht">עוקב של מספר בינארי</span></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>דוגמה 2:  <span class="ht">עוקב של מספר בינארי</span></span></div><div class="kbox-b">
 <div class="f ltr">⟦Succ⟧(x) = x+1   if x ≠ ε
 ⟦Succ⟧(x) = ε     if x = ε</div>
 <div class="f ltr">  10011010        10011011        1
@@ -447,7 +439,7 @@ write x</pre>
 <li>זזים ימינה עד סוף הקלט.</li>
 <li>זזים שמאלה: על 1 כותבים 0 וממשיכים שמאלה (נשא). על 0 או על <bdi dir="ltr">B</bdi> כותבים 1 ועוברים למצב מסיים.</li>
 </ol>
-<figure><svg viewBox="0 0 470 385" width="470" role="img" aria-label="אוטומט של מכונת העוקב"><defs><marker id="ahTM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="accf"/></marker></defs><g transform="translate(0,28)"><circle cx="110" cy="90" r="26" class="pap"/><text x="110" y="95" text-anchor="middle" class="mtxt" font-size="12">qstart</text><line x1="50" y1="90" x2="82" y2="90" class="acc" stroke-width="1.6" marker-end="url(#ahTM)"/><circle cx="350" cy="90" r="26" class="pap"/><text x="350" y="95" text-anchor="middle" class="mtxt" font-size="12">q1</text><circle cx="110" cy="250" r="26" class="pap"/><circle cx="110" cy="250" r="21" class="ink"/><text x="110" y="255" text-anchor="middle" class="mtxt" font-size="12">qend</text><circle cx="350" cy="250" r="26" class="pap"/><text x="350" y="255" text-anchor="middle" class="mtxt" font-size="12">q2</text><path d="M137 90 Q229 90 321 90" class="acc" stroke-width="1.6" marker-end="url(#ahTM)"/><text x="229" y="68" text-anchor="middle" class="mtxt" font-size="12">0/0,R</text><text x="229" y="83" text-anchor="middle" class="mtxt" font-size="12">1/1,R</text><path d="M338 67 C320 20, 380 20, 362 66" class="acc" stroke-width="1.6" marker-end="url(#ahTM)"/><text x="350" y="5" text-anchor="middle" class="mtxt" font-size="12">0/0,R</text><text x="350" y="20" text-anchor="middle" class="mtxt" font-size="12">1/1,R</text><path d="M110 117 Q110 169 110 221" class="acc" stroke-width="1.6" marker-end="url(#ahTM)"/><text x="74" y="169" text-anchor="middle" class="mtxt" font-size="12">B/B,S</text><path d="M350 117 Q350 169 350 221" class="acc" stroke-width="1.6" marker-end="url(#ahTM)"/><text x="386" y="169" text-anchor="middle" class="mtxt" font-size="12">B/B,L</text><path d="M338 273 C320 320, 380 320, 362 274" class="acc" stroke-width="1.6" marker-end="url(#ahTM)"/><text x="350" y="332" text-anchor="middle" class="mtxt" font-size="12">1/0,L</text><path d="M323 250 Q231 250 139 250" class="acc" stroke-width="1.6" marker-end="url(#ahTM)"/><text x="231" y="228" text-anchor="middle" class="mtxt" font-size="12">0/1,S</text><text x="231" y="243" text-anchor="middle" class="mtxt" font-size="12">B/1,S</text></g></svg><figcaption>מכונת העוקב. ב-<bdi dir="ltr">q2</bdi> מתבצע ה"נשא": כל 1 הופך ל-0 עד שמגיעים ל-0 או לתא ריק.</figcaption></figure>
+<figure><svg aria-label="אוטומט של מכונת העוקב" role="img" viewbox="0 0 470 385" width="470"><defs><marker id="ahTM" markerheight="7" markerwidth="7" orient="auto" refx="9" refy="5" viewbox="0 0 10 10"><path class="accf" d="M0,0 L10,5 L0,10 z"></path></marker></defs><g transform="translate(0,28)"><circle class="pap" cx="110" cy="90" r="26"></circle><text class="mtxt" font-size="12" text-anchor="middle" x="110" y="95">qstart</text><line class="acc" marker-end="url(#ahTM)" stroke-width="1.6" x1="50" x2="82" y1="90" y2="90"></line><circle class="pap" cx="350" cy="90" r="26"></circle><text class="mtxt" font-size="12" text-anchor="middle" x="350" y="95">q1</text><circle class="pap" cx="110" cy="250" r="26"></circle><circle class="ink" cx="110" cy="250" r="21"></circle><text class="mtxt" font-size="12" text-anchor="middle" x="110" y="255">qend</text><circle class="pap" cx="350" cy="250" r="26"></circle><text class="mtxt" font-size="12" text-anchor="middle" x="350" y="255">q2</text><path class="acc" d="M137 90 Q229 90 321 90" marker-end="url(#ahTM)" stroke-width="1.6"></path><text class="mtxt" font-size="12" text-anchor="middle" x="229" y="68">0/0,R</text><text class="mtxt" font-size="12" text-anchor="middle" x="229" y="83">1/1,R</text><path class="acc" d="M338 67 C320 20, 380 20, 362 66" marker-end="url(#ahTM)" stroke-width="1.6"></path><text class="mtxt" font-size="12" text-anchor="middle" x="350" y="5">0/0,R</text><text class="mtxt" font-size="12" text-anchor="middle" x="350" y="20">1/1,R</text><path class="acc" d="M110 117 Q110 169 110 221" marker-end="url(#ahTM)" stroke-width="1.6"></path><text class="mtxt" font-size="12" text-anchor="middle" x="74" y="169">B/B,S</text><path class="acc" d="M350 117 Q350 169 350 221" marker-end="url(#ahTM)" stroke-width="1.6"></path><text class="mtxt" font-size="12" text-anchor="middle" x="386" y="169">B/B,L</text><path class="acc" d="M338 273 C320 320, 380 320, 362 274" marker-end="url(#ahTM)" stroke-width="1.6"></path><text class="mtxt" font-size="12" text-anchor="middle" x="350" y="332">1/0,L</text><path class="acc" d="M323 250 Q231 250 139 250" marker-end="url(#ahTM)" stroke-width="1.6"></path><text class="mtxt" font-size="12" text-anchor="middle" x="231" y="228">0/1,S</text><text class="mtxt" font-size="12" text-anchor="middle" x="231" y="243">B/1,S</text></g></svg><figcaption>מכונת העוקב. ב-<bdi dir="ltr">q2</bdi> מתבצע ה"נשא": כל 1 הופך ל-0 עד שמגיעים ל-0 או לתא ריק.</figcaption></figure>
 <p><strong>טבלת המעברים:</strong> <span class="ltr nw">Q = {qstart, q1, q2, qend}</span>, <span class="ltr nw">F = {qend}</span>.</p>
 <div class="tbl"><table>
 <tr><th><span class="ltr nw">δ</span></th><th><span class="ltr nw">0</span></th><th><span class="ltr nw">1</span></th><th><span class="ltr nw">B</span></th><th>תפקיד</th></tr>
@@ -461,7 +453,7 @@ write x</pre>
 <li><strong>ב-<bdi dir="ltr">q1</bdi> על <bdi dir="ltr">B</bdi> חייבים לזוז שמאלה.</strong> הראש עבר תא אחד אחרי הסוף, וצריך לחזור לספרה הימנית. ה-<bdi dir="ltr">B</bdi> עצמו נשאר <bdi dir="ltr">B</bdi>.</li>
 <li><strong>ב-<bdi dir="ltr">q2</bdi> על <bdi dir="ltr">B</bdi> כותבים 1.</strong> זה המקרה שבו כל הספרות היו 1. כולן הפכו ל-0, והנשא צריך תא חדש משמאל.</li>
 </ul>
-<details class="sol"><summary>מעקב מלא: <span class="ltr nw">1011</span> (11 ועוד 1)</summary>
+<details class="sol"><summary>מעקב מלא: <span class="ltr nw">1011</span> (11 ועוד 1)</summary><div class="ans">
 <p>בכל שורה: המצב, הסרט (הראש בסוגריים מרובעים), ואז מה קוראים, מה כותבים, לאן זזים והמצב הבא.</p>
 <div class="f ltr fl">qstart  [1] 0  1  1        1 → 1, R, q1
 q1       1 [0] 1  1        0 → 0, R, q1
@@ -472,8 +464,8 @@ q2       1  0  1 [1]       1 → 0, L, q2
 q2       1  0 [1] 0        1 → 0, L, q2
 q2       1 [0] 0  0        0 → 1, −, qend</div>
 <p>8 צעדים. על הסרט נשאר <span class="ltr nw">1100</span>, כלומר 12.</p>
-</details>
-<details class="sol"><summary>מעקב מלא: <span class="ltr nw">111</span> (7 ועוד 1, גלישה)</summary>
+</div></details>
+<details class="sol"><summary>מעקב מלא: <span class="ltr nw">111</span> (7 ועוד 1, גלישה)</summary><div class="ans">
 <div class="f ltr fl">qstart     [1] 1  1     1 → 1, R, q1
 q1          1 [1] 1     1 → 1, R, q1
 q1          1  1 [1]    1 → 1, R, q1
@@ -483,36 +475,34 @@ q2          1 [1] 0     1 → 0, L, q2
 q2         [1] 0  0     1 → 0, L, q2
 q2      [B] 0  0  0     B → 1, −, qend</div>
 <p>8 צעדים. על הסרט נשאר <span class="ltr nw">1000</span>, כלומר 8. בצעד האחרון הראש נמצא על ה-<bdi dir="ltr">B</bdi> שמשמאל לקלט, ושם נכתב ה-1.</p>
-</details>
+</div></details>
 </div></div>
-
 <div class="widget" id="tmlab">
 <h4>סימולטור מכונות טיורינג</h4>
 <div class="row">
-  <label for="tm-preset">מכונה:</label>
-  <select id="tm-preset"></select>
+<label for="tm-preset">מכונה:</label>
+<select id="tm-preset"></select>
 </div>
-<p style="margin:8px 0 4px;font-size:14px">כל שורה היא מעבר אחד <span class="ltr nw">q a -> p b D</span>, כלומר <span class="ltr nw">δ(q,a) = (p,b,D)</span>. <bdi dir="ltr">D</bdi> הוא <bdi dir="ltr">L, R</bdi> או <bdi dir="ltr">S</bdi> (לא זזים). התו הריק הוא <bdi dir="ltr">B</bdi>, והקלט מתחיל מתא 0.</p>
-<textarea id="tm-src" spellcheck="false" aria-label="מעברי המכונה"></textarea>
+<p style="margin:8px 0 4px;font-size:14px">כל שורה היא מעבר אחד <span class="ltr nw">q a -&gt; p b D</span>, כלומר <span class="ltr nw">δ(q,a) = (p,b,D)</span>. <bdi dir="ltr">D</bdi> הוא <bdi dir="ltr">L, R</bdi> או <bdi dir="ltr">S</bdi> (לא זזים). התו הריק הוא <bdi dir="ltr">B</bdi>, והקלט מתחיל מתא 0.</p>
+<textarea aria-label="מעברי המכונה" id="tm-src" spellcheck="false"></textarea>
 <div class="row" style="margin-top:6px">
-  <label for="tm-in">קלט:</label>
-  <input type="text" id="tm-in" aria-label="קלט">
-  <button id="tm-reset">טען מחדש</button>
-  <button class="primary" id="tm-step">צעד</button>
-  <button id="tm-auto">הרצה אוטומטית</button>
-  <button id="tm-run">עד הסוף</button>
+<label for="tm-in">קלט:</label>
+<input aria-label="קלט" id="tm-in" type="text"/>
+<button id="tm-reset">טען מחדש</button>
+<button class="primary" id="tm-step">צעד</button>
+<button id="tm-auto">הרצה אוטומטית</button>
+<button id="tm-run">עד הסוף</button>
 </div>
 <div class="tm-tape" id="tm-tape"></div>
 <div class="row" id="tm-stats"></div>
 <div class="out" id="tm-msg"></div>
 </div>
-
 <h2 id="chTM-comp">חשיבות לפי טיורינג</h2>
-<div class="box theory"><div class="box-h"><span class="tag">הגדרה</span> <span class="ht">פונקציה חשיבה לפי טיורינג</span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>הגדרה:  <span class="ht">פונקציה חשיבה לפי טיורינג</span></span></div><div class="kbox-b">
 <p>פונקציה חלקית <span class="ltr nw">f : Σ* → Σ*⊥</span> נקראת <strong>חשיבה לפי טיורינג</strong> אם קיימת מכונת טיורינג <bdi dir="ltr">M</bdi> עם <span class="ltr"><span class="ltr nw">⟦M⟧ = f</span></span>.</p>
 <p>בהמשך נראה שהמודל שקול ל-<bdi dir="ltr">GOTO</bdi> (ולכן ל-<bdi dir="ltr">WHILE</bdi> ולכל שפה מ"ס). לכן פונקציה חשיבה ⟺ חשיבה לפי טיורינג, ולא נבדיל בין המושגים.</p>
 </div></div>
-<div class="box theory"><div class="box-h"><span class="tag">טענה</span> <span class="ht">הראש בתחילת הפלט, והרכבה</span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>טענה:  <span class="ht">הראש בתחילת הפלט, והרכבה</span></span></div><div class="kbox-b">
 <p>יהיו <bdi dir="ltr">f</bdi> ו-<bdi dir="ltr">g</bdi> פונקציות חשיבות לפי טיורינג (עם אותו תחום). אז:</p>
 <ol>
 <li>אם <bdi dir="ltr">f</bdi> מלאה, יש מכונה שמחשבת את <bdi dir="ltr">f</bdi> ושבסיום ריצתה הראש נמצא מעל התו השמאלי ביותר של הפלט.</li>
@@ -530,7 +520,7 @@ q2      [B] 0  0  0     B → 1, −, qend</div>
 <tr><td class="mono" style="white-space:nowrap">q</td><td class="mono" style="white-space:nowrap">(q, 0, R)</td><td class="mono" style="white-space:nowrap">(q, 1, R)</td><td class="mono" style="white-space:nowrap">(qleft, 0, L)</td><td>השינוי: כותבים 0, זזים <strong>שמאלה</strong>, ועוברים ל-<bdi dir="ltr">qleft</bdi> במקום ל-<bdi dir="ltr">qend</bdi></td></tr>
 <tr><td class="mono" style="white-space:nowrap">qleft</td><td class="mono" style="white-space:nowrap">(qleft, 0, L)</td><td class="mono" style="white-space:nowrap">(qleft, 1, L)</td><td class="mono" style="white-space:nowrap">(qend, B, R)</td><td>חוזרים שמאלה בלי לשנות כלום. ב-<bdi dir="ltr">B</bdi> זזים תא אחד ימינה ועוצרים</td></tr>
 </table></div>
-<details class="sol"><summary>מעקב מלא: <span class="ltr nw">101</span></summary>
+<details class="sol"><summary>מעקב מלא: <span class="ltr nw">101</span></summary><div class="ans">
 <div class="f ltr fl">qstart     [1] 0  1        1 → 1, R, q
 q           1 [0] 1        0 → 0, R, q
 q           1  0 [1]       1 → 1, R, q
@@ -540,31 +530,30 @@ qleft       1 [0] 1  0     0 → 0, L, qleft
 qleft      [1] 0  1  0     1 → 1, L, qleft
 qleft   [B] 1  0  1  0     B → B, R, qend</div>
 <p>על הסרט <span class="ltr nw">1010</span>, והראש על ה-1 השמאלי.</p>
-</details>
+</div></details>
 <p>אותו שינוי עובד לכל מכונה שמחשבת פונקציה מלאה: כל מעבר שהוביל למצב סופי מופנה ל-<bdi dir="ltr">qleft</bdi>, גם אם היו כמה כאלה.</p>
 <p><strong>למה סעיף 2 צריך את סעיף 1?</strong> המכונה של <bdi dir="ltr">g</bdi> מניחה שבתחילת הריצה הראש על התו השמאלי של הקלט שלה. הקלט שלה הוא הפלט של <bdi dir="ltr">f</bdi>, ולכן המכונה של <bdi dir="ltr">f</bdi> חייבת להחזיר את הראש לשם לפני שהיא "מעבירה את השרביט". התוכן על הסרט יכול להיות כל דבר. המצב שאליו עוברים הוא תמיד אותו מצב: ההתחלתי של <bdi dir="ltr">g</bdi>.</p>
-<p><strong>הדגמה:</strong> סעיף 2 על דוגמה 1 עם עצמה נותן הכפלה ב-4. זו המכונה "הרכבה: הכפלה ב-4" בסימולטור. המצבים <bdi dir="ltr">pstart, p, pleft, pend</bdi> הם עותק של המכונה הראשונה עם שמות חדשים, והמעבר <span class="ltr nw">qleft B -> pstart B R</span> מחליף את המעבר למצב הסופי של המכונה הראשונה.</p>
+<p><strong>הדגמה:</strong> סעיף 2 על דוגמה 1 עם עצמה נותן הכפלה ב-4. זו המכונה "הרכבה: הכפלה ב-4" בסימולטור. המצבים <bdi dir="ltr">pstart, p, pleft, pend</bdi> הם עותק של המכונה הראשונה עם שמות חדשים, והמעבר <span class="ltr nw">qleft B -&gt; pstart B R</span> מחליף את המעבר למצב הסופי של המכונה הראשונה.</p>
 </div></div>
-
 <h2 id="chTM-dec">הכרעה במכונות טיורינג</h2>
-<div class="box theory"><div class="box-h"><span class="tag">הגדרה</span> <span class="ht">מכונת הכרעה</span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>הגדרה:  <span class="ht">מכונת הכרעה</span></span></div><div class="kbox-b">
 <p><strong>מכונת הכרעה</strong> היא מכונת טיורינג עם שני מצבים סופיים: <bdi dir="ltr">qaccept</bdi> ו-<bdi dir="ltr">qreject</bdi>. אפשר לחשוב עליהם כ"ממתיקים תחביריים" לקבועים <bdi dir="ltr">true</bdi> ו-<bdi dir="ltr">false</bdi>.</p>
 <p>בעיות הכרעה הן כאן <span class="ltr nw">A ⊆ Σ*</span>. בעיה <bdi dir="ltr">A</bdi> <strong>כריעה לפי טיורינג</strong> אם יש מכונת הכרעה <bdi dir="ltr">M</bdi> שמחשבת את הפונקציה האופיינית שלה:</p>
 <div class="f ltr">∀ x ∈ Σ* :   ⟦M⟧x = true    if x ∈ A
               ⟦M⟧x = false   if x ∉ A</div>
 <p>שוב, בגלל שקילות המודלים: <span class="ltr"><span class="ltr nw">A ⊆ D</span></span> כריעה ⟺ הקידוד שלה ב-<span class="ltr nw">Σ*</span> כריע לפי טיורינג.</p>
 </div></div>
-<div class="box example"><div class="box-h"><span class="tag">דוגמאות</span> <span class="ht"></span></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>דוגמאות</span></div><div class="kbox-b">
 <p><strong>טענה:</strong> <span class="ltr nw">A = {ε}</span> כריעה לפי טיורינג. מעל <span class="ltr nw">Σ = {1}</span>: מ-<bdi dir="ltr">qstart</bdi>, על 1 עוברים ל-<bdi dir="ltr">qreject</bdi>, ועל <bdi dir="ltr">B</bdi> עוברים ל-<bdi dir="ltr">qaccept</bdi>. (בסימולטור: "הכרעה: <bdi dir="ltr">A</bdi> = {ε}".)</p>
 <p><strong>טענה:</strong> הבעיות הטריוויאליות כריעות. המכונה שמכריעה את <span class="ltr nw">∅</span> עוברת מ-<bdi dir="ltr">qstart</bdi> ל-<bdi dir="ltr">qreject</bdi> על כל תו, ובעצם זה כמו להגדיר <span class="ltr"><span class="ltr nw">qstart = qreject</span></span>. באותו אופן, <span class="ltr nw">Σ*</span> כריעה עם <span class="ltr"><span class="ltr nw">qstart = qaccept</span></span>.</p>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ תרגיל</span> <span class="ht">פלינדרומים</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">פלינדרומים</span></span></div><div class="kbox-b">
 <div class="f ltr">A = { x ∈ Σ* | x = reverse(x) }      Σ = {0,1}</div>
 <p>תארו מכונת טיורינג שמכריעה את <bdi dir="ltr">A</bdi>.</p>
-<details class="sol"><summary>רמז</summary>
+<details class="sol"><summary>רמז</summary><div class="ans">
 <p>מחקו את התו השמאלי ו"זכרו" אותו בעזרת המצב (מצב אחד לכל תו אפשרי). רוצו ימינה עד הסוף ובדקו שהתו האחרון זהה.</p>
-</details>
-<details class="sol"><summary>פתרון</summary>
+</div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <div class="tbl"><table>
 <tr><th>מצב</th><th>תפקיד</th><th>מעברים</th></tr>
 <tr><td class="mono">q0</td><td>מוחקים את התו השמאלי וזוכרים אותו</td><td><span class="ltr nw">0/B,R → r0</span> · <span class="ltr nw">1/B,R → r1</span> · <span class="ltr nw">B → qaccept</span></td></tr>
@@ -574,11 +563,10 @@ qleft   [B] 1  0  1  0     B → B, R, qend</div>
 <tr><td class="mono">back</td><td>חוזרים לתחילה</td><td><span class="ltr nw">0/0,L</span> · <span class="ltr nw">1/1,L</span> · <span class="ltr nw">B/B,R → q0</span></td></tr>
 </table></div>
 <p>(<bdi dir="ltr">B</bdi> ב-<bdi dir="ltr">c0</bdi> או ב-<bdi dir="ltr">c1</bdi> פירושו שהתו שנמחק היה האמצעי, כלומר אורך אי-זוגי.) זו המכונה "הכרעה: פלינדרומים" בסימולטור. היא נבדקה על כל המחרוזות עד אורך 9.</p>
-</details>
+</div></details>
 </div></div>
-
 <h2 id="chTM-time">מודל זמן ומקום</h2>
-<div class="box theory"><div class="box-h"><span class="tag">הגדרה</span> <span class="ht"></span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>הגדרה</span></div><div class="kbox-b">
 <p>למכונה <bdi dir="ltr">M</bdi> מעל Σ ולקלט <span class="ltr nw">x ∈ Σ*</span>:</p>
 <div class="tbl"><table>
 <tr><th>סימון</th><th>משמעות</th></tr>
@@ -591,20 +579,15 @@ qleft   [B] 1  0  1  0     B → B, R, qend</div>
 <div class="f ltr">timeM(x) = O(|x|²)        spaceM(x) = O(|x|)</div>
 <p>בסימולטור יוצא בדיוק <span class="ltr nw">(n+1)(n+2)/2</span> צעדים במקרה הגרוע לקלט באורך <bdi dir="ltr">n</bdi>: כל סיבוב עובר על כל מה שנשאר מהקלט, פעמיים.</p>
 </div></div>
-
-
-<div class="box summary"><div class="box-h"><span class="tag">📌 סיכום</span> <span class="ht">סיכום החלק</span></div><div class="box-body"><ul>
+<div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
 <li>המעבר מעצים למחרוזות הוא טכני בלבד, כי עצים, מספרים ומחרוזות שקולים.</li>
 <li>גם מכונת טיורינג מחשבת פונקציה חלקית: היא לא חייבת להגיע למצב סופי.</li>
 <li>פונקציה חשיבה בדיוק כשהיא חשיבה לפי טיורינג.</li>
 <li>כל כתיבה לתא דורשת צעד, ולכן המקום לא גדול מהזמן.</li>
 </ul></div></div>
-
-
-<div class="pager" data-static><a class="prev" href="chred-exams.html">הקודם: 10.3 · מבחני עבר</a><a class="next" href="chtm-var.html">הבא: 11.2 · וריאציות, קידוד ושקילות</a></div>
+<div class="pager" data-static=""><a class="prev" href="chred-exams.html">הקודם: 10.3 · מבחני עבר</a><a class="next" href="chtm-var.html">הבא: 11.2 · וריאציות, קידוד ושקילות</a></div>
 </section>
 
-<div class="foot">מבוסס על כל מצגות הקורס חישוביות. התרגילים והפתרונות נכתבו לפי השאלות הפתוחות שבשקפים; את תוכניות הדוגמה אפשר להריץ במעבדות.</div>
 </div></main>
 </div>
 <script>

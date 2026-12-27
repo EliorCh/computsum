@@ -310,23 +310,22 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
   </div>
 </aside>
 <main><div class="col">
-<section class="chapter" id="ch1" data-title="כל הקורס: נוסחאות ומילון מונחים">
+<section class="chapter" data-title="כל הקורס: נוסחאות ומילון מונחים" id="ch1">
 <div class="eyebrow">סיכום כללי</div>
 <h1>כל הקורס: נוסחאות ומילון מונחים</h1>
 <p class="hook">כל הקורס בעמוד אחד: שני החלקים, כל הנוסחאות לפי סדר הפרקים, ומילון אלפביתי של כל המונחים. כל מונח מקשר לחלק שבו הוא מוסבר.</p>
-
 <h2 id="units">🗺️ היחידות</h2>
 <div class="tbl"><table class="unit"><tr><th>יחידה</th><th>פרקים</th></tr>
 <tr><td><a href="sum-langs.html">שפות ותכנות</a></td><td>מבוא, פונקציות חלקיות ועצים · שפת <bdi dir="ltr">WHILE</bdi> · מטה-תכנות · השוואה בין שפות · אלגוריתמי קומפילציה · שפת <bdi dir="ltr">F</bdi> · שפות מלאות-סבירות</td></tr>
 <tr><td><a href="sum-decide.html">חשיבות והכרעה</a></td><td>פונקציות חשיבות ולא חשיבות · בעיות הכרעה: <bdi dir="ltr">R, RE, coRE</bdi> · רדוקציות ומשפט רייס · מכונות טיורינג · בעיות הכרעה מפורסמות</td></tr>
 </table></div>
 <h2 id="formulas">📐 כל הנוסחאות</h2>
-<div class="box theory def"><div class="box-h"><span class="tag">📘 הגדרות</span></div><div class="box-body"><h3>1.1 · חישוביות ופונקציות חלקיות</h3><p style="margin:8px 0 0">הסמנטיקה של <bdi dir="ltr">p</bdi>:</p><span class="fline mathl">⟦p⟧ : D → D⊥</span><p style="margin:8px 0 0"><bdi dir="ltr">p</bdi> לא עוצרת על <bdi dir="ltr">d</bdi>:</p><span class="fline mathl">⟦p⟧ d = ⊥</span><p style="margin:8px 0 0">שקילות סמנטית:</p><span class="fline mathl">p ≡ q   ⟺   ⟦p⟧ = ⟦q⟧</span>
+<div class="kbox theory"><div class="kbox-h"><span>הגדרות</span></div><div class="kbox-b"><h3>1.1 · חישוביות ופונקציות חלקיות</h3><p style="margin:8px 0 0">הסמנטיקה של <bdi dir="ltr">p</bdi>:</p><span class="fline mathl">⟦p⟧ : D → D⊥</span><p style="margin:8px 0 0"><bdi dir="ltr">p</bdi> לא עוצרת על <bdi dir="ltr">d</bdi>:</p><span class="fline mathl">⟦p⟧ d = ⊥</span><p style="margin:8px 0 0">שקילות סמנטית:</p><span class="fline mathl">p ≡ q   ⟺   ⟦p⟧ = ⟦q⟧</span>
 <h3>1.2 · עצים בינאריים וכתיב רשימות</h3><p style="margin:8px 0 0">גודל של עץ:</p><span class="fline mathl">|nil| = 1 ,   |(h . t)| = |h| + |t| + 1</span><p style="margin:8px 0 0">כלל 1:</p><span class="fline mathl">(x y z …) = (x . (y z …))</span><p style="margin:8px 0 0">כלל 2:</p><span class="fline mathl">(x) = (x . nil) ,   () = nil</span>
 <h3>1.3 · רשימות, <bdi dir="ltr">cons</bdi> וקידודים</h3><p style="margin:8px 0 0">גודל של רשימה:</p><span class="fline mathl">|(d1 d2 … dn)| = |d1| + … + |dn| + n + 1</span><p style="margin:8px 0 0">אורך:</p><span class="fline mathl">#nil^n = n</span><p style="margin:8px 0 0">עץ כמחרוזת בינארית:</p><span class="fline mathl">C(nil) = 0 ,   C((h . t)) = 1 · C(h) · C(t)</span>
 <h3>2.1 · תחביר וסמנטיקה</h3><p style="margin:8px 0 0">תוכנית <bdi dir="ltr">WHILE</bdi>:</p><span class="fline mathl">read X ; C ; write Y</span><p style="margin:8px 0 0">פקודות:</p><span class="fline mathl">X := E  |  C ; D  |  while E do C  |  if E then C else D</span><p style="margin:8px 0 0">ביטויים:</p><span class="fline mathl">X  |  d  |  hd E  |  tl E  |  cons E F</span>
 <h3>2.2 · דוגמאות, זמן ריצה וממתיקים</h3><p style="margin:8px 0 0"><bdi dir="ltr">reverse</bdi>:</p><span class="fline mathl">⟦reverse⟧ (d1 … dn) = (dn … d1)</span><p style="margin:8px 0 0"><bdi dir="ltr">len</bdi>:</p><span class="fline mathl">⟦len⟧ d = nil^(#d)</span><p style="margin:8px 0 0">זמן הריצה של <bdi dir="ltr">len</bdi> על רשימה באורך <bdi dir="ltr">n</bdi>:</p><span class="fline mathl">time(d) = 9n + 4</span>
-<h3>2.3 · הממתיק <bdi dir="ltr">case</bdi></h3><p style="margin:8px 0 0">הצורה:</p><span class="fline mathl">case E of  P1 => C1  …  Pk => Ck</span>
+<h3>2.3 · הממתיק <bdi dir="ltr">case</bdi></h3><p style="margin:8px 0 0">הצורה:</p><span class="fline mathl">case E of  P1 =&gt; C1  …  Pk =&gt; Ck</span>
 <h3>2.5 · תחביר קונקרטי ומעבדה</h3><p style="margin:8px 0 0">תוכנית:</p><span class="fline mathl">read Vi ; C ; write Vj   →   ((var i) C (var j))</span><p style="margin:8px 0 0">השמה:</p><span class="fline mathl">Vi := E   →   (:= (var i) E)</span><p style="margin:8px 0 0">לולאה:</p><span class="fline mathl">while E do C   →   (while E C)</span><p style="margin:8px 0 0">קבוע:</p><span class="fline mathl">d   →   (quote d)</span>
 <h3>3.1 · קומפיילר ותיאור רקורסיבי</h3><p style="margin:8px 0 0">קומפיילר מ-<bdi dir="ltr">S</bdi> ל-<bdi dir="ltr">T</bdi>:</p><span class="fline mathl">∀ p ∈ S-prog :   ⟦⟦comp⟧ p ⟧T = ⟦p⟧S</span>
 <h3>3.2 · מפרש, מקבע ומצמצם</h3><p style="margin:8px 0 0">מפרש:</p><span class="fline mathl">⟦int⟧ (p . d) = ⟦p⟧ d</span><p style="margin:8px 0 0">מקבע:</p><span class="fline mathl">⟦⟦fix⟧ (p . d) ⟧ x = ⟦p⟧ d</span><p style="margin:8px 0 0">מצמצם:</p><span class="fline mathl">⟦⟦spec⟧ (p . s) ⟧ d = ⟦p⟧ (s . d)</span>
@@ -347,7 +346,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <h3>11.1 · הגדרה, חשיבות והכרעה</h3><p style="margin:8px 0 0">המכונה:</p><span class="fline mathl">M = ( Q, F, Σ, Γ, δ )</span><p style="margin:8px 0 0">מעבר:</p><span class="fline mathl">δ : Q × Γ → Q × Γ × {L, R}</span><p style="margin:8px 0 0">זמן ומקום:</p><span class="fline mathl">space_M(x) ≤ time_M(x)</span>
 <h3>11.2 · וריאציות, קידוד ושקילות</h3><p style="margin:8px 0 0">המכונה האוניברסלית:</p><span class="fline mathl">⟦MU⟧ (M, x) = ⟦M⟧ x</span><p style="margin:8px 0 0">השפה של מכונה:</p><span class="fline mathl">L(M) = { x ∈ Σ* | M accepts x }</span></div></div>
 <h2 id="glossary">📚 מילון מונחים</h2>
-<div class="box theory def"><div class="box-h"><span class="tag">📘 הגדרות</span></div><div class="box-body"><dl class="defs">
+<div class="kbox theory"><div class="kbox-h"><span>הגדרות</span></div><div class="kbox-b"><dl class="defs">
 <dt><a href="ch2-concrete.html"><bdi dir="ltr">(var i)</bdi></a></dt><dd>הייצוג של המשתנה שמספרו <bdi dir="ltr">i</bdi>.</dd>
 <dt><a href="ch1-cons.html">אורך רשימה</a></dt><dd>מספר האיברים שלה, כלומר מספר הזוגות על השדרה הימנית.</dd>
 <dt><a href="ch1.html">אלגוריתם נכון</a></dt><dd>אלגוריתם שעוצר על כל קלט ומחזיר את הפלט הנכון. בקורס, אלגוריתם הוא תוכנית.</dd>
@@ -487,11 +486,9 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <dt><a href="ch5-1var.html"><bdi dir="ltr">WHILE stop</bdi></a></dt><dd><bdi dir="ltr">WHILE</bdi> עם פקודה שעוצרת את התוכנית מיד ומחזירה את הערך שבמשתנה הפלט.</dd>
 <dt><a href="ch2-desugar.html">WHILE טהור</a></dt><dd><bdi dir="ltr">WHILE</bdi> בלי ממתיקים.</dd>
 </dl></div></div>
-
-<div class="pager" data-static><a class="prev" href="sum-decide.html">הקודם: 📌 סיכום: חשיבות והכרעה</a><a class="next" href="meta.html">הבא: משוואות מטה-תוכניות, לאט</a></div>
+<div class="pager" data-static=""><a class="prev" href="sum-decide.html">הקודם: 📌 סיכום: חשיבות והכרעה</a><a class="next" href="meta.html">הבא: משוואות מטה-תוכניות, לאט</a></div>
 </section>
 
-<div class="foot">מבוסס על כל מצגות הקורס חישוביות. התרגילים והפתרונות נכתבו לפי השאלות הפתוחות שבשקפים; את תוכניות הדוגמה אפשר להריץ במעבדות.</div>
 </div></main>
 </div>
 <script>

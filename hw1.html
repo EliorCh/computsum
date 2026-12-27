@@ -289,54 +289,52 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
   </div>
 </aside>
 <main><div class="col">
-<section class="chapter" id="hw1" data-title="מטלה 1: מפת עזרה">
+<section class="chapter" data-title="מטלה 1: מפת עזרה" id="hw1">
 <div class="eyebrow">מטלה 1 · הגשה עד 5/11/2026</div>
 <h1>מטלה 1: השאלות, מה הן שואלות, ואיך לגשת אליהן</h1>
 <p class="hook">לכל שאלה יש כאן ארבעה חלקים: <strong>השאלה עצמה</strong> כפי שהיא במטלה, עם כל הנתונים; <strong>מה שואלים</strong> במילים פשוטות ומה התשובה צריכה לכלול; <strong>מה צריך לדעת</strong>, כלומר ההגדרות מהקורס שהשאלה נשענת עליהן; ו<strong>שלבי עבודה ורמזים</strong> שנפתחים אחד אחד. אין כאן פתרונות.</p>
-
-<div class="box summary"><div class="box-h"><span class="tag">כלים</span> <span class="ht">איך לבדוק את עצמכם בלי לראות פתרון</span></div><div class="box-body">
+<div class="kbox summary"><div class="kbox-h"><span>כלים:  <span class="ht">איך לבדוק את עצמכם בלי לראות פתרון</span></span></div><div class="kbox-b">
 <ul>
 <li><strong>שאלה 1:</strong> <a href="ch1-trees.html#ch1-lists">בדיקת תשובה במעבדת העצים</a> אומרת רק אם שני עצים זהים. <a href="ch1-cons.html#drill">המאמן</a> נותן עצים אקראיים לתרגול באותו סגנון.</li>
 <li><strong>שאלה 3:</strong> כתבו את התוכנית <a href="ch2-concrete.html#ch2-lab">במעבדת <bdi dir="ltr">WHILE</bdi></a> ולחצו "הרץ בדיקות". היא משווה את הפלט לאפיון מהמטלה על כמה קלטים, כולל מקרי קצה, ומראה זמן ריצה.</li>
 <li><strong>שאלות 5 ו-6:</strong> אפשר להקליד במעבדה את התוכנית בתחביר מופשט ולהריץ על קלטים לבחירתכם. במעבדה אין ציטוט תוכניות, אז את <bdi dir="ltr">len</bdi> צריך לשתול בעצמכם. לשאלה 6 יש גם <a href="ch2-case.html#matcher">בודק התאמת תבניות</a>.</li>
 </ul>
 </div></div>
-
 <!-- ============================== Q1 ============================== -->
 <h2 id="hw1-q1">שאלה 1: עצים ורשימות</h2>
-<div class="box exercise"><div class="box-h"><span class="tag">השאלה</span> <span class="ht">כפי שהיא במטלה</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>השאלה:  <span class="ht">כפי שהיא במטלה</span></span></div><div class="kbox-b">
 <p><strong>א.</strong> ציירו את הרשימות הבאות כעצים, וכתבו אותן בכתיב עצים:</p>
 <div class="f ltr">( nil (nil) )
 ( (nil) (nil nil) nil )
 ( ((nil) nil) nil )</div>
 <p><strong>ב.</strong> כתבו את העץ הבא תחילה בכתיב עצים, ואחר כך בכתיב רשימות טהור (כלומר בלי להשתמש במילה <bdi dir="ltr">nil</bdi> ובלי הסימן "נקודה" בכלל):</p>
 <figure>
-<svg viewBox="0 0 420 250" width="300" role="img" aria-label="העץ מסעיף ב">
-  <g class="ink" stroke-width="3" fill="none">
-    <line x1="240" y1="20" x2="180" y2="70"/><line x1="240" y1="20" x2="300" y2="80"/>
-    <line x1="180" y1="70" x2="140" y2="115"/><line x1="180" y1="70" x2="220" y2="115"/>
-    <line x1="300" y1="80" x2="260" y2="130"/><line x1="300" y1="80" x2="360" y2="130"/>
-    <line x1="260" y1="130" x2="210" y2="175"/><line x1="260" y1="130" x2="300" y2="175"/>
-    <line x1="210" y1="175" x2="170" y2="220"/><line x1="210" y1="175" x2="250" y2="220"/>
-  </g>
-  <g style="fill:var(--fg)">
-    <circle cx="140" cy="115" r="8"/><circle cx="220" cy="115" r="8"/><circle cx="360" cy="130" r="8"/>
-    <circle cx="300" cy="175" r="8"/><circle cx="170" cy="220" r="8"/><circle cx="250" cy="220" r="8"/>
-  </g>
+<svg aria-label="העץ מסעיף ב" role="img" viewbox="0 0 420 250" width="300">
+<g class="ink" fill="none" stroke-width="3">
+<line x1="240" x2="180" y1="20" y2="70"></line><line x1="240" x2="300" y1="20" y2="80"></line>
+<line x1="180" x2="140" y1="70" y2="115"></line><line x1="180" x2="220" y1="70" y2="115"></line>
+<line x1="300" x2="260" y1="80" y2="130"></line><line x1="300" x2="360" y1="80" y2="130"></line>
+<line x1="260" x2="210" y1="130" y2="175"></line><line x1="260" x2="300" y1="130" y2="175"></line>
+<line x1="210" x2="170" y1="175" y2="220"></line><line x1="210" x2="250" y1="175" y2="220"></line>
+</g>
+<g style="fill:var(--fg)">
+<circle cx="140" cy="115" r="8"></circle><circle cx="220" cy="115" r="8"></circle><circle cx="360" cy="130" r="8"></circle>
+<circle cx="300" cy="175" r="8"></circle><circle cx="170" cy="220" r="8"></circle><circle cx="250" cy="220" r="8"></circle>
+</g>
 </svg>
 <figcaption>העץ מהמטלה. כל עיגול שחור הוא עלה, כלומר <bdi dir="ltr">nil</bdi>. כל מקום שבו קו מתפצל לשניים הוא זוג.</figcaption>
 </figure>
 <p><strong>ג.</strong> מהו <strong>גודל</strong> העץ שתואר בסעיף ב?</p>
 <p><strong>ד.</strong> מהו <strong>אורך</strong> הרשימה המיוצגת ע"י העץ שתואר בסעיף ב?</p>
 </div></div>
-<div class="box example"><div class="box-h"><span class="tag">מה שואלים</span> <span class="ht"></span></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>מה שואלים</span></div><div class="kbox-b">
 <ul>
 <li><strong>סעיף א:</strong> נתונות שלוש רשימות בכתיב רשימות. לכל אחת צריך שני דברים: ציור של העץ, ואותו עץ כתוב עם נקודות וסוגריים בלבד (כתיב עצים).</li>
 <li><strong>סעיף ב:</strong> הכיוון ההפוך. נתון ציור, וצריך לכתוב אותו פעמיים: בכתיב עצים, ואז כרשימה. "כתיב רשימות טהור" אומר שגם המילה <bdi dir="ltr">nil</bdi> אסורה, ולכן כל <bdi dir="ltr">nil</bdi> נכתב כרשימה ריקה <span class="ltr nw">()</span>.</li>
 <li><strong>סעיפים ג, ד:</strong> שני מספרים על העץ מסעיף ב. גודל ואורך הם שני מושגים שונים (ההגדרות למטה).</li>
 </ul>
 </div></div>
-<div class="box theory"><div class="box-h"><span class="tag">מה צריך לדעת</span> <span class="ht"></span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>מה צריך לדעת</span></div><div class="kbox-b">
 <p><strong>עצים:</strong> כל עץ ב-<bdi dir="ltr">D</bdi> הוא <bdi dir="ltr">nil</bdi> (עלה), או זוג <span class="ltr nw">(d1 . d2)</span> של שני עצים: <bdi dir="ltr">d1</bdi> תת-העץ השמאלי ו-<bdi dir="ltr">d2</bdi> הימני.</p>
 <p><strong>מכתיב רשימות לכתיב עצים:</strong> כל רשימה נגמרת ב-<bdi dir="ltr">nil</bdi> מוסתר:</p>
 <div class="f ltr">( )          =  nil
@@ -351,21 +349,20 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <tr><td>אורך <span class="ltr nw">#d</span></td><td>מספר האיברים ברשימה, כלומר מספר הזוגות על השדרה הימנית בלבד. <span class="ltr"><span class="ltr nw">#nil = 0</span>, <span class="ltr nw">#(d1 . d2) = 1 + #d2</span></span>.</td></tr>
 </table></div>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">סעיף א</span> <span class="ht">שלבי עבודה</span></div><div class="box-body">
-<details class="sol"><summary>רמז 1</summary><p>כמה איברים יש ברשימה <strong>החיצונית</strong>? ציירו קודם את השדרה, צומת אחד לכל איבר, ו-<bdi dir="ltr">nil</bdi> בסוף.</p></details>
-<details class="sol"><summary>רמז 2</summary><p>איבר שהוא רשימה בעצמו נהיה תת-עץ שמאלי, ומציירים אותו באותה שיטה, עם שדרה משלו.</p></details>
+<div class="kbox exercise"><div class="kbox-h"><span>סעיף א:  <span class="ht">שלבי עבודה</span></span></div><div class="kbox-b">
+<details class="sol"><summary>רמז 1</summary><div class="ans"><p>כמה איברים יש ברשימה <strong>החיצונית</strong>? ציירו קודם את השדרה, צומת אחד לכל איבר, ו-<bdi dir="ltr">nil</bdi> בסוף.</p></div></details>
+<details class="sol"><summary>רמז 2</summary><div class="ans"><p>איבר שהוא רשימה בעצמו נהיה תת-עץ שמאלי, ומציירים אותו באותה שיטה, עם שדרה משלו.</p></div></details>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">סעיף ב</span> <span class="ht">שלבי עבודה</span></div><div class="box-body">
-<details class="sol"><summary>רמז 1</summary><p>התחילו מהשורש ולכו כל פעם ימינה. כמה צמתים יש על השדרה? זה מספר האיברים.</p></details>
-<details class="sol"><summary>רמז 2</summary><p>עבדו בשלושה שלבים: כתיב עצים, צומת אחר צומת. אחר כך כתיב רשימות רגיל. רק בסוף החליפו כל <bdi dir="ltr">nil</bdi> ב-().</p></details>
+<div class="kbox exercise"><div class="kbox-h"><span>סעיף ב:  <span class="ht">שלבי עבודה</span></span></div><div class="kbox-b">
+<details class="sol"><summary>רמז 1</summary><div class="ans"><p>התחילו מהשורש ולכו כל פעם ימינה. כמה צמתים יש על השדרה? זה מספר האיברים.</p></div></details>
+<details class="sol"><summary>רמז 2</summary><div class="ans"><p>עבדו בשלושה שלבים: כתיב עצים, צומת אחר צומת. אחר כך כתיב רשימות רגיל. רק בסוף החליפו כל <bdi dir="ltr">nil</bdi> ב-().</p></div></details>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">סעיפים ג, ד</span> <span class="ht">שלבי עבודה</span></div><div class="box-body">
-<details class="sol"><summary>רמז</summary><p>גודל: ספרו את כל הצמתים, ובדקו מול <bdi dir="ltr">2n</bdi>−1 כש-<bdi dir="ltr">n</bdi> מספר העלים. אורך: רק הצמתים על השדרה הימנית, בלי ה-<bdi dir="ltr">nil</bdi> שבסוף.</p></details>
+<div class="kbox exercise"><div class="kbox-h"><span>סעיפים ג, ד:  <span class="ht">שלבי עבודה</span></span></div><div class="kbox-b">
+<details class="sol"><summary>רמז</summary><div class="ans"><p>גודל: ספרו את כל הצמתים, ובדקו מול <bdi dir="ltr">2n</bdi>−1 כש-<bdi dir="ltr">n</bdi> מספר העלים. אורך: רק הצמתים על השדרה הימנית, בלי ה-<bdi dir="ltr">nil</bdi> שבסוף.</p></div></details>
 </div></div>
-
 <!-- ============================== Q2 ============================== -->
 <h2 id="hw1-q2">שאלה 2: נכון תמיד, לפעמים, או אף פעם</h2>
-<div class="box exercise"><div class="box-h"><span class="tag">השאלה</span> <span class="ht">כפי שהיא במטלה</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>השאלה:  <span class="ht">כפי שהיא במטלה</span></span></div><div class="kbox-b">
 <p>לכל אחת מהטענות קבעו האם היא <strong>נכונה תמיד</strong>, או <strong>נכונה רק בחלק מהמקרים</strong>, או <strong>אינה נכונה</strong>. נמקו את תשובותיכם (אין צורך בהוכחות פורמליות).</p>
 <p><strong>א.</strong> יהיו <bdi dir="ltr">p, q</bdi> שתי תוכניות הכתובות באותה שפת תכנות.</p>
 <ol style="list-style-type:lower-roman">
@@ -384,7 +381,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <li>קיימות אינסוף תוכניות ב-<bdi dir="ltr">WHILE</bdi> השקולות סמנטית ל-<bdi dir="ltr">p</bdi> ויש להן אותו זמן ריצה כמו של <bdi dir="ltr">p</bdi> על כל קלט אפשרי, אך הן שונות ממנה.</li>
 </ol>
 </div></div>
-<div class="box example"><div class="box-h"><span class="tag">מה שואלים</span> <span class="ht"></span></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>מה שואלים</span></div><div class="kbox-b">
 <p>שבע טענות. לכל אחת בוחרים אחת משלוש תשובות, ומנמקים במשפט או שניים:</p>
 <div class="tbl"><table>
 <tr><th>תשובה</th><th>איך מנמקים אותה</th></tr>
@@ -398,7 +395,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <li><strong>ג:</strong> האם אפשר לייצר אינסוף תוכניות שונות שמחשבות אותו דבר, ובסעיף <bdi dir="ltr">ii</bdi> גם בלי לשנות את זמן הריצה.</li>
 </ul>
 </div></div>
-<div class="box theory"><div class="box-h"><span class="tag">מה צריך לדעת</span> <span class="ht"></span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>מה צריך לדעת</span></div><div class="kbox-b">
 <ul>
 <li><strong>הסמנטיקה <span class="ltr nw">⟦p⟧</span></strong> היא הפונקציה (החלקית) שהתוכנית <bdi dir="ltr">p</bdi> מחשבת: לכל קלט <bdi dir="ltr">d</bdi>, <span class="ltr nw">⟦p⟧d</span> הוא הפלט, או ⊥ אם <bdi dir="ltr">p</bdi> לא עוצרת. ב-<bdi dir="ltr">WHILE</bdi> הביצוע דטרמיניסטי: לתוכנית אחת ולקלט אחד יש ריצה אחת.</li>
 <li><strong>שקילות סמנטית:</strong> <bdi dir="ltr">p</bdi> ו-<bdi dir="ltr">q</bdi> שקולות אם <span class="ltr"><span class="ltr nw">⟦p⟧ = ⟦q⟧</span></span>, כלומר הן מחזירות אותו פלט (או שתיהן ⊥) על כל קלט, גם אם הן כתובות אחרת.</li>
@@ -407,23 +404,22 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <li><strong>זמן ריצה</strong> נמדד במודל <bdi dir="ltr">unit cost</bdi>: כל גישה למשתנה או קבוע, כל <bdi dir="ltr">hd, tl, cons</bdi>, כל השמה וכל בדיקת תנאי עולים 1.</li>
 </ul>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">סעיף א</span> <span class="ht">רמזים</span></div><div class="box-body">
-<details class="sol"><summary>רמז ל-<bdi dir="ltr">i</bdi></summary><p>האם לאותה תוכנית יכולות להיות שתי משמעויות שונות? חשבו על הדטרמיניזם.</p></details>
-<details class="sol"><summary>רמז ל-<bdi dir="ltr">ii</bdi></summary><p>נסו לבנות שתי תוכניות שכתובות אחרת. האם אפשר שהן יחשבו אותה פונקציה? האם אפשר שלא?</p></details>
+<div class="kbox exercise"><div class="kbox-h"><span>סעיף א:  <span class="ht">רמזים</span></span></div><div class="kbox-b">
+<details class="sol"><summary>רמז ל-<bdi dir="ltr">i</bdi></summary><div class="ans"><p>האם לאותה תוכנית יכולות להיות שתי משמעויות שונות? חשבו על הדטרמיניזם.</p></div></details>
+<details class="sol"><summary>רמז ל-<bdi dir="ltr">ii</bdi></summary><div class="ans"><p>נסו לבנות שתי תוכניות שכתובות אחרת. האם אפשר שהן יחשבו אותה פונקציה? האם אפשר שלא?</p></div></details>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">סעיף ב</span> <span class="ht">רמזים</span></div><div class="box-body">
-<details class="sol"><summary>רמז ל-<bdi dir="ltr">i</bdi></summary><p>האם יש מספר סופי של עצים בכל גודל נתון?</p></details>
-<details class="sol"><summary>רמז ל-<bdi dir="ltr">ii</bdi></summary><p>האם אורך קטן חוסם את הגודל? נסו לבנות עצים באורך 1 שגודלם הולך וגדל.</p></details>
-<details class="sol"><summary>רמז ל-<bdi dir="ltr">iii</bdi></summary><p>#<bdi dir="ltr">p</bdi> הוא אורך של רשימה, אז <bdi dir="ltr">p</bdi> נמדדת כאן כעץ. על איזה עץ מדובר? הסתכלו על הרמה העליונה של הייצוג <span class="ltr nw">((var i) C (var j))</span>: כמה איברים יש בה?</p></details>
+<div class="kbox exercise"><div class="kbox-h"><span>סעיף ב:  <span class="ht">רמזים</span></span></div><div class="kbox-b">
+<details class="sol"><summary>רמז ל-<bdi dir="ltr">i</bdi></summary><div class="ans"><p>האם יש מספר סופי של עצים בכל גודל נתון?</p></div></details>
+<details class="sol"><summary>רמז ל-<bdi dir="ltr">ii</bdi></summary><div class="ans"><p>האם אורך קטן חוסם את הגודל? נסו לבנות עצים באורך 1 שגודלם הולך וגדל.</p></div></details>
+<details class="sol"><summary>רמז ל-<bdi dir="ltr">iii</bdi></summary><div class="ans"><p>#<bdi dir="ltr">p</bdi> הוא אורך של רשימה, אז <bdi dir="ltr">p</bdi> נמדדת כאן כעץ. על איזה עץ מדובר? הסתכלו על הרמה העליונה של הייצוג <span class="ltr nw">((var i) C (var j))</span>: כמה איברים יש בה?</p></div></details>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">סעיף ג</span> <span class="ht">רמזים</span></div><div class="box-body">
-<details class="sol"><summary>רמז ל-<bdi dir="ltr">i</bdi></summary><p>איך משנים תוכנית בלי לשנות את מה שהיא מחשבת? מה אפשר להוסיף שלא משפיע על הפלט?</p></details>
-<details class="sol"><summary>רמז ל-<bdi dir="ltr">ii</bdi></summary><p>השינוי שלכם מ-<bdi dir="ltr">i</bdi> עולה זמן ריצה? חפשו שינוי שלא מוסיף אף פעולה. זכרו לנמק למה התוכניות באמת שונות.</p></details>
+<div class="kbox exercise"><div class="kbox-h"><span>סעיף ג:  <span class="ht">רמזים</span></span></div><div class="kbox-b">
+<details class="sol"><summary>רמז ל-<bdi dir="ltr">i</bdi></summary><div class="ans"><p>איך משנים תוכנית בלי לשנות את מה שהיא מחשבת? מה אפשר להוסיף שלא משפיע על הפלט?</p></div></details>
+<details class="sol"><summary>רמז ל-<bdi dir="ltr">ii</bdi></summary><div class="ans"><p>השינוי שלכם מ-<bdi dir="ltr">i</bdi> עולה זמן ריצה? חפשו שינוי שלא מוסיף אף פעולה. זכרו לנמק למה התוכניות באמת שונות.</p></div></details>
 </div></div>
-
 <!-- ============================== Q3 ============================== -->
 <h2 id="hw1-q3">שאלה <bdi dir="ltr">3</bdi>: <bdi dir="ltr">lookup</bdi> ו-<bdi dir="ltr">update</bdi></h2>
-<div class="box exercise"><div class="box-h"><span class="tag">השאלה</span> <span class="ht">כפי שהיא במטלה</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>השאלה:  <span class="ht">כפי שהיא במטלה</span></span></div><div class="kbox-b">
 <p>בשאלה זו עליכם <strong>לכתוב תוכניות <bdi dir="ltr">WHILE</bdi></strong>. כתבו כל תוכנית באופן קריא ומתועד (כמובן בתחביר מופשט לא-פורמלי). לכל תוכנית עליכם <strong>לנתח את סיבוכיות זמן הריצה</strong> שלה. בנוסף לכל תוכנית כתבו את <strong>האפיון הפונקציונלי</strong> שלה באופן פורמלי (כלומר, בשימוש בסוגריים הסמנטיים).</p>
 <p><strong>א.</strong> כתבו תוכנית בשם <strong>lookup</strong>, שמקבלת מספר <bdi dir="ltr">i</bdi> (בייצוג אונרי) ורשימה, ומחזירה את האיבר ה-<bdi dir="ltr">i</bdi> ברשימה, ו-<bdi dir="ltr">nil</bdi> אם אין כזה. איברי הרשימה נספרים החל מ-1. דוגמה:</p>
 <div class="f ltr">input:   ( nil² (a1 a2 a3 a4) )
@@ -433,7 +429,7 @@ output:  a2</div>
 output:  (a1 d a3 a4)</div>
 <p>אם הרשימה קצרה מדי, ימולאו המקומות הריקים ב-<bdi dir="ltr">nil</bdi>.</p>
 </div></div>
-<div class="box example"><div class="box-h"><span class="tag">מה שואלים</span> <span class="ht"></span></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>מה שואלים</span></div><div class="kbox-b">
 <p>לכל אחת משתי התוכניות התשובה צריכה לכלול <strong>שלושה</strong> חלקים:</p>
 <ol>
 <li><strong>הקוד</strong> ב-<bdi dir="ltr">WHILE</bdi>, עם הערות שמסבירות מה כל חלק עושה.</li>
@@ -443,7 +439,7 @@ output:  (a1 d a3 a4)</div>
 <p><strong>איך נראה הקלט:</strong> הקלט הוא רשימה אחת. ב-<bdi dir="ltr">lookup</bdi> יש בה שני איברים: המספר <bdi dir="ltr">i</bdi>, ואחריו הרשימה. ב-<bdi dir="ltr">update</bdi> שלושה: <bdi dir="ltr">i, d</bdi>, ואחריהם הרשימה. בדוגמה של <bdi dir="ltr">update, d</bdi> הוא ערך כלשהו, והוא נכנס במקום <bdi dir="ltr">a2</bdi>.</p>
 <p><strong>"הרשימה קצרה מדי"</strong> ב-<bdi dir="ltr">update</bdi>: אם <bdi dir="ltr">i</bdi> גדול מאורך הרשימה, מאריכים אותה עד המקום ה-<bdi dir="ltr">i</bdi>, והמקומות שבין סוף הרשימה ל-<bdi dir="ltr">d</bdi> מקבלים <bdi dir="ltr">nil</bdi>.</p>
 </div></div>
-<div class="box theory"><div class="box-h"><span class="tag">מה צריך לדעת</span> <span class="ht"></span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>מה צריך לדעת</span></div><div class="kbox-b">
 <p><strong>מספר בייצוג אונרי:</strong> המספר <bdi dir="ltr">n</bdi> הוא רשימה של <bdi dir="ltr">n</bdi> פעמים <bdi dir="ltr">nil</bdi>:</p>
 <div class="f ltr">0 = nil        1 = (nil)        2 = nil² = (nil nil)        3 = nil³ = (nil nil nil)</div>
 <p>הורדת 1 היא <code>tl</code>, הוספת 1 היא <code>cons nil</code>, ו"האם המספר הוא 0" היא בדיקה אם הוא <bdi dir="ltr">nil</bdi>.</p>
@@ -463,33 +459,32 @@ while X do {                    while X do {
 };                              };
 write Y          // reverse     write Y          // len</pre>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">סעיף א</span> <span class="ht"><bdi dir="ltr">lookup</bdi>: רמזים</span></div><div class="box-body">
-<details class="sol"><summary>רמז 1</summary><p>בכל סיבוב של הלולאה הורידו 1 מהמונה ואיבר אחד מהרשימה, במקביל.</p></details>
-<details class="sol"><summary>רמז 2</summary><p>מה צריך להיות ערך המונה ברגע שהאיבר המבוקש בראש הרשימה? ומה קורה אם הרשימה נגמרת לפני כן? בדקו מה <bdi dir="ltr">hd</bdi> ו-<bdi dir="ltr">tl</bdi> מחזירים על <bdi dir="ltr">nil</bdi>.</p></details>
-<details class="sol"><summary>רמז לסיבוכיות</summary><p>מה קובע את מספר הסיבובים: <bdi dir="ltr">i</bdi>, אורך הרשימה, או שניהם? כמה עולה כל סיבוב לפי מודל ה-<bdi dir="ltr">unit cost</bdi>?</p></details>
+<div class="kbox exercise"><div class="kbox-h"><span>סעיף א:  <span class="ht"><bdi dir="ltr">lookup</bdi>: רמזים</span></span></div><div class="kbox-b">
+<details class="sol"><summary>רמז 1</summary><div class="ans"><p>בכל סיבוב של הלולאה הורידו 1 מהמונה ואיבר אחד מהרשימה, במקביל.</p></div></details>
+<details class="sol"><summary>רמז 2</summary><div class="ans"><p>מה צריך להיות ערך המונה ברגע שהאיבר המבוקש בראש הרשימה? ומה קורה אם הרשימה נגמרת לפני כן? בדקו מה <bdi dir="ltr">hd</bdi> ו-<bdi dir="ltr">tl</bdi> מחזירים על <bdi dir="ltr">nil</bdi>.</p></div></details>
+<details class="sol"><summary>רמז לסיבוכיות</summary><div class="ans"><p>מה קובע את מספר הסיבובים: <bdi dir="ltr">i</bdi>, אורך הרשימה, או שניהם? כמה עולה כל סיבוב לפי מודל ה-<bdi dir="ltr">unit cost</bdi>?</p></div></details>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">סעיף ב</span> <span class="ht"><bdi dir="ltr">update</bdi>: רמזים</span></div><div class="box-body">
-<details class="sol"><summary>רמז 1</summary><p>אי אפשר "לשנות" איבר באמצע עץ. בונים רשימה חדשה: מה בא לפני המקום ה-<bdi dir="ltr">i</bdi>, מה בא במקומו, ומה אחריו?</p></details>
-<details class="sol"><summary>רמז 2</summary><p>כשאוספים איברים עם <bdi dir="ltr">cons</bdi> הם נאספים בסדר הפוך. איך אפשר להחזיר את הסדר? (מה <bdi dir="ltr">reverse</bdi> עושה?)</p></details>
-<details class="sol"><summary>רמז 3</summary><p>ריפוד ב-<bdi dir="ltr">nil</bdi>: כשהרשימה נגמרה לפני שהגעתם ל-<bdi dir="ltr">i</bdi>, מה <code>hd</code> של <bdi dir="ltr">nil</bdi>? אולי לא צריך לטפל במקרה הזה בנפרד.</p></details>
+<div class="kbox exercise"><div class="kbox-h"><span>סעיף ב:  <span class="ht"><bdi dir="ltr">update</bdi>: רמזים</span></span></div><div class="kbox-b">
+<details class="sol"><summary>רמז 1</summary><div class="ans"><p>אי אפשר "לשנות" איבר באמצע עץ. בונים רשימה חדשה: מה בא לפני המקום ה-<bdi dir="ltr">i</bdi>, מה בא במקומו, ומה אחריו?</p></div></details>
+<details class="sol"><summary>רמז 2</summary><div class="ans"><p>כשאוספים איברים עם <bdi dir="ltr">cons</bdi> הם נאספים בסדר הפוך. איך אפשר להחזיר את הסדר? (מה <bdi dir="ltr">reverse</bdi> עושה?)</p></div></details>
+<details class="sol"><summary>רמז 3</summary><div class="ans"><p>ריפוד ב-<bdi dir="ltr">nil</bdi>: כשהרשימה נגמרה לפני שהגעתם ל-<bdi dir="ltr">i</bdi>, מה <code>hd</code> של <bdi dir="ltr">nil</bdi>? אולי לא צריך לטפל במקרה הזה בנפרד.</p></div></details>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">לשני הסעיפים</span> <span class="ht">האפיון הפורמלי: רמז</span></div><div class="box-body">
-<details class="sol"><summary>רמז</summary><p>שורה עם ⟦ ⟧ ו-∀, כמו האפיונים של <bdi dir="ltr">reverse</bdi> ו-<bdi dir="ltr">len</bdi> למעלה. מותר לפרק למקרים לפי היחס בין <bdi dir="ltr">i</bdi> לאורך הרשימה. אל תשכחו את המקרה שבו האינדקס גדול מהאורך.</p></details>
+<div class="kbox exercise"><div class="kbox-h"><span>לשני הסעיפים:  <span class="ht">האפיון הפורמלי: רמז</span></span></div><div class="kbox-b">
+<details class="sol"><summary>רמז</summary><div class="ans"><p>שורה עם ⟦ ⟧ ו-∀, כמו האפיונים של <bdi dir="ltr">reverse</bdi> ו-<bdi dir="ltr">len</bdi> למעלה. מותר לפרק למקרים לפי היחס בין <bdi dir="ltr">i</bdi> לאורך הרשימה. אל תשכחו את המקרה שבו האינדקס גדול מהאורך.</p></div></details>
 </div></div>
-
 <!-- ============================== Q4 ============================== -->
 <h2 id="hw1-q4">שאלה 4: פונקציה חלקית והשלמה</h2>
-<div class="box exercise"><div class="box-h"><span class="tag">השאלה</span> <span class="ht">כפי שהיא במטלה</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>השאלה:  <span class="ht">כפי שהיא במטלה</span></span></div><div class="kbox-b">
 <p><strong>א.</strong> תנו דוגמה לתוכנית בשפת <bdi dir="ltr">WHILE</bdi> שמחשבת <strong>פונקציה חלקית ממש</strong>. בנוסף, כתבו את האפיון הסמנטי של התוכנית.</p>
 <p><strong>ב.</strong> תנו דוגמה לתוכנית בשפת <bdi dir="ltr">WHILE</bdi> שמחשבת <strong>פונקציה המהווה השלמה לפונקציה אותה מחשבת התוכנית מסעיף א'</strong> (וודאו שאכן קיימת תוכנית שכזו. אם לא, בחרו תוכנית אחרת בסעיף א'). בנוסף, כתבו את האפיון הסמנטי של התוכנית.</p>
 </div></div>
-<div class="box example"><div class="box-h"><span class="tag">מה שואלים</span> <span class="ht"></span></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>מה שואלים</span></div><div class="kbox-b">
 <ul>
 <li><strong>א:</strong> לכתוב תוכנית שעל חלק מהקלטים עוצרת ועל חלק לא, ולכתוב בדיוק מה היא מחזירה על כל קלט (כולל ⊥ איפה שהיא לא עוצרת).</li>
 <li><strong>ב:</strong> לכתוב תוכנית שנייה שעוצרת על <strong>כל</strong> קלט, ובכל מקום שבו התוכנית מ-א עוצרת היא מחזירה בדיוק את אותו דבר. גם לה כותבים אפיון.</li>
 </ul>
 </div></div>
-<div class="box theory"><div class="box-h"><span class="tag">מה צריך לדעת</span> <span class="ht"></span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>מה צריך לדעת</span></div><div class="kbox-b">
 <div class="tbl"><table>
 <tr><th>מושג</th><th>הגדרה</th></tr>
 <tr><td>⊥</td><td>"לא מוגדר". <span class="ltr"><span class="ltr nw">⟦p⟧d = ⊥</span></span> פירושו ש-<bdi dir="ltr">p</bdi> לא עוצרת על <bdi dir="ltr">d</bdi>.</td></tr>
@@ -504,14 +499,13 @@ write Y          // reverse     write Y          // len</pre>
 <p>המקרים צריכים לכסות את כל הקלטים, בלי חפיפה.</p>
 <p><strong>שימו לב לניסוח של ב:</strong> לכל פונקציה חלקית יש השלמה <em>כפונקציה מתמטית</em>, אבל לא תמיד יש <em>תוכנית</em> שמחשבת השלמה (בהמשך הקורס נראה דוגמה כזו). לכן במטלה כתוב "וודאו שאכן קיימת תוכנית".</p>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">סעיפים א, ב</span> <span class="ht">רמזים</span></div><div class="box-body">
-<details class="sol"><summary>רמז 1</summary><p>הכי נוח: תוכנית שנתקעת רק על חלק מהקלטים, לפי בדיקה פשוטה של הקלט.</p></details>
-<details class="sol"><summary>רמז 2</summary><p>איזה חלק של התוכנית מסעיף א' גורם לאי-עצירה, ובמה אפשר להחליף אותו כדי לקבל השלמה?</p></details>
+<div class="kbox exercise"><div class="kbox-h"><span>סעיפים א, ב:  <span class="ht">רמזים</span></span></div><div class="kbox-b">
+<details class="sol"><summary>רמז 1</summary><div class="ans"><p>הכי נוח: תוכנית שנתקעת רק על חלק מהקלטים, לפי בדיקה פשוטה של הקלט.</p></div></details>
+<details class="sol"><summary>רמז 2</summary><div class="ans"><p>איזה חלק של התוכנית מסעיף א' גורם לאי-עצירה, ובמה אפשר להחליף אותו כדי לקבל השלמה?</p></div></details>
 </div></div>
-
 <!-- ============================== Q5 ============================== -->
 <h2 id="hw1-q5">שאלה 5: תחביר קונקרטי</h2>
-<div class="box exercise"><div class="box-h"><span class="tag">השאלה</span> <span class="ht">כפי שהיא במטלה</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>השאלה:  <span class="ht">כפי שהיא במטלה</span></span></div><div class="kbox-b">
 <p>להלן תוכנית <bdi dir="ltr">WHILE</bdi> בתחביר קונקרטי:</p>
 <pre>((var 1)
  (if (tl (tl (tl (var 1))))
@@ -522,14 +516,14 @@ write Y          // reverse     write Y          // len</pre>
 <p><strong>ב.</strong> נסחו את הפונקציה החלקית שהיא מחשבת (עם הסבר!), תוך שימוש בסימון <span class="ltr nw">⟦ ⟧</span>. כדאי לחשוב על הקלט כעל רשימה.</p>
 <p><strong>ג.</strong> מה יהיה פלט התוכנית אם תקבל כקלט את עצמה? נמקו לפי התוצאה שקיבלתם בסעיף ב'.</p>
 </div></div>
-<div class="box example"><div class="box-h"><span class="tag">מה שואלים</span> <span class="ht"></span></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>מה שואלים</span></div><div class="kbox-b">
 <ul>
 <li><strong>א:</strong> "לתרגם" את העץ בחזרה לקוד רגיל עם <bdi dir="ltr">read, if, while</bdi>, := ו-<bdi dir="ltr">write</bdi>.</li>
 <li><strong>ב:</strong> להבין מה הקוד עושה, ולכתוב אפיון עם מקרים: לאילו קלטים מה יוצא, ואיפה ⊥. "לחשוב על הקלט כרשימה" אומר לנסח את המקרים לפי אורך הרשימה ולפי האיברים שלה.</li>
 <li><strong>ג:</strong> הקלט עכשיו הוא העץ של התוכנית עצמה (בדיוק העץ שבשאלה). מציבים אותו באפיון מ-ב.</li>
 </ul>
 </div></div>
-<div class="box theory"><div class="box-h"><span class="tag">מה צריך לדעת</span> <span class="ht">טבלת התחביר הקונקרטי</span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>מה צריך לדעת:  <span class="ht">טבלת התחביר הקונקרטי</span></span></div><div class="kbox-b">
 <p>כל יחידה תחבירית היא רשימה שבראשה מילה שאומרת מה היא. המשתנה <span class="ltr nw">V<sub>i</sub></span> נכתב <span class="ltr nw">(var i)</span>.</p>
 <div class="tbl"><table>
 <tr><th>תחביר מופשט</th><th>תחביר קונקרטי</th></tr>
@@ -556,33 +550,32 @@ write Y</pre>
 <p>כאן <bdi dir="ltr">X</bdi> הוא (<bdi dir="ltr">var 1</bdi>) ו-<bdi dir="ltr">Y</bdi> הוא (<bdi dir="ltr">var 2</bdi>).</p>
 <p><strong>אורך של רשימה ו-<bdi dir="ltr">tl</bdi>:</strong> אם <span class="ltr"><span class="ltr nw">#X = n</span></span>, אז <span class="ltr nw">tl X</span> היא באורך <span class="ltr nw">n − 1</span> (ואם <span class="ltr nw">n = 0</span> נשארים ב-<bdi dir="ltr">nil</bdi>). משתנה שלא קיבל ערך הוא <bdi dir="ltr">nil</bdi>.</p>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">סעיפים א–ג</span> <span class="ht">רמזים</span></div><div class="box-body">
-<details class="sol"><summary>רמז לסעיף א</summary><p>קראו מבחוץ פנימה. בכל רשימה התגית בראש אומרת כמה חלקים יש אחריה ומה כל אחד. (<bdi dir="ltr">var 1</bdi>) בראש התוכנית הוא משתנה הקלט.</p></details>
-<details class="sol"><summary>רמז לסעיף ב</summary><p>כמה פעמים <bdi dir="ltr">tl</bdi> מופעל בתנאי, ומה זה אומר על האורך? בכל ענף שאלו: האם יש לולאה, ואם כן, מה משתנה בתוכה ומה התנאי שלה?</p></details>
-<details class="sol"><summary>רמז לסעיף ג</summary><p>כדי להשתמש בתשובה מ-ב' צריך לדעת דבר אחד על התוכנית כשהיא קלט: מה האורך שלה כרשימה? (ספרו את האיברים ברמה העליונה של העץ.)</p></details>
+<div class="kbox exercise"><div class="kbox-h"><span>סעיפים א–ג:  <span class="ht">רמזים</span></span></div><div class="kbox-b">
+<details class="sol"><summary>רמז לסעיף א</summary><div class="ans"><p>קראו מבחוץ פנימה. בכל רשימה התגית בראש אומרת כמה חלקים יש אחריה ומה כל אחד. (<bdi dir="ltr">var 1</bdi>) בראש התוכנית הוא משתנה הקלט.</p></div></details>
+<details class="sol"><summary>רמז לסעיף ב</summary><div class="ans"><p>כמה פעמים <bdi dir="ltr">tl</bdi> מופעל בתנאי, ומה זה אומר על האורך? בכל ענף שאלו: האם יש לולאה, ואם כן, מה משתנה בתוכה ומה התנאי שלה?</p></div></details>
+<details class="sol"><summary>רמז לסעיף ג</summary><div class="ans"><p>כדי להשתמש בתשובה מ-ב' צריך לדעת דבר אחד על התוכנית כשהיא קלט: מה האורך שלה כרשימה? (ספרו את האיברים ברמה העליונה של העץ.)</p></div></details>
 </div></div>
-
 <!-- ============================== Q6 ============================== -->
 <h2 id="hw1-q6">שאלה <bdi dir="ltr">6</bdi>: <bdi dir="ltr">case</bdi> ותרגום ל-<bdi dir="ltr">WHILE</bdi> טהור</h2>
-<div class="box exercise"><div class="box-h"><span class="tag">השאלה</span> <span class="ht">כפי שהיא במטלה</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>השאלה:  <span class="ht">כפי שהיא במטלה</span></span></div><div class="kbox-b">
 <p>להלן תוכנית <bdi dir="ltr">WHILE</bdi> ובה פקודת <bdi dir="ltr">case</bdi>:</p>
 <pre class="wh">read X
 case X of
-  (X)   => Y := len X ;
-  (X Z) => Y := list X X X ;
-  Z     => while Z do X := tl X
+  (X)   =&gt; Y := len X ;
+  (X Z) =&gt; Y := list X X X ;
+  Z     =&gt; while Z do X := tl X
 write Y</pre>
 <p>כאשר <bdi dir="ltr">len</bdi> היא התוכנית שראינו בכיתה, המחשבת אורך של רשימה, ו-<bdi dir="ltr">list</bdi> הוא הממתיק שיוצר רשימה.</p>
 <p><strong>א.</strong> הסבירו במילים את המשמעות של כל שורה ב-<bdi dir="ltr">case</bdi> (הסבירו מה אומרת כל תבנית, ומה יקרה במהלך ריצת התוכנית במידה ותהיה התאמה לכל אחת מהתבניות).</p>
 <p><strong>ב.</strong> תרגמו את הפקודה ל-<bdi dir="ltr">WHILE</bdi> טהור. כלומר, כתבו את קטע הקוד בתחביר מופשט, כאשר <strong>אין שימוש באף ממתיק תחבירי</strong> (כל ממתיק תחבירי החליפו בקוד המתאים בשפת <bdi dir="ltr">WHILE</bdi>). לגבי ציטוט התוכניות, התייחסו לכל הנקודות עליהן דיברנו בשיעור.</p>
 </div></div>
-<div class="box example"><div class="box-h"><span class="tag">מה שואלים</span> <span class="ht"></span></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>מה שואלים</span></div><div class="kbox-b">
 <ul>
 <li><strong>א:</strong> לכל אחת משלוש השורות: (1) אילו קלטים התבנית תופסת, במילים ("רשימה עם … איברים"); (2) אילו משתנים מקבלים ערך ומה הערך; (3) מה הפקודה בענף עושה, ומה <bdi dir="ltr">Y</bdi> בסוף. בשורה האחרונה צריך גם לומר אם התוכנית עוצרת.</li>
 <li><strong>ב:</strong> לכתוב קוד שמתנהג בדיוק כמו התוכנית, אבל רק עם הפקודות הבסיסיות של <bdi dir="ltr">WHILE</bdi>: השמה, <code>while</code>, <code>if … then … else</code>, ו-<code>hd</code>, <code>tl</code>, <code>cons</code>. צריך להעלים שלושה ממתיקים: את <bdi dir="ltr">case</bdi>, את <bdi dir="ltr">list</bdi>, ואת הציטוט <span class="ltr nw">len X</span>. "כל הנקודות מהשיעור" לגבי ציטוט הן: שינוי שמות משתנים, השמת הקלט, אתחול המשתנים, והשמת הפלט.</li>
 </ul>
 </div></div>
-<div class="box theory"><div class="box-h"><span class="tag">מה צריך לדעת</span> <span class="ht"></span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>מה צריך לדעת</span></div><div class="kbox-b">
 <p><strong>התוכנית <bdi dir="ltr">len</bdi>:</strong></p>
 <pre class="wh">read X;
 Y := nil;
@@ -604,11 +597,11 @@ write Y</pre>
 <p><strong>אם הנושא עוד לא יושב:</strong> בסיכום יש <a href="ch2-case.html#ch2-pattern">הסבר על קריאת תבניות</a> עם ציורים, ו<a href="ch2-desugar.html#ch2-desugar">דוגמה מלאה</a> על תוכנית אחרת, <bdi dir="ltr">P</bdi>, באותו מבנה בדיוק: שלוש תבניות, ציטוט תוכנית, <bdi dir="ltr">list</bdi> ולולאה בענף האחרון. השלבים למטה ממוספרים כמו שם.</p>
 </div></div>
 <h3>סעיף א: הסבר במילים</h3>
-<div class="box exercise"><div class="box-h"><span class="tag">שלב א1</span> <span class="ht">כל תבנית בכתיב עצים</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>שלב א1:  <span class="ht">כל תבנית בכתיב עצים</span></span></div><div class="kbox-b">
 <p>כתבו את <span class="ltr nw">(X)</span> ואת <span class="ltr nw">(X Z)</span> בכתיב עצים, לפי <a href="ch2-case.html#ch2-pattern">שלושת השלבים לקריאת תבנית</a>.</p>
 <p><strong>בדיקה עצמית:</strong> כמה נקודות יש בכל אחת, וכמה <bdi dir="ltr">nil</bdi>? (התשובה צריכה להתאים לשורות של <span class="ltr nw">(A)</span> ו-<span class="ltr nw">(A B)</span> בטבלה שבסיכום.)</p>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">שלב א2</span> <span class="ht">מי תופס מה</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>שלב א2:  <span class="ht">מי תופס מה</span></span></div><div class="kbox-b">
 <p>מלאו טבלה כמו <a href="ch2-case.html#ch2-firstwins">בדוגמה "התבנית הראשונה מנצחת"</a>: שורה לכל קלט, עמודה לכל תבנית.</p>
 <div class="tbl"><table>
 <tr><th>הקלט <bdi dir="ltr">X</bdi></th><th class="mono">(X)</th><th class="mono">(X Z)</th><th class="mono">Z</th></tr>
@@ -620,16 +613,16 @@ write Y</pre>
 <p><strong>כלי בדיקה:</strong> ב<a href="ch2-case.html#matcher">בודק התאמת תבניות</a> בחרו "מטלה 1, שאלה 6" והזינו כל אחד מהקלטים. הבודק מראה איזו תבנית תופסת, ולמה האחרות נכשלות.</p>
 <p>אחרי שהטבלה מלאה, נסחו לכל תבנית משפט אחד: "התבנית תופסת רשימות ש…". לענף של <bdi dir="ltr">Z</bdi> כתבו במפורש <strong>אילו</strong> קלטים מגיעים אליו.</p>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">שלב א3</span> <span class="ht">מה קורה בכל ענף</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>שלב א3:  <span class="ht">מה קורה בכל ענף</span></span></div><div class="kbox-b">
 <p>לכל ענף שאלו:</p>
 <ol>
 <li>אילו משתנים התבנית מציבה, ומה הערך של כל אחד? <strong>שימו לב:</strong> שם המשתנה בתבנית הוא <bdi dir="ltr">X</bdi>, כלומר ההתאמה <strong>דורסת</strong> את <bdi dir="ltr">X</bdi>. מה הערך של <bdi dir="ltr">X</bdi> אחרי ההתאמה, ועל מה פועלות הפקודות של הענף?</li>
 <li>מה מחושב, ומה יהיה <bdi dir="ltr">Y</bdi> בסוף?</li>
 </ol>
-<details class="sol"><summary>רמז לענף הראשון</summary><p><bdi dir="ltr">len</bdi> מקבלת את <bdi dir="ltr">X</bdi> <strong>אחרי</strong> ההצבה. מה זה <bdi dir="ltr">X</bdi> כאן ביחס לקלט המקורי? נסו את הקלט <span class="ltr nw">((a b c))</span> בבודק, וראו מה <bdi dir="ltr">X</bdi> מקבל.</p></details>
-<details class="sol"><summary>רמז לענף השני</summary><p>אותה שאלה: איזה מהאיברים של הרשימה נמצא ב-<bdi dir="ltr">X</bdi> אחרי ההתאמה? ומה <bdi dir="ltr">list</bdi> עושה עם שלושה ביטויים?</p></details>
+<details class="sol"><summary>רמז לענף הראשון</summary><div class="ans"><p><bdi dir="ltr">len</bdi> מקבלת את <bdi dir="ltr">X</bdi> <strong>אחרי</strong> ההצבה. מה זה <bdi dir="ltr">X</bdi> כאן ביחס לקלט המקורי? נסו את הקלט <span class="ltr nw">((a b c))</span> בבודק, וראו מה <bdi dir="ltr">X</bdi> מקבל.</p></div></details>
+<details class="sol"><summary>רמז לענף השני</summary><div class="ans"><p>אותה שאלה: איזה מהאיברים של הרשימה נמצא ב-<bdi dir="ltr">X</bdi> אחרי ההתאמה? ומה <bdi dir="ltr">list</bdi> עושה עם שלושה ביטויים?</p></div></details>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">שלב א4</span> <span class="ht">הלולאה בענף האחרון</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>שלב א4:  <span class="ht">הלולאה בענף האחרון</span></span></div><div class="kbox-b">
 <p>השתמשו בשתי השאלות מהתיבה <a href="ch2-desugar.html#ch2-desugar">"איך מנתחים לולאה בענף"</a>:</p>
 <ol>
 <li>איזה משתנה התנאי בודק?</li>
@@ -637,14 +630,13 @@ write Y</pre>
 </ol>
 <p>ואז: עברו על הקלטים שמגיעים לענף הזה (מהטבלה בשלב א2), ולכל אחד החליטו אם נכנסים ללולאה ואם יוצאים ממנה. מה הערך של <bdi dir="ltr">Y</bdi> בסוף, אם יש סוף? (זכרו: משתנה שלא קיבל ערך הוא <bdi dir="ltr">nil</bdi>.)</p>
 </div></div>
-
 <h3>סעיף ב: תרגום ל-<bdi dir="ltr">WHILE</bdi> טהור</h3>
 <p>עבדו לפי שבעת השלבים של <a href="ch2-desugar.html#ch2-desugar">המתכון</a>. לכל שלב יש כאן מה להכין ושאלת בדיקה.</p>
-<div class="box exercise"><div class="box-h"><span class="tag">שלב 1</span> <span class="ht">משתנה עזר</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>שלב 1:  <span class="ht">משתנה עזר</span></span></div><div class="kbox-b">
 <p>הכניסו משתנה עזר חדש (שם שלא מופיע בתוכנית) שמקבל את <bdi dir="ltr">X</bdi>.</p>
 <p><strong>בדיקה עצמית:</strong> למה כאן זה לא רק "סגנון" אלא הכרח? (רמז: <a href="ch2-desugar.html#ch2-desugar">מלכודת 2</a>, ומה שמות המשתנים בתבניות.)</p>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">שלב 2</span> <span class="ht">טבלת דרישות</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>שלב 2:  <span class="ht">טבלת דרישות</span></span></div><div class="kbox-b">
 <p>מלאו (העתיקו לדף). בשורת התבנית <bdi dir="ltr">Z</bdi> הדרישות ריקות.</p>
 <div class="tbl"><table>
 <tr><th>תבנית</th><th>בכתיב עצים</th><th>דרישות (לפי הסדר)</th><th>הצבות</th></tr>
@@ -654,7 +646,7 @@ write Y</pre>
 </table></div>
 <p><strong>בדיקה עצמית:</strong> מספר הדרישות של כל תבנית = מספר הנקודות + מספר ה-<bdi dir="ltr">nil</bdi> בכתיב העצים שלה. המסלולים (<span class="ltr nw">tl T</span>, <span class="ltr nw">hd (tl T)</span>…) צריכים להיות אותם מסלולים שהבודק מציג כשתבנית נכשלת או מציבה.</p>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">שלב 3</span> <span class="ht">שרשרת <bdi dir="ltr">if</bdi></span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>שלב 3:  <span class="ht">שרשרת <bdi dir="ltr">if</bdi></span></span></div><div class="kbox-b">
 <p>בנו טבלה כמו <a href="ch2-desugar.html#ch2-desugar">בשלב 3 של הדוגמה</a>: שורה לכל בדיקה, ומה קורה אם היא לא <bdi dir="ltr">nil</bdi> ואם היא <bdi dir="ltr">nil</bdi>.</p>
 <ul>
 <li>כמה נקודות כישלון יש, כלומר כמה פעמים הקוד של ענף <bdi dir="ltr">Z</bdi> יופיע בתרגום?</li>
@@ -662,10 +654,10 @@ write Y</pre>
 <li>בכל ענף: קודם ההצבות מהטבלה של שלב 2, ורק אחריהן הפקודה של הענף.</li>
 </ul>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">שלב 4</span> <span class="ht">list</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>שלב 4:  <span class="ht">list</span></span></div><div class="kbox-b">
 <p>פתחו את <span class="ltr nw">list X X X</span> לפי <span class="ltr"><span class="ltr">list E1 E2 E3 = cons E1 (cons E2 (cons E3 nil))</span></span>.</p>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">שלב 5</span> <span class="ht">ציטוט <bdi dir="ltr">len</bdi></span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>שלב 5:  <span class="ht">ציטוט <bdi dir="ltr">len</bdi></span></span></div><div class="kbox-b">
 <p>מלאו את הטבלה, כמו <a href="ch2-desugar.html#ch2-desugar">בשלב 5 של הדוגמה</a> (שם עם <bdi dir="ltr">reverse</bdi>):</p>
 <div class="tbl"><table>
 <tr><th>שלב הציטוט</th><th>מה כותבים כאן</th></tr>
@@ -677,10 +669,10 @@ write Y</pre>
 </table></div>
 <p><strong>בדיקה עצמית:</strong> אחרי הציטוט, האם יש בקוד משתנה שמשמש גם את <bdi dir="ltr">len</bdi> וגם את התוכנית הראשית? אם כן, השמות לא שונו כמו שצריך.</p>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">שלב 6</span> <span class="ht">ממתיקים שנשארו</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>שלב 6:  <span class="ht">ממתיקים שנשארו</span></span></div><div class="kbox-b">
 <p>עברו על הקוד שלכם: <bdi dir="ltr">if</bdi> בלי <bdi dir="ltr">else</bdi>? <bdi dir="ltr">true/false</bdi>? מספרים? קבועים במרכאות? הטבלה <a href="ch2-desugar.html#ch2-desugar">"שאר הממתיקים"</a> אומרת לאן כל אחד מתורגם. ה-<code>while</code> בענף האחרון כבר <bdi dir="ltr">WHILE</bdi> טהור.</p>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">שלב 7</span> <span class="ht">בדיקה במעבדה</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>שלב 7:  <span class="ht">בדיקה במעבדה</span></span></div><div class="kbox-b">
 <ol>
 <li>במעבדה של פרק 2 אין ציטוט תוכניות, אז הקלידו את גרסת ה-<bdi dir="ltr">case</bdi> כש-<bdi dir="ltr">len</bdi> כבר משובצת בענף הראשון (הלולאה שלה כתובה במקום <span class="ltr nw">len X</span>).</li>
 <li>הקלידו את התרגום שלכם.</li>
@@ -690,7 +682,6 @@ write Y</pre>
 </div></div>
 </section>
 
-<div class="foot">מבוסס על כל מצגות הקורס חישוביות. התרגילים והפתרונות נכתבו לפי השאלות הפתוחות שבשקפים; את תוכניות הדוגמה אפשר להריץ במעבדות.</div>
 </div></main>
 </div>
 <script>

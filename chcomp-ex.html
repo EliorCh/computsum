@@ -310,81 +310,75 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
   </div>
 </aside>
 <main><div class="col">
-<section class="chapter" id="chComp" data-title="בדיקת חישוביות: עשר דוגמאות">
-<div class="eyebrow">פרק 8 · פונקציות חשיבות ולא חשיבות · חלק 3 מתוך 4</div>
+<section class="chapter" data-title="בדיקת חישוביות: עשר דוגמאות" id="chComp">
+<div class="chaprow"><div class="eyebrow">פרק 8 · פונקציות חשיבות ולא חשיבות · חלק 3 מתוך 4</div><p class="src">מצגת 8 + <bdi dir="ltr">comp-7</bdi> · בספר פרק 8</p></div>
 <h1>בדיקת חישוביות: עשר דוגמאות</h1>
-<p class="hook">עשר פונקציות שבהן הפעולות עצמן טריוויאליות. הקושי הוא לזהות באיזה מקרה אנחנו, ואיזו שיטה מתאימה.</p>
-<div class="box theory def"><div class="box-h"><span class="tag">📘 הגדרות</span></div><div class="box-body"><dl class="defs">
-<dt>מקרה העצירה</dt><dd>הקלטים שעליהם התוכנית עוצרת. שם אפשר להריץ אותה במפרש ולקבל את הערך.</dd>
-<dt>מקרה אי-העצירה</dt><dd>הקלטים שעליהם התוכנית לא עוצרת. אם הפונקציה צריכה להחזיר שם ערך, צריך לזהות את המקרה.</dd>
-</dl></div></div>
+<p class="hook">עשר פונקציות פשוטות. הקושי הוא להחליט אם הן חשיבות.</p><p class="klead">בכל דוגמה מפרידים בין שני מקרים: הקלטים שעליהם התוכנית <strong>עוצרת</strong>, והקלטים שעליהם היא <strong>לא עוצרת</strong>. אם הפונקציה צריכה להחזיר ערך גם כשהתוכנית לא עוצרת, צריך לזהות את המקרה הזה, ושם מתחילה הבעיה.</p>
 
 <h2 id="chComp-ex">בדיקת חישוביות: עשר דוגמאות (<bdi dir="ltr">comp-7</bdi>)</h2>
 <p>בכל הדוגמאות <span class="ltr nw">p ∈ WHILE-prog</span> ו-<span class="ltr nw">d ∈ D</span>. לכל אחת: האם היא חשיבה, ובאיזו שיטה?</p>
-<div class="box warn"><div class="box-h"><span class="tag">המסר המרכזי</span> <span class="ht">הקושי הוא לזהות באיזה מקרה אנחנו</span></div><div class="box-body">
+<div class="kbox warn"><div class="kbox-h"><span>המסר המרכזי:  <span class="ht">הקושי הוא לזהות באיזה מקרה אנחנו</span></span></div><div class="kbox-b">
 <p>בכל הפונקציות כאן הפעולות עצמן טריוויאליות: להוסיף <bdi dir="ltr">nil</bdi>, להוריד <bdi dir="ltr">nil</bdi>, להחזיר קבוע. הקושי הוא לא החישוב עצמו, אלא הזיהוי באיזה מקרה אנחנו.</p>
 <ul>
 <li>אם במקרה של אי-עצירה הפונקציה היא ⊥, <strong>לא צריך לזהות</strong> את המקרה. מריצים במפרש "בלי חשש": אם <bdi dir="ltr">p</bdi> לא עוצרת, גם המפרש לא עוצר, וזה בדיוק ⊥. כלומר, דווקא החלקיות של הפונקציה היא שמאפשרת לחשב אותה.</li>
 <li>אם במקרה של אי-עצירה הפונקציה מחזירה ערך (למשל <bdi dir="ltr">nil</bdi>), צריך לזהות שהתוכנית לא עוצרת. זו מהות בעיית העצירה, ולכן בדרך כלל הפונקציה לא חשיבה.</li>
 </ul>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ f1</span> <span class="ht"></span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>f1</span></div><div class="kbox-b">
 <div class="f ltr">f1(p, d) = ⟦p⟧d    if ⟦p⟧d↓
 f1(p, d) = nil     if ⟦p⟧d↑</div>
-<details class="sol"><summary>פתרון</summary><p><strong>לא חשיבה.</strong> <bdi dir="ltr">f1</bdi> מלאה ומסכימה עם <bdi dir="ltr">U</bdi> איפה ש-<bdi dir="ltr">U</bdi> מוגדרת, כלומר היא השלמה של <bdi dir="ltr">U</bdi>.</p></details>
+<details class="sol"><summary>פתרון</summary><div class="ans"><p><strong>לא חשיבה.</strong> <bdi dir="ltr">f1</bdi> מלאה ומסכימה עם <bdi dir="ltr">U</bdi> איפה ש-<bdi dir="ltr">U</bdi> מוגדרת, כלומר היא השלמה של <bdi dir="ltr">U</bdi>.</p></div></details>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ f2</span> <span class="ht"></span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>f2</span></div><div class="kbox-b">
 <div class="f ltr">f2(p, d) = (⟦p⟧d . nil)    if ⟦p⟧d↓
 f2(p, d) = nil             if ⟦p⟧d↑</div>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p><strong>לא חשיבה</strong>, בדרך השלילה. אם תוכנית <span class="ltr nw">p<sub>2</sub></span> מחשבת את <bdi dir="ltr">f2</bdi>, אז התוכנית הבאה מחשבת את <bdi dir="ltr">f1</bdi>:</p>
 <pre class="wh">read X; Y := p2(X); Y := hd Y; write Y</pre>
 <p>כשהתוכנית עוצרת: <span class="ltr"><span class="ltr nw">hd (⟦p⟧d . nil) = ⟦p⟧d</span></span>. כשלא: <span class="ltr"><span class="ltr nw">hd nil = nil</span></span>. וזו <bdi dir="ltr">f1</bdi>, שאינה חשיבה. סתירה.</p>
-</details>
+</div></details>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ f3</span> <span class="ht"></span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>f3</span></div><div class="kbox-b">
 <div class="f ltr">f3(p) = (⟦p⟧p . nil)    if ⟦p⟧p↓
 f3(p) = nil             if ⟦p⟧p↑</div>
-<details class="sol"><summary>פתרון</summary><p><strong>לא חשיבה</strong>, כי היא מקיימת את תנאי הלכסון: כשעוצרת, <span class="ltr"><span class="ltr nw">(v . nil) ≠ v</span></span>; כשלא עוצרת, <span class="ltr"><span class="ltr nw">nil ≠ ⊥</span></span>.</p></details>
+<details class="sol"><summary>פתרון</summary><div class="ans"><p><strong>לא חשיבה</strong>, כי היא מקיימת את תנאי הלכסון: כשעוצרת, <span class="ltr"><span class="ltr nw">(v . nil) ≠ v</span></span>; כשלא עוצרת, <span class="ltr"><span class="ltr nw">nil ≠ ⊥</span></span>.</p></div></details>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ f4</span> <span class="ht"></span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>f4</span></div><div class="kbox-b">
 <div class="f ltr">f4(p, d) = (⟦p⟧d . nil)    if ⟦p⟧d↓
 f4(p, d) = ⊥               if ⟦p⟧d↑</div>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p><strong>חשיבה.</strong> (שימו לב ש-<bdi dir="ltr">f2</bdi> היא השלמה של <bdi dir="ltr">f4</bdi>. ההבדל: כאן לא צריך לזהות אי-עצירה.)</p>
 <pre class="wh">read (P . D); X := int(P . D); Y := cons X nil; write Y</pre>
 <p>אם <bdi dir="ltr">p</bdi> לא עוצרת על <bdi dir="ltr">d</bdi>, גם המפרש לא עוצר, וזה בדיוק ⊥.</p>
-</details>
+</div></details>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ f5</span> <span class="ht"></span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>f5</span></div><div class="kbox-b">
 <div class="f ltr">f5(p, d) = ⟦p⟧nil    if ⟦p⟧d↓
 f5(p, d) = ⊥         if ⟦p⟧d↑</div>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p><strong>חשיבה:</strong></p>
 <pre class="wh">read (P . D); X := int(P . D); Y := int(P . nil); write Y</pre>
 <p>אם <bdi dir="ltr">p</bdi> לא עוצרת על <bdi dir="ltr">d</bdi>, השורה הראשונה לא מסתיימת (⊥, כנדרש). אחרת מריצים את <bdi dir="ltr">p</bdi> על <bdi dir="ltr">nil</bdi>, ומחזירים את התוצאה. אם גם הריצה הזו לא עוצרת, אז <span class="ltr"><span class="ltr nw">⟦p⟧nil = ⊥</span></span>, וזה עדיין מה ש-<bdi dir="ltr">f5</bdi> מגדירה.</p>
 <p><strong>טעות נפוצה:</strong> לנסות "להחליף" את <bdi dir="ltr">d</bdi> ב-<bdi dir="ltr">nil</bdi>, או לחשוב שצריך לבדוק עצירה על <bdi dir="ltr">nil</bdi>. <bdi dir="ltr">d</bdi> קבוע, הערך מוגדר בנקודה <span class="ltr nw">(p . d)</span>, ואין בעיה להריץ את המפרש פעמיים.</p>
-</details>
+</div></details>
 </div></div>
-
-<div class="box exercise"><div class="box-h"><span class="tag">✍ f6</span> <span class="ht">בעיית העצירה</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>f6:  <span class="ht">בעיית העצירה</span></span></div><div class="kbox-b">
 <div class="f ltr fl">f6(p, d) = true     if ⟦p⟧d↓
 f6(p, d) = false    if ⟦p⟧d↑</div>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p><strong>לא חשיבה</strong>, ברדוקציה מ-<bdi dir="ltr">f1</bdi>. נניח בשלילה שיש תוכנית <span class="ltr nw">p<sub>6</sub></span> שמחשבת את <bdi dir="ltr">f6</bdi>. התוכנית הבאה מחשבת את <bdi dir="ltr">f1</bdi>:</p>
 <pre class="wh">read (P . D);
 if p6(P . D) then Y := int(P . D)    // safe: P halts on D
 else Y := nil;
 write Y</pre>
 <p>אם <bdi dir="ltr">p</bdi> עוצרת על <bdi dir="ltr">d</bdi>, הפלט הוא <span class="ltr nw">⟦p⟧d</span>. אם לא, הפלט הוא <bdi dir="ltr">nil</bdi>. זו <bdi dir="ltr">f1</bdi>, שאינה חשיבה. סתירה. (זו אותה תוכנית כמו ב-<a href="chcomp-halt.html#chComp-halt">בעיית העצירה</a>.)</p>
-</details>
+</div></details>
 </div></div>
-
-<div class="box exercise"><div class="box-h"><span class="tag">✍ f7</span> <span class="ht">צריך מקבע</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>f7:  <span class="ht">צריך מקבע</span></span></div><div class="kbox-b">
 <div class="f ltr fl">f7(p, d) = ⟦p⟧nil    if ⟦p⟧d↓
 f7(p, d) = nil       if ⟦p⟧d↑</div>
-<details class="sol"><summary>רמז</summary><p><span class="ltr nw">p<sub>7</sub></span> מחזירה את הערך על <bdi dir="ltr">nil</bdi>, ואנחנו רוצים את הערך על <bdi dir="ltr">d</bdi>. איזו מטה-תוכנית יודעת להפוך את <span class="ltr nw">(p, d)</span> לתוכנית שמחזירה <span class="ltr nw">⟦p⟧d</span> על <strong>כל</strong> קלט? (<a href="ch3-int.html#ch3-fix">פרק 3: מקבע</a>)</p></details>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>רמז</summary><div class="ans"><p><span class="ltr nw">p<sub>7</sub></span> מחזירה את הערך על <bdi dir="ltr">nil</bdi>, ואנחנו רוצים את הערך על <bdi dir="ltr">d</bdi>. איזו מטה-תוכנית יודעת להפוך את <span class="ltr nw">(p, d)</span> לתוכנית שמחזירה <span class="ltr nw">⟦p⟧d</span> על <strong>כל</strong> קלט? (<a href="ch3-int.html#ch3-fix">פרק 3: מקבע</a>)</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p><strong>לא חשיבה</strong>, ברדוקציה מ-<bdi dir="ltr">f1</bdi> בעזרת מקבע. נניח בשלילה שיש תוכנית <span class="ltr nw">p<sub>7</sub></span> שמחשבת את <bdi dir="ltr">f7</bdi>. נבנה <bdi dir="ltr">Q</bdi>:</p>
 <pre class="wh">read (P . D);
 QP := fix(P . D);        // QP satisfies ⟦QP⟧x = ⟦P⟧D for every x
@@ -400,10 +394,9 @@ in particular ⟦QP⟧d↓
 in particular ⟦QP⟧d↑
 ⟦Q⟧(p . d) = f7(QP, d) = nil</div>
 <p>בשני המקרים <bdi dir="ltr">Q</bdi> מחשבת את <bdi dir="ltr">f1</bdi>, שהיא השלמה של <bdi dir="ltr">U</bdi> ולכן אינה חשיבה. סתירה. (<bdi dir="ltr">Q</bdi> עוצרת תמיד: המקבע עוצר, ו-<span class="ltr nw">p<sub>7</sub></span> מחשבת פונקציה מלאה.)</p>
-</details>
+</div></details>
 </div></div>
-
-<div class="box exercise"><div class="box-h"><span class="tag">✍ f8 ו-f9</span> <span class="ht">זמן ריצה</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>f8 ו-f9:  <span class="ht">זמן ריצה</span></span></div><div class="kbox-b">
 <p>כאן <span class="ltr nw">p ∈ GOTO-prog</span>, ו-<span class="ltr nw">time<sub>p</sub>(d)</span> הוא מספר ההוראות ש-<bdi dir="ltr">p</bdi> מבצעת על <bdi dir="ltr">d</bdi>, כמספר <span class="ltr nw">nil<sup>n</sup></span>.</p>
 <div class="f ltr fl">f8(p, d) = time_p(d)    if ⟦p⟧d↓
 f8(p, d) = ⊥            if ⟦p⟧d↑
@@ -411,12 +404,12 @@ f8(p, d) = ⊥            if ⟦p⟧d↑
 f9(p, d) = time_p(d)    if ⟦p⟧d↓
 f9(p, d) = nil          if ⟦p⟧d↑</div>
 <div class="part"><p class="ph">f8</p>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p><strong>חשיבה.</strong> מריצים את המפרש ל-<bdi dir="ltr">GOTO</bdi> מפרק 5 עם <strong>מונה</strong>: מאפסים אותו בהתחלה, ומגדילים ב-1 בכל איטרציה של הלולאה הראשית (כל איטרציה מבצעת הוראה אחת). בסוף מחזירים את המונה במקום את הפלט. אם <bdi dir="ltr">p</bdi> לא עוצרת, גם המפרש לא עוצר, וזה ⊥ כנדרש. זה עוד מקרה של "החלקיות מאפשרת".</p>
-</details>
+</div></details>
 </div>
 <div class="part"><p class="ph">f9</p>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p><strong>לא חשיבה</strong>, ברדוקציה מ-<bdi dir="ltr">f6</bdi>. נניח שיש <span class="ltr nw">p<sub>9</sub></span>. התוכנית הבאה מחשבת את <bdi dir="ltr">f6</bdi>:</p>
 <pre class="wh">read (P . D);
 P1 := add-skip(P);        // P with one extra instruction at the start
@@ -425,27 +418,25 @@ if C then Y := true else Y := false;
 write Y</pre>
 <p>אם <bdi dir="ltr">p</bdi> עוצרת, <bdi dir="ltr">C</bdi> הוא מספר הצעדים, שונה מ-<bdi dir="ltr">nil</bdi>, ו-<bdi dir="ltr">Q</bdi> מחזירה <bdi dir="ltr">true</bdi>. אם לא, <span class="ltr nw">C = nil</span>, ו-<bdi dir="ltr">Q</bdi> מחזירה <bdi dir="ltr">false</bdi>. סתירה.</p>
 <p><strong>למה <code>add-skip</code>? נקודה עדינה.</strong> תוכנית <bdi dir="ltr">GOTO</bdi> בלי הוראות עוצרת אחרי 0 צעדים, ו-0 מקודד כ-<bdi dir="ltr">nil</bdi>. בלי התיקון, <bdi dir="ltr">Q</bdi> הייתה מחזירה <bdi dir="ltr">false</bdi> על תוכנית שעוצרת. מוסיפים ל-<bdi dir="ltr">p</bdi> הוראה ריקה בהתחלה (כמו בדוגמה 3 של <a href="chdec-dovetail.html#chDec-examples">דוגמאות לסיווג</a>), וכך כל ריצה שעוצרת לוקחת לפחות צעד אחד. ההוראה הנוספת לא משנה אם <bdi dir="ltr">p</bdi> עוצרת.</p>
-</details>
+</div></details>
 </div>
 </div></div>
-
-<div class="box exercise"><div class="box-h"><span class="tag">✍ f10</span> <span class="ht">מלכודת</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>f10:  <span class="ht">מלכודת</span></span></div><div class="kbox-b">
 <div class="f ltr fl">f10(p) = #p    if ⟦p⟧p↓        (p ∈ GOTO-prog or WHILE-prog)
 f10(p) = 3     if ⟦p⟧p↑</div>
-<details class="sol"><summary>רמז</summary><p>מה האורך של תוכנית בתחביר קונקרטי, כרשימה?</p></details>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>רמז</summary><div class="ans"><p>מה האורך של תוכנית בתחביר קונקרטי, כרשימה?</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p><strong>חשיבה!</strong> כל תוכנית <bdi dir="ltr">WHILE</bdi> או <bdi dir="ltr">GOTO</bdi> בתחביר קונקרטי היא רשימה של 3 איברים: משתנה קלט, גוף, משתנה פלט.</p>
 <div class="f ltr fl">#p = 3          for every p
 f10(p) = 3      in both cases</div>
 <p>לכן <bdi dir="ltr">f10</bdi> היא הפונקציה הקבועה 3, ותוכנית שמחשבת אותה: <code>read X; X := 3; write X</code>.</p>
-</details>
+</div></details>
 </div></div>
-<div class="box warn"><div class="box-h"><span class="tag">אזהרה</span> <span class="ht">"מוגדרת לפי עצירה" זו אינטואיציה, לא הוכחה</span></div><div class="box-body">
+<div class="kbox warn"><div class="kbox-h"><span>אזהרה:  <span class="ht">"מוגדרת לפי עצירה" זו אינטואיציה, לא הוכחה</span></span></div><div class="kbox-b">
 <p>ההגדרה של <bdi dir="ltr">f10</bdi> "נראית" תלויה בעצירה, אבל יש לה ייצוג אחר שלא תלוי בעצירה. כאן האינטואיציה מטעה.</p>
-<p>לכן במבחן לא כותבים "הפונקציה תלויה בשאלה אם <bdi dir="ltr">p</bdi> עוצרת, ולכן לא חשיבה". צריך הוכחה: לכסון, השלמה של <bdi dir="ltr">U</bdi>, או רדוקציה.</p>
+<p>לכן לא כותבים "הפונקציה תלויה בשאלה אם <bdi dir="ltr">p</bdi> עוצרת, ולכן לא חשיבה". צריך הוכחה: לכסון, השלמה של <bdi dir="ltr">U</bdi>, או רדוקציה.</p>
 </div></div>
-
-<div class="box summary"><div class="box-h"><span class="tag">סיכום</span> <span class="ht">שלוש שיטות להוכיח שפונקציה אינה חשיבה</span></div><div class="box-body">
+<div class="kbox summary"><div class="kbox-h"><span>סיכום:  <span class="ht">שלוש שיטות להוכיח שפונקציה אינה חשיבה</span></span></div><div class="kbox-b">
 <ol>
 <li><strong>לכסון:</strong> <span class="ltr"><span class="ltr nw">f(p) ≠ ⟦p⟧p</span></span> לכל <bdi dir="ltr">p</bdi>. מתאים לפונקציות עם ארגומנט אחד (תוכנית).</li>
 <li><strong>השלמה של <bdi dir="ltr">U</bdi>:</strong> <bdi dir="ltr">f</bdi> מלאה ומסכימה עם <span class="ltr nw">⟦p⟧d</span> בכל מקום שהוא מוגדר.</li>
@@ -468,18 +459,14 @@ f10(p) = 3      in both cases</div>
 <tr><td>f10</td><td>כן</td><td>פונקציה קבועה: <span class="ltr nw">#p = 3</span></td></tr>
 </table></div>
 </div></div>
-
-<div class="box summary"><div class="box-h"><span class="tag">📌 סיכום</span> <span class="ht">סיכום החלק</span></div><div class="box-body"><ul>
+<div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
 <li>אם במקרה אי-העצירה הפונקציה לא מוגדרת, מריצים במפרש ואין צורך לזהות את המקרה: היא חשיבה.</li>
 <li>אם במקרה אי-העצירה הפונקציה מחזירה ערך, צריך להכריע עצירה, ובדרך כלל היא לא חשיבה.</li>
 <li>פונקציה של תוכנית בלבד: בודקים לכסון. פונקציה של תוכנית וקלט: השלמה של <bdi dir="ltr">U</bdi>, או דרך השלילה.</li>
 </ul></div></div>
-
-
-<div class="pager" data-static><a class="prev" href="chcomp-halt.html">הקודם: 8.2 · דרך השלילה ובעיית העצירה</a><a class="next" href="chcomp-exams.html">הבא: 8.4 · מבחני עבר</a></div>
+<div class="pager" data-static=""><a class="prev" href="chcomp-halt.html">הקודם: 8.2 · דרך השלילה ובעיית העצירה</a><a class="next" href="chcomp-exams.html">הבא: 8.4 · מבחני עבר</a></div>
 </section>
 
-<div class="foot">מבוסס על כל מצגות הקורס חישוביות. התרגילים והפתרונות נכתבו לפי השאלות הפתוחות שבשקפים; את תוכניות הדוגמה אפשר להריץ במעבדות.</div>
 </div></main>
 </div>
 <script>

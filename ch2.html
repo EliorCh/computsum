@@ -311,19 +311,12 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </aside>
 <script>(function(){var M={"ch2-ast": "ch2-sugar", "ch2-basic": "ch2-sugar", "ch2-time": "ch2-sugar", "ch2-sugar": "ch2-sugar", "ch2-case": "ch2-case", "ch2-pattern": "ch2-case", "ch2-firstwins": "ch2-case", "matcher": "ch2-case", "pm-pre": "ch2-case", "pm-pats": "ch2-case", "pm-tree": "ch2-case", "pm-check": "ch2-case", "pm-res": "ch2-case", "ch2-desugar": "ch2-desugar", "size-trace": "ch2-desugar", "sz-prev": "ch2-desugar", "sz-next": "ch2-desugar", "sz-count": "ch2-desugar", "sz-view": "ch2-desugar", "ch2-concrete": "ch2-concrete", "ch2-decode": "ch2-concrete", "ch2-lab": "ch2-concrete", "lab": "ch2-concrete", "lab-preset": "ch2-concrete", "lab-src": "ch2-concrete", "lab-in": "ch2-concrete", "lab-run": "ch2-concrete", "lab-conc": "ch2-concrete", "lab-stats": "ch2-concrete", "lab-out": "ch2-concrete", "lab-trace": "ch2-concrete", "lab-spec": "ch2-concrete", "lab-test": "ch2-concrete", "lab-tests": "ch2-concrete"};var h=decodeURIComponent(location.hash.slice(1));if(M[h])location.replace(M[h]+".html#"+h);})();</script>
 <main><div class="col">
-<section class="chapter" id="ch2" data-title="שפת WHILE: תחביר וסמנטיקה">
-<div class="eyebrow">פרק 2 · שפת <bdi dir="ltr">WHILE</bdi> · חלק 1 מתוך 5</div>
+<section class="chapter" data-title="שפת WHILE: תחביר וסמנטיקה" id="ch2">
+<div class="chaprow"><div class="eyebrow">פרק 2 · שפת <bdi dir="ltr">WHILE</bdi> · חלק 1 מתוך 5</div><p class="src">מצגת 2 · בספר פרקים 2–3</p></div>
 <h1>שפת <bdi dir="ltr">WHILE</bdi>: תחביר וסמנטיקה</h1>
-<p class="hook">שפה עם חמש פקודות, שלוש פעולות על עצים ומשתנה קלט אחד. בעמוד הזה: איך מגדירים שפה, התחביר המופשט, ומה כל ביטוי ופקודה עושים.</p>
-<div class="box theory def"><div class="box-h"><span class="tag">📘 הגדרות</span></div><div class="box-body"><dl class="defs">
-<dt>תחביר מופשט</dt><dd>המבנה של תוכניות: מאילו חלקים הן מורכבות ואיך הם מקוננים.</dd>
-<dt>סמנטיקה</dt><dd>המשמעות: מה התוכנית עושה.</dd>
-<dt>תחביר קונקרטי</dt><dd>הכתיב שבו מייצגים תוכנית כקלט לתוכנית אחרת.</dd>
-<dt><bdi dir="ltr">BNF</bdi></dt><dd>כתיב להגדרת התחביר המופשט, שורה לכל מחלקה תחבירית.</dd>
-<dt>מחלקה תחבירית</dt><dd>סוג של יחידה בתוכנית: ביטוי, פקודה, תוכנית, משתנה, קבוע.</dd>
-<dt>אמת ושקר</dt><dd>בתנאי, <bdi dir="ltr">nil</bdi> הוא שקר וכל עץ אחר הוא אמת.</dd>
-</dl><p style="margin:12px 0 0">תוכנית <bdi dir="ltr">WHILE</bdi>:</p><span class="fline mathl">read X ; C ; write Y</span><p style="margin:12px 0 0">פקודות:</p><span class="fline mathl">X := E  |  C ; D  |  while E do C  |  if E then C else D</span><p style="margin:12px 0 0">ביטויים:</p><span class="fline mathl">X  |  d  |  hd E  |  tl E  |  cons E F</span></div></div>
-<p style="color:var(--muted);font-size:.95em;margin:10px 0 18px">📅 מהקורס: מצגת 2 · בספר פרקים <bdi dir="ltr">2–3</bdi></p>
+<p class="hook">שפה קטנה עם חמש פקודות, שמספיקה כדי לחשב כל מה שמחשב יכול.</p><p class="klead">שפת <strong><bdi dir="ltr">WHILE</bdi></strong> עובדת על עצים, עם השמה, תנאי ולולאה. <strong>התחביר המופשט</strong> אומר מאילו חלקים תוכנית בנויה, ומגדירים אותו ב-<strong><bdi dir="ltr">BNF</bdi></strong>. <strong>הסמנטיקה</strong> אומרת מה התוכנית עושה. בתנאי, <bdi dir="ltr">nil</bdi> הוא שקר וכל עץ אחר הוא אמת.</p>
+
+
 <h2 id="ch2-why">למה שפה חדשה, ואיזה סוג שפה</h2>
 <p>בקורס "אלגוריתם = תוכנית", ולכן צריך שפת תכנות. שפות מעשיות מלאות במנגנונים שנועדו לנוחות ולצרכים טכניים. לשאלות מהותיות חשובים רק ההבדלים העקרוניים בין סגנונות תכנות:</p>
 <div class="tbl"><table>
@@ -332,9 +325,8 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <tr><td><strong>לא מבני</strong></td><td>רשימת פקודות בלי מבנה; הביצוע קופץ בעזרת <code>goto</code></td><td>שפות סף <bdi dir="ltr">(assembly)</bdi></td></tr>
 <tr><td><strong>פונקציונלי</strong></td><td>רקורסיה במקום לולאות, בלי <code>goto</code></td><td><bdi dir="ltr">LISP, Scheme, ML</bdi></td></tr>
 </table></div>
-<p>במצגת מוזכרת סביבת עבודה (<bdi dir="ltr">IDE</bdi>) לשפה בשם <bdi dir="ltr">WIDE</bdi>, שהייתה מאפשרת לכתוב, להריץ ולדבג תוכניות <bdi dir="ltr">WHILE</bdi>. הכתובת שבמצגת כבר לא פעילה, ולכן אין כאן קישור. את התפקיד שלה ממלאת <a href="ch2-concrete.html#ch2-lab">המעבדה בסוף הפרק</a>: מריצים בה תוכניות <bdi dir="ltr">WHILE</bdi>, רואים זמן ריצה ומעקב משתנים, וממירים לתחביר קונקרטי.</p>
+<p>יש סביבת עבודה (<bdi dir="ltr">IDE</bdi>) לשפה בשם <bdi dir="ltr">WIDE</bdi>, שהייתה מאפשרת לכתוב, להריץ ולדבג תוכניות <bdi dir="ltr">WHILE</bdi>. הכתובת שלה כבר לא פעילה, ולכן אין כאן קישור. את התפקיד שלה ממלאת <a href="ch2-concrete.html#ch2-lab">המעבדה בסוף הפרק</a>: מריצים בה תוכניות <bdi dir="ltr">WHILE</bdi>, רואים זמן ריצה ומעקב משתנים, וממירים לתחביר קונקרטי.</p>
 <p>שלושתם <strong>פרוצדורליים</strong>: מבטאים בהם אלגוריתמים, בניגוד לשפות דקלרטיביות. <bdi dir="ltr">WHILE</bdi> היא שפה פרוצדורלית <strong>מבנית</strong> שטיפוס הנתונים שלה הוא עצים, ובזה היא דומה דווקא ל-<bdi dir="ltr">LISP</bdi> ו-<bdi dir="ltr">Scheme</bdi>. שאלה שתיענה בפרק 5: האם שפה לא מבנית יכולה לעשות יותר משפה מבנית?</p>
-
 <h2 id="ch2-def">שלושת מרכיבי ההגדרה של שפה</h2>
 <div class="tbl"><table>
 <tr><th>מרכיב</th><th>מה הוא קובע</th></tr>
@@ -344,8 +336,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <tr><td><strong>מודל זמן</strong></td><td>תוספת לסמנטיקה לצורך סיבוכיות: כמה "עולה" כל פעולה</td></tr>
 </table></div>
 <p>שיטות להגדרת תחביר מקובלות מאז שנות ה-50 (<bdi dir="ltr">BNF</bdi>). שיטות להגדרת סמנטיקה פורמלית מוכרות פחות, והרבה פעמים מסתפקים בסמנטיקה לא פורמלית: הסברים ודוגמאות. בקורס לא לומדים סמנטיקה פורמלית, ומניחים שלכל שפה יש סמנטיקה סגורה ודטרמיניסטית.</p>
-
-<div class="box exercise"><div class="box-h"><span class="tag">✍ תרגיל</span> <span class="ht">סווגו עובדות על שפת <bdi dir="ltr">C</bdi></span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">סווגו עובדות על שפת <bdi dir="ltr">C</bdi></span></span></div><div class="kbox-b">
 <p>לכל עובדה: תחביר מופשט, תחביר קונקרטי, או סמנטיקה?</p>
 <ol>
 <li>את התו <bdi dir="ltr">newline</bdi> כותבים <code>\n</code></li>
@@ -355,7 +346,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <li>כל פקודה מסתיימת ב-<code>;</code> חוץ מבלוק</li>
 <li>בפונקציה ייתכן רשימת פרמטרים ריקה</li>
 </ol>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <div class="tbl"><table>
 <tr><th>עובדה</th><th>סיווג</th><th>למה</th></tr>
 <tr><td>את התו <bdi dir="ltr">newline</bdi> כותבים <code>\n</code></td><td>תחביר קונקרטי</td><td>עניין של כתיב בלבד</td></tr>
@@ -365,9 +356,8 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <tr><td>כל פקודה מסתיימת ב-<code>;</code> חוץ מבלוק</td><td>תחביר קונקרטי</td><td>סימן פיסוק, לא מבנה</td></tr>
 <tr><td>בפונקציה ייתכן רשימת פרמטרים ריקה</td><td>תחביר מופשט</td><td>מאילו חלקים מורכבת הגדרת פונקציה</td></tr>
 </table></div>
-</details>
+</div></details>
 </div></div>
-
 <h2 id="ch2-syntax">התחביר המופשט: <bdi dir="ltr">BNF</bdi></h2>
 <p>לשפה חמש <strong>מחלקות תחביריות</strong>: קבועים, משתנים, ביטויים, פקודות ותוכניות. כל רכיב בתוכנית שייך לאחת מהן.</p>
 <pre class="wh">E, F ∈ Expression ::= X
@@ -384,7 +374,7 @@ C, D ∈ Command    ::= X := E
 Program           ::= read X ; C ; write Y
 
 X, Y ∈ Variable        d ∈ D</pre>
-<div class="box theory"><div class="box-h"><span class="tag">מינוח</span> <span class="ht">מה מופיע ב-<bdi dir="ltr">BNF</bdi></span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>מינוח:  <span class="ht">מה מופיע ב-<bdi dir="ltr">BNF</bdi></span></span></div><div class="kbox-b">
 <ul>
 <li><strong>מחלקות תחביריות:</strong> <bdi dir="ltr">Expression, Command, Program, Variable, D</bdi>.</li>
 <li><strong>משתנים תחביריים:</strong> האותיות שמייצגות איבר כלשהו של מחלקה: <bdi dir="ltr">E, F, C, D, X, Y, d</bdi>.</li>
@@ -392,7 +382,6 @@ X, Y ∈ Variable        d ∈ D</pre>
 <li><strong>מחלקות אטומיות</strong> (בלי מבנה פנימי בתחביר הזה): <strong>משתנים וקבועים</strong>. את הפירוט שלהם ה-<bdi dir="ltr">BNF</bdi> לא נותן.</li>
 </ul>
 </div></div>
-
 <h2 id="ch2-sem">סמנטיקה</h2>
 <h3>משתנים וביטויים</h3>
 <p>משתנה מכיל בכל רגע עץ אחד. לכל ביטוי יש ערך שהוא עץ:</p>
@@ -404,21 +393,20 @@ X, Y ∈ Variable        d ∈ D</pre>
 <tr><td class="mono">tl E</td><td>הזנב (תת-העץ הימני) של הערך של <bdi dir="ltr">E</bdi>. אם הערך <bdi dir="ltr">nil</bdi>, התוצאה <bdi dir="ltr">nil</bdi></td></tr>
 <tr><td class="mono">cons E F</td><td>הזיווג של הערכים: (<bdi dir="ltr">e . f</bdi>)</td></tr>
 </table></div>
-<div class="box warn"><div class="box-h"><span class="tag">שימו לב</span> <span class="ht">בלי סוגריים סביב ארגומנטים</span></div><div class="box-body">
+<div class="kbox warn"><div class="kbox-h"><span>שימו לב:  <span class="ht">בלי סוגריים סביב ארגומנטים</span></span></div><div class="kbox-b">
 <p>כותבים <code>hd E</code> ולא <code>hd(E)</code>. סוגריים משמשים רק כדי לעטוף תת-ביטוי בתוך ביטוי מסובך: <code>cons (hd X) (tl X)</code>. בנוסף, <code>hd nil = nil</code> ו-<code>tl nil = nil</code>. אין שגיאת ריצה בשפה.</p>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ תרגיל</span> <span class="ht">מה משמעות הביטוי? (שקף 44)</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">מה משמעות הביטוי?</span></span></div><div class="kbox-b">
 <div class="f ltr">cons (tl X) (hd X)</div>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p>הביטוי <strong>מחליף בין הראש לזנב</strong>. אם הערך של <bdi dir="ltr">X</bdi> הוא הזוג <span class="ltr nw">(h . t)</span>, הערך של הביטוי הוא <span class="ltr nw">(t . h)</span>.</p>
 <div class="f ltr">X = (h . t)   →   cons (tl X) (hd X) = (t . h)</div>
 <p>כשחושבים על <bdi dir="ltr">X</bdi> כרשימה <span class="ltr nw">(a1 a2 … an)</span>: הראש הוא <bdi dir="ltr">a1</bdi> והזנב הוא הרשימה <span class="ltr nw">(a2 … an)</span>. התוצאה היא זוג שמשמאלו <strong>כל שאר הרשימה</strong> ומימינו האיבר הראשון. זו כבר לא אותה רשימה. למשל:</p>
 <div class="f ltr">X = (nil nil)  =  (nil . (nil . nil))
 cons (tl X) (hd X)  =  ((nil . nil) . nil)  =  ((nil))</div>
-<p>ואם <span class="ltr nw">X = nil</span>, אז גם <bdi dir="ltr">hd</bdi> וגם <bdi dir="ltr">tl</bdi> מחזירים <bdi dir="ltr">nil</bdi>, והתוצאה היא <span class="ltr nw">(nil . nil)</span>. בדקתי את שלוש הדוגמאות במפרש. אפשר לנסות במעבדה למטה (דוגמה "החלפת ראש וזנב").</p>
-</details>
+<p>ואם <span class="ltr nw">X = nil</span>, אז גם <bdi dir="ltr">hd</bdi> וגם <bdi dir="ltr">tl</bdi> מחזירים <bdi dir="ltr">nil</bdi>, והתוצאה היא <span class="ltr nw">(nil . nil)</span>. אפשר לנסות במעבדה למטה (דוגמה "החלפת ראש וזנב").</p>
+</div></details>
 </div></div>
-
 <h3>פקודות</h3>
 <div class="tbl"><table>
 <tr><th>פקודה</th><th>שם</th><th>משמעות</th></tr>
@@ -428,18 +416,16 @@ cons (tl X) (hd X)  =  ((nil . nil) . nil)  =  ((nil))</div>
 <tr><td class="mono">if E then C else D</td><td>תנאי</td><td>אם הערך של <bdi dir="ltr">E</bdi> שונה מ-<bdi dir="ltr">nil</bdi> מבצעים <bdi dir="ltr">C</bdi>, אחרת <bdi dir="ltr">D</bdi></td></tr>
 </table></div>
 <div class="keypoint">אמת ושקר בשפה: <bdi dir="ltr">nil</bdi> הוא "שקר", וכל עץ אחר הוא "אמת".</div>
-
-<div class="box exercise"><div class="box-h"><span class="tag">✍ תרגיל</span> <span class="ht">הסבירו במילים (<bdi dir="ltr">X</bdi> כרשימה)</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">הסבירו במילים (<bdi dir="ltr">X</bdi> כרשימה)</span></span></div><div class="kbox-b">
 <pre class="wh">X := cons Y X
 while X do X := tl X</pre>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <ul>
 <li><code>X := cons Y X</code>: מוסיפה את <bdi dir="ltr">Y</bdi> כאיבר ראשון בתחילת הרשימה <bdi dir="ltr">X</bdi>.</li>
 <li><code>while X do X := tl X</code>: מורידה איבר אחר איבר עד שהרשימה ריקה. בסוף <span class="ltr nw">X = nil</span>, והלולאה תמיד עוצרת (כי העץ קטן בכל צעד).</li>
 </ul>
-</details>
+</div></details>
 </div></div>
-
 <h3>תוכניות</h3>
 <pre class="wh">read X ; C ; write Y</pre>
 <ul>
@@ -447,11 +433,10 @@ while X do X := tl X</pre>
 <li>הפקודה <bdi dir="ltr">C</bdi> (גוף התוכנית) מתבצעת.</li>
 <li>עם סיומה מוחזר הערך של <bdi dir="ltr">Y</bdi>. אם <bdi dir="ltr">C</bdi> לא מסתיימת, הפלט ⊥.</li>
 </ul>
-<div class="box warn"><div class="box-h"><span class="tag">מלכודת</span> <span class="ht">הגוף הוא פקודה אחת</span></div><div class="box-body">
+<div class="kbox warn"><div class="kbox-h"><span>מלכודת:  <span class="ht">הגוף הוא פקודה אחת</span></span></div><div class="kbox-b">
 <p>גוף התוכנית הוא <strong>פקודה</strong>, לא אוסף פקודות. כמה פקודות ברצף הן פקודה אחת מסוג שרשור <code>C ; D</code>. אותו דבר בגוף של <bdi dir="ltr">while</bdi> ושל <bdi dir="ltr">if</bdi>.</p>
 </div></div>
-
-<div class="box exercise"><div class="box-h"><span class="tag">✍ תרגיל</span> <span class="ht">לאיזו מחלקה שייך כל קטע?</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">לאיזו מחלקה שייך כל קטע?</span></span></div><div class="kbox-b">
 <p>תוכנית, ביטוי, פקודה, או "לפח" (לא חוקי)?</p>
 <ol>
 <li><code>cons X X</code></li>
@@ -461,7 +446,7 @@ while X do X := tl X</pre>
 <li><code>while X do read X</code></li>
 <li><code>while X do cons X nil</code></li>
 </ol>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <div class="tbl"><table>
 <tr><th>קטע</th><th>מחלקה</th><th>הסבר</th></tr>
 <tr><td class="mono">cons X X</td><td>ביטוי</td><td><bdi dir="ltr">cons</bdi> עם שני ביטויים</td></tr>
@@ -471,10 +456,9 @@ while X do X := tl X</pre>
 <tr><td class="mono">while X do read X</td><td>לפח</td><td><code>read</code> אינה פקודה; היא חלק מהגדרת תוכנית בלבד</td></tr>
 <tr><td class="mono">while X do cons X nil</td><td>לפח</td><td>גוף הלולאה חייב להיות פקודה, ו-<code>cons X nil</code> הוא ביטוי</td></tr>
 </table></div>
-</details>
+</div></details>
 </div></div>
-
-<div class="box example"><div class="box-h"><span class="tag">שיטה</span> <span class="ht">איך בודקים שתוכנית חוקית: מלמעלה למטה</span></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>שיטה:  <span class="ht">איך בודקים שתוכנית חוקית: מלמעלה למטה</span></span></div><div class="kbox-b">
 <p>כמו שקומפיילר עושה: מתחילים מהמחלקה הכי גדולה (תוכנית), ובכל צעד בודקים איזו שורה של ה-<bdi dir="ltr">BNF</bdi> מתאימה, ויורדים לחלקים שלה. על התוכנית <bdi dir="ltr">reverse</bdi>:</p>
 <pre class="wh">read X;
 while X do { Y := cons (hd X) Y; X := tl X };
@@ -495,27 +479,21 @@ write Y</pre>
 <li>אפשר לכפות לולאה אינסופית עם תנאי קבוע: <code>while (nil.nil) do C</code>. הקבוע אף פעם לא הופך ל-<bdi dir="ltr">nil</bdi>, כמו <code>while true</code>.</li>
 </ul>
 </div></div>
-
 <h3>מוסכמות של התחביר הטקסטואלי</h3>
 <ul>
 <li>סוגריים עגולים עוטפים תת-ביטויים: <code>cons (hd X) (tl X)</code>.</li>
 <li>סוגריים מסולסלים עוטפים תתי-פקודות: <code>while X do { X := tl X }</code>. לחילופין משתמשים בהזחה.</li>
 <li>מירכאות עוטפות קבועים: <code>"(nil.nil)"</code>, ואפשר שמות סימבוליים לקבועים כמו <code>X := "2"</code>.</li>
 </ul>
-
-
-<div class="box summary"><div class="box-h"><span class="tag">📌 סיכום</span> <span class="ht">סיכום החלק</span></div><div class="box-body"><ul>
+<div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
 <li>שפה מוגדרת בשלושה חלקים: תחביר מופשט, סמנטיקה ותחביר קונקרטי. מודל הזמן הוא תוספת לסמנטיקה.</li>
 <li><bdi dir="ltr">nil</bdi> הוא שקר, וכל עץ אחר הוא אמת.</li>
 <li><bdi dir="ltr">hd</bdi> ו-<bdi dir="ltr">tl</bdi> של <bdi dir="ltr">nil</bdi> מחזירים <bdi dir="ltr">nil</bdi>, ולא שגיאה.</li>
 <li>הגוף של תוכנית, של לולאה ושל תנאי הוא פקודה אחת. כמה פקודות מחברים בנקודה-פסיק.</li>
 </ul></div></div>
-
-
-<div class="pager" data-static><a class="prev" href="ch1-cons.html">הקודם: 1.3 · רשימות, cons וקידודים</a><a class="next" href="ch2-sugar.html">הבא: 2.2 · דוגמאות, זמן ריצה וממתיקים</a></div>
+<div class="pager" data-static=""><a class="prev" href="ch1-cons.html">הקודם: 1.3 · רשימות, cons וקידודים</a><a class="next" href="ch2-sugar.html">הבא: 2.2 · דוגמאות, זמן ריצה וממתיקים</a></div>
 </section>
 
-<div class="foot">מבוסס על כל מצגות הקורס חישוביות. התרגילים והפתרונות נכתבו לפי השאלות הפתוחות שבשקפים; את תוכניות הדוגמה אפשר להריץ במעבדות.</div>
 </div></main>
 </div>
 <script>

@@ -310,26 +310,20 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
   </div>
 </aside>
 <main><div class="col">
-<section class="chapter" id="chRed" data-title="רדוקציות ורייס: מבחני עבר">
-<div class="eyebrow">פרק 10 · רדוקציות ומשפט רייס · חלק 3 מתוך 3</div>
+<section class="chapter" data-title="רדוקציות ורייס: מבחני עבר" id="chRed">
+<div class="chaprow"><div class="eyebrow">פרק 10 · רדוקציות ומשפט רייס · חלק 3 מתוך 3</div><p class="src">מצגת 10 + <bdi dir="ltr">comp-9a, comp-9b</bdi> · בספר פרק 11</p></div>
 <h1>רדוקציות ורייס: מבחני עבר</h1>
-<p class="hook">החומר שהכי הרבה שואלים עליו במבחן. שאלות פתוחות וסגורות מהשנים הקודמות, עם פתרונות מלאים.</p>
-<div class="box theory def"><div class="box-h"><span class="tag">📘 הגדרות</span></div><div class="box-body"><dl class="defs">
-<dt><bdi dir="ltr">HALT</bdi></dt><dd>הזוגות של תוכנית וקלט שעליו היא עוצרת. ב-<bdi dir="ltr">RE</bdi> ולא ב-<bdi dir="ltr">R</bdi>.</dd>
-<dt><bdi dir="ltr">co-HALT</bdi></dt><dd>המשלים של <bdi dir="ltr">HALT</bdi>. ב-<bdi dir="ltr">coRE</bdi> ולא ב-<bdi dir="ltr">RE</bdi>.</dd>
-<dt>סיווג מלא</dt><dd>תשובה שמראה גם לאיזו מחלקה הבעיה שייכת, וגם לאילו היא לא שייכת.</dd>
-</dl></div></div>
+<p class="hook">שאלות סיווג מלאות עם רדוקציות ועם משפט רייס, וכולן עם פתרון.</p><p class="klead"><strong>סיווג מלא</strong> של בעיה אומר לאיזו מחלקה היא שייכת, וגם לאילו לא. נקודות הייחוס הן <strong><bdi dir="ltr">HALT</bdi></strong>, שנמצאת ב-<bdi dir="ltr">RE</bdi> אבל לא ב-<bdi dir="ltr">R</bdi>, והמשלים שלה <strong><bdi dir="ltr">co-HALT</bdi></strong>, שנמצאת ב-<bdi dir="ltr">coRE</bdi> אבל לא ב-<bdi dir="ltr">RE</bdi>.</p>
 
 <h2 id="chRed-exams">מבחני עבר</h2>
 <p>שאלות ממבחנים קודמים של הקורס על רדוקציות ומשפט רייס. כל הנתונים מופיעים בשאלה. נסו לפתור לפני שפותחים את הפתרון.</p>
 <p><strong>בשאלות הסיווג:</strong> יש לקבוע לאיזו מחלקה הבעיה שייכת: <span class="ltr nw">R</span>, <span class="ltr nw">RE \ R</span>, <span class="ltr nw">coRE \ R</span>, או מחוץ ל-<span class="ltr"><span class="ltr nw">RE ∪ coRE</span></span>, ולהוכיח. <span class="ltr nw">time<sub>p</sub>(d)</span> הוא מספר הצעדים של <bdi dir="ltr">p</bdi> על <bdi dir="ltr">d</bdi>, ואם <bdi dir="ltr">p</bdi> לא עוצרת הוא לא מוגדר.</p>
-
 <h3>שאלות פתוחות</h3>
-<div class="box exercise"><div class="box-h"><span class="tag">מבחן 2019/20 מועד א · שאלה 3ב</span> <span class="ht">(10 נק')</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>מבחן 2019/20 מועד א · שאלה 3ב:  <span class="ht">(10 נק')</span></span></div><div class="kbox-b">
 <div class="f ltr">B = { (p q d) | ⟦p⟧d = ⟦q⟧d  ∧  ( ∃ n ∈ N : time_p(d) &lt; time_q(d) &lt; n ) }
 p, q ∈ GOTO-prog ;  d ∈ D</div>
-<details class="sol"><summary>רמז</summary><p>מה אומר התנאי "קיים <bdi dir="ltr">n</bdi> שגדול מ-<span class="ltr nw">time<sub>q</sub>(d)</span>"? ואם <bdi dir="ltr">q</bdi> עוצרת, מה ידוע על <bdi dir="ltr">p</bdi>? לכיוון השני: בנו רדוקציה מ-<bdi dir="ltr">HALT</bdi>, שבה התוכנית "המהירה" קבועה.</p></details>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>רמז</summary><div class="ans"><p>מה אומר התנאי "קיים <bdi dir="ltr">n</bdi> שגדול מ-<span class="ltr nw">time<sub>q</sub>(d)</span>"? ואם <bdi dir="ltr">q</bdi> עוצרת, מה ידוע על <bdi dir="ltr">p</bdi>? לכיוון השני: בנו רדוקציה מ-<bdi dir="ltr">HALT</bdi>, שבה התוכנית "המהירה" קבועה.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p><strong><span class="ltr nw">B ∈ RE \ R</span>.</strong></p>
 <p>"קיים <bdi dir="ltr">n</bdi>" פירושו ש-<span class="ltr nw">time<sub>q</sub>(d)</span> סופי, כלומר <bdi dir="ltr">q</bdi> עוצרת על <bdi dir="ltr">d</bdi>. ואז גם <bdi dir="ltr">p</bdi> עוצרת, ומהר יותר. כלומר: שתיהן עוצרות, עם אותו פלט, ו-<bdi dir="ltr">p</bdi> מהירה יותר.</p>
 <p><strong>ב-<bdi dir="ltr">RE</bdi>:</strong> מריצים את <bdi dir="ltr">q</bdi> על <bdi dir="ltr">d</bdi>. אם עצרה אחרי <bdi dir="ltr">t</bdi> צעדים, מריצים את <bdi dir="ltr">p</bdi> על <bdi dir="ltr">d</bdi> לכל היותר <bdi dir="ltr">t</bdi>−1 צעדים (זה תמיד עוצר), ובודקים ש-<bdi dir="ltr">p</bdi> עצרה ושהפלטים שווים. אם <bdi dir="ltr">q</bdi> לא עוצרת, גם האלגוריתם לא עוצר, וזה בסדר, כי אז הקלט לא ב-<bdi dir="ltr">B</bdi>.</p>
@@ -340,13 +334,13 @@ p, q ∈ GOTO-prog ;  d ∈ D</div>
 <li><bdi dir="ltr">q</bdi>': מבצעת כמה הוראות ריקות (כדי להיות איטית יותר מ-<bdi dir="ltr">r</bdi>), מריצה את <bdi dir="ltr">p</bdi> על <bdi dir="ltr">d</bdi> (הקלט <bdi dir="ltr">d</bdi> קבוע בתוכה, כמו במקבע), ומחזירה <bdi dir="ltr">nil</bdi>.</li>
 </ul>
 <p>אם <bdi dir="ltr">p</bdi> עוצרת על <bdi dir="ltr">d</bdi>: שתיהן מחזירות <bdi dir="ltr">nil</bdi>, ו-<bdi dir="ltr">r</bdi> מהירה יותר, אז השלשה ב-<bdi dir="ltr">B</bdi>. אם לא: <bdi dir="ltr">q</bdi>' לא עוצרת, אז השלשה לא ב-<bdi dir="ltr">B</bdi>. בניית <bdi dir="ltr">r</bdi> ו-<bdi dir="ltr">q</bdi>' היא מניפולציה תחבירית שעוצרת תמיד.</p>
-</details>
+</div></details>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">מבחן 2019/20 מועד א · שאלה 3ג</span> <span class="ht">(10 נק')</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>מבחן 2019/20 מועד א · שאלה 3ג:  <span class="ht">(10 נק')</span></span></div><div class="kbox-b">
 <div class="f ltr">C = { (p q d e) | ⟦p⟧d = e  ∧  ⟦q⟧d ≠ e }
 p, q ∈ GOTO-prog ;  d, e ∈ D</div>
-<details class="sol"><summary>רמז</summary><p>שימו לב: אם <bdi dir="ltr">q</bdi> לא עוצרת על <bdi dir="ltr">d</bdi>, אז <span class="ltr"><span class="ltr nw">⟦q⟧d = ⊥ ≠ e</span></span>. התנאי הראשון "נראה כמו" <bdi dir="ltr">HALT</bdi>, והשני "נראה כמו" המשלים שלה. נסו רדוקציה מכל אחת מהן.</p></details>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>רמז</summary><div class="ans"><p>שימו לב: אם <bdi dir="ltr">q</bdi> לא עוצרת על <bdi dir="ltr">d</bdi>, אז <span class="ltr"><span class="ltr nw">⟦q⟧d = ⊥ ≠ e</span></span>. התנאי הראשון "נראה כמו" <bdi dir="ltr">HALT</bdi>, והשני "נראה כמו" המשלים שלה. נסו רדוקציה מכל אחת מהן.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p><strong><bdi dir="ltr">C</bdi> מחוץ ל-<span class="ltr"><span class="ltr nw">RE ∪ coRE</span></span>.</strong></p>
 <p><strong>לא ב-<bdi dir="ltr">coRE</bdi></strong>, ברדוקציה <span class="ltr"><span class="ltr nw">HALT ≤rec C</span></span>:</p>
 <div class="f ltr">(p . d)  ↦  ( p'  loop  d  nil )</div>
@@ -354,13 +348,13 @@ p, q ∈ GOTO-prog ;  d, e ∈ D</div>
 <p><strong>לא ב-<bdi dir="ltr">RE</bdi></strong>, ברדוקציה <span class="ltr"><span class="ltr nw">co-HALT ≤rec C</span></span>:</p>
 <div class="f ltr">(p . d)  ↦  ( const  p'  d  nil )</div>
 <p><bdi dir="ltr">const</bdi> מחזירה <bdi dir="ltr">nil</bdi> מיד. <bdi dir="ltr">p</bdi>' כמו קודם. התנאי הראשון מתקיים תמיד. השני, <span class="ltr"><span class="ltr nw">⟦p'⟧d ≠ nil</span></span>, מתקיים בדיוק כש-<bdi dir="ltr">p</bdi>' לא עוצרת, כלומר כש-<bdi dir="ltr">p</bdi> לא עוצרת על <bdi dir="ltr">d</bdi>.</p>
-</details>
+</div></details>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">מבחן 2019/20 מועד ב · שאלה 3א</span> <span class="ht">(12 נק')</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>מבחן 2019/20 מועד ב · שאלה 3א:  <span class="ht">(12 נק')</span></span></div><div class="kbox-b">
 <div class="f ltr">A = { p | ∃ e ∈ D  ∀ d ∈ D : ( ⟦p⟧d = e ) }
 p ∈ GOTO-prog</div>
-<details class="sol"><summary>רמז</summary><p>תארו במילים: אילו תוכניות שייכות ל-<bdi dir="ltr">A</bdi>? האם זו תכונה סמנטית? האם היא תת-קבוצה של <bdi dir="ltr">HALTall</bdi>?</p></details>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>רמז</summary><div class="ans"><p>תארו במילים: אילו תוכניות שייכות ל-<bdi dir="ltr">A</bdi>? האם זו תכונה סמנטית? האם היא תת-קבוצה של <bdi dir="ltr">HALTall</bdi>?</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p><strong><bdi dir="ltr">A</bdi> מחוץ ל-<span class="ltr"><span class="ltr nw">RE ∪ coRE</span></span>.</strong> <bdi dir="ltr">A</bdi> היא קבוצת התוכניות שמחשבות פונקציה קבועה (ובפרט עוצרות על כל קלט).</p>
 <ul>
 <li><bdi dir="ltr">A</bdi> תכונה סמנטית: השייכות תלויה רק ב-<span class="ltr nw">⟦p⟧</span>.</li>
@@ -368,52 +362,48 @@ p ∈ GOTO-prog</div>
 <li><span class="ltr"><span class="ltr nw">A ⊆ HALTall</span></span>: פונקציה קבועה מוגדרת בכל מקום.</li>
 </ul>
 <p>לפי משפט רייס 2, <bdi dir="ltr">A</bdi> לא ב-<bdi dir="ltr">RE</bdi> ולא ב-<bdi dir="ltr">coRE</bdi>. (אפשר גם ישירות: <span class="ltr"><span class="ltr nw">HALT ≤rec A</span></span> עם המקבע, ו-<span class="ltr"><span class="ltr nw">co-HALT ≤rec A</span></span> עם הבנייה של <bdi dir="ltr">HALTall</bdi>: <bdi dir="ltr">q</bdi> על קלט <bdi dir="ltr">y</bdi> מריצה את <bdi dir="ltr">p</bdi> על <bdi dir="ltr">d</bdi> במשך <span class="ltr nw">|y|</span> צעדים, נכנסת ללולאה אם <bdi dir="ltr">p</bdi> עצרה, ואחרת מחזירה <bdi dir="ltr">nil</bdi>.)</p>
-</details>
+</div></details>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">מבחן 2019/20 מועד ב · שאלה 3ג</span> <span class="ht">(12 נק')</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>מבחן 2019/20 מועד ב · שאלה 3ג:  <span class="ht">(12 נק')</span></span></div><div class="kbox-b">
 <div class="f ltr">C = { (p q) | ( ⟦p⟧(p . nil)↓ )  ∧  ( ⟦q⟧(q . nil)↑ ) }
 p, q ∈ GOTO-prog</div>
-<details class="sol"><summary>רמז</summary><p>אותו מבנה כמו בשאלה הקודמת על <bdi dir="ltr">C</bdi>: חלק אחד "כמו <bdi dir="ltr">HALT</bdi>" וחלק אחד "כמו <bdi dir="ltr">co-HALT</bdi>". בכל רדוקציה קבעו את אחד הרכיבים לתוכנית קבועה שהתנאי שלה מתקיים תמיד.</p></details>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>רמז</summary><div class="ans"><p>אותו מבנה כמו בשאלה הקודמת על <bdi dir="ltr">C</bdi>: חלק אחד "כמו <bdi dir="ltr">HALT</bdi>" וחלק אחד "כמו <bdi dir="ltr">co-HALT</bdi>". בכל רדוקציה קבעו את אחד הרכיבים לתוכנית קבועה שהתנאי שלה מתקיים תמיד.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p><strong><bdi dir="ltr">C</bdi> מחוץ ל-<span class="ltr"><span class="ltr nw">RE ∪ coRE</span></span>.</strong> בשתי הרדוקציות, <bdi dir="ltr">p</bdi>' היא תוכנית שמתעלמת מהקלט שלה ומריצה את <bdi dir="ltr">p</bdi> על <bdi dir="ltr">d</bdi> (מקבע).</p>
 <p><strong>לא ב-<bdi dir="ltr">coRE</bdi>:</strong> <span class="ltr"><span class="ltr nw">HALT ≤rec C</span></span> ע"י <span class="ltr nw">(p . d) ↦ (p' loop)</span>. <bdi dir="ltr">loop</bdi> לא עוצרת אף פעם, ולכן התנאי השני מתקיים תמיד. התנאי הראשון: <bdi dir="ltr">p</bdi>' עוצרת על כל קלט ⟺ <bdi dir="ltr">p</bdi> עוצרת על <bdi dir="ltr">d</bdi>.</p>
 <p><strong>לא ב-<bdi dir="ltr">RE</bdi>:</strong> <span class="ltr"><span class="ltr nw">co-HALT ≤rec C</span></span> ע"י <span class="ltr nw">(p . d) ↦ (halt p')</span>. <bdi dir="ltr">halt</bdi> עוצרת תמיד, ולכן התנאי הראשון מתקיים תמיד. התנאי השני: <bdi dir="ltr">p</bdi>' לא עוצרת ⟺ <bdi dir="ltr">p</bdi> לא עוצרת על <bdi dir="ltr">d</bdi>.</p>
-</details>
+</div></details>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">מבחן 2020/21 מועד א, חלק ראשון · שאלה 1</span> <span class="ht">הקבוצות <span class="ltr nw">A<sub>d</sub></span> (40 נק', 10 לכל סעיף)</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>מבחן 2020/21 מועד א, חלק ראשון · שאלה 1:  <span class="ht">הקבוצות <span class="ltr nw">A<sub>d</sub></span> (40 נק', 10 לכל סעיף)</span></span></div><div class="kbox-b">
 <p>בהינתן <span class="ltr"><span class="ltr nw">d ∈ D</span></span> נגדיר עבורו את הקבוצה:</p>
 <div class="f ltr">A_d = { p ∈ WHILE-prog | ⟦p⟧d↓ }</div>
 <p>(שאלה כמעט זהה הופיעה גם במבחן 2025/26 מועד א, שאלה 2, עם הסעיף האחרון בלבד: "מהי מחלקת החישוביות של <span class="ltr nw">A<sub>d</sub></span>?")</p>
-
 <div class="part"><p class="ph">סעיף א: הוכיחו או הפריכו: <span class="ltr nw">A<sub>d</sub></span> היא תכונה סמנטית של תוכניות</p>
-<details class="sol"><summary>רמז</summary><p>הגדרת תכונה סמנטית: אם <span class="ltr"><span class="ltr nw">⟦p⟧ = ⟦q⟧</span></span>, אז <bdi dir="ltr">p</bdi> ו-<bdi dir="ltr">q</bdi> באותו צד של הקבוצה. מה <span class="ltr"><span class="ltr nw">⟦p⟧ = ⟦q⟧</span></span> אומר על הקלט <bdi dir="ltr">d</bdi>?</p></details>
-<details class="sol"><summary>פתרון</summary><p><strong>נכון.</strong> אם <span class="ltr"><span class="ltr nw">⟦p⟧ = ⟦q⟧</span></span>, אז בפרט <span class="ltr"><span class="ltr nw">⟦p⟧d = ⟦q⟧d</span></span>, ולכן <bdi dir="ltr">p</bdi> עוצרת על <bdi dir="ltr">d</bdi> ⟺ <bdi dir="ltr">q</bdi> עוצרת על <bdi dir="ltr">d</bdi>.</p></details>
+<details class="sol"><summary>רמז</summary><div class="ans"><p>הגדרת תכונה סמנטית: אם <span class="ltr"><span class="ltr nw">⟦p⟧ = ⟦q⟧</span></span>, אז <bdi dir="ltr">p</bdi> ו-<bdi dir="ltr">q</bdi> באותו צד של הקבוצה. מה <span class="ltr"><span class="ltr nw">⟦p⟧ = ⟦q⟧</span></span> אומר על הקלט <bdi dir="ltr">d</bdi>?</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans"><p><strong>נכון.</strong> אם <span class="ltr"><span class="ltr nw">⟦p⟧ = ⟦q⟧</span></span>, אז בפרט <span class="ltr"><span class="ltr nw">⟦p⟧d = ⟦q⟧d</span></span>, ולכן <bdi dir="ltr">p</bdi> עוצרת על <bdi dir="ltr">d</bdi> ⟺ <bdi dir="ltr">q</bdi> עוצרת על <bdi dir="ltr">d</bdi>.</p></div></details>
 </div>
-
 <div class="part"><p class="ph">סעיף ב: הראו כי לכל <span class="ltr"><span class="ltr nw">d, s ∈ D</span></span> מתקיים <span class="ltr"><span class="ltr nw">A<sub>d</sub> ≤rec A<sub>s</sub></span></span></p>
-<details class="sol"><summary>רמז</summary><p>המקבע: תוכנית שמתעלמת מהקלט שלה ומריצה תוכנית אחרת על קלט קבוע.</p></details>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>רמז</summary><div class="ans"><p>המקבע: תוכנית שמתעלמת מהקלט שלה ומריצה תוכנית אחרת על קלט קבוע.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p>הרדוקציה: <span class="ltr nw">p ↦ ⟦fix⟧(p . d)</span>. התוכנית <bdi dir="ltr">q</bdi> שמתקבלת מתעלמת מהקלט שלה ומריצה את <bdi dir="ltr">p</bdi> על <bdi dir="ltr">d</bdi>:</p>
 <pre class="wh">q:  read X;  X := d;  Cp;  write Y</pre>
 <p>לכן <bdi dir="ltr">q</bdi> עוצרת על <bdi dir="ltr">s</bdi> ⟺ <bdi dir="ltr">p</bdi> עוצרת על <bdi dir="ltr">d</bdi>, כלומר <span class="ltr nw">p ∈ A<sub>d</sub> ⟺ q ∈ A<sub>s</sub></span>. המקבע עוצר תמיד.</p>
-</details>
+</div></details>
 </div>
-
 <div class="part"><p class="ph">סעיף ג: הוכיחו או הפריכו: לכל <span class="ltr"><span class="ltr nw">d ∈ D</span></span> קיימת רדוקציה מ-<bdi dir="ltr">HALT</bdi> ל-<span class="ltr nw">A<sub>d</sub></span></p>
-<details class="sol"><summary>רמז</summary><p>אותו כלי כמו בסעיף ב, הפעם הקלט הוא זוג <span class="ltr nw">(p . e)</span>.</p></details>
-<details class="sol"><summary>פתרון</summary><p><strong>נכון.</strong> <span class="ltr nw">(p . e) ↦ ⟦fix⟧(p . e)</span>: התוכנית שמתקבלת עוצרת על <bdi dir="ltr">d</bdi> ⟺ <bdi dir="ltr">p</bdi> עוצרת על <bdi dir="ltr">e</bdi>.</p></details>
+<details class="sol"><summary>רמז</summary><div class="ans"><p>אותו כלי כמו בסעיף ב, הפעם הקלט הוא זוג <span class="ltr nw">(p . e)</span>.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans"><p><strong>נכון.</strong> <span class="ltr nw">(p . e) ↦ ⟦fix⟧(p . e)</span>: התוכנית שמתקבלת עוצרת על <bdi dir="ltr">d</bdi> ⟺ <bdi dir="ltr">p</bdi> עוצרת על <bdi dir="ltr">e</bdi>.</p></div></details>
 </div>
-
 <div class="part"><p class="ph">סעיף ד: לאיזו מחלקת חישוביות שייכת <span class="ltr nw">A<sub>d</sub></span>? הוכיחו</p>
-<details class="sol"><summary>רמז</summary><p>לחלק "ב-<bdi dir="ltr">RE</bdi>": איך בודקים שתוכנית עוצרת על <bdi dir="ltr">d</bdi>? לחלק "לא ב-<bdi dir="ltr">R</bdi>": השתמשו בסעיף ג.</p></details>
-<details class="sol"><summary>פתרון</summary><p><strong><span class="ltr nw">A<sub>d</sub> ∈ RE \ R</span>.</strong> ב-<bdi dir="ltr">RE</bdi>: מריצים את <bdi dir="ltr">p</bdi> על <bdi dir="ltr">d</bdi> במפרש, ואם הסתיים מחזירים <bdi dir="ltr">true</bdi>. לא ב-<bdi dir="ltr">R</bdi>: לפי סעיף ג, ו-<span class="ltr nw">HALT ∉ R</span>. (או לפי רייס: לפי סעיף א היא סמנטית, והיא לא טריוויאלית.)</p></details>
+<details class="sol"><summary>רמז</summary><div class="ans"><p>לחלק "ב-<bdi dir="ltr">RE</bdi>": איך בודקים שתוכנית עוצרת על <bdi dir="ltr">d</bdi>? לחלק "לא ב-<bdi dir="ltr">R</bdi>": השתמשו בסעיף ג.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans"><p><strong><span class="ltr nw">A<sub>d</sub> ∈ RE \ R</span>.</strong> ב-<bdi dir="ltr">RE</bdi>: מריצים את <bdi dir="ltr">p</bdi> על <bdi dir="ltr">d</bdi> במפרש, ואם הסתיים מחזירים <bdi dir="ltr">true</bdi>. לא ב-<bdi dir="ltr">R</bdi>: לפי סעיף ג, ו-<span class="ltr nw">HALT ∉ R</span>. (או לפי רייס: לפי סעיף א היא סמנטית, והיא לא טריוויאלית.)</p></div></details>
 </div>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">מבחן 2024/25 מועד א · שאלה 2</span> <span class="ht">(18 נק')</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>מבחן 2024/25 מועד א · שאלה 2:  <span class="ht">(18 נק')</span></span></div><div class="kbox-b">
 <p>(יש לפתור במסגרת מודל השפות המלאות-סבירות.)</p>
 <div class="f ltr">A = { p ∈ WHILE-prog | p halts on nil, and on infinitely many other inputs }</div>
-<details class="sol"><summary>רמז</summary><p>ל"לא ב-<bdi dir="ltr">coRE</bdi>": המקבע. ל"לא ב-<bdi dir="ltr">RE</bdi>": הבנייה של <bdi dir="ltr">HALTall</bdi>, עם הרצה מוגבלת ל-<span class="ltr nw">|y|</span> צעדים. כמה עצים יש בגודל קטן מ-<bdi dir="ltr">t</bdi>?</p></details>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>רמז</summary><div class="ans"><p>ל"לא ב-<bdi dir="ltr">coRE</bdi>": המקבע. ל"לא ב-<bdi dir="ltr">RE</bdi>": הבנייה של <bdi dir="ltr">HALTall</bdi>, עם הרצה מוגבלת ל-<span class="ltr nw">|y|</span> צעדים. כמה עצים יש בגודל קטן מ-<bdi dir="ltr">t</bdi>?</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p><strong><bdi dir="ltr">A</bdi> מחוץ ל-<span class="ltr"><span class="ltr nw">RE ∪ coRE</span></span>.</strong></p>
 <p><strong>לא ב-<bdi dir="ltr">coRE</bdi>:</strong> <span class="ltr"><span class="ltr nw">HALT ≤rec A</span></span> ע"י <span class="ltr nw">(p . d) ↦ ⟦fix⟧(p . d)</span>. אם <bdi dir="ltr">p</bdi> עוצרת על <bdi dir="ltr">d</bdi>, התוכנית החדשה עוצרת על כל קלט (ובפרט על <bdi dir="ltr">nil</bdi> ועל אינסוף אחרים). אחרת היא לא עוצרת על אף קלט.</p>
 <p><strong>לא ב-<bdi dir="ltr">RE</bdi>:</strong> <span class="ltr"><span class="ltr nw">co-HALT ≤rec A</span></span> ע"י <span class="ltr nw">(p . d) ↦ q</span>:</p>
@@ -426,12 +416,11 @@ p, q ∈ GOTO-prog</div>
 <li>אם <bdi dir="ltr">p</bdi> לא עוצרת על <bdi dir="ltr">d</bdi>: <bdi dir="ltr">q</bdi> עוצרת על כל קלט, ולכן <span class="ltr"><span class="ltr nw">q ∈ A</span></span>.</li>
 <li>אם <bdi dir="ltr">p</bdi> עוצרת על <bdi dir="ltr">d</bdi> אחרי <bdi dir="ltr">t</bdi> צעדים: <bdi dir="ltr">q</bdi> עוצרת על <bdi dir="ltr">nil</bdi>, ועל קלט אחר רק אם <span class="ltr"><span class="ltr nw">|y| &lt; t</span></span>. יש מספר סופי של עצים בגודל קטן מ-<bdi dir="ltr">t</bdi>, ולכן <span class="ltr"><span class="ltr nw">q ∉ A</span></span>.</li>
 </ul>
-</details>
+</div></details>
 </div></div>
-
 <h3>שאלות סגורות</h3>
 <p>מבחן 2024/25 מועד א, חלק ב (8 נק' לכל שאלה). בכל שאלה יש לבחור תשובה אחת בדיוק.</p>
-<div class="box exercise"><div class="box-h"><span class="tag">שאלה סגורה</span> <span class="ht">בעיה שלמה ב-<bdi dir="ltr">RE</bdi></span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>שאלה סגורה:  <span class="ht">בעיה שלמה ב-<bdi dir="ltr">RE</bdi></span></span></div><div class="kbox-b">
 <p>תהי <span class="ltr"><span class="ltr nw">A ⊆ D</span></span> בעיית הכרעה שהיא <bdi dir="ltr">RE</bdi>-שלמה. אילו מהטענות הבאות נכונות?</p>
 <ol style="list-style-type:hebrew">
 <li>טענות ג, ד, ה נכונות, וטענה ב שגויה.</li>
@@ -441,11 +430,11 @@ p, q ∈ GOTO-prog</div>
 <li><span class="ltr"><span class="ltr nw">A ∉ R</span></span>.</li>
 <li>אף אחת מהטענות האחרות אינה נכונה.</li>
 </ol>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p><strong>תשובה א.</strong> <bdi dir="ltr">A</bdi> שלמה ב-<bdi dir="ltr">RE</bdi>, ולכן כל בעיה ב-<bdi dir="ltr">RE</bdi> מצטמצמת אליה, ובפרט <span class="ltr nw">HALT ≤rec A</span> (ג). <span class="ltr nw">A ∈ RE</span> ו-<bdi dir="ltr">HALT</bdi> שלמה ב-<bdi dir="ltr">RE</bdi>, ולכן <span class="ltr nw">A ≤rec HALT</span> (ד). מ-ג ומ-<span class="ltr"><span class="ltr nw">HALT ∉ R</span></span> נובע <span class="ltr nw">A ∉ R</span> (ה). אם <bdi dir="ltr">A</bdi> הייתה ב-<bdi dir="ltr">coRE</bdi>, יחד עם <span class="ltr"><span class="ltr nw">A ∈ RE</span></span> היינו מקבלים <span class="ltr"><span class="ltr nw">A ∈ R</span></span>, ולכן ב שגויה.</p>
-</details>
+</div></details>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">שאלה סגורה</span> <span class="ht">תכונות של רדוקציה</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>שאלה סגורה:  <span class="ht">תכונות של רדוקציה</span></span></div><div class="kbox-b">
 <p>תהיינה <bdi dir="ltr">A, B</bdi> בעיות הכרעה, ונניח ש-<span class="ltr"><span class="ltr nw">A ≤rec B</span></span>. אילו מהטענות הבאות נכונות?</p>
 <ol style="list-style-type:hebrew">
 <li>אם <span class="ltr"><span class="ltr nw">A ∈ R</span></span> אז <span class="ltr"><span class="ltr nw">A ∩ B ∈ R</span></span>.</li>
@@ -455,7 +444,7 @@ p, q ∈ GOTO-prog</div>
 <li>אם <bdi dir="ltr">A</bdi> אינסופית אז <bdi dir="ltr">B</bdi> אינסופית.</li>
 <li>בדיוק שתיים מבין הטענות האחרות נכונות.</li>
 </ol>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p><strong>תשובה ב.</strong> זה משפט הרדוקציה. השאר שגויות:</p>
 <ul>
 <li><strong>א:</strong> <span class="ltr nw">A = D</span> (כריעה) ו-<span class="ltr nw">B = HALT</span>. <span class="ltr nw">D ≤rec HALT</span> (שולחים הכל לאיבר קבוע של <bdi dir="ltr">HALT</bdi>), אבל <span class="ltr"><span class="ltr nw">A ∩ B = HALT ∉ R</span></span>.</li>
@@ -464,9 +453,9 @@ p, q ∈ GOTO-prog</div>
 <li><strong>ה:</strong> <span class="ltr nw">D ≤rec {b}</span> לכל <bdi dir="ltr">b</bdi> (שולחים הכל ל-<bdi dir="ltr">b</bdi>), ו-<span class="ltr nw">{b}</span> סופית.</li>
 <li><strong>ו:</strong> רק אחת נכונה.</li>
 </ul>
-</details>
+</div></details>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">שאלה סגורה</span> <span class="ht">מחלקת הבעיות הלא-כריעות</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>שאלה סגורה:  <span class="ht">מחלקת הבעיות הלא-כריעות</span></span></div><div class="kbox-b">
 <p>נגדיר את <bdi dir="ltr">U</bdi> להיות מחלקת כל בעיות ההכרעה <strong>שאינן</strong> כריעות. נתונות הטענות:</p>
 <ol style="list-style-type:lower-roman">
 <li><bdi dir="ltr">U</bdi> סגורה למשלים.</li>
@@ -474,16 +463,16 @@ p, q ∈ GOTO-prog</div>
 <li>לכל שתי בעיות הכרעה <bdi dir="ltr">A, B</bdi> לא טריוויאליות: אם <span class="ltr"><span class="ltr nw">A ∈ U</span></span> וגם <span class="ltr"><span class="ltr nw">B ∉ U</span></span>, אז <span class="ltr"><span class="ltr nw">B ≤rec A</span></span>.</li>
 </ol>
 <p>אילו מהטענות נכונות?</p><ol style="list-style-type:hebrew"><li>רק טענה <bdi dir="ltr">i</bdi> נכונה.</li><li>רק טענה <bdi dir="ltr">ii</bdi> נכונה.</li><li>רק טענה <bdi dir="ltr">iii</bdi> נכונה.</li><li>טענות <bdi dir="ltr">i</bdi> ו-<bdi dir="ltr">ii</bdi> נכונות.</li><li>טענות <bdi dir="ltr">i</bdi> ו-<bdi dir="ltr">iii</bdi> נכונות.</li><li>טענות <bdi dir="ltr">ii</bdi> ו-<bdi dir="ltr">iii</bdi> נכונות.</li></ol>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p><strong>תשובה ה (<bdi dir="ltr">i</bdi> ו-<bdi dir="ltr">iii</bdi>).</strong></p>
 <ul>
 <li><strong><bdi dir="ltr">i</bdi> נכונה:</strong> אם <span class="ltr nw">Ā</span> הייתה כריעה, גם <bdi dir="ltr">A</bdi> הייתה כריעה (משפט המשלים).</li>
 <li><strong><bdi dir="ltr">ii</bdi> שגויה:</strong> <span class="ltr"><span class="ltr nw">HALT, co-HALT ∈ U</span></span>, אבל האיחוד שלהן הוא <bdi dir="ltr">D</bdi>, שכריעה.</li>
 <li><strong><bdi dir="ltr">iii</bdi> נכונה:</strong> <span class="ltr"><span class="ltr nw">B ∈ R</span></span> ו-<bdi dir="ltr">A</bdi> לא טריוויאלית, ולכן <span class="ltr nw">B ≤rec A</span> (הטענה "כל בעיה כריעה מצטמצמת לכל בעיה לא טריוויאלית").</li>
 </ul>
-</details>
+</div></details>
 </div></div>
-<div class="box summary"><div class="box-h"><span class="tag">סיכום</span> <span class="ht">מה לקחת מהפרק כולו</span></div><div class="box-body">
+<div class="kbox summary"><div class="kbox-h"><span>סיכום:  <span class="ht">מה לקחת מהפרק כולו</span></span></div><div class="kbox-b">
 <ul>
 <li>רדוקציה: תוכנית <strong>שעוצרת תמיד</strong>, עם <span class="ltr nw">d ∈ A ⟺ r(d) ∈ B</span>. טרנזיטיבית, ושומרת גם על המשלימים.</li>
 <li><span class="ltr"><span class="ltr nw">A ≤rec B</span></span>: <bdi dir="ltr">B</bdi> קלה <span class="ltr nw">⟹ A</span> קלה; <bdi dir="ltr">A</bdi> קשה <span class="ltr nw">⟹ B</span> קשה. כדי להוכיח שבעיה קשה, מצמצמים <strong>אליה</strong> בעיה קשה ידועה.</li>
@@ -492,14 +481,9 @@ p, q ∈ GOTO-prog</div>
 <li>רייס: כל תכונה סמנטית לא טריוויאלית של תוכניות בשפה מ"ס אינה כריעה. לפני שמשתמשים בו בודקים: (1) זו תכונה של תוכניות, (2) סמנטית, (3) לא טריוויאלית.</li>
 </ul>
 </div></div>
-
-
-
-
-<div class="pager" data-static><a class="prev" href="chred-rice.html">הקודם: 10.2 · דירוג בעיות ומשפט רייס</a><a class="next" href="chtm.html">הבא: 11.1 · הגדרה, חשיבות והכרעה</a></div>
+<div class="pager" data-static=""><a class="prev" href="chred-rice.html">הקודם: 10.2 · דירוג בעיות ומשפט רייס</a><a class="next" href="chtm.html">הבא: 11.1 · הגדרה, חשיבות והכרעה</a></div>
 </section>
 
-<div class="foot">מבוסס על כל מצגות הקורס חישוביות. התרגילים והפתרונות נכתבו לפי השאלות הפתוחות שבשקפים; את תוכניות הדוגמה אפשר להריץ במעבדות.</div>
 </div></main>
 </div>
 <script>

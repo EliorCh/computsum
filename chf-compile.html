@@ -310,19 +310,14 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
   </div>
 </aside>
 <main><div class="col">
-<section class="chapter" id="chF" data-title="קומפילציה מ-F ל-GOTO">
-<div class="eyebrow">פרק 6 · שפת <bdi dir="ltr">F</bdi> · חלק 3 מתוך 4</div>
+<section class="chapter" data-title="קומפילציה מ-F ל-GOTO" id="chF">
+<div class="chaprow"><div class="eyebrow">פרק 6 · שפת <bdi dir="ltr">F</bdi> · חלק 3 מתוך 4</div><p class="src">מצגת 6 + <bdi dir="ltr">comp-6a</bdi> · בספר פרקים 5, 7</p></div>
 <h1>קומפילציה מ-<bdi dir="ltr">F</bdi> ל-<bdi dir="ltr">GOTO</bdi></h1>
-<p class="hook">ב-<bdi dir="ltr">GOTO</bdi> אין רקורסיה ואין ביטויים מקוננים. בעמוד הזה: איך שתי מחסניות שוברות את הרקורסיה, ואיך קוראים את טבלת הקומפילציה.</p>
-<div class="box theory def"><div class="box-h"><span class="tag">📘 הגדרות</span></div><div class="box-body"><dl class="defs">
-<dt>מחסנית</dt><dd>מבנה שבו מוציאים קודם את מה שהוכנס אחרון.</dd>
-<dt>מחסנית הערכים</dt><dd>שומרת תוצאות ביניים. תרגום של כל ביטוי משאיר את הערך שלו בראשה.</dd>
-<dt>מחסנית כתובות החזרה</dt><dd>שומרת לאן לחזור בסוף כל קריאה לפונקציה.</dd>
-</dl><p style="margin:12px 0 0"><bdi dir="ltr">push</bdi>:</p><span class="fline mathl">push x, S   ≡   S := cons x S</span><p style="margin:12px 0 0"><bdi dir="ltr">pop</bdi>:</p><span class="fline mathl">pop x, S   ≡   x := hd S ; S := tl S</span></div></div>
+<p class="hook">ב-<bdi dir="ltr">GOTO</bdi> אין רקורסיה. איך בכל זאת מתרגמים אליה פונקציה שקוראת לעצמה?</p><p class="klead"><strong>מחסנית</strong> היא מבנה שבו מוציאים קודם את מה שנכנס אחרון. התרגום משתמש בשתיים: <strong>מחסנית ערכים</strong> שומרת תוצאות ביניים, ו<strong>מחסנית כתובות חזרה</strong> זוכרת לאן לחזור בסוף כל קריאה.</p>
 
 <h2 id="chF-compile">קומפילציה מ-<bdi dir="ltr">F</bdi> ל-<bdi dir="ltr">GOTO</bdi></h2>
 <p><strong>הרעיון:</strong> ב-<bdi dir="ltr">GOTO</bdi> אין רקורסיה ואין ביטויים מקוננים. לכן התוכנית המתורגמת משתמשת בשתי <strong>מחסניות</strong>:</p>
-<div class="box theory"><div class="box-h"><span class="tag">רעיון</span> <span class="ht">מה האתגר האמיתי כאן</span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>רעיון:  <span class="ht">מה האתגר האמיתי כאן</span></span></div><div class="kbox-b">
 <ul>
 <li><strong>האתגר העיקרי הוא שבירת הרקורסיה</strong>, לא הביטויים המקוננים. ביטויים כבר יודעים לפרק בעזרת משתני עזר (כמו ב-<span class="ltr nw">WHILE<sup>OP1</sup></span>).</li>
 <li><strong>למה שתי מחסניות:</strong> מחסנית הערכים שומרת תוצאות ביניים. מחסנית כתובות החזרה אומרת לאן לחזור בסוף קריאה. יש כמה מקומות בתוכנית שקוראים לפונקציה, ובקריאות מקוננות צריך לחזור אליהם בסדר הפוך (<bdi dir="ltr">LIFO</bdi>), ולכן משתנה אחד לא מספיק. ("כמו באסמבלי": קריאה דוחפת, חזרה מוציאה.)</li>
@@ -338,7 +333,6 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <p>מימוש פעולות המחסנית ב-<bdi dir="ltr">GOTO</bdi>:</p>
 <div class="f ltr">push x, stack   ≡   stack := cons x stack
 pop x, stack    ≡   x := hd stack;  stack := tl stack</div>
-
 <div class="tbl"><table>
 <tr><th>קלט (<bdi dir="ltr">F</bdi>)</th><th>פלט (<bdi dir="ltr">GOTO</bdi>)</th></tr>
 <tr><td class="mono">read X
@@ -381,13 +375,12 @@ goto FUNC</td></tr>
 </table></div>
 <p>קו תחתון = הטיפול הרקורסיבי באותה טבלה (כמו בפרק 3). כמה פרטים שכדאי לשים לב אליהם:</p>
 <ul>
-<li><strong>cons:</strong> מחשבים קודם את <bdi dir="ltr">E1</bdi> ואחר כך את <bdi dir="ltr">E2</bdi>, ולכן <bdi dir="ltr">E2</bdi> נמצא בראש המחסנית. מוציאים קודם את <bdi dir="ltr">Tmp2</bdi> ורק אז את <bdi dir="ltr">Tmp1</bdi>. ב-<bdi dir="ltr">comp-6a</bdi> הסדר הפוך: קודם מחשבים את <bdi dir="ltr">E2</bdi>, כך ש-<bdi dir="ltr">E1</bdi> נמצא בראש המחסנית ומוציאים אותו ראשון. שתי הגרסאות נכונות, כל עוד ה-pop מתאים לסדר ה-push. במבחן כדאי לכתוב כמו בשקף.</li>
+<li><strong>cons:</strong> מחשבים קודם את <bdi dir="ltr">E1</bdi> ואחר כך את <bdi dir="ltr">E2</bdi>, ולכן <bdi dir="ltr">E2</bdi> נמצא בראש המחסנית. מוציאים קודם את <bdi dir="ltr">Tmp2</bdi> ורק אז את <bdi dir="ltr">Tmp1</bdi>. ב-<bdi dir="ltr">comp-6a</bdi> הסדר הפוך: קודם מחשבים את <bdi dir="ltr">E2</bdi>, כך ש-<bdi dir="ltr">E1</bdi> נמצא בראש המחסנית ומוציאים אותו ראשון. שתי הגרסאות נכונות, כל עוד ה-pop מתאים לסדר ה-push.</li>
 <li><strong>קריאה:</strong> הארגומנטים נדחפים לפי הסדר, ולכן בכניסה לפונקציה מוציאים אותם בסדר <strong>הפוך</strong>: קודם <bdi dir="ltr">Xk</bdi> ובסוף <bdi dir="ltr">X1</bdi>.</li>
 <li><strong>Ncall</strong> הוא מספר ההוראה שאחרי ה-<bdi dir="ltr">goto FUNC</bdi>, כלומר המקום שאליו חוזרים. הקומפיילר יודע אותו כי הוא ממספר את ההוראות.</li>
 <li><strong><span class="ltr nw">goto L</span></strong>, כש-<bdi dir="ltr">L</bdi> הוא משתנה ולא מספר קבוע, הוא ממתיק: ב-<bdi dir="ltr">GOTO</bdi> אפשר לקפוץ רק לתווית קבועה. מממשים אותו כשרשרת של <bdi dir="ltr">if</bdi>-ים שבודקת את <bdi dir="ltr">L</bdi> מול כל אחת מכתובות החזרה האפשריות (יש מספר סופי של קריאות בתוכנית).</li>
 </ul>
-
-<div class="box example"><div class="box-h"><span class="tag">הרצה</span> <span class="ht"><bdi dir="ltr">len</bdi> על הקלט (<bdi dir="ltr">nil</bdi>), אחרי הקומפילציה</span></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>הרצה:  <span class="ht"><bdi dir="ltr">len</bdi> על הקלט (<bdi dir="ltr">nil</bdi>), אחרי הקומפילציה</span></span></div><div class="kbox-b">
 <p>הקוד שיצא מהטבלה (<bdi dir="ltr">L1, L5</bdi> הן כתובות החזרה):</p>
 <pre class="wh">  push X, Val
   push L1, Ret
@@ -452,28 +445,24 @@ END:
 <tr><td class="c">26</td><td class="mono">goto END</td><td class="mono">[(nil)]</td><td class="mono">[]</td></tr>
 <tr><td class="c">27</td><td class="mono">pop Y, Val</td><td class="mono">[]</td><td class="mono">[]</td></tr>
 </table></div>
-
 <p>שימו לב לשורות 12–19: הקריאה הרקורסיבית דוחפת את <bdi dir="ltr">L5</bdi> ל-<bdi dir="ltr">Ret</bdi>, והחזרה ממנה מוציאה את <bdi dir="ltr">L5</bdi>. בשורה 25 חוזרים לקריאה הראשונה (<bdi dir="ltr">L1</bdi>). בסוף נשאר ב-<bdi dir="ltr">Val</bdi> הערך <code>(nil)</code>, וזה הפלט.</p>
 </div></div>
-
-<div class="box warn"><div class="box-h"><span class="tag">נקודה עדינה</span> <span class="ht">פרמטר שנקרא אחרי קריאה רקורסיבית</span></div><div class="box-body">
+<div class="kbox warn"><div class="kbox-h"><span>נקודה עדינה:  <span class="ht">פרמטר שנקרא אחרי קריאה רקורסיבית</span></span></div><div class="kbox-b">
 <p>בטבלה, הפרמטרים <bdi dir="ltr">X1</bdi>…<bdi dir="ltr">Xk</bdi> הם <strong>משתני <bdi dir="ltr">GOTO</bdi> רגילים</strong>, משותפים לכל הקריאות. קריאה רקורסיבית מבצעת <span class="ltr nw">pop Xk … pop X1</span> ודורסת את הערכים של הקריאה שמעליה. אם אחרי החזרה הגוף קורא שוב פרמטר, הוא יקבל ערך שגוי.</p>
-<p>דוגמה שבדקתי במפרש של המעבדה:</p>
+<p>דוגמה שבהרצה רואים של המעבדה:</p>
 <pre class="wh">read x; write f(x)
   where f(x) = if x then cons f(tl x) x else nil</pre>
 <p>ב-<span class="ltr nw">cons f(tl x) x</span>, את <bdi dir="ltr">x</bdi> קוראים <strong>אחרי</strong> הקריאה <span class="ltr nw">f(tl x)</span>. על הקלט <code>(nil)</code> התוכנית המקורית מחזירה <code>(nil nil)</code>, אבל התרגום לפי הטבלה מחזיר <code>(nil)</code>.</p>
-<p><strong>התיקון:</strong> לפני כל קריאה מתוך גוף הפונקציה דוחפים את ערכי הפרמטרים הנוכחיים למחסנית (למשל ל-<bdi dir="ltr">Ret</bdi>, מתחת לכתובת החזרה), ואחרי החזרה מוציאים אותם בחזרה. עם התיקון התרגום נותן את הפלט הנכון בכל הדוגמאות שבדקתי. בכל התוכניות בשקפים (<bdi dir="ltr">len, add, size</bdi>) הבעיה לא מתעוררת, כי אחרי כל קריאה לא קוראים יותר פרמטרים.</p>
+<p><strong>התיקון:</strong> לפני כל קריאה מתוך גוף הפונקציה דוחפים את ערכי הפרמטרים הנוכחיים למחסנית (למשל ל-<bdi dir="ltr">Ret</bdi>, מתחת לכתובת החזרה), ואחרי החזרה מוציאים אותם בחזרה. עם התיקון התרגום נותן את הפלט הנכון בכל הדוגמאות. בתוכניות הפשוטות (<bdi dir="ltr">len, add, size</bdi>) הבעיה לא מתעוררת, כי אחרי כל קריאה לא קוראים יותר פרמטרים.</p>
 </div></div>
-
-<div class="box exercise"><div class="box-h"><span class="tag">✍ תרגיל</span> <span class="ht">השלימו את ההוכחה</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">השלימו את ההוכחה</span></span></div><div class="kbox-b">
 <p><strong>משפט:</strong> <span class="ltr"><span class="ltr nw">WHILE ⪰ F</span></span>. הוכחה: הראינו כעת כי ______, ומוקדם יותר הראינו כי ______, ולכן <span class="ltr"><span class="ltr nw">WHILE ⪰ F</span></span>. ושאלה: האם <span class="ltr"><span class="ltr nw">F ⪰ WHILE</span></span>?</p>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p>הראינו כעת קומפיילר מ-<bdi dir="ltr">F</bdi> ל-<bdi dir="ltr">GOTO</bdi>, ולכן <span class="ltr"><span class="ltr nw">GOTO ⪰ F</span></span>. מוקדם יותר הראינו ש-<span class="ltr nw">WHILE ⪰ GOTO</span> (בפרק 5: <span class="ltr nw">WHILE ≡ GOTO</span>). לפי טרנזיטיביות <span class="ltr"><span class="ltr nw">WHILE ⪰ F</span></span>.</p>
 <p>והתשובה לשאלה היא כן, <span class="ltr"><span class="ltr nw">F ⪰ WHILE</span></span>. ההוכחה בחלק הבא, בעזרת מפרש.</p>
-</details>
+</div></details>
 </div></div>
-
-<div class="box summary"><div class="box-h"><span class="tag">המסקנה החשובה</span> <span class="ht"><span class="ltr nw">WHILE ≡ GOTO ≡ F</span></span></div><div class="box-body">
+<div class="kbox summary"><div class="kbox-h"><span>המסקנה החשובה:  <span class="ht"><span class="ltr nw">WHILE ≡ GOTO ≡ F</span></span></span></div><div class="kbox-b">
 <p>העיקר כאן הוא המסקנה. מבנה ההוכחה:</p>
 <ol>
 <li><strong>טענת עזר 1:</strong> <span class="ltr nw">GOTO ⪰ F</span>, בקומפיילר עם שתי המחסניות. יחד עם <span class="ltr nw">WHILE ≡ GOTO</span> מקבלים <span class="ltr nw">WHILE ⪰ F</span>.</li>
@@ -482,19 +471,14 @@ END:
 <p><strong>למה זה חשוב:</strong> ל-<bdi dir="ltr">WHILE</bdi> יש רק ארבע פקודות, והיא יודעת לעשות כל מה ששפת סף עם קפיצות (<bdi dir="ltr">GOTO</bdi>) ושפה רקורסיבית (<bdi dir="ltr">F</bdi>) יודעות. זה הבסיס לבחירה ב-<bdi dir="ltr">WHILE</bdi> כמודל החישובי של הקורס.</p>
 <p>לא כל שפה היא כזו: שפת <bdi dir="ltr">FOR</bdi> ממטלה 2 (לולאה שרצה מספר פעמים קבוע מראש) חלשה ממש מ-<bdi dir="ltr">WHILE</bdi>, כי תוכניות <bdi dir="ltr">FOR</bdi> תמיד עוצרות. ראו גם את שאלת המבחן עליה ב<a href="chcomp-exams.html#chComp-exams">פרק 8</a>.</p>
 </div></div>
-
-
-<div class="box summary"><div class="box-h"><span class="tag">📌 סיכום</span> <span class="ht">סיכום החלק</span></div><div class="box-body"><ul>
+<div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
 <li>האתגר העיקרי הוא שבירת הרקורסיה, לא הביטויים המקוננים.</li>
 <li>בקריאות מקוננות חוזרים בסדר הפוך, ולכן משתנה אחד לא מספיק לכתובת החזרה.</li>
 <li>כל ערך שמחושב נדחף למחסנית הערכים. לפני קריאה דוחפים את התווית שאליה צריך לחזור.</li>
 </ul></div></div>
-
-
-<div class="pager" data-static><a class="prev" href="chf-examples.html">הקודם: 6.2 · תוכניות לדוגמה וגרסאות של F</a><a class="next" href="chf-int.html">הבא: 6.4 · מפרש ב-F, מעבדה ומבחנים</a></div>
+<div class="pager" data-static=""><a class="prev" href="chf-examples.html">הקודם: 6.2 · תוכניות לדוגמה וגרסאות של F</a><a class="next" href="chf-int.html">הבא: 6.4 · מפרש ב-F, מעבדה ומבחנים</a></div>
 </section>
 
-<div class="foot">מבוסס על כל מצגות הקורס חישוביות. התרגילים והפתרונות נכתבו לפי השאלות הפתוחות שבשקפים; את תוכניות הדוגמה אפשר להריץ במעבדות.</div>
 </div></main>
 </div>
 <script>

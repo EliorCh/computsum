@@ -311,17 +311,12 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </aside>
 <script>(function(){var M={"chF-examples": "chf-examples", "chF-variants": "chf-examples", "chF-compile": "chf-compile", "chF-int": "chf-int", "chF-lab": "chf-int", "flab": "chf-int", "fl-preset": "chf-int", "fl-src": "chf-int", "fl-in": "chf-int", "fl-run": "chf-int", "fl-comp": "chf-int", "fl-save": "chf-int", "fl-stats": "chf-int", "fl-out": "chf-int", "fl-code": "chf-int", "chF-exams": "chf-int"};var h=decodeURIComponent(location.hash.slice(1));if(M[h])location.replace(M[h]+".html#"+h);})();</script>
 <main><div class="col">
-<section class="chapter" id="chF" data-title="שפת F: תחביר וזמן ריצה">
-<div class="eyebrow">פרק 6 · שפת <bdi dir="ltr">F</bdi> · חלק 1 מתוך 4</div>
+<section class="chapter" data-title="שפת F: תחביר וזמן ריצה" id="chF">
+<div class="chaprow"><div class="eyebrow">פרק 6 · שפת <bdi dir="ltr">F</bdi> · חלק 1 מתוך 4</div><p class="src">מצגת 6 + <bdi dir="ltr">comp-6a</bdi> · בספר פרקים 5, 7</p></div>
 <h1>שפת <bdi dir="ltr">F</bdi>: תחביר וזמן ריצה</h1>
-<p class="hook">הסוג השלישי של שפות: בלי פקודות ובלי השמות, רק ביטויים ורקורסיה. בעמוד הזה: ביטוי מותנה, פונקציית העזר, התחביר, ואיך סופרים זמן ריצה.</p>
-<div class="box theory def"><div class="box-h"><span class="tag">📘 הגדרות</span></div><div class="box-body"><dl class="defs">
-<dt>שפה פונקציונלית</dt><dd>שפה בלי פקודות והשמות. יש בה רק ביטויים ורקורסיה.</dd>
-<dt>פרמטר</dt><dd>משתנה הקלט. ערכו לא משתנה לעולם, כי אין השמות.</dd>
-<dt>ביטוי מותנה</dt><dd>בוחר איזה ערך יהיה לביטוי, לפי תנאי.</dd>
-<dt>פונקציית העזר</dt><dd>הפונקציה היחידה שמותר להגדיר ב-<bdi dir="ltr">F</bdi>. היא יכולה לקרוא לעצמה.</dd>
-</dl><p style="margin:12px 0 0">תוכנית <bdi dir="ltr">F</bdi>:</p><span class="fline mathl">read X ; write E   where f(X1, …, Xk) = B</span><p style="margin:12px 0 0">ביטוי מותנה:</p><span class="fline mathl">if E then E1 else E2</span></div></div>
-<p style="color:var(--muted);font-size:.95em;margin:10px 0 18px">📅 מהקורס: מצגת <span class="ltr nw">6 + comp-6a</span> · בספר פרקים 5, 7</p>
+<p class="hook">שפה בלי פקודות ובלי השמות: רק ביטויים ורקורסיה.</p><p class="klead"><strong><bdi dir="ltr">F</bdi></strong> היא <strong>שפה פונקציונלית</strong>. ערך של <strong>פרמטר</strong> לא משתנה אף פעם, כי אין השמות. במקום לולאה יש <strong>פונקציית עזר</strong> אחת שיכולה לקרוא לעצמה, ו<strong>ביטוי מותנה</strong> שבוחר איזה ערך להחזיר.</p>
+
+
 <h2 id="chF-what">מה זו שפה פונקציונלית</h2>
 <div class="tbl"><table>
 <tr><th>שפה</th><th>ממה בנויה תוכנית</th></tr>
@@ -335,52 +330,47 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </ul>
 <pre class="wh">read X; write E</pre>
 <p>כאשר <bdi dir="ltr">E</bdi> הוא ביטוי.</p>
-
-<div class="box theory"><div class="box-h"><span class="tag">היעדר משתנים</span> <span class="ht">פרמטרים במקום משתנים</span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>היעדר משתנים:  <span class="ht">פרמטרים במקום משתנים</span></span></div><div class="kbox-b">
 <p>אין פקודות, ולכן אי אפשר לבצע השמה. מכאן שאין צורך במשתנים: אין דרך לתת להם ערך. ה"משתנה" היחיד הוא משתנה הקלט, וערכו לא משתנה לעולם, ולכן קוראים לו <strong>פרמטר</strong>.</p>
 </div></div>
-
-<div class="box exercise"><div class="box-h"><span class="tag">✍ דוגמה 1</span> <span class="ht">מה התוכנית מחשבת?</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>דוגמה 1:  <span class="ht">מה התוכנית מחשבת?</span></span></div><div class="kbox-b">
 <pre class="wh">read X
 write cons (tl X) (hd X)</pre>
 <p>השלימו: <span class="ltr"><span class="ltr nw">f(x) = ______</span></span></p>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <div class="f ltr">f(x) = (t . h)        if x = (h . t)
 f(x) = (nil . nil)    if x = nil</div>
-<p>זה בדיוק הביטוי משקף 44 של פרק <bdi dir="ltr">WHILE</bdi>: מחליף בין הראש לזנב. כש-<span class="ltr nw">x = nil</span>, גם <bdi dir="ltr">hd</bdi> וגם <bdi dir="ltr">tl</bdi> נותנים <bdi dir="ltr">nil</bdi>.</p>
-</details>
+<p>הביטוי מחליף בין הראש לזנב. כש-<span class="ltr" style="white-space:nowrap">x = nil</span>, גם <bdi dir="ltr">hd</bdi> וגם <bdi dir="ltr">tl</bdi> נותנים <bdi dir="ltr">nil</bdi>.</p>
+</div></details>
 </div></div>
-
 <h2 id="chF-if">ביטוי מותנה</h2>
 <p>אין פקודות, ולכן מבנה התנאי הוא <strong>ביטוי</strong> מותנה:</p>
 <pre class="wh">if E then E1 else E2</pre>
-<div class="box warn"><div class="box-h"><span class="tag">שימו לב</span> <span class="ht">אותה מילה <bdi dir="ltr">if</bdi>, משמעות אחרת בכל שפה</span></div><div class="box-body">
+<div class="kbox warn"><div class="kbox-h"><span>שימו לב:  <span class="ht">אותה מילה <bdi dir="ltr">if</bdi>, משמעות אחרת בכל שפה</span></span></div><div class="kbox-b">
 <div class="tbl"><table>
 <tr><th>שפה</th><th>הצורה</th><th>סוג</th><th>מה זה עושה</th></tr>
 <tr><td><bdi dir="ltr">WHILE</bdi></td><td class="mono">if E then C1 else C2</td><td>פקודה מותנית</td><td>בוחרת איזו <strong>פקודה</strong> לבצע: <bdi dir="ltr">C1</bdi> או <bdi dir="ltr">C2</bdi></td></tr>
 <tr><td><bdi dir="ltr">GOTO</bdi></td><td class="mono">if X then L1 else L2</td><td>קפיצה מותנית</td><td>לפי <strong>משתנה</strong> (לא ביטוי) בוחרת לאיזו <strong>תווית</strong> לקפוץ</td></tr>
 <tr><td><bdi dir="ltr">F</bdi></td><td class="mono">if E then E1 else E2</td><td>ביטוי מותנה</td><td>בוחרת איזה <strong>ערך</strong> יהיה לביטוי: של <bdi dir="ltr">E1</bdi> או של <bdi dir="ltr">E2</bdi></td></tr>
 </table></div>
-<p>המילה <bdi dir="ltr">if</bdi> זהה, אבל בכל שפה יש לה משמעות אחרת. במבחן כדאי לשים לב באיזו שפה מדובר.</p>
+<p>המילה <bdi dir="ltr">if</bdi> זהה, אבל בכל שפה יש לה משמעות אחרת. כדאי לשים לב באיזו שפה מדובר.</p>
 </div></div>
 <p><strong>סמנטיקה:</strong> אם הערך של <bdi dir="ltr">E</bdi> שונה מ-<bdi dir="ltr">nil</bdi>, ערך הביטוי כולו הוא הערך של <bdi dir="ltr">E1</bdi>. אחרת, הערך של <bdi dir="ltr">E2</bdi>. (בדומה לביטוי <code>c ? a : b</code> בשפת <bdi dir="ltr">C</bdi>.)</p>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ דוגמה 2</span> <span class="ht">מה התוכנית מחשבת?</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>דוגמה 2:  <span class="ht">מה התוכנית מחשבת?</span></span></div><div class="kbox-b">
 <pre class="wh">read X
 write if X then cons (tl X) (hd X)
       else nil</pre>
 <p>השלימו: <span class="ltr"><span class="ltr nw">g(x) = ______</span></span></p>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <div class="f ltr">g(x) = (t . h)    if x = (h . t)
 g(x) = nil        if x = nil</div>
 <p>ההבדל מדוגמה 1 הוא רק במקרה <span class="ltr nw">x = nil</span>: כאן מוחזר <bdi dir="ltr">nil</bdi> ולא <span class="ltr nw">(nil . nil)</span>.</p>
-</details>
+</div></details>
 </div></div>
-
-<div class="box warn"><div class="box-h"><span class="tag">שימו לב</span> <span class="ht">האם <bdi dir="ltr">where</bdi> הוא חובה?</span></div><div class="box-body">
+<div class="kbox warn"><div class="kbox-h"><span>שימו לב:  <span class="ht">האם <bdi dir="ltr">where</bdi> הוא חובה?</span></span></div><div class="kbox-b">
 <p>לפי התחביר המופשט, כל תוכנית כוללת הגדרה של פונקציית עזר אחת: <code>where f(…) = B</code>. כשהביטוי הראשי לא קורא לפונקציה, כתיבה בלי <bdi dir="ltr">where</bdi> היא קיצור מקובל. בתחביר הקונקרטי כותבים אז <bdi dir="ltr">nil</bdi> במקום <bdi dir="ltr">B</bdi>, והתוכנית היא <span class="ltr nw">(E nil)</span>.</p>
 <p><strong>הדרך הבטוחה:</strong> תמיד אפשר להוסיף פונקציית עזר שלא משתמשים בה.</p>
 </div></div>
-
 <h2 id="chF-aux">פונקציית העזר, ורקורסיה</h2>
 <p>שפת <bdi dir="ltr">F</bdi> מאפשרת להגדיר <strong>פונקציית עזר אחת ויחידה</strong>, ולהשתמש בה בתוך הביטוי שהתוכנית מחשבת:</p>
 <pre class="wh">read X
@@ -392,19 +382,18 @@ write if X then f(X) else nil
 <li><strong>פונקציית העזר מאפשרת רקורסיה</strong>: <bdi dir="ltr">f</bdi> יכולה לקרוא לעצמה. זה התחליף של <bdi dir="ltr">F</bdi> ללולאות.</li>
 <li>מותר לתת לפרמטר שם אחר כדי שהקוד יהיה קריא, למשל <bdi dir="ltr">L</bdi> במקום <bdi dir="ltr">X</bdi> כשחושבים על הקלט כרשימה. זה לא משנה את המשמעות.</li>
 </ul>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ דוגמה 3</span> <span class="ht">אפיון סמנטי</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>דוגמה 3:  <span class="ht">אפיון סמנטי</span></span></div><div class="kbox-b">
 <pre class="wh">read X
 write f(X)
   where f(Y) = if Y then cons nil f(tl Y)
                else nil</pre>
 <p>רשמו את האפיון הסמנטי: <span class="ltr nw">∀d ∈ D : ⟦p⟧d = ______</span></p>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <div class="f ltr">∀ d ∈ D :   ⟦p⟧ d = nil^(#d)</div>
-<p>זו התוכנית <strong>len</strong>. כל קריאה מורידה איבר אחד (<code>tl Y</code>) ומוסיפה <bdi dir="ltr">nil</bdi> אחד למונה (<code>cons nil …</code>). כש-<bdi dir="ltr">Y</bdi> מגיע ל-<bdi dir="ltr">nil</bdi>, הרקורסיה נעצרת ומחזירה <bdi dir="ltr">nil</bdi>. על <code>(1 2 3)</code> הפלט הוא <code>(nil nil nil)</code>, בדקתי במעבדה למטה.</p>
-</details>
+<p>זו התוכנית <strong>len</strong>. כל קריאה מורידה איבר אחד (<code>tl Y</code>) ומוסיפה <bdi dir="ltr">nil</bdi> אחד למונה (<code>cons nil …</code>). כש-<bdi dir="ltr">Y</bdi> מגיע ל-<bdi dir="ltr">nil</bdi>, הרקורסיה נעצרת ומחזירה <bdi dir="ltr">nil</bdi>. על <code>(1 2 3)</code> הפלט הוא <code>(nil nil nil)</code>.</p>
+</div></details>
 </div></div>
-
-<div class="box example"><div class="box-h"><span class="tag">דוגמה</span> <span class="ht">הרצה יבשה של <bdi dir="ltr">len</bdi> על <span class="ltr nw">((nil))</span> ועל <span class="ltr nw">(nil nil)</span></span></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>דוגמה:  <span class="ht">הרצה יבשה של <bdi dir="ltr">len</bdi> על <span class="ltr nw">((nil))</span> ועל <span class="ltr nw">(nil nil)</span></span></span></div><div class="kbox-b">
 <p>קל להסתבך כאן, בגלל המעבר בין כתיב רשימות לכתיב עצים. <span class="ltr nw">((nil))</span> היא רשימה עם <strong>איבר אחד</strong>, והאיבר הוא בעצמו הרשימה <span class="ltr nw">(nil)</span>. בכתיב עצים זה <span class="ltr nw">((nil.nil).nil)</span>. לכן יש קריאה רקורסיבית אחת בלבד לפני שמגיעים ל-<bdi dir="ltr">nil</bdi>:</p>
 <div class="f ltr fl">len( ((nil)) )  =  cons nil len( nil )        tl ((nil)) = nil
                =  cons nil nil
@@ -416,10 +405,9 @@ write f(X)
                  =  (nil nil)                  the encoding of 2</div>
 <p>הקלט <span class="ltr nw">(nil nil)</span> הוא גם המספר 2, והפלט שווה לו. זה לא מקרה: האורך של <span class="ltr nw">nil<sup>n</sup></span> הוא <bdi dir="ltr">n</bdi>. (נבדק במפרש של האתר.)</p>
 </div></div>
-<div class="box warn"><div class="box-h"><span class="tag">שימו לב</span> <span class="ht">תנאי עצירה בכל הגדרה רקורסיבית</span></div><div class="box-body">
+<div class="kbox warn"><div class="kbox-h"><span>שימו לב:  <span class="ht">תנאי עצירה בכל הגדרה רקורסיבית</span></span></div><div class="kbox-b">
 <p>אם ב-<bdi dir="ltr">len</bdi> כותבים <code>f(Y)</code> במקום <code>f(tl Y)</code>, הקריאה הרקורסיבית מקבלת את אותו קלט, והחישוב לא עוצר על אף רשימה לא ריקה. כך <bdi dir="ltr">F</bdi> מחשבת גם פונקציות חלקיות. לכן בכל הגדרה רקורסיבית בודקים: יש מקרה בסיס, וכל קריאה מתקרבת אליו.</p>
 </div></div>
-
 <h2 id="chF-syntax">תחביר מופשט ותחביר קונקרטי</h2>
 <pre class="wh">Program ::= read X ; write E  where f(X1,…,Xk) = B
 
@@ -433,7 +421,7 @@ E, B, E1,…,Ek ∈ Expression ::= d
 
 X, X1,…,Xk ∈ Parameter        d ∈ D</pre>
 <p>לפונקציית העזר יכולים להיות כמה פרמטרים (<bdi dir="ltr">k</bdi> כלשהו), אבל יש <strong>רק פונקציה אחת</strong>.</p>
-<div class="box theory"><div class="box-h"><span class="tag">רעיון</span> <span class="ht">למה רק פונקציה אחת?</span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>רעיון:  <span class="ht">למה רק פונקציה אחת?</span></span></div><div class="kbox-b">
 <p>עם פונקציה אחת קל יותר להגדיר את התחביר הקונקרטי, כי בקריאה <code>(call …)</code> לא צריך לציין איזו פונקציה נקראת. פחות נוח לכתוב תוכניות, אבל נוח יותר להגדיר את השפה. בהמשך הפרק מראים ש-<span class="ltr nw">F<sup>+</sup></span>, עם כמה פונקציות, לא חזקה יותר.</p>
 </div></div>
 <div class="tbl"><table>
@@ -450,30 +438,24 @@ X, X1,…,Xk ∈ Parameter        d ∈ D</pre>
 </table></div>
 <p>השורה <span class="ltr nw">(E nil)</span>: כשאין פונקציית עזר, במקום <bdi dir="ltr">B</bdi> כותבים <bdi dir="ltr">nil</bdi>.</p>
 <p>שימו לב: בקריאה <code>(call …)</code> לא כתוב שם הפונקציה, כי יש רק פונקציה אחת. הקלט של התוכנית הוא <span class="ltr nw">(var nil)</span> כלומר "משתנה מספר 0", והפרמטרים של <bdi dir="ltr">f</bdi> הם <span class="ltr nw">(var nil^1)</span> עד <span class="ltr nw">(var nil^k)</span>.</p>
-
 <h2 id="chF-time">מודל זמן הריצה</h2>
 <ul>
 <li>גם כאן <bdi dir="ltr">unit cost</bdi>: כל פעולה בסיסית עולה יחידת זמן אחת.</li>
 <li>פעולות בסיסיות: גישה לקבוע או לפרמטר, הפעלת אופרטור, קריאה לפונקציית העזר, ובדיקת התנאי בביטוי מותנה.</li>
 <li>אנחנו מתעניינים בסדר גודל בלבד, ולכן <strong>מספיק לספור את מספר הקריאות לפונקציית העזר</strong>. בין שתי קריאות מתבצע רק מספר קבוע של פעולות (הגוף <bdi dir="ltr">B</bdi> סופי ואין בו לולאות).</li>
 </ul>
-<div class="box example"><div class="box-h"><span class="tag">דוגמה</span> <span class="ht">len</span></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>דוגמה:  <span class="ht">len</span></span></div><div class="kbox-b">
 <p>על רשימה באורך <bdi dir="ltr">n</bdi> מתבצעות <span class="ltr nw">n+1</span> קריאות ל-<bdi dir="ltr">f</bdi>: אחת לכל איבר, ועוד אחת על <bdi dir="ltr">nil</bdi>. לכן זמן הריצה <span class="ltr nw">Θ(n)</span>. המעבדה מציגה את מספר הקריאות.</p>
 </div></div>
-
-
-<div class="box summary"><div class="box-h"><span class="tag">📌 סיכום</span> <span class="ht">סיכום החלק</span></div><div class="box-body"><ul>
+<div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
 <li>המילה <bdi dir="ltr">if</bdi> מופיעה בשלוש השפות, ובכל אחת היא משהו אחר: פקודה ב-<bdi dir="ltr">WHILE</bdi>, קפיצה ב-<bdi dir="ltr">GOTO</bdi>, ביטוי ב-<bdi dir="ltr">F</bdi>.</li>
 <li>רקורסיה היא התחליף של <bdi dir="ltr">F</bdi> ללולאות.</li>
 <li>בין שתי קריאות לפונקציית העזר מתבצע רק מספר קבוע של פעולות, ולכן מספיק לספור קריאות.</li>
 <li>ב-<bdi dir="ltr">len</bdi> יש קריאה לכל איבר ועוד אחת על <bdi dir="ltr">nil</bdi>, ולכן זמן הריצה ליניארי.</li>
 </ul></div></div>
-
-
-<div class="pager" data-static><a class="prev" href="ch5-1var.html">הקודם: 5.4 · משתנה אחד, לולאה אחת ו-stop</a><a class="next" href="chf-examples.html">הבא: 6.2 · תוכניות לדוגמה וגרסאות של F</a></div>
+<div class="pager" data-static=""><a class="prev" href="ch5-1var.html">הקודם: 5.4 · משתנה אחד, לולאה אחת ו-stop</a><a class="next" href="chf-examples.html">הבא: 6.2 · תוכניות לדוגמה וגרסאות של F</a></div>
 </section>
 
-<div class="foot">מבוסס על כל מצגות הקורס חישוביות. התרגילים והפתרונות נכתבו לפי השאלות הפתוחות שבשקפים; את תוכניות הדוגמה אפשר להריץ במעבדות.</div>
 </div></main>
 </div>
 <script>

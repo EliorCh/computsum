@@ -311,18 +311,12 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </aside>
 <script>(function(){var M={"ch5-goto": "ch5-goto", "ch5-w2g": "ch5-goto", "ch5-g2w": "ch5-goto", "ch5-int": "ch5-int", "ch5-1var": "ch5-1var", "ch5-more": "ch5-1var", "goto-lab": "ch5-1var", "gl-src": "ch5-1var", "gl-in": "ch5-1var", "gl-run": "ch5-1var", "gl-comp": "ch5-1var", "gl-out": "ch5-1var", "gl-while": "ch5-1var"};var h=decodeURIComponent(location.hash.slice(1));if(M[h])location.replace(M[h]+".html#"+h);})();</script>
 <main><div class="col">
-<section class="chapter" id="ch5" data-title="טבלאות המרה: DOWHILE ו-WHILE OP1">
-<div class="eyebrow">פרק 5 · אלגוריתמי קומפילציה · חלק 1 מתוך 4</div>
+<section class="chapter" data-title="טבלאות המרה: DOWHILE ו-WHILE OP1" id="ch5">
+<div class="chaprow"><div class="eyebrow">פרק 5 · אלגוריתמי קומפילציה · חלק 1 מתוך 4</div><p class="src">מצגת 5 · בספר פרקים 4–5</p></div>
 <h1>טבלאות המרה: <bdi dir="ltr">DOWHILE</bdi> ו-<bdi dir="ltr">WHILE OP1</bdi></h1>
-<p class="hook">כאן בונים בפועל את הקומפיילרים שפרק 4 הניח שקיימים. בעמוד הזה: המתכון לכל שאלת קומפילציה, ושתי דוגמאות ראשונות.</p>
-<div class="box theory def"><div class="box-h"><span class="tag">📘 הגדרות</span></div><div class="box-body"><dl class="defs">
-<dt>טבלת המרה</dt><dd>לכל מחלקה תחבירית במקור, מה כותבים במקומה ביעד.</dd>
-<dt>„זהה”</dt><dd>שורה בטבלה שלא משתנה בתרגום.</dd>
-<dt><bdi dir="ltr">DOWHILE</bdi></dt><dd><bdi dir="ltr">WHILE</bdi> עם פקודה נוספת: לולאה שבודקת את התנאי אחרי ביצוע הגוף.</dd>
-<dt><bdi dir="ltr">WHILE OP1</bdi></dt><dd><bdi dir="ltr">WHILE</bdi> שבה בכל ביטוי יש לכל היותר אופרטור אחד, והארגומנטים שלו הם משתנים.</dd>
-<dt>משתנה חדש</dt><dd>משתנה שלא מופיע בתוכנית המקור, ומחזיק תוצאת ביניים.</dd>
-</dl><p style="margin:12px 0 0"><bdi dir="ltr">DOWHILE</bdi>:</p><span class="fline mathl">do C while E   →   C ; while E do C</span><p style="margin:12px 0 0">פירוק ביטוי:</p><span class="fline mathl">Y := cons (hd X) (tl X)   →   Z1 := hd X ; Z2 := tl X ; Y := cons Z1 Z2</span></div></div>
-<p style="color:var(--muted);font-size:.95em;margin:10px 0 18px">📅 מהקורס: מצגת 5 · בספר פרקים <bdi dir="ltr">4–5</bdi></p>
+<p class="hook">איך כותבים קומפיילר בפועל: טבלה אחת, שורה לכל סוג של פקודה.</p><p class="klead"><strong>טבלת המרה</strong> אומרת מה כותבים בשפת היעד במקום כל חלק של המקור. לפעמים צריך <strong>משתנה חדש</strong> שמחזיק תוצאת ביניים. שתי הדוגמאות הן <strong><bdi dir="ltr">DOWHILE</bdi></strong>, שבה הלולאה בודקת את התנאי בסוף, ו-<strong><bdi dir="ltr">WHILE OP1</bdi></strong>, שבה מותר רק אופרטור אחד בביטוי.</p>
+
+
 <h2 id="ch5-rules">חשוב לזכור</h2>
 <ul>
 <li>אלגוריתם קומפילציה מטפל בתוכנית <strong>ברמה התחבירית</strong>. הוא לא אמור לבצע אותה, אף שהשיקולים בתכנונו סמנטיים.</li>
@@ -330,7 +324,6 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <li>ברמת האלגוריתם חשוב יותר לחשוב על התחביר המופשט, ולכן מציגים את האלגוריתם בתחביר הלא-פורמלי.</li>
 </ul>
 <div class="keypoint">מתכון לכל שאלת קומפילציה: (1) מהו ההבדל בין השפות ואיך מתגברים עליו? (2) טבלת המרה עם שורה לכל מחלקה תחבירית: תוכנית, כל סוג פקודה, וכל סוג ביטוי (אם הם שונים). השורות שלא משתנות נכתבות כ"זהה".</div>
-
 <h2 id="ch5-dowhile">דוגמה <bdi dir="ltr">1</bdi>: <bdi dir="ltr">DOWHILE</bdi> ל-<bdi dir="ltr">WHILE</bdi></h2>
 <p><bdi dir="ltr">DOWHILE</bdi> היא <bdi dir="ltr">WHILE</bdi> עם פקודה אחת נוספת: לולאה שבה התנאי נבדק <strong>אחרי</strong> ביצוע הגוף.</p>
 <pre class="wh">C, D ∈ Command ::= X := E | C ; D | while E do C | if E then C else D
@@ -345,14 +338,13 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <tr><td class="mono">if E then C else D</td><td class="mono">if E then C' else D'</td></tr>
 <tr><td class="mono">do C while E</td><td class="mono">C' ; while E do C'</td></tr>
 </table></div>
-<p><bdi dir="ltr">C</bdi>' הוא תרגום של <bdi dir="ltr">C</bdi> באותה טבלה, באופן רקורסיבי (בשקפים מסמנים זאת בקו תחתון, <u>C</u>; ראו <a href="ch3.html#ch3-rec">תיאור רקורסיבי של מטה-תוכניות</a>). שימו לב שבשורה האחרונה <bdi dir="ltr">C</bdi>' מופיע פעמיים, ולכן התוכנית יכולה לגדול (אקספוננציאלית בעומק הקינון), אבל זמן הריצה לא משתנה.</p>
-<div class="box theory"><div class="box-h"><span class="tag">סיכום תיאורטי</span> <span class="ht"><span class="ltr nw">DOWHILE ≡ WHILE</span></span></div><div class="box-body">
+<p><bdi dir="ltr">C</bdi>' הוא תרגום של <bdi dir="ltr">C</bdi> באותה טבלה, באופן רקורסיבי (מסמנים זאת גם בקו תחתון, <u>C</u>; ראו <a href="ch3.html#ch3-rec">תיאור רקורסיבי של מטה-תוכניות</a>). שימו לב שבשורה האחרונה <bdi dir="ltr">C</bdi>' מופיע פעמיים, ולכן התוכנית יכולה לגדול (אקספוננציאלית בעומק הקינון), אבל זמן הריצה לא משתנה.</p>
+<div class="kbox theory"><div class="kbox-h"><span>סיכום תיאורטי:  <span class="ht"><span class="ltr nw">DOWHILE ≡ WHILE</span></span></span></div><div class="kbox-b">
 <ul>
 <li>הקומפילציה מוכיחה ש-<span class="ltr nw">WHILE ⪰ DOWHILE</span>.</li>
 <li>בכיוון ההפוך, <span class="ltr nw">DOWHILE ⪰ WHILE</span>, כי <span class="ltr nw">WHILE-prog ⊆ DOWHILE-prog</span>.</li>
 </ul>
 </div></div>
-
 <h2 id="ch5-op1">דוגמה <bdi dir="ltr">2</bdi>: <bdi dir="ltr">WHILE</bdi> ל-<span class="ltr nw">WHILE<sup>OP1</sup></span></h2>
 <p>ב-<span class="ltr nw">WHILE<sup>OP1</sup></span> כל ביטוי מכיל <strong>לכל היותר אופרטור אחד</strong>, והארגומנטים שלו הם משתנים בלבד. גם תנאי של <bdi dir="ltr">while</bdi> ו-<bdi dir="ltr">if</bdi> הוא משתנה:</p>
 <pre class="wh">E ∈ Expression ::= X | d | hd X | tl X | cons X Y
@@ -374,10 +366,10 @@ Y  := cons Z1 Z2</pre>
 <tr><td class="mono">while E do C</td><td class="mono">Z := E ; while Z do { C' ; Z := E }</td></tr>
 </table></div>
 <p>כל ה-<bdi dir="ltr">Z</bdi> הם <strong>משתנים טריים</strong> (שלא הופיעו בתוכנית). השמות כמו <code>Z := E</code> שבצד ימין מתורגמות שוב לפי הטבלה, עד שכל ביטוי שטוח.</p>
-<div class="box warn"><div class="box-h"><span class="tag">מלכודת</span> <span class="ht">while</span></div><div class="box-body">
+<div class="kbox warn"><div class="kbox-h"><span>מלכודת:  <span class="ht">while</span></span></div><div class="kbox-b">
 <p>אי אפשר לחשב את <bdi dir="ltr">E</bdi> רק פעם אחת לפני הלולאה: הערך שלו משתנה בתוך הלולאה. לכן מחשבים מחדש <code>Z := E</code> בסוף כל איטרציה.</p>
 </div></div>
-<div class="box example"><div class="box-h"><span class="tag">דוגמה</span> <span class="ht"><bdi dir="ltr">reverse</bdi> מתורגמת ל-<span class="ltr nw">WHILE<sup>OP1</sup></span> (comp-4)</span></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>דוגמה:  <span class="ht"><bdi dir="ltr">reverse</bdi> מתורגמת ל-<span class="ltr nw">WHILE<sup>OP1</sup></span> (comp-4)</span></span></div><div class="kbox-b">
 <div class="tbl"><table>
 <tr><th>WHILE</th><th><span class="ltr nw">WHILE<sup>OP1</sup></span></th></tr>
 <tr><td class="mono">read x;
@@ -397,32 +389,26 @@ while z1 do {
 };
 write y</td></tr>
 </table></div>
-<p>שימו לב לשורה האחרונה בגוף הלולאה, <code>z1 := x</code>: זה החישוב מחדש של התנאי בסוף כל סיבוב. בדקתי במפרש ששתי התוכניות מחזירות אותו פלט, ולמשל על <code>(1 2 3)</code> שתיהן מחזירות <code>(3 2 1)</code>.</p>
+<p>שימו לב לשורה האחרונה בגוף הלולאה, <code>z1 := x</code>: זה החישוב מחדש של התנאי בסוף כל סיבוב. בהרצה רואים ששתי התוכניות מחזירות אותו פלט, ולמשל על <code>(1 2 3)</code> שתיהן מחזירות <code>(3 2 1)</code>.</p>
 </div></div>
-
-<div class="box exercise"><div class="box-h"><span class="tag">✍ תרגיל</span> <span class="ht">יעילות תוכנית היעד</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">יעילות תוכנית היעד</span></span></div><div class="kbox-b">
 <p>נתחו את זמן הריצה של תוכנית היעד כפונקציה של זמן הריצה של המקור.</p>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p>כל ביטוי מקונן במקור מחושב פעם אחת בכל פעם שהוא מחושב במקור, רק בפירוק לשלבים. בכל צומת של הביטוי (אופרטור) המקור משלם 1. ביעד משלמים על אותו צומת: האופרטור (1), השמה של התוצאה למשתנה טרי (1), וגישה למשתנה הזה כשמשתמשים בו (1). כלומר לכל היותר פי 3 בערך. גם בבדיקות של <bdi dir="ltr">if</bdi> ו-<bdi dir="ltr">while</bdi> נוספות השמה וגישה בכל בדיקה.</p>
 <div class="f ltr">time_q(d) ≤ c · time_p(d)</div>
 <p>כאן <bdi dir="ltr">c</bdi> קבוע שלא תלוי ב-<bdi dir="ltr">p</bdi> או ב-<bdi dir="ltr">d</bdi>.</p>
 <p>כלומר <strong>האטה לינארית בלבד</strong>, עם קבוע קטן (בערך 3). זה מה שמבדיל קומפילציה טובה מפירוש (שם התקורה תלויה בגודל התוכנית, כפי שנראה בהמשך).</p>
-</details>
+</div></details>
 </div></div>
-
-
-<div class="box summary"><div class="box-h"><span class="tag">📌 סיכום</span> <span class="ht">סיכום החלק</span></div><div class="box-body"><ul>
+<div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
 <li>קומפילציה פועלת על התחביר: היא לא מריצה את התוכנית.</li>
 <li>המתכון: מה ההבדל בין השפות ואיך מתגברים עליו, ואז טבלה עם שורה לכל מחלקה תחבירית.</li>
 <li>ב-<bdi dir="ltr">WHILE OP1</bdi> מפרקים ביטוי מקונן לסדרת השמות למשתנים חדשים.</li>
 <li><bdi dir="ltr">DOWHILE</bdi> ו-<bdi dir="ltr">WHILE</bdi> שקולות: קומפיילר בכיוון אחד, והכלה בכיוון השני.</li>
 </ul></div></div>
-
-
-<div class="pager" data-static><a class="prev" href="ch4-int.html">הקודם: 4.2 · מפרש ב-WHILE והטלות פוטמורה</a><a class="next" href="ch5-goto.html">הבא: 5.2 · GOTO: קומפילציה בשני הכיוונים</a></div>
+<div class="pager" data-static=""><a class="prev" href="ch4-int.html">הקודם: 4.2 · מפרש ב-WHILE והטלות פוטמורה</a><a class="next" href="ch5-goto.html">הבא: 5.2 · GOTO: קומפילציה בשני הכיוונים</a></div>
 </section>
 
-<div class="foot">מבוסס על כל מצגות הקורס חישוביות. התרגילים והפתרונות נכתבו לפי השאלות הפתוחות שבשקפים; את תוכניות הדוגמה אפשר להריץ במעבדות.</div>
 </div></main>
 </div>
 <script>

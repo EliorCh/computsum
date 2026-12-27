@@ -310,14 +310,10 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
   </div>
 </aside>
 <main><div class="col">
-<section class="chapter" id="chF" data-title="מפרש ל-WHILE 1VAR שכתוב ב-F">
-<div class="eyebrow">פרק 6 · שפת <bdi dir="ltr">F</bdi> · חלק 4 מתוך 4</div>
+<section class="chapter" data-title="מפרש ל-WHILE 1VAR שכתוב ב-F" id="chF">
+<div class="chaprow"><div class="eyebrow">פרק 6 · שפת <bdi dir="ltr">F</bdi> · חלק 4 מתוך 4</div><p class="src">מצגת 6 + <bdi dir="ltr">comp-6a</bdi> · בספר פרקים 5, 7</p></div>
 <h1>מפרש ל-<bdi dir="ltr">WHILE 1VAR</bdi> שכתוב ב-<bdi dir="ltr">F</bdi></h1>
-<p class="hook">הכיוון השני של השקילות: מפרש שכתוב ב-<bdi dir="ltr">F</bdi> מוכיח ש-<bdi dir="ltr">F</bdi> חזקה לפחות כמו <bdi dir="ltr">WHILE</bdi>. בסוף: מעבדה להרצת <bdi dir="ltr">F</bdi>, ומבחני עבר.</p>
-<div class="box theory def"><div class="box-h"><span class="tag">📘 הגדרות</span></div><div class="box-body"><dl class="defs">
-<dt>מפרש ב-<bdi dir="ltr">F</bdi></dt><dd>פונקציית עזר שמקבלת קוד של פקודה וערך של משתנה, ומחזירה את הערך אחרי ביצוע הפקודה.</dd>
-<dt>קוד כקבוע</dt><dd>התוכנית המפורשת נכתבת בתוך תוכנית <bdi dir="ltr">F</bdi> כקבוע, בתחביר קונקרטי.</dd>
-</dl></div></div>
+<p class="hook">הכיוון השני: מפרש ב-<bdi dir="ltr">F</bdi> מוכיח ש-<bdi dir="ltr">F</bdi> חזקה לפחות כמו <bdi dir="ltr">WHILE</bdi>.</p><p class="klead"><strong>המפרש</strong> הוא פונקציית עזר שמקבלת קוד של פקודה ואת ערך המשתנה, ומחזירה את הערך אחרי ביצוע הפקודה. התוכנית עצמה כתובה בפנים <strong>כקבוע</strong>, בתחביר קונקרטי.</p>
 
 <h2 id="chF-int">מפרש ל-<span class="ltr nw">WHILE<sup>1VAR</sup></span> שכתוב ב-<bdi dir="ltr">F</bdi></h2>
 <p><strong>הרעיון:</strong> פונקציה רקורסיבית אחת, <bdi dir="ltr">Int</bdi>, שמפרשת גם ביטויים וגם פקודות של <span class="ltr nw">WHILE<sup>1VAR</sup></span>. המשתנה היחיד בתוכנית הוא <bdi dir="ltr">X</bdi>, ולכן "מצב התוכנית" הוא פשוט הערך של <bdi dir="ltr">X</bdi>.</p>
@@ -329,16 +325,16 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <pre class="wh">read PD
 write Int(hd tl hd PD, tl PD)
   where Int(S, X) = case S of
-    (quote D)      => D;
-    (var 1)        => X;
-    (hd E)         => hd Int(E, X);
-    (tl E)         => tl Int(E, X);
-    (cons E1 E2)   => cons Int(E1, X) Int(E2, X);
-    (:= (var 1) E) => Int(E, X);
-    (; C1 C2)      => Int(C2, Int(C1, X));
-    (if E C1 C2)   => if Int(E, X) then Int(C1, X) else Int(C2, X);
-    (while E C)    => if Int(E, X) then Int(S, Int(C, X)) else X</pre>
-<div class="box theory"><div class="box-h"><span class="tag">הסבר</span> <span class="ht">השורות החשובות</span></div><div class="box-body">
+    (quote D)      =&gt; D;
+    (var 1)        =&gt; X;
+    (hd E)         =&gt; hd Int(E, X);
+    (tl E)         =&gt; tl Int(E, X);
+    (cons E1 E2)   =&gt; cons Int(E1, X) Int(E2, X);
+    (:= (var 1) E) =&gt; Int(E, X);
+    (; C1 C2)      =&gt; Int(C2, Int(C1, X));
+    (if E C1 C2)   =&gt; if Int(E, X) then Int(C1, X) else Int(C2, X);
+    (while E C)    =&gt; if Int(E, X) then Int(S, Int(C, X)) else X</pre>
+<div class="kbox theory"><div class="kbox-h"><span>הסבר:  <span class="ht">השורות החשובות</span></span></div><div class="kbox-b">
 <ul>
 <li><code>hd tl hd PD</code>: <span class="ltr">PD = <span class="ltr nw">(p . d)</span></span>, אז <code>hd PD</code> היא <bdi dir="ltr">p</bdi>, ו-<code>hd tl p</code> היא האיבר השני ברשימה <bdi dir="ltr">p</bdi>, כלומר הגוף <bdi dir="ltr">Cp</bdi>.</li>
 <li><strong>השמה:</strong> הערך החדש של <bdi dir="ltr">X</bdi> הוא פשוט הערך של <bdi dir="ltr">E</bdi>.</li>
@@ -346,7 +342,7 @@ write Int(hd tl hd PD, tl PD)
 <li><strong>while:</strong> זו השורה המעניינת. אם התנאי מתקיים, מבצעים את הגוף פעם אחת ו<strong>מפרשים שוב את כל פקודת ה-<bdi dir="ltr">while</bdi></strong> (<bdi dir="ltr">S</bdi> עצמה) על התוצאה. הרקורסיה מחליפה את הלולאה. אם התנאי לא מתקיים, <bdi dir="ltr">X</bdi> לא משתנה.</li>
 <li><strong>if:</strong> חישוב התנאי <span class="ltr nw">Int(E, X)</span> לא משנה את <bdi dir="ltr">X</bdi>, ולכן <bdi dir="ltr">C1</bdi> או <bdi dir="ltr">C2</bdi> רצות על ה-<bdi dir="ltr">X</bdi> המקורי. ביטוי רק מחשב ערך. <bdi dir="ltr">X</bdi> יכול להשתנות רק בתוך פקודה.</li>
 </ul>
-<div class="box warn"><div class="box-h"><span class="tag">שימו לב</span> <span class="ht"><bdi dir="ltr">C</bdi> מול <bdi dir="ltr">C*</bdi> בשורת ה-<bdi dir="ltr">while</bdi></span></div><div class="box-body">
+<div class="kbox warn"><div class="kbox-h"><span>שימו לב:  <span class="ht"><bdi dir="ltr">C</bdi> מול <bdi dir="ltr">C*</bdi> בשורת ה-<bdi dir="ltr">while</bdi></span></span></div><div class="kbox-b">
 <p>כדאי לכתוב את השורה עם שני שמות שונים, <bdi dir="ltr">C</bdi> ו-<bdi dir="ltr">C*</bdi>, כדי לא לבלבל ביניהם.</p>
 <div class="f ltr fl">C  = (while E C*)        the whole while command
 C* = the body
@@ -358,8 +354,7 @@ Int(C, X) = if Int(E, X) then Int(C, Int(C*, X)) else X</div>
 </ul>
 <p>בקוד למעלה <bdi dir="ltr">S</bdi> הוא <bdi dir="ltr">C</bdi>, ו-<bdi dir="ltr">C</bdi> שבתבנית <span class="ltr nw">(while E C)</span> הוא <bdi dir="ltr">C*</bdi>. זה המקרה המורכב ביותר, כי יש בו שתי קריאות רקורסיביות.</p>
 </div></div>
-
-<div class="box example"><div class="box-h"><span class="tag">דוגמה</span> <span class="ht">הרצה יבשה של <bdi dir="ltr">Int</bdi> על ביטוי</span></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>דוגמה:  <span class="ht">הרצה יבשה של <bdi dir="ltr">Int</bdi> על ביטוי</span></span></div><div class="kbox-b">
 <p>מחשבים את <code>hd tl X</code> בשיטת "פתיחה וקיפול": קודם פותחים את הרקורסיה עד <span class="ltr nw">(var 1)</span>, ואז מקפלים חזרה. הקלט:</p>
 <div class="f ltr">X = (nil nil) = (nil . (nil . nil))</div>
 <div class="f ltr fl">Int((hd (tl (var 1))), X)
@@ -374,8 +369,7 @@ Cp = hd tl p = (:= (var 1) (hd (tl (var 1))))
 
 Int(Cp, X) = Int((hd (tl (var 1))), X) = nil</div>
 </div></div>
-
-<div class="box example"><div class="box-h"><span class="tag">דוגמה</span> <span class="ht">הרצה יבשה של <bdi dir="ltr">while</bdi>: שתי הרקורסיות</span></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>דוגמה:  <span class="ht">הרצה יבשה של <bdi dir="ltr">while</bdi>: שתי הרקורסיות</span></span></div><div class="kbox-b">
 <p>(דוגמה משלנו, שממחישה את <bdi dir="ltr">C</bdi> מול <bdi dir="ltr">C*</bdi>.) התוכנית מורידה איבר מ-<bdi dir="ltr">X</bdi> כל עוד הוא לא <bdi dir="ltr">nil</bdi>:</p>
 <div class="f ltr fl">C  = (while (var 1) (:= (var 1) (tl (var 1))))
 C* = (:= (var 1) (tl (var 1)))
@@ -388,11 +382,9 @@ X  = (nil nil)</div>
   = nil</div>
 <p>כל סיבוב של הלולאה המקורית הוא קריאה פנימית (מבצעת את הגוף) וקריאה חיצונית (בודקת שוב את התנאי). הרצנו את שתי ההרצות היבשות במפרש: התוצאה <bdi dir="ltr">nil</bdi> בשתיהן, ובקלט <span class="ltr nw">(nil nil nil)</span> יש 4 קריאות על <bdi dir="ltr">C</bdi>.</p>
 </div></div>
-
-<p>בדקתי את המפרש הזה במפרש <bdi dir="ltr">F</bdi> של המעבדה: על שלוש תוכניות <span class="ltr nw">WHILE<sup>1VAR</sup></span> שונות, כולל <bdi dir="ltr">reverse</bdi> מפרק 5, ועל שלושה קלטים לכל אחת, הוא נותן בדיוק את מה שמפרש ה-<bdi dir="ltr">WHILE</bdi> נותן.</p>
+<p>הרצה של המפרש הזה על שלוש תוכניות <bdi dir="ltr">WHILE1VAR</bdi> שונות, כולל <bdi dir="ltr">reverse</bdi> מפרק 5, ועל שלושה קלטים לכל אחת, נותנת בדיוק את מה שמפרש ה-<bdi dir="ltr">WHILE</bdi> נותן.</p>
 </div></div>
-
-<div class="box summary"><div class="box-h"><span class="tag">תבנית</span> <span class="ht">שאלות על <bdi dir="ltr">F</bdi> בעזרת מפרש</span></div><div class="box-body">
+<div class="kbox summary"><div class="kbox-h"><span>תבנית:  <span class="ht">שאלות על <bdi dir="ltr">F</bdi> בעזרת מפרש</span></span></div><div class="kbox-b">
 <p>מבנה המפרש שימושי גם בשאלות אחרות על שפת <bdi dir="ltr">F</bdi>. התבנית:</p>
 <ol>
 <li><strong>פונקציה אחת</strong> שמקבלת את הקלט ואת "המצב".</li>
@@ -401,8 +393,7 @@ X  = (nil nil)</div>
 <li>במבנה חוזר (כמו <bdi dir="ltr">while</bdi>): קריאה פנימית על הגוף, וקריאה חיצונית שוב על כל המבנה.</li>
 </ol>
 </div></div>
-
-<div class="box theory"><div class="box-h"><span class="tag">משפט</span> <span class="ht"><span class="ltr">F ⪰ <span class="ltr nw">WHILE<sup>1VAR</sup></span></span></span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>משפט:  <span class="ht"><span class="ltr">F ⪰ <span class="ltr nw">WHILE<sup>1VAR</sup></span></span></span></span></div><div class="kbox-b">
 <p><strong>הוכחה:</strong> תהי <bdi dir="ltr">p</bdi> תוכנית ב-<span class="ltr nw">WHILE<sup>1VAR</sup></span>, כלומר <span class="ltr"><span class="ltr nw">p = ((var 1) Cp (var 1))</span></span>. נכתוב תוכנית <bdi dir="ltr">q</bdi> ב-<bdi dir="ltr">F</bdi>, שבה <bdi dir="ltr">Cp</bdi> מופיע כ<strong>קבוע</strong>:</p>
 <pre class="wh">read X
 write Int("Cp", X)
@@ -412,8 +403,7 @@ write Int("Cp", X)
 <p>כלומר <bdi dir="ltr">q</bdi> שקולה ל-<bdi dir="ltr">p</bdi>. ∎</p>
 <p>שימו לב: כאן לא צריך מצמצם (כמו במשפט "מפרש ב-<bdi dir="ltr">WHILE</bdi> מוכיח כוח" בפרק 4). את "הקיבוע" של <bdi dir="ltr">p</bdi> עושים ישירות, כי מחליפים את <code>hd tl hd PD</code> בקבוע.</p>
 </div></div>
-
-<div class="box summary"><div class="box-h"><span class="tag">מסקנה</span> <span class="ht"><span class="ltr nw">F ≡ WHILE ≡ GOTO</span></span></div><div class="box-body">
+<div class="kbox summary"><div class="kbox-h"><span>מסקנה:  <span class="ht"><span class="ltr nw">F ≡ WHILE ≡ GOTO</span></span></span></div><div class="kbox-b">
 <p>מוכיחים בשני שלבים:</p>
 <ol>
 <li><span class="ltr nw">GOTO ⪰ F</span> (קומפיילר מ-<bdi dir="ltr">F</bdi> ל-<bdi dir="ltr">GOTO</bdi>), ומכיוון ש-<span class="ltr"><span class="ltr nw">WHILE ≡ GOTO</span></span> מקבלים <span class="ltr"><span class="ltr nw">WHILE ⪰ F</span></span>.</li>
@@ -421,31 +411,29 @@ write Int("Cp", X)
 </ol>
 <p>שלוש גישות שונות לתכנות (מבנית, לא מבנית, פונקציונלית) נותנות שפות שקולות.</p>
 </div></div>
-
 <h2 id="chF-lab">מעבדה: הריצו <bdi dir="ltr">F</bdi></h2>
 <div class="widget" id="flab">
 <h4>מפרש <bdi dir="ltr">F</bdi> בדפדפן, וקומפילציה ל-<bdi dir="ltr">GOTO</bdi> עם מחסניות</h4>
 <div class="row">
-  <label for="fl-preset">דוגמה:</label>
-  <select id="fl-preset"></select>
+<label for="fl-preset">דוגמה:</label>
+<select id="fl-preset"></select>
 </div>
-<textarea id="fl-src" spellcheck="false" aria-label="קוד F" style="margin-top:8px"></textarea>
+<textarea aria-label="קוד F" id="fl-src" spellcheck="false" style="margin-top:8px"></textarea>
 <div class="row" style="margin-top:6px">
-  <label for="fl-in">קלט:</label>
-  <input type="text" id="fl-in" aria-label="קלט">
-  <button class="primary" id="fl-run">הרץ</button>
-  <button id="fl-comp">קמפל ל-<bdi dir="ltr">GOTO</bdi> והרץ</button>
-  <label style="display:flex;gap:6px;align-items:center;font-size:14px"><input type="checkbox" id="fl-save"> עם שמירת פרמטרים</label>
+<label for="fl-in">קלט:</label>
+<input aria-label="קלט" id="fl-in" type="text"/>
+<button class="primary" id="fl-run">הרץ</button>
+<button id="fl-comp">קמפל ל-<bdi dir="ltr">GOTO</bdi> והרץ</button>
+<label style="display:flex;gap:6px;align-items:center;font-size:14px"><input id="fl-save" type="checkbox"/> עם שמירת פרמטרים</label>
 </div>
 <div class="stats" id="fl-stats"></div>
 <div class="out" id="fl-out"></div>
-<pre class="wh" id="fl-code" hidden></pre>
-<p style="font-size:14px;color:var(--muted);margin:8px 0 0">תחביר: <code>read X; write E where f(X1, …, Xk) = B</code>, ואפשר להוסיף פונקציות עם <code>and</code> (שפת <span class="ltr nw">F<sup>+</sup></span>). יש <code>if … then … else</code>, <code>list</code>, ו-<code>case E of P1 => E1; P2 => E2</code>. "קמפל ל-<bdi dir="ltr">GOTO</bdi>" עובד על תוכניות עם פונקציית עזר אחת ובלי <bdi dir="ltr">case</bdi>, לפי הטבלה שלמעלה.</p>
+<pre class="wh" hidden="" id="fl-code"></pre>
+<p style="font-size:14px;color:var(--muted);margin:8px 0 0">תחביר: <code>read X; write E where f(X1, …, Xk) = B</code>, ואפשר להוסיף פונקציות עם <code>and</code> (שפת <span class="ltr nw">F<sup>+</sup></span>). יש <code>if … then … else</code>, <code>list</code>, ו-<code>case E of P1 =&gt; E1; P2 =&gt; E2</code>. "קמפל ל-<bdi dir="ltr">GOTO</bdi>" עובד על תוכניות עם פונקציית עזר אחת ובלי <bdi dir="ltr">case</bdi>, לפי הטבלה שלמעלה.</p>
 </div>
-
 <h2 id="chF-exams">מבחני עבר</h2>
-<p>שאלה ממבחן קודם של הקורס, שמשלבת קומפילציה (פרק 5) עם מימוש ב-<bdi dir="ltr">F</bdi>. כל הנתונים מופיעים בשאלה. לכל סעיף יש רמז ופתרון משלו.</p>
-<div class="box exercise"><div class="box-h"><span class="tag">מבחן 2024/25 מועד א · שאלה 1</span> <span class="ht">קומפיילר מ-<bdi dir="ltr">DoWhile</bdi> ל-<bdi dir="ltr">While</bdi> (35 נק')</span></div><div class="box-body">
+<p>השאלה משלבת קומפילציה (פרק 5) עם מימוש ב-<bdi dir="ltr">F</bdi>. כל הנתונים מופיעים בשאלה. לכל סעיף יש רמז ופתרון משלו.</p>
+<div class="kbox exercise"><div class="kbox-h"><span>מבחן 2024/25 מועד א · שאלה 1:  <span class="ht">קומפיילר מ-<bdi dir="ltr">DoWhile</bdi> ל-<bdi dir="ltr">While</bdi> (35 נק')</span></span></div><div class="kbox-b">
 <p><strong>שפת <bdi dir="ltr">DoWhile</bdi>:</strong> זהה ל-<bdi dir="ltr">WHILE</bdi> בתחביר המופשט ובתחביר הקונקרטי, אבל יש לה פקודה נוספת:</p>
 <pre class="wh">do C while E</pre>
 <p>משמעות הפקודה: מבצעים את <bdi dir="ltr">C</bdi>, ואחר כך מעריכים את <bdi dir="ltr">E</bdi>. אם הערך שונה מ-<bdi dir="ltr">nil</bdi>, מבצעים שוב את <bdi dir="ltr">C</bdi> ומעריכים שוב את <bdi dir="ltr">E</bdi>, וחוזר חלילה, עד שהערך של <bdi dir="ltr">E</bdi> הוא <bdi dir="ltr">nil</bdi>. כשהערך <bdi dir="ltr">nil</bdi> ממשיכים לפקודה הבאה. (בפתרון נניח שהתחביר הקונקרטי של הפקודה הוא <span class="ltr nw">(do C E)</span>.)</p>
@@ -458,19 +446,17 @@ write Int("Cp", X)
 <tr><td class="mono">Vi := E</td><td class="mono">(:= (var i) E)</td></tr>
 <tr><td class="mono">if E then C else D</td><td class="mono">(if E C D)</td></tr>
 </table></div>
-
 <div class="part"><p class="ph">סעיף א: משוואה סמנטית (10 נק')</p>
 <p>כתבו <strong>משוואה סמנטית</strong> המתארת קומפיילר <bdi dir="ltr">comp</bdi> משפת <bdi dir="ltr">DoWhile</bdi> לשפת <bdi dir="ltr">While</bdi> הממומש בשפת <bdi dir="ltr">F</bdi>.</p>
-<details class="sol"><summary>רמז</summary><p>שלוש שפות מעורבות: באיזו שפה רץ <bdi dir="ltr">comp</bdi>, באיזו שפה הקלט שלו, ובאיזו שפה הפלט? הסוגריים הסמנטיים צריכים לציין כל אחת.</p></details>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>רמז</summary><div class="ans"><p>שלוש שפות מעורבות: באיזו שפה רץ <bdi dir="ltr">comp</bdi>, באיזו שפה הקלט שלו, ובאיזו שפה הפלט? הסוגריים הסמנטיים צריכים לציין כל אחת.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <div class="f ltr">∀ p ∈ DoWhile-prog :   ⟦ ⟦comp⟧F p ⟧While = ⟦p⟧DoWhile</div>
-</details>
+</div></details>
 </div>
-
 <div class="part"><p class="ph">סעיף ב: טבלה תחבירית (13 נק')</p>
 <p>כתבו <strong>טבלה תחבירית</strong> לתרגום (רקורסיבי) של תוכניות ב-<bdi dir="ltr">DoWhile</bdi> לתוכניות ב-<bdi dir="ltr">While</bdi>.</p>
-<details class="sol"><summary>רמז</summary><p>איך מבצעים "<bdi dir="ltr">do C while E</bdi>" בעזרת <bdi dir="ltr">while</bdi> רגיל? <bdi dir="ltr">C</bdi> תמיד רץ לפחות פעם אחת. בשאר השורות: בכל פקודה שיש בתוכה פקודות, מתרגמים את תתי-הפקודות.</p></details>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>רמז</summary><div class="ans"><p>איך מבצעים "<bdi dir="ltr">do C while E</bdi>" בעזרת <bdi dir="ltr">while</bdi> רגיל? <bdi dir="ltr">C</bdi> תמיד רץ לפחות פעם אחת. בשאר השורות: בכל פקודה שיש בתוכה פקודות, מתרגמים את תתי-הפקודות.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p><bdi dir="ltr">C</bdi>' הוא התרגום של <bdi dir="ltr">C</bdi>:</p>
 <div class="tbl"><table>
 <tr><th>DoWhile</th><th>While</th></tr>
@@ -482,29 +468,28 @@ write Int("Cp", X)
 <tr><td class="mono">do C while E</td><td class="mono">C' ; while E do C'</td></tr>
 </table></div>
 <p>השורה האחרונה היא העיקר: <bdi dir="ltr">C</bdi> רץ פעם אחת בלי תנאי, ואחר כך כל עוד <bdi dir="ltr">E</bdi> לא <bdi dir="ltr">nil</bdi>.</p>
-</details>
+</div></details>
 </div>
-
 <div class="part"><p class="ph">סעיף ג: השלמת המימוש ב-<bdi dir="ltr">F</bdi> (12 נק')</p>
 <p>להלן מימוש בשפת <bdi dir="ltr">F</bdi> של קומפיילר מ-<bdi dir="ltr">DoWhile</bdi> ל-<bdi dir="ltr">While</bdi>. השלימו את שלוש השורות החסרות.</p>
 <pre class="wh">read P write list (hd P) comp(hd tl P) (hd tl tl P)
 where comp(C) =
   case C of
-    (";" C D) => list ";" comp(C) comp(D) ;
-    ________  => ______________________ ;
-    ________  => ______________________ ;
-    ________  => ______________________ ;
-    C         => C</pre>
-<details class="sol"><summary>רמז</summary><p>שלוש השורות מתאימות לשלוש הפקודות שעוד לא טופלו ושיש בהן תתי-פקודות. השורה הראשונה, עם <span class="ltr nw">";"</span>, היא דוגמה לצורה. ביטויים לא משתנים, והשורה האחרונה <span class="ltr"><span class="ltr nw">C =&gt; C</span></span> תופסת השמות.</p></details>
-<details class="sol"><summary>פתרון</summary>
-<pre class="wh">("while" E C)  => list "while" E comp(C) ;
-("if" E C D)   => list "if" E comp(C) comp(D) ;
-("do" C E)     => list ";" comp(C) (list "while" E comp(C)) ;</pre>
+    (";" C D) =&gt; list ";" comp(C) comp(D) ;
+    ________  =&gt; ______________________ ;
+    ________  =&gt; ______________________ ;
+    ________  =&gt; ______________________ ;
+    C         =&gt; C</pre>
+<details class="sol"><summary>רמז</summary><div class="ans"><p>שלוש השורות מתאימות לשלוש הפקודות שעוד לא טופלו ושיש בהן תתי-פקודות. השורה הראשונה, עם <span class="ltr nw">";"</span>, היא דוגמה לצורה. ביטויים לא משתנים, והשורה האחרונה <span class="ltr"><span class="ltr nw">C =&gt; C</span></span> תופסת השמות.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<pre class="wh">("while" E C)  =&gt; list "while" E comp(C) ;
+("if" E C D)   =&gt; list "if" E comp(C) comp(D) ;
+("do" C E)     =&gt; list ";" comp(C) (list "while" E comp(C)) ;</pre>
 <p>השורה הראשונה של התוכנית מפרקת את התוכנית <span class="ltr nw">((var i) C (var j))</span>: משאירה את משתני הקלט והפלט, ומקמפלת רק את <bdi dir="ltr">C</bdi>.</p>
-</details>
+</div></details>
 </div>
 </div></div>
-<div class="box summary"><div class="box-h"><span class="tag">סיכום</span> <span class="ht">מה לקחת מהפרק כולו</span></div><div class="box-body">
+<div class="kbox summary"><div class="kbox-h"><span>סיכום:  <span class="ht">מה לקחת מהפרק כולו</span></span></div><div class="kbox-b">
 <ul>
 <li>ב-<bdi dir="ltr">F</bdi> יש רק ביטויים: אין השמה, אין משתנים, רק פרמטרים. <span class="ltr nw">if</span> הוא ביטוי.</li>
 <li>פונקציית עזר אחת, והיא מאפשרת רקורסיה במקום לולאות. זמן ריצה = מספר הקריאות (בסדר גודל).</li>
@@ -514,14 +499,9 @@ where comp(C) =
 <li><span class="ltr nw">WHILE ≡ GOTO ≡ F</span>.</li>
 </ul>
 </div></div>
-
-
-
-
-<div class="pager" data-static><a class="prev" href="chf-compile.html">הקודם: 6.3 · קומפילציה מ-F ל-GOTO</a><a class="next" href="chrc.html">הבא: 7.1 · התזה ושתי הגדרות</a></div>
+<div class="pager" data-static=""><a class="prev" href="chf-compile.html">הקודם: 6.3 · קומפילציה מ-F ל-GOTO</a><a class="next" href="chrc.html">הבא: 7.1 · התזה ושתי הגדרות</a></div>
 </section>
 
-<div class="foot">מבוסס על כל מצגות הקורס חישוביות. התרגילים והפתרונות נכתבו לפי השאלות הפתוחות שבשקפים; את תוכניות הדוגמה אפשר להריץ במעבדות.</div>
 </div></main>
 </div>
 <script>

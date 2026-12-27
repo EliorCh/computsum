@@ -289,14 +289,13 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
   </div>
 </aside>
 <main><div class="col">
-<section class="chapter" id="hw1sol" data-title="מטלה 1: מדריך פתרון מלא">
+<section class="chapter" data-title="מטלה 1: מדריך פתרון מלא" id="hw1sol">
 <div class="eyebrow">מטלה 1 · מדריך פתרון</div>
 <h1>מטלה 1: מדריך פתרון מלא</h1>
 <p class="hook">לכל שאלה: כמה שורות על הרעיון, שאלה דומה עם פתרון, ואז השאלה מהמטלה עם כל הנתונים ומהלך הפתרון עד התשובה. כל התוכניות כאן הורצו במפרש של האתר ונבדקו מול האפיון. לגרסה עם רמזים בלבד, בלי פתרונות, יש את <a href="hw1.html">מפת העזרה</a>.</p>
-
 <!-- ================================ Q1 ================================ -->
 <h2 id="hw1sol-q1">שאלה 1: עצים ורשימות</h2>
-<div class="box theory"><div class="box-h"><span class="tag">הרעיון</span> <span class="ht"></span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>הרעיון</span></div><div class="kbox-b">
 <p>רשימה היא עץ שהשדרה הימנית שלו מחזיקה את האיברים. לכל איבר יש צומת אחד על השדרה, האיבר עצמו תלוי שמאלה מהצומת, והשדרה נגמרת ב-<bdi dir="ltr">nil</bdi> מוסתר:</p>
 <div class="f ltr">(a b c)  =  (a . (b . (c . nil)))</div>
 <p>שני כללים מספיקים לכל מעבר בין הכתיבים:</p>
@@ -307,11 +306,11 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </table></div>
 <p><strong>גודל</strong> = כל הצמתים בעץ (<span class="ltr nw">2n − 1</span> כש-<bdi dir="ltr">n</bdi> מספר העלים). <strong>אורך</strong> = מספר הצמתים על השדרה הימנית בלבד, כלומר מספר האיברים. בכתיב רשימות <strong>טהור</strong> כל <bdi dir="ltr">nil</bdi> נכתב <span class="ltr nw">()</span>.</p>
 </div></div>
-<div class="box example"><div class="box-h"><span class="tag">שאלה דומה</span> <span class="ht">עם פתרון</span></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>שאלה דומה:  <span class="ht">עם פתרון</span></span></div><div class="kbox-b">
 <p><strong>א.</strong> כתבו את <span class="ltr nw">((nil nil) nil)</span> בכתיב עצים וציירו. <strong>ב.</strong> כתבו את <span class="ltr">((nil.nil).((nil.nil).nil))</span> בכתיב רשימות, רגיל וטהור. <strong>ג.</strong> מה הגודל והאורך של העץ מ-א?</p>
 <p><strong>א.</strong> שני איברים: <span class="ltr"><span class="ltr">(nil nil) = (nil.(nil.nil))</span></span>, ו-<bdi dir="ltr">nil</bdi>. מציבים ב-<span class="ltr nw">(a . (b . nil))</span>:</p>
 <div class="f ltr">((nil nil) nil)  =  ((nil.(nil.nil)) . (nil . nil))</div>
-<div class="treebox" style="text-align:center" data-tree="((nil nil) nil)" data-cap="השדרה בכחול עבה; המספרים בעיגולים הם מספרי האיברים."></div>
+<div class="treebox" data-cap="השדרה בכחול עבה; המספרים בעיגולים הם מספרי האיברים." data-tree="((nil nil) nil)" style="text-align:center"></div>
 <p><strong>ב.</strong> מבפנים החוצה:</p>
 <div class="f ltr fl">((nil.nil).((nil.nil).nil))
 ((nil).((nil).nil))        rule A on both (nil.nil)
@@ -320,31 +319,31 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 ((()) (()))                pure: nil becomes ()</div>
 <p><strong>ג.</strong> 5 עלים, ולכן גודל <span class="ltr"><span class="ltr nw">2·5 − 1 = 9</span></span>. על השדרה 2 צמתים, ולכן אורך 2.</p>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">השאלה מהמטלה</span> <span class="ht"></span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>השאלה מהמטלה</span></div><div class="kbox-b">
 <p><strong>א.</strong> ציירו את הרשימות הבאות כעצים, וכתבו אותן בכתיב עצים:</p>
 <div class="f ltr fl">( nil (nil) )
 ( (nil) (nil nil) nil )
 ( ((nil) nil) nil )</div>
 <p><strong>ב.</strong> כתבו את העץ הבא תחילה בכתיב עצים, ואחר כך בכתיב רשימות טהור (בלי המילה <bdi dir="ltr">nil</bdi> ובלי הסימן "נקודה"):</p>
 <figure>
-<svg viewBox="0 0 420 250" width="260" role="img" aria-label="העץ מסעיף ב">
-  <g class="ink" stroke-width="3" fill="none">
-    <line x1="240" y1="20" x2="180" y2="70"/><line x1="240" y1="20" x2="300" y2="80"/>
-    <line x1="180" y1="70" x2="140" y2="115"/><line x1="180" y1="70" x2="220" y2="115"/>
-    <line x1="300" y1="80" x2="260" y2="130"/><line x1="300" y1="80" x2="360" y2="130"/>
-    <line x1="260" y1="130" x2="210" y2="175"/><line x1="260" y1="130" x2="300" y2="175"/>
-    <line x1="210" y1="175" x2="170" y2="220"/><line x1="210" y1="175" x2="250" y2="220"/>
-  </g>
-  <g style="fill:var(--fg)">
-    <circle cx="140" cy="115" r="8"/><circle cx="220" cy="115" r="8"/><circle cx="360" cy="130" r="8"/>
-    <circle cx="300" cy="175" r="8"/><circle cx="170" cy="220" r="8"/><circle cx="250" cy="220" r="8"/>
-  </g>
+<svg aria-label="העץ מסעיף ב" role="img" viewbox="0 0 420 250" width="260">
+<g class="ink" fill="none" stroke-width="3">
+<line x1="240" x2="180" y1="20" y2="70"></line><line x1="240" x2="300" y1="20" y2="80"></line>
+<line x1="180" x2="140" y1="70" y2="115"></line><line x1="180" x2="220" y1="70" y2="115"></line>
+<line x1="300" x2="260" y1="80" y2="130"></line><line x1="300" x2="360" y1="80" y2="130"></line>
+<line x1="260" x2="210" y1="130" y2="175"></line><line x1="260" x2="300" y1="130" y2="175"></line>
+<line x1="210" x2="170" y1="175" y2="220"></line><line x1="210" x2="250" y1="175" y2="220"></line>
+</g>
+<g style="fill:var(--fg)">
+<circle cx="140" cy="115" r="8"></circle><circle cx="220" cy="115" r="8"></circle><circle cx="360" cy="130" r="8"></circle>
+<circle cx="300" cy="175" r="8"></circle><circle cx="170" cy="220" r="8"></circle><circle cx="250" cy="220" r="8"></circle>
+</g>
 </svg>
 <figcaption>העץ מהמטלה: כל עיגול שחור הוא <bdi dir="ltr">nil</bdi>.</figcaption>
 </figure>
 <p><strong>ג.</strong> מהו <strong>גודל</strong> העץ שתואר בסעיף ב? <strong>ד.</strong> מהו <strong>אורך</strong> הרשימה המיוצגת ע"י העץ שתואר בסעיף ב?</p>
 </div></div>
-<div class="box summary"><div class="box-h"><span class="tag">מהלך הפתרון</span> <span class="ht"></span></div><div class="box-body">
+<div class="kbox summary"><div class="kbox-h"><span>מהלך הפתרון</span></div><div class="kbox-b">
 <div class="part"><p class="ph">סעיף א</p>
 <div class="tbl"><table>
 <tr><th>רשימה</th><th>האיברים</th><th>כתיב עצים</th></tr>
@@ -352,9 +351,9 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <tr><td class="mono">((nil) (nil nil) nil)</td><td class="mono">(nil.nil) , (nil.(nil.nil)) , nil</td><td class="mono">((nil.nil) . ((nil.(nil.nil)) . (nil . nil)))</td></tr>
 <tr><td class="mono">(((nil) nil) nil)</td><td class="mono">((nil.nil).(nil.nil)) , nil</td><td class="mono">(((nil.nil).(nil.nil)) . (nil . nil))</td></tr>
 </table></div>
-<div class="treebox" style="text-align:center" data-tree="(nil (nil))" data-cap="(nil (nil))"></div>
-<div class="treebox" style="text-align:center" data-tree="((nil) (nil nil) nil)" data-cap="((nil) (nil nil) nil)"></div>
-<div class="treebox" style="text-align:center" data-tree="(((nil) nil) nil)" data-cap="(((nil) nil) nil)"></div>
+<div class="treebox" data-cap="(nil (nil))" data-tree="(nil (nil))" style="text-align:center"></div>
+<div class="treebox" data-cap="((nil) (nil nil) nil)" data-tree="((nil) (nil nil) nil)" style="text-align:center"></div>
+<div class="treebox" data-cap="(((nil) nil) nil)" data-tree="(((nil) nil) nil)" style="text-align:center"></div>
 </div>
 <div class="part"><p class="ph">סעיף ב</p>
 <p><strong>כתיב עצים</strong>, צומת אחר צומת מהציור: ילד שמאלי של השורש הוא <span class="ltr nw">(nil.nil)</span>. ילד ימני הוא זוג שהצד הימני שלו <bdi dir="ltr">nil</bdi>, והשמאלי שלו זוג של <span class="ltr nw">(nil.nil)</span> ו-<bdi dir="ltr">nil</bdi>:</p>
@@ -371,10 +370,9 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <p>6 עלים ו-5 זוגות: <strong>גודל 11</strong> (<span class="ltr nw">2·6 − 1</span>). על השדרה הימנית 2 צמתים: <strong>אורך 2</strong>, כמו שני האיברים <span class="ltr nw">(nil)</span> ו-<span class="ltr nw">((nil))</span>.</p>
 </div>
 </div></div>
-
 <!-- ================================ Q2 ================================ -->
 <h2 id="hw1sol-q2">שאלה 2: נכון תמיד, לפעמים, או אף פעם</h2>
-<div class="box theory"><div class="box-h"><span class="tag">הרעיון</span> <span class="ht"></span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>הרעיון</span></div><div class="kbox-b">
 <ul>
 <li><strong>נכונה תמיד:</strong> נותנים נימוק כללי. <strong>נכונה רק לפעמים:</strong> שתי דוגמאות, אחת לכל צד. <strong>אינה נכונה:</strong> מסבירים למה זה לא קורה.</li>
 <li>תוכנית (טקסט) ופונקציה (<span class="ltr nw">⟦p⟧</span>) הם דברים שונים: אותה פונקציה יכולה להיכתב בהרבה דרכים.</li>
@@ -382,7 +380,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <li>כל תוכנית <bdi dir="ltr">WHILE</bdi> היא בתחביר קונקרטי העץ <span class="ltr nw">((var i) C (var j))</span>, רשימה של 3 איברים.</li>
 </ul>
 </div></div>
-<div class="box example"><div class="box-h"><span class="tag">שאלה דומה</span> <span class="ht">עם פתרון</span></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>שאלה דומה:  <span class="ht">עם פתרון</span></span></div><div class="kbox-b">
 <div class="tbl"><table>
 <tr><th>טענה</th><th>תשובה</th><th>נימוק</th></tr>
 <tr><td>אם <span class="ltr"><span class="ltr nw">⟦p⟧ = ⟦q⟧</span></span> אז <span class="ltr"><span class="ltr nw">p = q</span></span></td><td>רק לפעמים</td><td>נכון כש-<bdi dir="ltr">q</bdi> היא <bdi dir="ltr">p</bdi> עצמה. לא נכון עבור <span class="ltr nw">read X; write X</span> מול <span class="ltr nw">read X; Y := X; write Y</span>.</td></tr>
@@ -391,13 +389,13 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <tr><td><span class="ltr">{ <span class="ltr nw">d | #d = 2</span> }</span> אינסופית</td><td>נכונה</td><td><span class="ltr nw">(a nil)</span> באורך 2 לכל עץ <bdi dir="ltr">a</bdi>.</td></tr>
 </table></div>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">השאלה מהמטלה</span> <span class="ht"></span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>השאלה מהמטלה</span></div><div class="kbox-b">
 <p>לכל אחת מהטענות קבעו האם היא <strong>נכונה תמיד</strong>, <strong>נכונה רק בחלק מהמקרים</strong>, או <strong>אינה נכונה</strong>. נמקו (אין צורך בהוכחות פורמליות).</p>
 <p><strong>א.</strong> יהיו <bdi dir="ltr">p, q</bdi> שתי תוכניות הכתובות באותה שפת תכנות. (<bdi dir="ltr">i</bdi>) אם <span class="ltr"><span class="ltr nw">p = q</span></span> אז <span class="ltr"><span class="ltr nw">⟦p⟧ = ⟦q⟧</span>. (ii)</span> אם <span class="ltr"><span class="ltr nw">p ≠ q</span></span> אז <span class="ltr"><span class="ltr nw">⟦p⟧ ≠ ⟦q⟧</span></span>.</p>
 <p><strong>ב.</strong> (i) <span class="ltr">A = { <span class="ltr nw">d ∈ D | |d| &lt; 100</span> }</span> היא קבוצה אינסופית. (<bdi dir="ltr">ii</bdi>) <span class="ltr">B = { <span class="ltr nw">d ∈ D | #d &lt; 100</span> }</span> היא קבוצה אינסופית. (<bdi dir="ltr">iii</bdi>) קבוצת התוכניות בשפת <bdi dir="ltr">WHILE</bdi> המקיימות <span class="ltr">C = { <span class="ltr nw">p | #p &gt; 100</span> }</span> היא קבוצה אינסופית.</p>
 <p><strong>ג.</strong> תהי <bdi dir="ltr">p</bdi> תוכנית ב-<bdi dir="ltr">WHILE</bdi>. (<bdi dir="ltr">i</bdi>) קיימות אינסוף תוכניות ב-<bdi dir="ltr">WHILE</bdi> השקולות סמנטית ל-<bdi dir="ltr">p</bdi> אך שונות ממנה. (<bdi dir="ltr">ii</bdi>) קיימות אינסוף תוכניות ב-<bdi dir="ltr">WHILE</bdi> השקולות סמנטית ל-<bdi dir="ltr">p</bdi> ויש להן אותו זמן ריצה כמו של <bdi dir="ltr">p</bdi> על כל קלט אפשרי, אך הן שונות ממנה.</p>
 </div></div>
-<div class="box summary"><div class="box-h"><span class="tag">מהלך הפתרון</span> <span class="ht"></span></div><div class="box-body">
+<div class="kbox summary"><div class="kbox-h"><span>מהלך הפתרון</span></div><div class="kbox-b">
 <div class="tbl"><table>
 <tr><th>סעיף</th><th>תשובה</th><th>נימוק</th></tr>
 <tr><td class="c">א.<bdi dir="ltr">i</bdi></td><td>נכונה תמיד</td><td>הסמנטיקה מתאימה לכל תוכנית פונקציה אחת. הביצוע ב-<bdi dir="ltr">WHILE</bdi> דטרמיניסטי: לתוכנית אחת ולקלט אחד יש ריצה אחת ופלט אחד (או ⊥).</td></tr>
@@ -409,10 +407,9 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <tr><td class="c">ג.<bdi dir="ltr">ii</bdi></td><td>נכונה תמיד</td><td>לכל <bdi dir="ltr">k</bdi> משנים את שם משתנה הקלט, בכל מופעיו, לשם חדש <span class="ltr nw">V<sub>k</sub></span>. התוכניות שונות, ומבצעות בדיוק את אותן פעולות כמו <bdi dir="ltr">p</bdi>, ולכן אותה פונקציה באותו זמן ריצה. (ההשמות מ-ג.<bdi dir="ltr">i</bdi> לא מתאימות כאן, כי כל אחת עולה זמן.)</td></tr>
 </table></div>
 </div></div>
-
 <!-- ================================ Q3 ================================ -->
 <h2 id="hw1sol-q3">שאלה <bdi dir="ltr">3</bdi>: <bdi dir="ltr">lookup</bdi> ו-<bdi dir="ltr">update</bdi></h2>
-<div class="box theory"><div class="box-h"><span class="tag">הרעיון</span> <span class="ht"></span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>הרעיון</span></div><div class="kbox-b">
 <ul>
 <li><strong>מספר אונרי כמונה:</strong> <bdi dir="ltr">i</bdi> הוא רשימה של <bdi dir="ltr">i</bdi> פעמים <bdi dir="ltr">nil</bdi>. "פחות 1" הוא <code>tl</code>, ו"האם נגמר" הוא בדיקה אם המונה <bdi dir="ltr">nil</bdi>. לולאה שמורידה בכל סיבוב 1 מהמונה ואיבר אחד מהרשימה מתקדמת במקביל.</li>
 <li><strong>מקרי קצה בחינם:</strong> <span class="ltr"><span class="ltr nw">hd nil = nil</span></span> ו-<span class="ltr"><span class="ltr nw">tl nil = nil</span></span>, ולכן מעבר לסוף הרשימה לא שובר כלום, ופשוט מחזיר <bdi dir="ltr">nil</bdi>.</li>
@@ -420,7 +417,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <li><strong>זמן ריצה:</strong> כמה סיבובים יש, וכמה עולה כל סיבוב (<bdi dir="ltr">unit cost</bdi>: כל משתנה, קבוע, <bdi dir="ltr">hd, tl, cons</bdi>, השמה ובדיקת תנאי עולים 1).</li>
 </ul>
 </div></div>
-<div class="box example"><div class="box-h"><span class="tag">שאלה דומה</span> <span class="ht"><bdi dir="ltr">drop</bdi>: להוריד את <bdi dir="ltr">i</bdi> האיברים הראשונים</span></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>שאלה דומה:  <span class="ht"><bdi dir="ltr">drop</bdi>: להוריד את <bdi dir="ltr">i</bdi> האיברים הראשונים</span></span></div><div class="kbox-b">
 <p>כתבו תוכנית <bdi dir="ltr">drop</bdi> שמקבלת <span class="ltr nw">(i L)</span> ומחזירה את <bdi dir="ltr">L</bdi> בלי <bdi dir="ltr">i</bdi> האיברים הראשונים. נתחו זמן ריצה וכתבו אפיון.</p>
 <pre class="wh">read X;
 I := hd X;              // the counter i
@@ -435,9 +432,9 @@ write L</pre>
 <p><strong>אפיון:</strong></p>
 <div class="f ltr fl"><span class="ltr nw">∀ i ∈ N, ∀ a1,…,an ∈ D</span> :
   <span class="ltr">⟦drop⟧ (nil^i (a1 … an)) = (a(i+1) … an)    if i ≤ n</span>
-                             <span class="ltr">nil              if i &gt; n</span></div>
+<span class="ltr">nil              if i &gt; n</span></div>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">השאלה מהמטלה</span> <span class="ht"></span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>השאלה מהמטלה</span></div><div class="kbox-b">
 <p>בשאלה זו עליכם <strong>לכתוב תוכניות <bdi dir="ltr">WHILE</bdi></strong>. כתבו כל תוכנית באופן קריא ומתועד (בתחביר מופשט לא-פורמלי). לכל תוכנית <strong>נתחו את סיבוכיות זמן הריצה</strong>, וכתבו את <strong>האפיון הפונקציונלי</strong> באופן פורמלי (בסוגריים הסמנטיים).</p>
 <p><strong>א.</strong> <bdi dir="ltr">lookup</bdi>: מקבלת מספר <bdi dir="ltr">i</bdi> (בייצוג אונרי) ורשימה, ומחזירה את האיבר ה-<bdi dir="ltr">i</bdi> ברשימה, ו-<bdi dir="ltr">nil</bdi> אם אין כזה. איברי הרשימה נספרים החל מ-1.</p>
 <div class="f ltr fl">input:   ( nil² (a1 a2 a3 a4) )
@@ -446,7 +443,7 @@ output:  a2</div>
 <div class="f ltr fl">input:   ( nil² d (a1 a2 a3 a4) )
 output:  (a1 d a3 a4)</div>
 </div></div>
-<div class="box summary"><div class="box-h"><span class="tag">מהלך הפתרון</span> <span class="ht"></span></div><div class="box-body">
+<div class="kbox summary"><div class="kbox-h"><span>מהלך הפתרון</span></div><div class="kbox-b">
 <div class="part"><p class="ph">סעיף א: <bdi dir="ltr">lookup</bdi></p>
 <p><strong>שלב 1, פירוק הקלט:</strong> <span class="ltr"><span class="ltr nw">X = (i . (L . nil))</span></span>, ולכן <bdi dir="ltr">i</bdi> ב-<span class="ltr nw">hd X</span> ו-<bdi dir="ltr">L</bdi> ב-<span class="ltr nw">hd (tl X)</span>.</p>
 <p><strong>שלב 2, הלולאה:</strong> כמו <bdi dir="ltr">drop</bdi>, אבל מורידים רק <span class="ltr nw">i − 1</span> איברים, כי הספירה מתחילה מ-1. ואז האיבר המבוקש בראש: <span class="ltr nw">hd L</span>.</p>
@@ -502,18 +499,17 @@ write R</pre>
 <div class="f ltr fl"><span class="ltr nw">∀ i ∈ N, ∀ d, a1,…,an ∈ D</span> :
   ⟦update⟧ (nil^i d (a1 … an)) =
       <span class="ltr">(a1 … a(i-1) d a(i+1) … an)     if 1 ≤ i ≤ n</span>
-      <span class="ltr">(a1 … an nil … nil d)           if i &gt; n   (i-n-1 times nil)</span>
-      <span class="ltr">(a1 … an)                       if i = 0</span></div>
+<span class="ltr">(a1 … an nil … nil d)           if i &gt; n   (i-n-1 times nil)</span>
+<span class="ltr">(a1 … an)                       if i = 0</span></div>
 <p>שתי התוכניות נבדקו במפרש על כל <span class="ltr"><span class="ltr nw">0 ≤ i ≤ 8</span></span> ורשימות באורך 0 עד 7.</p>
 </div>
 </div></div>
-
 <!-- ================================ Q4 ================================ -->
 <h2 id="hw1sol-q4">שאלה 4: פונקציה חלקית והשלמה</h2>
-<div class="box theory"><div class="box-h"><span class="tag">הרעיון</span> <span class="ht"></span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>הרעיון</span></div><div class="kbox-b">
 <p>פונקציה <strong>חלקית ממש</strong> לא מוגדרת (⊥) על לפחות קלט אחד. הדרך הפשוטה: לולאה שלא משנה את המשתנה שלה, ונכנסים אליה רק על חלק מהקלטים. <strong>השלמה</strong> היא פונקציה <strong>מלאה</strong> שמסכימה עם המקורית בכל מקום שהיא מוגדרת. בקוד: מחליפים את החלק שגורם לאי-עצירה בחלק שתמיד עוצר ונותן את אותה תוצאה איפה שהמקורית עצרה.</p>
 </div></div>
-<div class="box example"><div class="box-h"><span class="tag">שאלה דומה</span> <span class="ht">עם פתרון</span></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>שאלה דומה:  <span class="ht">עם פתרון</span></span></div><div class="kbox-b">
 <p>תוכנית שעוצרת רק כשהאיבר הראשון של הקלט הוא <bdi dir="ltr">nil</bdi>, והשלמה שלה:</p>
 <pre class="wh">p:  read X; while hd X do X := X; write X
 q:  read X; write X</pre>
@@ -523,11 +519,11 @@ q:  read X; write X</pre>
 <span class="ltr nw">⟦q⟧ d =  d    for every d</span></div>
 <p><bdi dir="ltr">q</bdi> מלאה, ובכל מקום ש-<bdi dir="ltr">p</bdi> עוצרת <span class="ltr">(<span class="ltr nw">hd d = nil</span>)</span> שתיהן מחזירות <bdi dir="ltr">d</bdi>.</p>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">השאלה מהמטלה</span> <span class="ht"></span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>השאלה מהמטלה</span></div><div class="kbox-b">
 <p><strong>א.</strong> תנו דוגמה לתוכנית בשפת <bdi dir="ltr">WHILE</bdi> שמחשבת <strong>פונקציה חלקית ממש</strong>. בנוסף, כתבו את האפיון הסמנטי של התוכנית.</p>
 <p><strong>ב.</strong> תנו דוגמה לתוכנית בשפת <bdi dir="ltr">WHILE</bdi> שמחשבת <strong>פונקציה המהווה השלמה לפונקציה אותה מחשבת התוכנית מסעיף א'</strong> (וודאו שאכן קיימת תוכנית שכזו; אם לא, בחרו תוכנית אחרת בסעיף א'). בנוסף, כתבו את האפיון הסמנטי של התוכנית.</p>
 </div></div>
-<div class="box summary"><div class="box-h"><span class="tag">מהלך הפתרון</span> <span class="ht"></span></div><div class="box-body">
+<div class="kbox summary"><div class="kbox-h"><span>מהלך הפתרון</span></div><div class="kbox-b">
 <div class="part"><p class="ph">סעיף א</p>
 <pre class="wh">p:  read X;
     while X do X := X;     // X never changes: loops forever if X ≠ nil
@@ -544,13 +540,12 @@ q:  read X; write X</pre>
 <p><bdi dir="ltr">q</bdi> עוצרת תמיד, ולכן מלאה. במקום היחיד ש-<bdi dir="ltr">p</bdi> מוגדרת <span class="ltr">(<span class="ltr nw">d = nil</span>)</span> גם <bdi dir="ltr">p</bdi> מחזירה <bdi dir="ltr">nil</bdi>. לכן <span class="ltr nw">⟦q⟧</span> השלמה של <span class="ltr nw">⟦p⟧</span>.</p>
 </div>
 </div></div>
-
 <!-- ================================ Q5 ================================ -->
 <h2 id="hw1sol-q5">שאלה 5: תחביר קונקרטי</h2>
-<div class="box theory"><div class="box-h"><span class="tag">הרעיון</span> <span class="ht"></span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>הרעיון</span></div><div class="kbox-b">
 <p>בתחביר קונקרטי כל יחידה היא רשימה שבראשה תגית: <span class="ltr nw">(var i)</span> משתנה, <span class="ltr nw">(quote d)</span> קבוע, <span class="ltr nw">(hd E)</span>, <span class="ltr nw">(tl E)</span>, <span class="ltr nw">(cons E1 E2)</span>, <span class="ltr nw">(:= (var i) E)</span>, <span class="ltr nw">(; C D)</span>, <span class="ltr nw">(while E C)</span>, <span class="ltr nw">(if E C D)</span>, והתוכנית כולה <span class="ltr nw">((var i) C (var j))</span>. מפענחים מבחוץ פנימה. אחר כך מנתחים כל ענף: האם יש לולאה, מה התנאי שלה ומה משתנה בה.</p>
 </div></div>
-<div class="box example"><div class="box-h"><span class="tag">שאלה דומה</span> <span class="ht">עם פתרון</span></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>שאלה דומה:  <span class="ht">עם פתרון</span></span></div><div class="kbox-b">
 <pre>((var 1)
  (while (tl (var 1)) (:= (var 1) (tl (var 1))))
  (var 1))</pre>
@@ -560,10 +555,10 @@ while tl X do X := tl X;
 write X</pre>
 <p><strong>אפיון:</strong> כל עוד יש יותר מאיבר אחד, מורידים את הראשון. נשארת רשימה עם האיבר האחרון:</p>
 <div class="f ltr fl"><span class="ltr nw">∀ d1,…,dn ∈ D</span> :   <span class="ltr">⟦p⟧ (d1 … dn) =  (dn)   if n ≥ 1</span>
-                                   <span class="ltr nw">nil    if n = 0</span></div>
+<span class="ltr nw">nil    if n = 0</span></div>
 <p><strong>על עצמה:</strong> <bdi dir="ltr">p</bdi> היא רשימה של 3 איברים, והאחרון <span class="ltr nw">(var 1)</span>. לכן הפלט <span class="ltr nw">((var 1))</span>.</p>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">השאלה מהמטלה</span> <span class="ht"></span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>השאלה מהמטלה</span></div><div class="kbox-b">
 <p>להלן תוכנית <bdi dir="ltr">WHILE</bdi> בתחביר קונקרטי:</p>
 <pre>((var 1)
  (if (tl (tl (tl (var 1))))
@@ -572,7 +567,7 @@ write X</pre>
  (var 2))</pre>
 <p><strong>א.</strong> כתבו את התוכנית בתחביר מופשט (לא פורמלי). <strong>ב.</strong> נסחו את הפונקציה החלקית שהיא מחשבת (עם הסבר!), תוך שימוש בסימון <span class="ltr nw">⟦ ⟧</span>. כדאי לחשוב על הקלט כעל רשימה. <strong>ג.</strong> מה יהיה פלט התוכנית אם תקבל כקלט את עצמה? נמקו לפי התוצאה בסעיף ב'.</p>
 </div></div>
-<div class="box summary"><div class="box-h"><span class="tag">מהלך הפתרון</span> <span class="ht"></span></div><div class="box-body">
+<div class="kbox summary"><div class="kbox-h"><span>מהלך הפתרון</span></div><div class="kbox-b">
 <div class="part"><p class="ph">סעיף א</p>
 <p>הרמה העליונה <span class="ltr nw">((var 1) C (var 2))</span>: משתנה הקלט <bdi dir="ltr">X</bdi> הוא <span class="ltr nw">(var 1)</span>, משתנה הפלט <bdi dir="ltr">Y</bdi> הוא <span class="ltr nw">(var 2)</span>. <bdi dir="ltr">C</bdi> היא <span class="ltr nw">(if E C1 C2)</span>:</p>
 <div class="tbl"><table>
@@ -594,8 +589,8 @@ write Y</pre>
 <li>אחרת (0 עד 3 איברים): <span class="ltr nw">Y := hd X</span>, האיבר הראשון, או <bdi dir="ltr">nil</bdi> אם <bdi dir="ltr">X</bdi> ריקה.</li>
 </ul>
 <div class="f ltr fl"><span class="ltr nw">∀ d ∈ D</span> :   <span class="ltr nw">⟦p⟧ d =  ⊥      if #d ≥ 4</span>
-                     <span class="ltr">d1     if d = (d1 … dn), 1 ≤ n ≤ 3</span>
-                     <span class="ltr nw">nil    if d = nil</span></div>
+<span class="ltr">d1     if d = (d1 … dn), 1 ≤ n ≤ 3</span>
+<span class="ltr nw">nil    if d = nil</span></div>
 </div>
 <div class="part"><p class="ph">סעיף ג</p>
 <p><bdi dir="ltr">p</bdi> כעץ היא <span class="ltr nw">((var 1) C (var 2))</span>, רשימה של 3 איברים, ולכן <span class="ltr"><span class="ltr nw">#p = 3 &lt; 4</span></span>. לפי סעיף ב הפלט הוא האיבר הראשון:</p>
@@ -603,10 +598,9 @@ write Y</pre>
 <p>(נבדק במפרש: על רשימות באורך 0 עד 3 יוצא האיבר הראשון או <bdi dir="ltr">nil</bdi>, ועל 4 ומעלה התוכנית לא עוצרת.)</p>
 </div>
 </div></div>
-
 <!-- ================================ Q6 ================================ -->
 <h2 id="hw1sol-q6">שאלה <bdi dir="ltr">6</bdi>: <bdi dir="ltr">case</bdi> ותרגום ל-<bdi dir="ltr">WHILE</bdi> טהור</h2>
-<div class="box theory"><div class="box-h"><span class="tag">הרעיון</span> <span class="ht"></span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>הרעיון</span></div><div class="kbox-b">
 <ul>
 <li><strong>קריאת תבנית:</strong> כותבים אותה בכתיב עצים. נקודה דורשת זוג, <bdi dir="ltr">nil</bdi> דורש <bdi dir="ltr">nil</bdi>, משתנה מתאים לכל דבר. <span class="ltr"><span class="ltr nw">(A) = (A . nil)</span></span> היא רשימה עם איבר אחד בדיוק.</li>
 <li><strong>הראשונה מנצחת:</strong> כל תבנית תופסת רק את מה שהקודמות לא תפסו.</li>
@@ -615,27 +609,27 @@ write Y</pre>
 <li><strong>תרגום:</strong> משתנה עזר <bdi dir="ltr">T</bdi>, טבלת דרישות לכל תבנית, שרשרת <bdi dir="ltr">if</bdi> (ברירת המחדל בכל נקודת כישלון), פתיחת <bdi dir="ltr">list</bdi>, וציטוט עם ארבעת השלבים: שינוי שמות, קלט, אתחול, פלט.</li>
 </ul>
 </div></div>
-<div class="box example"><div class="box-h"><span class="tag">שאלה דומה</span> <span class="ht">עם פתרון מלא</span></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>שאלה דומה:  <span class="ht">עם פתרון מלא</span></span></div><div class="kbox-b">
 <p>הדוגמה המלאה נמצאת בסיכום, ב<a href="ch2-desugar.html#ch2-desugar">מתכון מ-<bdi dir="ltr">case</bdi> ל-<bdi dir="ltr">WHILE</bdi> טהור</a>. זו התוכנית <bdi dir="ltr">P</bdi>:</p>
 <pre class="wh">read L
 case L of
-  (A)     => R := reverse A
-  (A B C) => R := list C B
-  Q       => while Q do Q := tl Q
+  (A)     =&gt; R := reverse A
+  (A B C) =&gt; R := list C B
+  Q       =&gt; while Q do Q := tl Q
 write R</pre>
 <p>שם יש הסבר במילים לכל שורה, ושבעה שלבי תרגום עם טבלאות, עד התוצאה ב-<bdi dir="ltr">WHILE</bdi> טהור. המבנה זהה לשאלה מהמטלה. ההבדלים: שם הלולאה בענף האחרון עוצרת, וכאן לא. וכאן התבנית משתמשת בשם <bdi dir="ltr">X</bdi> עצמו.</p>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">השאלה מהמטלה</span> <span class="ht"></span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>השאלה מהמטלה</span></div><div class="kbox-b">
 <pre class="wh">read X
 case X of
-  (X)   => Y := len X ;
-  (X Z) => Y := list X X X ;
-  Z     => while Z do X := tl X
+  (X)   =&gt; Y := len X ;
+  (X Z) =&gt; Y := list X X X ;
+  Z     =&gt; while Z do X := tl X
 write Y</pre>
 <p>כאשר <bdi dir="ltr">len</bdi> היא התוכנית מהכיתה (<span class="ltr">read X; Y := nil; while X do { Y := cons nil Y; X := tl X }; write Y</span>), ו-<bdi dir="ltr">list</bdi> הוא הממתיק שיוצר רשימה.</p>
 <p><strong>א.</strong> הסבירו במילים את המשמעות של כל שורה ב-<bdi dir="ltr">case</bdi> (מה אומרת כל תבנית, ומה יקרה במהלך הריצה במידה ותהיה התאמה לכל אחת מהתבניות). <strong>ב.</strong> תרגמו את הפקודה ל-<bdi dir="ltr">WHILE</bdi> טהור, בתחביר מופשט, בלי אף ממתיק תחבירי. לגבי ציטוט התוכניות, התייחסו לכל הנקודות מהשיעור.</p>
 </div></div>
-<div class="box summary"><div class="box-h"><span class="tag">מהלך הפתרון</span> <span class="ht"></span></div><div class="box-body">
+<div class="kbox summary"><div class="kbox-h"><span>מהלך הפתרון</span></div><div class="kbox-b">
 <div class="part"><p class="ph">סעיף א</p>
 <p><strong>מי תופס מה:</strong></p>
 <div class="tbl"><table>
@@ -708,7 +702,6 @@ if T then {
 </div></div>
 </section>
 
-<div class="foot">מבוסס על כל מצגות הקורס חישוביות. התרגילים והפתרונות נכתבו לפי השאלות הפתוחות שבשקפים; את תוכניות הדוגמה אפשר להריץ במעבדות.</div>
 </div></main>
 </div>
 <script>

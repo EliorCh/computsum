@@ -310,15 +310,10 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
   </div>
 </aside>
 <main><div class="col">
-<section class="chapter" id="chComp" data-title="הוכחות בדרך השלילה, השלמות של U ובעיית העצירה">
-<div class="eyebrow">פרק 8 · פונקציות חשיבות ולא חשיבות · חלק 2 מתוך 4</div>
+<section class="chapter" data-title="הוכחות בדרך השלילה, השלמות של U ובעיית העצירה" id="chComp">
+<div class="chaprow"><div class="eyebrow">פרק 8 · פונקציות חשיבות ולא חשיבות · חלק 2 מתוך 4</div><p class="src">מצגת 8 + <bdi dir="ltr">comp-7</bdi> · בספר פרק 8</p></div>
 <h1>הוכחות בדרך השלילה, השלמות של <bdi dir="ltr">U</bdi> ובעיית העצירה</h1>
-<p class="hook">מה עושים עם פונקציה שלא מקיימת לכסון. בעמוד הזה: הוכחה בדרך השלילה, המשפט שאף השלמה של <bdi dir="ltr">U</bdi> אינה חשיבה, ובעיית העצירה.</p>
-<div class="box theory def"><div class="box-h"><span class="tag">📘 הגדרות</span></div><div class="box-body"><dl class="defs">
-<dt>הוכחה בדרך השלילה</dt><dd>מניחים שיש תוכנית שמחשבת את הפונקציה, ובונים בעזרתה תוכנית שידוע שאינה קיימת.</dd>
-<dt>השלמה של <bdi dir="ltr">U</bdi></dt><dd>פונקציה מלאה שמסכימה עם <bdi dir="ltr">U</bdi> בכל מקום ש-<bdi dir="ltr">U</bdi> מוגדרת.</dd>
-<dt>בעיית העצירה</dt><dd>לקבוע, בהינתן תוכנית וקלט, אם התוכנית עוצרת על הקלט.</dd>
-</dl><p style="margin:12px 0 0">בעיית העצירה:</p><span class="fline mathl">halt(p, d) = true  if ⟦p⟧d↓ ,    false  if ⟦p⟧d↑</span></div></div>
+<p class="hook">אי אפשר לכתוב תוכנית שבודקת אם תוכנית אחרת תעצור.</p><p class="klead">ב<strong>הוכחה בדרך השלילה</strong> מניחים שיש תוכנית לפונקציה, ובונים בעזרתה תוכנית שכבר הוכחנו שאינה קיימת. כך מראים שאף <strong>השלמה</strong> של <bdi dir="ltr">U</bdi>, כלומר הרחבה שלה לפונקציה מלאה, אינה חשיבה. <strong>בעיית העצירה</strong> היא המסקנה המפורסמת ביותר.</p>
 
 <h2 id="chComp-indirect">הוכחות עקיפות (בדרך השלילה)</h2>
 <p>מה עושים עם פונקציה שלא מקיימת לכסון? דוגמה:</p>
@@ -341,7 +336,7 @@ write Y</pre>
 <div class="f ltr">⟦trick⟧ p = (nil . ⟦p⟧p)    if ⟦p⟧p ≠ ⊥
 ⟦trick⟧ p = nil              if ⟦p⟧p = ⊥</div>
 <p>זו בדיוק הפונקציה מניסיון 3 (עם <bdi dir="ltr">x = nil</bdi>), שמקיימת לכסון. ויש תוכנית שמחשבת אותה?! זה לא ייתכן, ולכן ההנחה שגויה: <strong><bdi dir="ltr">g</bdi> אינה חשיבה</strong>.</p>
-<div class="box summary"><div class="box-h"><span class="tag">מתכון</span> <span class="ht">הוכחה בדרך השלילה</span></div><div class="box-body">
+<div class="kbox summary"><div class="kbox-h"><span>מתכון:  <span class="ht">הוכחה בדרך השלילה</span></span></div><div class="kbox-b">
 <ol>
 <li>רוצים להראות שפונקציה <bdi dir="ltr">g</bdi> אינה חשיבה.</li>
 <li>מניחים שיש תוכנית המחשבת אותה.</li>
@@ -349,7 +344,7 @@ write Y</pre>
 <li>מסיקים שההנחה שגויה.</li>
 </ol>
 </div></div>
-<div class="box warn"><div class="box-h"><span class="tag">טעות נפוצה</span> <span class="ht">איפה בדיוק הסתירה?</span></div><div class="box-body">
+<div class="kbox warn"><div class="kbox-h"><span>טעות נפוצה:  <span class="ht">איפה בדיוק הסתירה?</span></span></div><div class="kbox-b">
 <p>הצעד האחרון בהוכחה מבלבל. אפשר לשאול: "אולי יש תוכנית אחרת שמחשבת את <bdi dir="ltr">g</bdi>, בדרך אחרת?"</p>
 <ul>
 <li>התוכנית שבנינו (<bdi dir="ltr">trick</bdi> או <bdi dir="ltr">Q</bdi>) היא <strong>חוקית לגמרי</strong>: השמות, קריאה לתוכנית אחרת, <bdi dir="ltr">hd</bdi>. אין בה שום דבר בעייתי.</li>
@@ -357,10 +352,9 @@ write Y</pre>
 <li>הסתירה לא תלויה באיזו תוכנית בחרנו בשביל <bdi dir="ltr">g</bdi>. היא מראה שאם יש <strong>תוכנית כלשהי</strong> שמחשבת את <bdi dir="ltr">g</bdi>, אז יש תוכנית שמחשבת פונקציה לא חשיבה. לכן אין אף תוכנית כזו.</li>
 </ul>
 </div></div>
-
 <h2 id="chComp-completion">השלמות של הפונקציה האוניברסלית</h2>
 <p>תזכורת: <bdi dir="ltr">g</bdi> היא השלמה של <bdi dir="ltr">f</bdi> אם <bdi dir="ltr">g</bdi> מלאה ומסכימה עם <bdi dir="ltr">f</bdi> בכל מקום ש-<bdi dir="ltr">f</bdi> מוגדרת. השלמה של <bdi dir="ltr">U</bdi> שונה מ-<bdi dir="ltr">U</bdi> רק באותם מקרים שבהם <span class="ltr"><span class="ltr nw">U(p, d) = ⊥</span></span>, כלומר כש-<bdi dir="ltr">p</bdi> לא עוצרת על <bdi dir="ltr">d</bdi>.</p>
-<div class="box theory"><div class="box-h"><span class="tag">משפט</span> <span class="ht">שום השלמה של <bdi dir="ltr">U</bdi> אינה חשיבה</span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>משפט:  <span class="ht">שום השלמה של <bdi dir="ltr">U</bdi> אינה חשיבה</span></span></div><div class="kbox-b">
 <p><strong>הוכחה בדרך השלילה.</strong> נניח שיש השלמה <bdi dir="ltr">g</bdi> של <bdi dir="ltr">U</bdi>, ותוכנית <span class="ltr nw">p<sub>g</sub></span> שמחשבת אותה. נגדיר:</p>
 <div class="f ltr">h(p) = (⟦p⟧p . nil)     if ⟦p⟧p ≠ ⊥
 h(p) = (g(p, p) . nil)  if ⟦p⟧p = ⊥</div>
@@ -374,9 +368,8 @@ write (Y . nil)</pre>
 <p>דרך אחרת להגיע לסתירה (<bdi dir="ltr">comp-7</bdi>): נקרא לתוכנית למעלה <bdi dir="ltr">Q</bdi>, ונריץ אותה על עצמה. היא עוצרת תמיד, ולכן <span class="ltr"><span class="ltr">⟦Q⟧Q = (g(Q,Q) . nil) = (⟦Q⟧Q . nil)</span></span>, ועץ לא יכול להיות שווה לזוג שהוא עצמו החלק השמאלי שלו.</p>
 </div></div>
 <div class="keypoint">משמעות המשפט: יש אלגוריתמים שעלולים לא לעצור (מחשבים פונקציה חלקית), כך שאין שום אלגוריתם ש"משלים" אותם ומבטיח עצירה.</div>
-
 <h2 id="chComp-halt">בעיית העצירה</h2>
-<div class="box theory"><div class="box-h"><span class="tag">מסקנה</span> <span class="ht">בעיית העצירה של תוכניות בשפה מ"ס אינה חשיבה</span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>מסקנה:  <span class="ht">בעיית העצירה של תוכניות בשפה מ"ס אינה חשיבה</span></span></div><div class="kbox-b">
 <div class="f ltr">halt(p, d) = true     if ⟦p⟧d↓
 halt(p, d) = false    if ⟦p⟧d↑</div>
 <p><strong>אין תוכנית שמחשבת את <bdi dir="ltr">halt</bdi>.</strong> כלומר: לא ניתן לקבוע, בהינתן תוכנית כלשהי בשפה מ"ס וקלט כלשהו עבורה, אם התוכנית תעצור על הקלט.</p>
@@ -388,24 +381,19 @@ write Y</pre>
 <p>התוכנית הזו עוצרת תמיד, ומחזירה את <span class="ltr nw">⟦p⟧d</span> בכל מקום שהוא מוגדר. זו השלמה של <bdi dir="ltr">U</bdi>, ולפי המשפט היא לא חשיבה. סתירה.</p>
 <p>אותה הוכחה מופיעה גם בצורה "<bdi dir="ltr">f6</bdi> אינה חשיבה, ברדוקציה מ-<bdi dir="ltr">f1</bdi>" (<a href="chcomp-ex.html#chComp-ex">ראו שם</a>). זו <strong>אותה תוכנית</strong>: <bdi dir="ltr">f1</bdi> היא בדיוק השלמה של <bdi dir="ltr">U</bdi>.</p>
 </div></div>
-<div class="box warn"><div class="box-h"><span class="tag">שימו לב</span> <span class="ht">"לכל תוכנית ולכל קלט"</span></div><div class="box-body">
+<div class="kbox warn"><div class="kbox-h"><span>שימו לב:  <span class="ht">"לכל תוכנית ולכל קלט"</span></span></div><div class="kbox-b">
 <p>לתוכניות מסוימות קל מאוד לדעת אם הן עוצרות. למשל, תוכנית שתמיד מחזירה 2 עוצרת על כל קלט.</p>
 <p>הטענה היא שאין <strong>אלגוריתם אחד</strong> שעונה נכון <strong>לכל</strong> זוג של תוכנית וקלט.</p>
 <p>תרשים של <bdi dir="ltr">Q</bdi> עוזר לאינטואיציה, אבל הוא לא הוכחה. ההוכחה המלאה היא דרך המשפט על השלמות של <bdi dir="ltr">U</bdi>, כמו למעלה.</p>
 </div></div>
-
-
-<div class="box summary"><div class="box-h"><span class="tag">📌 סיכום</span> <span class="ht">סיכום החלק</span></div><div class="box-body"><ul>
+<div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
 <li>לפונקציה עם שני ארגומנטים תנאי הלכסון לא חל ישירות, ומוכיחים עליה בדרך השלילה.</li>
 <li>אף השלמה של <bdi dir="ltr">U</bdi> אינה חשיבה.</li>
 <li>בעיית העצירה אינה חשיבה: אילו הייתה, אפשר היה לחשב איתה השלמה של <bdi dir="ltr">U</bdi>.</li>
 </ul></div></div>
-
-
-<div class="pager" data-static><a class="prev" href="chcomp.html">הקודם: 8.1 · הפונקציה האוניברסלית ולכסון</a><a class="next" href="chcomp-ex.html">הבא: 8.3 · עשר דוגמאות</a></div>
+<div class="pager" data-static=""><a class="prev" href="chcomp.html">הקודם: 8.1 · הפונקציה האוניברסלית ולכסון</a><a class="next" href="chcomp-ex.html">הבא: 8.3 · עשר דוגמאות</a></div>
 </section>
 
-<div class="foot">מבוסס על כל מצגות הקורס חישוביות. התרגילים והפתרונות נכתבו לפי השאלות הפתוחות שבשקפים; את תוכניות הדוגמה אפשר להריץ במעבדות.</div>
 </div></main>
 </div>
 <script>

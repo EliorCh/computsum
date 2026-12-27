@@ -311,17 +311,12 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </aside>
 <script>(function(){var M={"ch3-int": "ch3-int", "ch3-fix": "ch3-int", "ch3-spec": "ch3-int", "meta": "ch3-int", "mt-prog": "ch3-int", "mt-mode": "ch3-int", "mt-sd": "ch3-int", "mt-x": "ch3-int", "mt-go": "ch3-int", "mt-q": "ch3-int", "mt-out": "ch3-int", "ch3-exams": "ch3-int"};var h=decodeURIComponent(location.hash.slice(1));if(M[h])location.replace(M[h]+".html#"+h);})();</script>
 <main><div class="col">
-<section class="chapter" id="ch3" data-title="מטה-תוכניות: קומפיילר ותיאור רקורסיבי">
-<div class="eyebrow">פרק 3 · מטה-תכנות · חלק 1 מתוך 2</div>
+<section class="chapter" data-title="מטה-תוכניות: קומפיילר ותיאור רקורסיבי" id="ch3">
+<div class="chaprow"><div class="eyebrow">פרק 3 · מטה-תכנות · חלק 1 מתוך 2</div><p class="src">מצגת 3 · בספר פרק 4</p></div>
 <h1>מטה-תוכניות: קומפיילר ותיאור רקורסיבי</h1>
-<p class="hook">תוכניות שהקלט או הפלט שלהן הוא תוכנית. בעמוד הזה: סימונים כשיש כמה שפות, האפיון של קומפיילר, ואיך מתארים מטה-תוכנית בטבלה רקורסיבית.</p>
-<div class="box theory def"><div class="box-h"><span class="tag">📘 הגדרות</span></div><div class="box-body"><dl class="defs">
-<dt>מטה-תוכנית</dt><dd>תוכנית שהקלט או הפלט שלה הוא תוכנית.</dd>
-<dt>קומפיילר</dt><dd>מקבל תוכנית בשפה <bdi dir="ltr">S</bdi> ומחזיר תוכנית בשפה <bdi dir="ltr">T</bdi> שמחשבת אותה פונקציה.</dd>
-<dt>שקילות סמנטית</dt><dd>שתי תוכניות שמחשבות אותה פונקציה.</dd>
-<dt>תיאור רקורסיבי</dt><dd>טבלה שאומרת לכל סוג יחידה תחבירית מה כותבים במקומה. קו תחתון מסמן טיפול רקורסיבי בחלק.</dd>
-</dl><p style="margin:12px 0 0">קומפיילר מ-<bdi dir="ltr">S</bdi> ל-<bdi dir="ltr">T</bdi>:</p><span class="fline mathl">∀ p ∈ S-prog :   ⟦⟦comp⟧ p ⟧T = ⟦p⟧S</span></div></div>
-<p style="color:var(--muted);font-size:.95em;margin:10px 0 18px">📅 מהקורס: מצגת 3 · בספר פרק 4</p>
+<p class="hook">תוכניות שהקלט או הפלט שלהן הוא תוכנית.</p><p class="klead"><strong>מטה-תוכנית</strong> היא תוכנית שעובדת על תוכניות. <strong>קומפיילר</strong> מקבל תוכנית בשפה אחת, ומחזיר תוכנית בשפה אחרת שמחשבת אותה פונקציה. מתארים אותו ב<strong>תיאור רקורסיבי</strong>: טבלה שאומרת לכל סוג של חלק בתוכנית מה כותבים במקומו.</p>
+
+
 <h2 id="ch3-idea">מהי מטה-תוכנית</h2>
 <p>מטה-תוכנית היא תוכנית שהקלט או הפלט שלה הוא תוכנית. דוגמאות מוכרות:</p>
 <div class="tbl"><table>
@@ -333,7 +328,6 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </table></div>
 <div class="keypoint">הנקודה החשובה: האפיון מתייחס ל<strong>סמנטיקה</strong> של התוכנית ה"פסיבית" (זו שפועלים עליה או מייצרים). למשל, ממטב צריך לשמור על המשמעות:</div>
 <div class="f ltr">⟦ ⟦optimizer⟧ p ⟧ = ⟦p⟧</div>
-
 <h2 id="ch3-notation">סימונים כשיש כמה שפות</h2>
 <p>לכל שפת תכנות <bdi dir="ltr">L</bdi>:</p>
 <ol>
@@ -341,65 +335,63 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <li><strong>L-prog:</strong> קבוצת התוכניות בשפה.</li>
 <li><strong><span class="ltr nw">⟦ ⟧<sup>L</sup></span>:</strong> הסמנטיקה. <span class="ltr nw">⟦p⟧<sup>L</sup></span> היא הפונקציה ש-<bdi dir="ltr">p</bdi> מחשבת כשמריצים אותה כתוכנית בשפה <bdi dir="ltr">L</bdi>.</li>
 </ol>
-<div class="box warn"><div class="box-h"><span class="tag">איך לקרוא</span> <span class="ht">הכתב העילי</span></div><div class="box-body">
+<div class="kbox warn"><div class="kbox-h"><span>איך לקרוא:  <span class="ht">הכתב העילי</span></span></div><div class="kbox-b">
 <p>הכתב העילי אומר <strong>באיזו שפה מריצים</strong>. בביטוי <span class="ltr nw">⟦⟦comp⟧<sup>I</sup> p⟧<sup>T</sup></span>: את <bdi dir="ltr">comp</bdi> מריצים כתוכנית ב-<bdi dir="ltr">I</bdi>, מקבלים פלט (תוכנית), ואת הפלט מריצים כתוכנית ב-<bdi dir="ltr">T</bdi>. כשקוראים אפיון, תמיד מפרקים מבפנים החוצה.</p>
 </div></div>
-
 <figure>
-<svg viewBox="0 0 760 300" width="760" role="img" aria-label="ארבע המטה-תוכניות">
-  <defs><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="accf"/></marker></defs>
-  <g font-size="13">
-    <!-- compiler -->
-    <text x="190" y="22" text-anchor="middle" class="txt" font-weight="700" direction="rtl">קומפיילר</text>
-    <text x="40" y="78" text-anchor="middle" class="mtxt">p ∈ S</text>
-    <line x1="72" y1="73" x2="138" y2="73" class="acc" stroke-width="2" marker-end="url(#ah3)"/>
-    <rect x="140" y="52" width="100" height="42" rx="7" class="soft"/><text x="190" y="78" text-anchor="middle" class="mtxt" font-weight="600">comp (I)</text>
-    <line x1="242" y1="73" x2="298" y2="73" class="acc" stroke-width="2" marker-end="url(#ah3)"/>
-    <text x="330" y="78" text-anchor="middle" class="mtxt">q ∈ T</text>
-    <text x="190" y="116" text-anchor="middle" class="mtxt">⟦q⟧ = ⟦p⟧</text>
-    <text x="190" y="136" text-anchor="middle" class="mut" direction="rtl">בלי להריץ את התוכנית</text>
-    <!-- interpreter -->
-    <text x="570" y="22" text-anchor="middle" class="txt" font-weight="700" direction="rtl">מפרש</text>
-    <text x="430" y="60" text-anchor="middle" class="mtxt">p ∈ S</text>
-    <text x="430" y="92" text-anchor="middle" class="mtxt">d</text>
-    <line x1="455" y1="58" x2="518" y2="68" class="acc" stroke-width="2" marker-end="url(#ah3)"/>
-    <line x1="445" y1="88" x2="518" y2="80" class="acc" stroke-width="2" marker-end="url(#ah3)"/>
-    <rect x="520" y="52" width="100" height="42" rx="7" class="exf"/><text x="570" y="78" text-anchor="middle" class="mtxt" font-weight="600">int (I)</text>
-    <line x1="622" y1="73" x2="668" y2="73" class="acc" stroke-width="2" marker-end="url(#ah3)"/>
-    <text x="710" y="78" text-anchor="middle" class="mtxt">⟦p⟧d</text>
-    <text x="570" y="118" text-anchor="middle" class="mut" direction="rtl">הפלט הוא נתון, לא תוכנית</text>
-    <!-- fixer -->
-    <text x="190" y="172" text-anchor="middle" class="txt" font-weight="700" direction="rtl">מקבע</text>
-    <text x="45" y="210" text-anchor="middle" class="mtxt">p</text>
-    <text x="45" y="242" text-anchor="middle" class="mtxt">d</text>
-    <line x1="60" y1="208" x2="138" y2="218" class="acc" stroke-width="2" marker-end="url(#ah3)"/>
-    <line x1="60" y1="238" x2="138" y2="230" class="acc" stroke-width="2" marker-end="url(#ah3)"/>
-    <rect x="140" y="202" width="100" height="42" rx="7" class="wf"/><text x="190" y="228" text-anchor="middle" class="mtxt" font-weight="600">fix</text>
-    <line x1="242" y1="223" x2="298" y2="223" class="acc" stroke-width="2" marker-end="url(#ah3)"/>
-    <text x="330" y="228" text-anchor="middle" class="mtxt">q</text>
-    <text x="190" y="270" text-anchor="middle" class="mtxt">⟦q⟧x = ⟦p⟧d   ∀x</text>
-    <!-- specializer -->
-    <text x="570" y="172" text-anchor="middle" class="txt" font-weight="700" direction="rtl">מצמצם</text>
-    <text x="430" y="210" text-anchor="middle" class="mtxt">p</text>
-    <text x="430" y="242" text-anchor="middle" class="mtxt">s</text>
-    <line x1="445" y1="208" x2="518" y2="218" class="acc" stroke-width="2" marker-end="url(#ah3)"/>
-    <line x1="445" y1="238" x2="518" y2="230" class="acc" stroke-width="2" marker-end="url(#ah3)"/>
-    <rect x="520" y="202" width="100" height="42" rx="7" class="ff"/><text x="570" y="228" text-anchor="middle" class="mtxt" font-weight="600">spec</text>
-    <line x1="622" y1="223" x2="668" y2="223" class="acc" stroke-width="2" marker-end="url(#ah3)"/>
-    <text x="710" y="228" text-anchor="middle" class="mtxt">q</text>
-    <text x="570" y="270" text-anchor="middle" class="mtxt">⟦q⟧d = ⟦p⟧(s.d)   ∀d</text>
-  </g>
+<svg aria-label="ארבע המטה-תוכניות" role="img" viewbox="0 0 760 300" width="760">
+<defs><marker id="ah3" markerheight="7" markerwidth="7" orient="auto" refx="9" refy="5" viewbox="0 0 10 10"><path class="accf" d="M0,0 L10,5 L0,10 z"></path></marker></defs>
+<g font-size="13">
+<!-- compiler -->
+<text class="txt" direction="rtl" font-weight="700" text-anchor="middle" x="190" y="22">קומפיילר</text>
+<text class="mtxt" text-anchor="middle" x="40" y="78">p ∈ S</text>
+<line class="acc" marker-end="url(#ah3)" stroke-width="2" x1="72" x2="138" y1="73" y2="73"></line>
+<rect class="soft" height="42" rx="7" width="100" x="140" y="52"></rect><text class="mtxt" font-weight="600" text-anchor="middle" x="190" y="78">comp (I)</text>
+<line class="acc" marker-end="url(#ah3)" stroke-width="2" x1="242" x2="298" y1="73" y2="73"></line>
+<text class="mtxt" text-anchor="middle" x="330" y="78">q ∈ T</text>
+<text class="mtxt" text-anchor="middle" x="190" y="116">⟦q⟧ = ⟦p⟧</text>
+<text class="mut" direction="rtl" text-anchor="middle" x="190" y="136">בלי להריץ את התוכנית</text>
+<!-- interpreter -->
+<text class="txt" direction="rtl" font-weight="700" text-anchor="middle" x="570" y="22">מפרש</text>
+<text class="mtxt" text-anchor="middle" x="430" y="60">p ∈ S</text>
+<text class="mtxt" text-anchor="middle" x="430" y="92">d</text>
+<line class="acc" marker-end="url(#ah3)" stroke-width="2" x1="455" x2="518" y1="58" y2="68"></line>
+<line class="acc" marker-end="url(#ah3)" stroke-width="2" x1="445" x2="518" y1="88" y2="80"></line>
+<rect class="exf" height="42" rx="7" width="100" x="520" y="52"></rect><text class="mtxt" font-weight="600" text-anchor="middle" x="570" y="78">int (I)</text>
+<line class="acc" marker-end="url(#ah3)" stroke-width="2" x1="622" x2="668" y1="73" y2="73"></line>
+<text class="mtxt" text-anchor="middle" x="710" y="78">⟦p⟧d</text>
+<text class="mut" direction="rtl" text-anchor="middle" x="570" y="118">הפלט הוא נתון, לא תוכנית</text>
+<!-- fixer -->
+<text class="txt" direction="rtl" font-weight="700" text-anchor="middle" x="190" y="172">מקבע</text>
+<text class="mtxt" text-anchor="middle" x="45" y="210">p</text>
+<text class="mtxt" text-anchor="middle" x="45" y="242">d</text>
+<line class="acc" marker-end="url(#ah3)" stroke-width="2" x1="60" x2="138" y1="208" y2="218"></line>
+<line class="acc" marker-end="url(#ah3)" stroke-width="2" x1="60" x2="138" y1="238" y2="230"></line>
+<rect class="wf" height="42" rx="7" width="100" x="140" y="202"></rect><text class="mtxt" font-weight="600" text-anchor="middle" x="190" y="228">fix</text>
+<line class="acc" marker-end="url(#ah3)" stroke-width="2" x1="242" x2="298" y1="223" y2="223"></line>
+<text class="mtxt" text-anchor="middle" x="330" y="228">q</text>
+<text class="mtxt" text-anchor="middle" x="190" y="270">⟦q⟧x = ⟦p⟧d   ∀x</text>
+<!-- specializer -->
+<text class="txt" direction="rtl" font-weight="700" text-anchor="middle" x="570" y="172">מצמצם</text>
+<text class="mtxt" text-anchor="middle" x="430" y="210">p</text>
+<text class="mtxt" text-anchor="middle" x="430" y="242">s</text>
+<line class="acc" marker-end="url(#ah3)" stroke-width="2" x1="445" x2="518" y1="208" y2="218"></line>
+<line class="acc" marker-end="url(#ah3)" stroke-width="2" x1="445" x2="518" y1="238" y2="230"></line>
+<rect class="ff" height="42" rx="7" width="100" x="520" y="202"></rect><text class="mtxt" font-weight="600" text-anchor="middle" x="570" y="228">spec</text>
+<line class="acc" marker-end="url(#ah3)" stroke-width="2" x1="622" x2="668" y1="223" y2="223"></line>
+<text class="mtxt" text-anchor="middle" x="710" y="228">q</text>
+<text class="mtxt" text-anchor="middle" x="570" y="270">⟦q⟧d = ⟦p⟧(s.d)   ∀d</text>
+</g>
 </svg>
 <figcaption>שלוש מתוך הארבע מחזירות תוכנית. רק המפרש מחזיר נתון.</figcaption>
 </figure>
-
 <h2 id="ch3-comp">קומפיילר</h2>
 <p>קומפיילר מתרגם תוכניות משפת <strong>המקור</strong> <bdi dir="ltr">S</bdi> לתוכניות שקולות סמנטית בשפת <strong>היעד</strong> <bdi dir="ltr">T</bdi>. הקומפיילר עצמו כתוב בשפת <strong>היישום</strong> I.</p>
-<div class="box formula"><div class="box-h"><span class="tag">אפיון סמנטי</span> <span class="ht"><bdi dir="ltr">comp</bdi> היא קומפיילר (ב-<bdi dir="ltr">I</bdi>) מ-<bdi dir="ltr">S</bdi> ל-<bdi dir="ltr">T</bdi> אם</span></div><div class="box-body">
+<div class="kbox formula"><div class="kbox-h"><span>אפיון סמנטי:  <span class="ht"><bdi dir="ltr">comp</bdi> היא קומפיילר (ב-<bdi dir="ltr">I</bdi>) מ-<bdi dir="ltr">S</bdi> ל-<bdi dir="ltr">T</bdi> אם</span></span></div><div class="kbox-b">
 <div class="f ltr">∀ p ∈ S-prog :   ⟦ ⟦comp⟧<sup>I</sup> p ⟧<sup>T</sup>  =  ⟦p⟧<sup>S</sup></div>
 <p>בפרט נובע ש-<span class="ltr nw">⟦comp⟧p</span> חייבת להיות תוכנית בשפה <bdi dir="ltr">T</bdi>, אחרת אין משמעות להריץ אותה כ-<bdi dir="ltr">T</bdi>.</p>
 </div></div>
-<div class="box warn"><div class="box-h"><span class="tag">הערות</span> <span class="ht"></span></div><div class="box-body">
+<div class="kbox warn"><div class="kbox-h"><span>הערות</span></div><div class="kbox-b">
 <ul>
 <li>קומפיילר <strong>אינו מבצע</strong> את תוכנית המקור. הוא רק מתרגם.</li>
 <li>שפת היעד היא לרוב שפה נמוכה (אסמבלר), אבל יכולה להיות עילית, ואפשר אפילו <span class="ltr nw">T = S</span>.</li>
@@ -414,9 +406,8 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <li><strong>מה היעילות של הקומפיילר עצמו?</strong> מנתחים כמו כל אלגוריתם, כפונקציה של גודל התוכנית.</li>
 <li><strong>מה היעילות של תוכנית היעד?</strong> משווים אותה לתוכנית המקור: אם <bdi dir="ltr">p</bdi> התוכנית המקורית ו-<bdi dir="ltr">q</bdi> התרגום, רוצים לחסום את <span class="ltr nw">time<sub>q</sub>(d)</span> בעזרת <span class="ltr nw">time<sub>p</sub>(d)</span>.</li>
 </ol>
-
 <h2 id="ch3-rec">דוגמאות לתיאור רקורסיבי של מטה-תוכניות</h2>
-<div class="box theory"><div class="box-h"><span class="tag">שתי גישות</span> <span class="ht">איך מתארים מטה-תוכנית (<bdi dir="ltr">comp-3b</bdi>)</span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>שתי גישות:  <span class="ht">איך מתארים מטה-תוכנית (<bdi dir="ltr">comp-3b</bdi>)</span></span></div><div class="kbox-b">
 <p><strong>א. משוואות סמנטיות.</strong> כותבים משוואות בין הפונקציות שהתוכניות מחשבות, בעזרת סוגריים סמנטיים. כך הגדרנו קומפיילר, מפרש, מקבע ומצמצם. דוגמאות:</p>
 <div class="f ltr">p ≡ q   ⟺   ∀ d ∈ D :  ⟦p⟧d = ⟦q⟧d
 q = ⟦spec⟧(add . 3)
@@ -425,12 +416,10 @@ q = ⟦spec⟧(add . 3)
 <p><strong>ב. תהליכים רקורסיביים (טבלה תחבירית).</strong> מתארים <strong>איך</strong> המטה-תוכנית עובדת: שורה לכל סוג של יחידה תחבירית, וטיפול רקורסיבי בחלקים הפנימיים. זו הגישה בהמשך החלק הזה ובכל טבלאות הקומפילציה בפרק 5.</p>
 </div></div>
 <p>איך כותבים מטה-תוכנית בצורה מדויקת? מטה-תוכנית עוברת על <strong>עץ התחביר המופשט</strong> של התוכנית שהיא מקבלת, ומטפלת בכל יחידה תחבירית לפי הסוג שלה. כשליחידה יש חלקים פנימיים (למשל גוף של לולאה), היא מטפלת בהם באותה דרך בדיוק, כלומר <strong>ברקורסיה</strong>. לכן נוח לתאר מטה-תוכנית כטבלה: שורה לכל סוג של יחידה תחבירית, ובכל שורה מה יוצא ממנה.</p>
-
-<div class="box formula"><div class="box-h"><span class="tag">סימון</span> <span class="ht">קו תחתון</span></div><div class="box-body">
+<div class="kbox formula"><div class="kbox-h"><span>סימון:  <span class="ht">קו תחתון</span></span></div><div class="kbox-b">
 <p>קו תחתון מתחת ל-<bdi dir="ltr">C</bdi> פירושו: <strong>התוצאה של הטיפול הרקורסיבי ב-<bdi dir="ltr">C</bdi></strong>. כלומר מפעילים את אותה טבלה על <bdi dir="ltr">C</bdi>, ומה שיוצא נכתב במקום.</p>
 <p>בטבלאות הקומפילציה בפרק 5 השתמשתי בסימון <span class="ltr nw">C'</span> לאותו דבר בדיוק: <span class="ltr nw">C' = <u>C</u></span>.</p>
 </div></div>
-
 <h3>דוגמה: החלפה רקורסיבית של סדר ביצוע הפקודות (טבלה 4 בחוברת)</h3>
 <div class="tbl"><table>
 <tr><th>קלט (תחביר)</th><th>פלט</th></tr>
@@ -449,8 +438,7 @@ q = ⟦spec⟧(add . 3)
 <li><strong>שרשור:</strong> זו השורה שעושה את העבודה. מחליפים את הסדר: קודם <bdi dir="ltr">D</bdi> ואחריו <bdi dir="ltr">C</bdi>. ובנוסף מטפלים ברקורסיה בכל אחד מהם, כי גם בתוכם יכולים להיות שרשורים.</li>
 <li><strong><bdi dir="ltr">while</bdi> ו-<bdi dir="ltr">if</bdi>:</strong> המבנה נשאר, והתנאי <bdi dir="ltr">E</bdi> לא משתנה (הטבלה לא נוגעת בביטויים). רק הגוף, או שני הענפים, עוברים טיפול רקורסיבי.</li>
 </ul>
-
-<div class="box example"><div class="box-h"><span class="tag">דוגמה</span> <span class="ht">הפעלת הטבלה על תוכנית</span></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>דוגמה:  <span class="ht">הפעלת הטבלה על תוכנית</span></span></div><div class="kbox-b">
 <p>התוכנית <bdi dir="ltr">p</bdi> (היפוך רשימה):</p>
 <pre class="wh">read X;
 Y := nil;
@@ -467,42 +455,34 @@ write Y</pre>
 while X do { X := tl X; Y := cons (hd X) Y };
 Y := nil;
 write Y</pre>
-<p>שימו לב: התוכנית שיצאה <strong>לא שקולה</strong> ל-<bdi dir="ltr">p</bdi>. היא תמיד מחזירה <bdi dir="ltr">nil</bdi>, כי ההשמה <code>Y := nil</code> עברה לסוף. על הקלט <code>(1 2 3)</code> המקורית מחזירה <code>(3 2 1)</code>, והחדשה מחזירה <bdi dir="ltr">nil</bdi>. בדקתי את שתיהן במפרש.</p>
+<p>שימו לב: התוכנית שיצאה <strong>לא שקולה</strong> ל-<bdi dir="ltr">p</bdi>. היא תמיד מחזירה <bdi dir="ltr">nil</bdi>, כי ההשמה <code>Y := nil</code> עברה לסוף. על הקלט <code>(1 2 3)</code> המקורית מחזירה <code>(3 2 1)</code>, והחדשה מחזירה <bdi dir="ltr">nil</bdi>.</p>
 </div></div>
-
 <div class="keypoint">מטה-תוכנית לא חייבת לשמור על המשמעות. קומפיילר וממטב חייבים, ולכן יש להם אפיון סמנטי. הטבלה הזו היא רק טרנספורמציה תחבירית, וזה בדיוק מה שהיא מדגימה: איך מגדירים טרנספורמציה בצורה רקורסיבית על התחביר.</div>
-
-<div class="box exercise"><div class="box-h"><span class="tag">✍ תרגיל</span> <span class="ht">שרשור של שלוש פקודות</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">שרשור של שלוש פקודות</span></span></div><div class="kbox-b">
 <p>מה יוצא מהטבלה על <span class="ltr nw">C1 ; C2 ; C3</span>, כשכל אחת מהן היא השמה? האם זה תלוי בשאלה אם קוראים את זה כ-<span class="ltr nw">C1 ; (C2 ; C3)</span> או כ-<span class="ltr nw">(C1 ; C2) ; C3</span>?</p>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p>בקריאה <span class="ltr nw">C1 ; (C2 ; C3)</span>: השרשור החיצוני נותן <span class="ltr nw"><u>(C2 ; C3)</u> ; C1</span>, והשרשור הפנימי נותן <span class="ltr nw">C3 ; C2</span>. סה"כ:</p>
 <div class="f ltr">C3 ; C2 ; C1</div>
 <p>בקריאה <span class="ltr nw">(C1 ; C2) ; C3</span>: יוצא <span class="ltr nw">C3 ; <u>(C1 ; C2)</u></span>, כלומר <span class="ltr nw">C3 ; C2 ; C1</span>. אותה תוצאה: הטבלה הופכת את <strong>כל</strong> סדר הפקודות בכל רמה, בלי קשר לאופן שבו מקבצים את השרשור.</p>
-</details>
+</div></details>
 </div></div>
-
-<div class="box exercise"><div class="box-h"><span class="tag">✍ תרגיל</span> <span class="ht">מתי הפלט לא משתנה?</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">מתי הפלט לא משתנה?</span></span></div><div class="kbox-b">
 <p>תנו תוכנית עם לפחות שתי פקודות, שהפלט שלה לא משתנה אחרי הפעלת הטבלה, על כל קלט.</p>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p>מספיק ששתי הפקודות לא תלויות זו בזו: אף אחת לא משתמשת במשתנה שהשנייה משנה.</p>
 <pre class="wh">read X; Y := hd X; Z := tl X; write Y</pre>
-<p>אחרי הטבלה: <code>read X; Z := tl X; Y := hd X; write Y</code>. בשתיהן <bdi dir="ltr">Y</bdi> מקבל את <code>hd X</code> מהקלט המקורי, ולכן הפלט זהה. בדקתי במפרש.</p>
-</details>
+<p>אחרי הטבלה: <code>read X; Z := tl X; Y := hd X; write Y</code>. בשתיהן <bdi dir="ltr">Y</bdi> מקבל את <code>hd X</code> מהקלט המקורי, ולכן הפלט זהה.</p>
+</div></details>
 </div></div>
-
-
-<div class="box summary"><div class="box-h"><span class="tag">📌 סיכום</span> <span class="ht">סיכום החלק</span></div><div class="box-body"><ul>
+<div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
 <li>כשיש כמה שפות, מציינים ליד הסוגריים הסמנטיים באיזו שפה מריצים.</li>
 <li>הפלט של קומפיילר חייב להיות תוכנית בשפת היעד.</li>
 <li>היעילות של הקומפיילר עצמו, והיעילות של התוכנית שהוא מייצר, הן שתי שאלות נפרדות.</li>
 <li>מטה-תוכנית מתארים בשתי דרכים: משוואות סמנטיות, או טבלה רקורסיבית.</li>
 </ul></div></div>
-
-
-<div class="pager" data-static><a class="prev" href="ch2-concrete.html">הקודם: 2.5 · תחביר קונקרטי ומעבדה</a><a class="next" href="ch3-int.html">הבא: 3.2 · מפרש, מקבע ומצמצם</a></div>
+<div class="pager" data-static=""><a class="prev" href="ch2-concrete.html">הקודם: 2.5 · תחביר קונקרטי ומעבדה</a><a class="next" href="ch3-int.html">הבא: 3.2 · מפרש, מקבע ומצמצם</a></div>
 </section>
 
-<div class="foot">מבוסס על כל מצגות הקורס חישוביות. התרגילים והפתרונות נכתבו לפי השאלות הפתוחות שבשקפים; את תוכניות הדוגמה אפשר להריץ במעבדות.</div>
 </div></main>
 </div>
 <script>

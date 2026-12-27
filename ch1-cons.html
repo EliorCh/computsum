@@ -310,60 +310,50 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
   </div>
 </aside>
 <main><div class="col">
-<section class="chapter" id="ch1" data-title="קריאת רשימה מהציור, cons וקידודים">
-<div class="eyebrow">פרק 1 · מבוא, פונקציות חלקיות ועצים · חלק 3 מתוך 3</div>
+<section class="chapter" data-title="קריאת רשימה מהציור, cons וקידודים" id="ch1">
+<div class="chaprow"><div class="eyebrow">פרק 1 · מבוא, פונקציות חלקיות ועצים · חלק 3 מתוך 3</div><p class="src">מצגת 1 · בספר פרקים 1–3</p></div>
 <h1>קריאת רשימה מהציור, <bdi dir="ltr">cons</bdi> וקידודים</h1>
-<p class="hook">דרך מהירה לקרוא רשימה ישר מהציור, הקשר לפעולות של שפות תכנות, ואיך מקודדים בעצים מחרוזות ומספרים.</p>
-<div class="box theory def"><div class="box-h"><span class="tag">📘 הגדרות</span></div><div class="box-body"><dl class="defs">
-<dt>שדרה ימנית</dt><dd>המסלול מהשורש ימינה עד הסוף. האיברים של הרשימה הם הילדים השמאליים לאורכה.</dd>
-<dt><bdi dir="ltr">cons</bdi></dt><dd>בונה זוג מעץ שמאלי ועץ ימני.</dd>
-<dt><bdi dir="ltr">hd</bdi> ו-<bdi dir="ltr">tl</bdi></dt><dd>הראש (תת-העץ השמאלי) והזנב (תת-העץ הימני) של זוג. על <bdi dir="ltr">nil</bdi> שניהם מחזירים <bdi dir="ltr">nil</bdi>.</dd>
-<dt>אורך רשימה</dt><dd>מספר האיברים שלה, כלומר מספר הזוגות על השדרה הימנית.</dd>
-<dt>קידוד</dt><dd>ייצוג של טיפוס נתונים אחר בעצים. צריך להיות חד-חד-ערכי והפיך.</dd>
-</dl><p style="margin:12px 0 0">גודל של רשימה:</p><span class="fline mathl">|(d1 d2 … dn)| = |d1| + … + |dn| + n + 1</span><p style="margin:12px 0 0">אורך:</p><span class="fline mathl">#nil^n = n</span><p style="margin:12px 0 0">עץ כמחרוזת בינארית:</p><span class="fline mathl">C(nil) = 0 ,   C((h . t)) = 1 · C(h) · C(t)</span></div></div>
+<p class="hook">איך קוראים רשימה ישר מהציור, ואיך מכניסים לעץ גם מחרוזות ומספרים.</p><p class="klead">איברי הרשימה יושבים לאורך <strong>השדרה הימנית</strong> של העץ, כילדים שמאליים. שלוש פעולות עובדות על עצים: <strong><bdi dir="ltr">hd</bdi></strong> לוקחת את הראש, <strong><bdi dir="ltr">tl</bdi></strong> לוקחת את הזנב, ו-<strong><bdi dir="ltr">cons</bdi></strong> בונה זוג. <strong>קידוד</strong> הוא דרך הפיכה לייצג נתונים אחרים כעצים.</p>
 
 <h3>דרך שנייה: לקרוא את הרשימה מהציור</h3>
 <p>כשהעץ נתון כציור, אפשר לקרוא את הרשימה ישירות. מתחילים מהשורש והולכים כל פעם <strong>ימינה</strong> עד <bdi dir="ltr">nil</bdi>. המסלול הזה נקרא <strong>השדרה</strong>. הילדים השמאליים של צמתי השדרה, מלמעלה למטה, הם איברי הרשימה. כל איבר קוראים באותה שיטה.</p>
 <figure>
-<svg viewBox="0 0 640 270" width="640" role="img" aria-label="קריאת עץ כרשימה לאורך השדרה">
-  <g font-size="13">
-    <line x1="300" y1="30" x2="400" y2="80" class="acc" stroke-width="4"/>
-    <line x1="400" y1="80" x2="500" y2="130" class="acc" stroke-width="4"/>
-    <line x1="500" y1="130" x2="560" y2="180" class="acc" stroke-width="4"/>
-    <line x1="300" y1="30" x2="200" y2="80" class="ink" stroke-width="2"/>
-    <line x1="200" y1="80" x2="170" y2="130" class="ink" stroke-width="2"/>
-    <line x1="200" y1="80" x2="230" y2="130" class="ink" stroke-width="2"/>
-    <line x1="400" y1="80" x2="370" y2="130" class="ink" stroke-width="2"/>
-    <line x1="500" y1="130" x2="470" y2="180" class="ink" stroke-width="2"/>
-    <line x1="470" y1="180" x2="440" y2="230" class="ink" stroke-width="2"/>
-    <line x1="470" y1="180" x2="500" y2="230" class="ink" stroke-width="2"/>
-    <circle cx="300" cy="30" r="7" class="accf"/><circle cx="400" cy="80" r="7" class="accf"/><circle cx="500" cy="130" r="7" class="accf"/>
-    <circle cx="200" cy="80" r="5" class="accf"/><circle cx="470" cy="180" r="5" class="accf"/>
-    <circle cx="170" cy="130" r="6" class="nilf"/><circle cx="230" cy="130" r="6" class="nilf"/><circle cx="370" cy="130" r="6" class="nilf"/>
-    <circle cx="440" cy="230" r="6" class="nilf"/><circle cx="500" cy="230" r="6" class="nilf"/><circle cx="560" cy="180" r="7" class="nilf"/>
-    <rect x="150" y="140" width="100" height="26" rx="6" class="ff"/><text x="200" y="158" text-anchor="middle" class="txt" direction="rtl">איבר 1</text>
-    <rect x="320" y="140" width="100" height="26" rx="6" class="ff"/><text x="370" y="158" text-anchor="middle" class="txt" direction="rtl">איבר 2</text>
-    <rect x="420" y="240" width="100" height="26" rx="6" class="ff"/><text x="470" y="258" text-anchor="middle" class="txt" direction="rtl">איבר 3</text>
-    <text x="585" y="200" class="txt" direction="rtl">סוף</text>
-    <text x="200" y="30" class="txt" font-weight="700" direction="rtl">השדרה: הקו הכחול העבה</text>
-  </g>
+<svg aria-label="קריאת עץ כרשימה לאורך השדרה" role="img" viewbox="0 0 640 270" width="640">
+<g font-size="13">
+<line class="acc" stroke-width="4" x1="300" x2="400" y1="30" y2="80"></line>
+<line class="acc" stroke-width="4" x1="400" x2="500" y1="80" y2="130"></line>
+<line class="acc" stroke-width="4" x1="500" x2="560" y1="130" y2="180"></line>
+<line class="ink" stroke-width="2" x1="300" x2="200" y1="30" y2="80"></line>
+<line class="ink" stroke-width="2" x1="200" x2="170" y1="80" y2="130"></line>
+<line class="ink" stroke-width="2" x1="200" x2="230" y1="80" y2="130"></line>
+<line class="ink" stroke-width="2" x1="400" x2="370" y1="80" y2="130"></line>
+<line class="ink" stroke-width="2" x1="500" x2="470" y1="130" y2="180"></line>
+<line class="ink" stroke-width="2" x1="470" x2="440" y1="180" y2="230"></line>
+<line class="ink" stroke-width="2" x1="470" x2="500" y1="180" y2="230"></line>
+<circle class="accf" cx="300" cy="30" r="7"></circle><circle class="accf" cx="400" cy="80" r="7"></circle><circle class="accf" cx="500" cy="130" r="7"></circle>
+<circle class="accf" cx="200" cy="80" r="5"></circle><circle class="accf" cx="470" cy="180" r="5"></circle>
+<circle class="nilf" cx="170" cy="130" r="6"></circle><circle class="nilf" cx="230" cy="130" r="6"></circle><circle class="nilf" cx="370" cy="130" r="6"></circle>
+<circle class="nilf" cx="440" cy="230" r="6"></circle><circle class="nilf" cx="500" cy="230" r="6"></circle><circle class="nilf" cx="560" cy="180" r="7"></circle>
+<rect class="ff" height="26" rx="6" width="100" x="150" y="140"></rect><text class="txt" direction="rtl" text-anchor="middle" x="200" y="158">איבר 1</text>
+<rect class="ff" height="26" rx="6" width="100" x="320" y="140"></rect><text class="txt" direction="rtl" text-anchor="middle" x="370" y="158">איבר 2</text>
+<rect class="ff" height="26" rx="6" width="100" x="420" y="240"></rect><text class="txt" direction="rtl" text-anchor="middle" x="470" y="258">איבר 3</text>
+<text class="txt" direction="rtl" x="585" y="200">סוף</text>
+<text class="txt" direction="rtl" font-weight="700" x="200" y="30">השדרה: הקו הכחול העבה</text>
+</g>
 </svg>
 <figcaption>שלושה צמתים על השדרה, ולכן הרשימה באורך 3. האיברים הם תתי-העצים השמאליים, לפי הסדר.</figcaption>
 </figure>
 <div class="keypoint">אורך הרשימה = מספר הצמתים על השדרה (בלי ה-<bdi dir="ltr">nil</bdi> שבסוף). לא מספר העלים ולא העומק. העץ בציור הוא בדיוק העץ מהדוגמה השנייה: שלושה צמתים על השדרה, ושלושה איברים ב-<code>((nil) nil (nil))</code>.</div>
-
 <h3>כתיב רשימות טהור</h3>
 <p>בכתיב רשימות "רגיל" עדיין כותבים <bdi dir="ltr">nil</bdi> כאיבר. בכתיב רשימות <strong>טהור</strong> לא משתמשים לא במילה <bdi dir="ltr">nil</bdi> ולא בנקודה. במקום <bdi dir="ltr">nil</bdi> כותבים את הרשימה הריקה <code>()</code>, כי הן אותו עץ.</p>
 <div class="f ltr">((nil) nil (nil))   =   ((()) () (()))</div>
 <p>הדרך הבטוחה: קודם להגיע לכתיב רשימות רגיל, ורק אחר כך להחליף כל <bdi dir="ltr">nil</bdi> ב-().</p>
-
 <h3>קשר ל-<bdi dir="ltr">cons</bdi></h3>
 <p>כלל 1 בכיוון ההפוך אומר: אם החלק הימני של זוג הוא רשימה, הזוג כולו הוא אותה רשימה עם איבר נוסף <strong>בהתחלה</strong>:</p>
 <div class="f ltr">(a . (b c))  =  (a b c)
 (nil . (nil nil))  =  (nil nil nil)</div>
 <p>זה מה ש-<code>cons</code> עושה בתוכנית: <code>cons A L</code> מוסיפה את <bdi dir="ltr">A</bdi> כאיבר ראשון ל-<bdi dir="ltr">L</bdi>. מותר גם כתיב מעורב, למשל <code>(a b . t)</code>, שפירושו <code>(a . (b . t))</code>.</p>
-
-<div class="box warn"><div class="box-h"><span class="tag">טעויות נפוצות</span> <span class="ht"></span></div><div class="box-body">
+<div class="kbox warn"><div class="kbox-h"><span>טעויות נפוצות</span></div><div class="kbox-b">
 <div class="tbl"><table>
 <tr><th>מה מבלבלים</th><th class="mono">כתיב רשימות</th><th class="mono">כתיב עצים</th><th>גודל</th></tr>
 <tr><td>זוג מול רשימה של שניים</td><td class="mono">(nil)</td><td class="mono">(nil.nil)</td><td class="c">3</td></tr>
@@ -377,21 +367,19 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <li>האיבר האחרון ברשימה אינו הזנב שלה. הזנב של <code>(a b c)</code> הוא <code>(b c)</code>.</li>
 </ul>
 </div></div>
-
-<div class="box exercise"><div class="box-h"><span class="tag">✍ תרגיל</span> <span class="ht">חלקי העץ</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">חלקי העץ</span></span></div><div class="kbox-b">
 <p>עבור הרשימה <code>(d1 d2 … dn)</code>: מה הראש ומה הזנב?</p>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p>הראש הוא <code>d1</code>, והזנב הוא הרשימה <code>(d2 … dn)</code>. באופן כללי, בעץ <code>(h . t)</code> הראש <bdi dir="ltr">(head)</bdi> הוא <bdi dir="ltr">h</bdi> והזנב <bdi dir="ltr">(tail)</bdi> הוא <bdi dir="ltr">t</bdi>.</p>
-</details>
+</div></details>
 </div></div>
-
-<div class="box exercise"><div class="box-h"><span class="tag">✍ תרגיל</span> <span class="ht">המרה הלוך וחזור</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">המרה הלוך וחזור</span></span></div><div class="kbox-b">
 <ol>
 <li>כתבו בכתיב עצים: <code>(nil () (nil nil))</code></li>
 <li>כתבו בכתיב רשימות: <code>((nil.(nil.nil)).(nil.nil))</code></li>
 <li>כתבו את תוצאת סעיף 2 בכתיב רשימות טהור.</li>
 </ol>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p>1. קודם () הופך ל-<bdi dir="ltr">nil</bdi>. אחר כך כלל 1 פעמיים וכלל 2 פעם אחת על הרשימה החיצונית, ואז כלל 1 וכלל 2 על האיבר <code>(nil nil)</code>:</p>
 <div class="f ltr">(nil nil (nil nil))
 (nil . (nil (nil nil)))
@@ -409,33 +397,31 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <div class="f ltr">((nil nil) nil)</div>
 <p>3. מחליפים כל <bdi dir="ltr">nil</bdi> ב-():</p>
 <div class="f ltr">((() ()) ())</div>
-</details>
+</div></details>
 </div></div>
-
 <div class="widget" id="drill">
 <h4>מאמן המרות: עצים אקראיים, אתם עונים</h4>
 <div class="row">
-  <label for="dr-kind">סוג שאלה:</label>
-  <select id="dr-kind">
-    <option value="t2l">עץ מצויר ← כתיב רשימות</option>
-    <option value="l2t">כתיב רשימות ← כתיב עצים</option>
-    <option value="pure">כתיב רשימות ← כתיב רשימות טהור</option>
-    <option value="size">מה הגודל |<bdi dir="ltr">d</bdi>|?</option>
-    <option value="len">מה האורך #<bdi dir="ltr">d</bdi>?</option>
-  </select>
-  <button class="primary" id="dr-new">שאלה חדשה</button>
+<label for="dr-kind">סוג שאלה:</label>
+<select id="dr-kind">
+<option value="t2l">עץ מצויר ← כתיב רשימות</option>
+<option value="l2t">כתיב רשימות ← כתיב עצים</option>
+<option value="pure">כתיב רשימות ← כתיב רשימות טהור</option>
+<option value="size">מה הגודל |<bdi dir="ltr">d</bdi>|?</option>
+<option value="len">מה האורך #<bdi dir="ltr">d</bdi>?</option>
+</select>
+<button class="primary" id="dr-new">שאלה חדשה</button>
 </div>
 <div id="dr-q" style="margin-top:8px"></div>
 <div class="row" style="margin-top:8px">
-  <input type="text" id="dr-ans" aria-label="התשובה שלכם" placeholder="התשובה שלכם">
-  <button class="primary" id="dr-check">בדיקה</button>
-  <button id="dr-show">הצג תשובה</button>
+<input aria-label="התשובה שלכם" id="dr-ans" placeholder="התשובה שלכם" type="text"/>
+<button class="primary" id="dr-check">בדיקה</button>
+<button id="dr-show">הצג תשובה</button>
 </div>
 <div class="out" id="dr-out"></div>
 <p style="font-size:14px;color:var(--muted);margin:8px 0 0">העצים נוצרים באקראי, כך שאפשר להתאמן כמה שרוצים. ספירה של תשובות נכונות: <b id="dr-score">0</b></p>
 </div>
-
-<div class="box formula"><div class="box-h"><span class="tag">כלל</span> <span class="ht">הגודל של רשימה, וראש וזנב</span></div><div class="box-body">
+<div class="kbox formula"><div class="kbox-h"><span>כלל:  <span class="ht">הגודל של רשימה, וראש וזנב</span></span></div><div class="kbox-b">
 <p>רשימה היא עץ, ולכן יש לה גודל. בציור רואים מאיפה באים הצמתים: כל האיברים, ועוד <bdi dir="ltr">n</bdi> צמתי זיווג על השדרה, ועוד ה-<bdi dir="ltr">nil</bdi> שבסוף:</p>
 <div class="f ltr">|(d1 d2 … dn)|  =  |d1| + |d2| + … + |dn|  +  n  +  1</div>
 <p>דוגמה:</p>
@@ -448,13 +434,12 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </table></div>
 <p><strong>לא להתבלבל:</strong> הרשימה הריקה <span class="ltr nw">()</span> היא העץ <bdi dir="ltr">nil</bdi>. האורך שלה 0, אבל הגודל שלה 1.</p>
 </div></div>
-
 <h2 id="ch1-rep">שימושים: ייצוג מחרוזות ומספרים</h2>
 <ul>
 <li><strong>מחרוזות:</strong> בוחרים עץ קבוע לכל אות, ו-<code>"abc"</code> מיוצגת כרשימה <code>(a b c)</code>.</li>
 <li><strong>מספרים, השיטה האונרית:</strong> המספר <bdi dir="ltr">n</bdi> מיוצג כרשימה של <bdi dir="ltr">n</bdi> פעמים <bdi dir="ltr">nil</bdi>, ומסמנים <span class="ltr nw">nil<sup>n</sup></span>.</li>
 </ul>
-<div class="box theory"><div class="box-h"><span class="tag">רעיון</span> <span class="ht">מה צריך מקידוד</span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>רעיון:  <span class="ht">מה צריך מקידוד</span></span></div><div class="kbox-b">
 <p>כדי לעבוד רק עם עצים, מקודדים כל טיפוס נתונים אחר בעצים. קידוד טוב צריך שתי תכונות:</p>
 <ul>
 <li><strong>חד-חד-ערכי:</strong> שני ערכים שונים מקודדים לשני עצים שונים.</li>
@@ -462,7 +447,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </ul>
 <p><strong>מחרוזות:</strong> קובעים "מקרא", עץ שונה לכל אות ב-<bdi dir="ltr">Σ</bdi>, והמחרוזת היא הרשימה של העצים של האותיות שלה. למשל <span class="ltr nw">"ABBC"</span> היא רשימה של ארבעה איברים: העץ של <bdi dir="ltr">A</bdi>, פעמיים העץ של <bdi dir="ltr">B</bdi>, והעץ של <bdi dir="ltr">C</bdi>. שתי מחרוזות שונות נבדלות לפחות בתו אחד, ולכן הרשימות שלהן נבדלות לפחות באיבר אחד. כדי לפענח, עוברים על השדרה ומחפשים כל איבר במקרא. זו דוגמה למקום שבו נוח לחשוב על עצים כרשימות.</p>
 </div></div>
-<div class="box example"><div class="box-h"><span class="tag">דוגמה</span> <span class="ht">שתי דרכים לקודד מספרים</span></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>דוגמה:  <span class="ht">שתי דרכים לקודד מספרים</span></span></div><div class="kbox-b">
 <div class="tbl"><table>
 <tr><th>דרך</th><th>איך</th><th>יתרון</th><th>חיסרון</th></tr>
 <tr><td>א: לפי ספרות</td><td>מקרא לעשר הספרות, והמספר הוא רשימת הספרות שלו (למשל 3742 היא רשימה של ארבעה עצים)</td><td>חסכוני במקום</td><td>תלוי במקרא. גם פעולה פשוטה כמו עוקב מסובכת: 3742 הופך ל-3743, אבל 3799 הופך ל-3800</td></tr>
@@ -470,7 +455,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </table></div>
 <p>בקורס משתמשים בדרך ב: לחישוביות חשוב שאפשר לקודד, לא כמה מקום זה תופס. ה-0 הוא <bdi dir="ltr">nil</bdi>, כלומר הרשימה הריקה.</p>
 </div></div>
-<div class="box theory"><div class="box-h"><span class="tag">רעיון</span> <span class="ht">בכיוון ההפוך: עץ כמחרוזת בינארית</span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>רעיון:  <span class="ht">בכיוון ההפוך: עץ כמחרוזת בינארית</span></span></div><div class="kbox-b">
 <p>כדי להראות שכל הטיפוסים שקולים, צריך גם לקודד עצים במחרוזות. קידוד אפשרי מעל <span class="ltr nw">{0,1}</span>:</p>
 <div class="f ltr">C(nil)      = 0
 C((h . t))  = 1 · C(h) · C(t)        (· is concatenation)</div>
@@ -484,10 +469,9 @@ C((h . t))  = 1 · C(h) · C(t)        (· is concatenation)</div>
 </table></div>
 <p>הפענוח הוא מעבר אחד על המחרוזת: 0 הוא <bdi dir="ltr">nil</bdi>, ו-1 אומר "מכאן מתחיל זוג: פענחו עץ שמאלי ואחריו עץ ימני". לכן הקידוד חד-חד-ערכי והפיך.</p>
 </div></div>
-
-<div class="box exercise"><div class="box-h"><span class="tag">✍ תרגיל</span> <span class="ht">מספרים אונריים</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">מספרים אונריים</span></span></div><div class="kbox-b">
 <p>כתבו את <span class="ltr nw">nil<sup>0</sup></span>, <span class="ltr nw">nil<sup>1</sup></span>, <span class="ltr nw">nil<sup>2</sup></span>, וחשבו את <span class="ltr nw">|nil<sup>n</sup>|</span>.</p>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <div class="tbl"><table>
 <tr><th>מספר</th><th>כתיב רשימות</th><th>כתיב עצים</th><th>גודל</th></tr>
 <tr><td class="c">0</td><td class="mono">()</td><td class="mono">nil</td><td class="c">1</td></tr>
@@ -496,35 +480,31 @@ C((h . t))  = 1 · C(h) · C(t)        (· is concatenation)</div>
 </table></div>
 <p>יש <span class="ltr nw">n+1</span> אטומים (<bdi dir="ltr">n</bdi> איברים ועוד ה-<bdi dir="ltr">nil</bdi> שבסוף השדרה), ולפי הנוסחה:</p>
 <div class="f ltr">|nil^n| = 2(n+1) − 1 = 2n + 1</div>
-</details>
+</div></details>
 </div></div>
-
-<div class="box formula"><div class="box-h"><span class="tag">סימון</span> <span class="ht">אורך רשימה #<bdi dir="ltr">d</bdi></span></div><div class="box-body">
+<div class="kbox formula"><div class="kbox-h"><span>סימון:  <span class="ht">אורך רשימה #<bdi dir="ltr">d</bdi></span></span></div><div class="kbox-b">
 <div class="f ltr">#((nil nil) (nil) ()) = 3          #nil^n = n</div>
 </div></div>
-
-<div class="box exercise"><div class="box-h"><span class="tag">✍ תרגיל</span> <span class="ht">אורך מול גודל</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">אורך מול גודל</span></span></div><div class="kbox-b">
 <p>נתון ש-<span class="ltr nw">#d = n</span>. מה אפשר לומר על |<bdi dir="ltr">d</bdi>|?</p>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <div class="f ltr">|d| ≥ 2n + 1</div>
 <p>לשדרה יש <bdi dir="ltr">n</bdi> צמתי זיווג ו-<bdi dir="ltr">nil</bdi> בסוף, וכל אחד מ-<bdi dir="ltr">n</bdi> האיברים הוא עץ בגודל 1 לפחות. סה"כ לפחות <span class="ltr nw">n + 1 + n</span>. השוויון מתקיים בדיוק כשכל האיברים הם <bdi dir="ltr">nil</bdi>, כלומר כש-<span class="ltr">d = <span class="ltr nw">nil<sup>n</sup></span></span>. מלמעלה אין חסם: האיברים יכולים להיות גדולים כרצוננו.</p>
-</details>
+</div></details>
 </div></div>
-
 <p>היתרון של עצים הוא היכולת לייצג נתונים מורכבים: רשימה של מספרים, מטריצה (רשימה של שורות), ועוד. ובכיוון ההפוך, כל עץ אפשר לכתוב כמחרוזת, בכתיב עצים או בכתיב רשימות.</p>
-
 <div class="widget" id="tree-widget">
 <h4>מעבדת עצים: הקלידו עץ וראו אותו</h4>
 <p style="font-size:14px;color:var(--muted);margin:0 0 6px">המעבדה מציירת את העץ, מסמנת את השדרה, וממספרת את האיברים. היא גם כותבת את העץ בכל הכתיבים, ולכן אם אתם פותרים תרגיל, השתמשו בה רק לבדיקה אחרי שעניתם, או בתיבת ההשוואה שמתחתיה.</p>
 <div class="row">
-  <input type="text" id="tw-in" value="((nil nil) (nil))" aria-label="עץ">
-  <button class="primary" id="tw-go">צייר</button>
+<input aria-label="עץ" id="tw-in" type="text" value="((nil nil) (nil))"/>
+<button class="primary" id="tw-go">צייר</button>
 </div>
 <div class="row" style="margin-top:6px">
-  <button dir="ltr" data-tw="((nil.nil).(nil.nil))">((nil.nil).(nil.nil))</button>
-  <button dir="ltr" data-tw="3">nil³</button>
-  <button dir="ltr" data-tw="((nil.nil).(nil.((nil.nil).nil)))">((nil.nil).(nil.((nil.nil).nil)))</button>
-  <button dir="ltr" data-tw="(nil . (nil nil))">(nil . (nil nil))</button>
+<button data-tw="((nil.nil).(nil.nil))" dir="ltr">((nil.nil).(nil.nil))</button>
+<button data-tw="3" dir="ltr">nil³</button>
+<button data-tw="((nil.nil).(nil.((nil.nil).nil)))" dir="ltr">((nil.nil).(nil.((nil.nil).nil)))</button>
+<button data-tw="(nil . (nil nil))" dir="ltr">(nil . (nil nil))</button>
 </div>
 <p style="font-size:14px;color:var(--muted);margin:6px 0 0">אפשר לכתוב בכתיב עצים, בכתיב רשימות (גם טהור, עם ()), כתיב מעורב, או מספר. למשל 3 מתפרש כ-<bdi dir="ltr">nil</bdi>³.</p>
 <div class="stats" id="tw-stats"></div>
@@ -533,15 +513,13 @@ C((h . t))  = 1 · C(h) · C(t)        (· is concatenation)</div>
 <h4 style="margin-top:14px">בדיקת תשובה בלי לראות פתרון</h4>
 <p style="font-size:14px;color:var(--muted);margin:0 0 6px">כתבו את העץ מהשאלה ואת התשובה שלכם, בכל כתיב שהוא. התיבה אומרת רק אם שני הצדדים הם אותו עץ.</p>
 <div class="row">
-  <input type="text" id="eq-a" aria-label="העץ מהשאלה" placeholder="העץ מהשאלה">
-  <input type="text" id="eq-b" aria-label="התשובה שלי" placeholder="התשובה שלי">
-  <button class="primary" id="eq-go">אותו עץ?</button>
+<input aria-label="העץ מהשאלה" id="eq-a" placeholder="העץ מהשאלה" type="text"/>
+<input aria-label="התשובה שלי" id="eq-b" placeholder="התשובה שלי" type="text"/>
+<button class="primary" id="eq-go">אותו עץ?</button>
 </div>
 <div class="out" id="eq-out"></div>
 </div>
-
-
-<div class="box summary"><div class="box-h"><span class="tag">סיכום</span> <span class="ht">מה לקחת מהפרק כולו</span></div><div class="box-body">
+<div class="kbox summary"><div class="kbox-h"><span>סיכום:  <span class="ht">מה לקחת מהפרק כולו</span></span></div><div class="kbox-b">
 <ul>
 <li>אלגוריתם = תוכנית. <span class="ltr nw">⟦p⟧</span> היא הפונקציה <strong>החלקית</strong> ש-<bdi dir="ltr">p</bdi> מחשבת, ו-⊥ פירושו "<bdi dir="ltr">p</bdi> לא עוצרת".</li>
 <li><span class="ltr nw">⟦p⟧</span> מלאה אם ורק אם <bdi dir="ltr">p</bdi> עוצרת על כל קלט. לפונקציה חלקית שאינה מלאה יש אינסוף השלמות.</li>
@@ -549,14 +527,9 @@ C((h . t))  = 1 · C(h) · C(t)        (· is concatenation)</div>
 <li><span class="ltr nw">|d| = 2n−1</span> כש-<bdi dir="ltr">n</bdi> מספר האטומים. <span class="ltr"><span class="ltr nw">|nil<sup>n</sup>|</span> = 2n+1</span>. אם <span class="ltr nw">#d=n</span> אז <span class="ltr nw">|d| ≥ 2n+1</span>.</li>
 </ul>
 </div></div>
-
-
-
-
-<div class="pager" data-static><a class="prev" href="ch1-trees.html">הקודם: 1.2 · עצים בינאריים וכתיב רשימות</a><a class="next" href="ch2.html">הבא: 2.1 · תחביר וסמנטיקה</a></div>
+<div class="pager" data-static=""><a class="prev" href="ch1-trees.html">הקודם: 1.2 · עצים בינאריים וכתיב רשימות</a><a class="next" href="ch2.html">הבא: 2.1 · תחביר וסמנטיקה</a></div>
 </section>
 
-<div class="foot">מבוסס על כל מצגות הקורס חישוביות. התרגילים והפתרונות נכתבו לפי השאלות הפתוחות שבשקפים; את תוכניות הדוגמה אפשר להריץ במעבדות.</div>
 </div></main>
 </div>
 <script>

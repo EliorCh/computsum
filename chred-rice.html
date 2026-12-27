@@ -310,20 +310,13 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
   </div>
 </aside>
 <main><div class="col">
-<section class="chapter" id="chRed" data-title="דירוג בעיות, ומשפט רייס">
-<div class="eyebrow">פרק 10 · רדוקציות ומשפט רייס · חלק 2 מתוך 3</div>
+<section class="chapter" data-title="דירוג בעיות, ומשפט רייס" id="chRed">
+<div class="chaprow"><div class="eyebrow">פרק 10 · רדוקציות ומשפט רייס · חלק 2 מתוך 3</div><p class="src">מצגת 10 + <bdi dir="ltr">comp-9a, comp-9b</bdi> · בספר פרק 11</p></div>
 <h1>דירוג בעיות, ומשפט רייס</h1>
-<p class="hook">איך רדוקציות מדרגות בעיות לפי קושי, מהן הבעיות השלמות, ומשפט רייס: תשובה אחת לכל השאלות „האם תכונה סמנטית של תוכניות כריעה”. בסוף: תרגול.</p>
-<div class="box theory def"><div class="box-h"><span class="tag">📘 הגדרות</span></div><div class="box-body"><dl class="defs">
-<dt>בעיה שלמה ב-<bdi dir="ltr">RE</bdi></dt><dd>בעיה ב-<bdi dir="ltr">RE</bdi> שכל בעיה ב-<bdi dir="ltr">RE</bdi> מצטמצמת אליה.</dd>
-<dt>תכונה של תוכניות</dt><dd>תת-קבוצה של כל התוכניות בשפה.</dd>
-<dt>תכונה טריוויאלית</dt><dd>הקבוצה הריקה, או כל התוכניות.</dd>
-<dt>תכונה סמנטית</dt><dd>אם שתי תוכניות מחשבות אותה פונקציה, שתיהן בתכונה או ששתיהן לא.</dd>
-<dt><bdi dir="ltr">HALTall</bdi></dt><dd>התוכניות שעוצרות על כל קלט.</dd>
-</dl><p style="margin:12px 0 0">תכונה סמנטית:</p><span class="fline mathl">⟦p⟧ = ⟦q⟧   ⟹   ( p ∈ A  ⟺  q ∈ A )</span><p style="margin:12px 0 0"><bdi dir="ltr">HALTall</bdi>:</p><span class="fline mathl">HALTall = { p | ∀ d ∈ D :  ⟦p⟧d↓ }</span></div></div>
+<p class="hook">משפט אחד שעונה בבת אחת על אינסוף שאלות של "האם אפשר לבדוק".</p><p class="klead">רדוקציות מסדרות בעיות לפי קושי. בעיה <strong>שלמה ב-<bdi dir="ltr">RE</bdi></strong> קשה לפחות כמו כל בעיה אחרת ב-<bdi dir="ltr">RE</bdi>. תכונה של תוכניות היא <strong>סמנטית</strong> אם היא תלויה רק בפונקציה שהתוכנית מחשבת. לפי <strong>משפט רייס</strong>, אף תכונה סמנטית שאינה <strong>טריוויאלית</strong> אינה כריעה.</p>
 
 <h2 id="chRed-rank">דירוג בעיות ע"י רדוקציות</h2>
-<div class="box theory"><div class="box-h"><span class="tag">טענות</span> <span class="ht">הבעיות הטריוויאליות והבעיות הכריעות</span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>טענות:  <span class="ht">הבעיות הטריוויאליות והבעיות הכריעות</span></span></div><div class="kbox-b">
 <p><strong>טענה 1:</strong></p>
 <ul>
 <li>הקבוצה היחידה <bdi dir="ltr">A</bdi> שמקיימת <span class="ltr"><span class="ltr nw">A ≤rec ∅</span></span> היא ∅. (כל <bdi dir="ltr">d</bdi> חייב להישלח אל מחוץ ל-∅, כלומר אף <bdi dir="ltr">d</bdi> אינו ב-<bdi dir="ltr">A</bdi>.)</li>
@@ -337,34 +330,31 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <li>כל הבעיות הכריעות ניתנות לרדוקציה לבעיות שמחוץ ל-<bdi dir="ltr">R</bdi>.</li>
 </ul>
 </div></div>
-
-<div class="box theory"><div class="box-h"><span class="tag">הגדרה</span> <span class="ht">בעיות שלמות</span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>הגדרה:  <span class="ht">בעיות שלמות</span></span></div><div class="kbox-b">
 <p>בכל מחלקה יש "הבעיות הקשות ביותר": מכל בעיה במחלקה יש רדוקציה אליהן.</p>
 <p>בעיה <bdi dir="ltr">A</bdi> נקראת <strong>שלמה ב-<bdi dir="ltr">RE</bdi></strong> <bdi dir="ltr">(RE-complete)</bdi> אם <span class="ltr"><span class="ltr nw">A ∈ RE</span></span>, ולכל <span class="ltr"><span class="ltr nw">B ∈ RE</span></span> מתקיים <span class="ltr"><span class="ltr nw">B ≤rec A</span></span>. באופן דומה מגדירים <bdi dir="ltr">coRE-complete</bdi>.</p>
 <p>דוגמאות: <bdi dir="ltr">HALT</bdi> ו-<bdi dir="ltr">HALTnil</bdi> שלמות ב-<bdi dir="ltr">RE</bdi>. <bdi dir="ltr">co-HALT</bdi> שלמה ב-<bdi dir="ltr">coRE</bdi>.</p>
 <p><strong>קשה ב-<bdi dir="ltr">RE</bdi></strong> <span class="ltr nw">(RE-hard)</span>: בעיה שמקיימת רק את התנאי השני, כלומר מכל בעיה ב-<bdi dir="ltr">RE</bdi> יש רדוקציה אליה. היא עצמה לא חייבת להיות ב-<bdi dir="ltr">RE</bdi>. כך שלמה ב-<bdi dir="ltr">RE</bdi> פירושו: קשה ב-<bdi dir="ltr">RE</bdi>, ובנוסף שייכת ל-<bdi dir="ltr">RE</bdi>.</p>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ טענה</span> <span class="ht"><bdi dir="ltr">HALT</bdi> שלמה ב-<bdi dir="ltr">RE</bdi></span></div><div class="box-body">
-<details class="sol"><summary>הוכחה</summary>
+<div class="kbox exercise"><div class="kbox-h"><span>טענה:  <span class="ht"><bdi dir="ltr">HALT</bdi> שלמה ב-<bdi dir="ltr">RE</bdi></span></span></div><div class="kbox-b">
+<details class="sol"><summary>הוכחה</summary><div class="ans">
 <p><span class="ltr"><span class="ltr nw">HALT ∈ RE</span></span>, ולכן הדרישה הראשונה מתקיימת. תהי <span class="ltr"><span class="ltr nw">A ∈ RE</span></span>, ונראה <span class="ltr"><span class="ltr nw">A ≤rec HALT</span></span>. מכיוון ש-<span class="ltr"><span class="ltr nw">A ∈ RE</span></span>, יש תוכנית הכרעה חלקית <span class="ltr nw">P<sub>A</sub></span> עבור <bdi dir="ltr">A</bdi> (לפי ההגדרה השקולה: <bdi dir="ltr">A</bdi> היא בדיוק קבוצת הקלטים שעליהם <span class="ltr nw">P<sub>A</sub></span> עוצרת). הרדוקציה בונה לכל <bdi dir="ltr">d</bdi> את העץ <span class="ltr nw">(P<sub>A</sub> . d)</span>. היא עוצרת תמיד, ו-</p>
 <div class="f ltr">d ∈ A  ⟺  ⟦PA⟧d↓  ⟺  (PA . d) ∈ HALT</div>
 <p><bdi dir="ltr">HALTnil</bdi> שלמה ב-<bdi dir="ltr">RE</bdi> כי <span class="ltr nw">HALT ≤rec HALTnil</span> (דוגמה 4) וטרנזיטיביות.</p>
-</details>
+</div></details>
 </div></div>
-
 <h3>בעיות מחוץ ל-<span class="ltr nw">RE ∪ coRE</span></h3>
 <div class="f ltr">HALTall = { p | ∀ d ∈ D :  ⟦p⟧d↓ }
 EQ      = { (p . q) | ⟦p⟧ = ⟦q⟧ }</div>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ תרגיל</span> <span class="ht"><span class="ltr nw">EQ ∉ RE ∪ coRE</span></span></div><div class="box-body">
-<details class="sol"><summary>פתרון</summary>
+<div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht"><span class="ltr nw">EQ ∉ RE ∪ coRE</span></span></span></div><div class="kbox-b">
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p>רדוקציה <span class="ltr"><span class="ltr nw">HALTall ≤rec EQ</span></span>. נקבע את התוכנית <code>good: read X; Y := true; write Y</code>. לכל <bdi dir="ltr">p</bdi>, בונים <bdi dir="ltr">p</bdi>' שמריצה את <bdi dir="ltr">p</bdi> על הקלט ואז מחזירה <bdi dir="ltr">true</bdi>:</p>
 <pre class="wh">p':  read X;  Z := p(X);  Y := true;  write Y</pre>
 <div class="f ltr">p  ↦  (p' . good)</div>
 <p>⟦<bdi dir="ltr">p</bdi>'⟧ = ⟦<bdi dir="ltr">good</bdi>⟧ (הפונקציה הקבועה <bdi dir="ltr">true</bdi>) ⟺ <bdi dir="ltr">p</bdi>' עוצרת על כל קלט ⟺ <bdi dir="ltr">p</bdi> עוצרת על כל קלט ⟺ <span class="ltr"><span class="ltr nw">p ∈ HALTall</span>. <span class="ltr nw">HALTall ∉ RE</span></span> ו-<span class="ltr nw">HALTall ∉ coRE</span> (דוגמה 5), ולכן גם <bdi dir="ltr">EQ</bdi> לא שייכת לאף אחת מהן.</p>
-</details>
+</div></details>
 </div></div>
-
-<div class="box theory"><div class="box-h"><span class="tag">טענה</span> <span class="ht">מספיקה רדוקציה אחת מ-<bdi dir="ltr">HALT</bdi></span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>טענה:  <span class="ht">מספיקה רדוקציה אחת מ-<bdi dir="ltr">HALT</bdi></span></span></div><div class="kbox-b">
 <p>אם <span class="ltr nw">HALT ≤rec B</span>, אז:</p>
 <ol>
 <li><bdi dir="ltr">B</bdi> קשה ב-<bdi dir="ltr">RE</bdi>.</li>
@@ -377,7 +367,7 @@ EQ      = { (p . q) | ⟦p⟧ = ⟦q⟧ }</div>
 </div></div>
 <h2 id="chRed-rice">משפט רייס</h2>
 <p><strong>מוטיבציה:</strong> ראינו כמה תכונות לא כריעות של תוכניות: <bdi dir="ltr">HALTnil</bdi> (עוצרות על <bdi dir="ltr">nil</bdi>), <bdi dir="ltr">HALTany</bdi> (עוצרות על קלט כלשהו), <bdi dir="ltr">HALTall</bdi> (עוצרות על כל קלט). המשותף לכולן: הן נובעות <strong>מהסמנטיקה</strong> של התוכניות, בניגוד לתכונות תחביריות כמו מספר המשתנים או הלולאות. משפט רייס מכליל: כל תכונה סמנטית לא טריוויאלית אינה כריעה.</p>
-<div class="box theory"><div class="box-h"><span class="tag">הגדרות</span> <span class="ht">תכונה, טריוויאלית, סמנטית</span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>הגדרות:  <span class="ht">תכונה, טריוויאלית, סמנטית</span></span></div><div class="kbox-b">
 <p>תהי <bdi dir="ltr">L</bdi> שפת תכנות.</p>
 <ul>
 <li><strong>תכונה של תוכניות <bdi dir="ltr">L</bdi></strong> היא תת-קבוצה של <bdi dir="ltr">L-prog</bdi>. להכריע תכונה פירושו לזהות את הקבוצה.</li>
@@ -388,21 +378,21 @@ EQ      = { (p . q) | ⟦p⟧ = ⟦q⟧ }</div>
 <p>כלומר השייכות ל-<bdi dir="ltr">A</bdi> נקבעת אך ורק לפי הסמנטיקה של התוכנית.</p>
 <p><strong>טיפ:</strong> כתבו את התכונה בעזרת הסימון <span class="ltr nw">⟦p⟧</span>. אם <bdi dir="ltr">p</bdi> מופיעה <strong>רק</strong> בתוך הסוגריים הסמנטיים, זו תכונה סמנטית.</p>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ תרגיל</span> <span class="ht">מה מהבאים הוא תכונה סמנטית? (<bdi dir="ltr">comp-9b</bdi>)</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">מה מהבאים הוא תכונה סמנטית? (<bdi dir="ltr">comp-9b</bdi>)</span></span></div><div class="kbox-b">
 <ol>
 <li><span class="ltr nw">A = { p ∈ WHILE-prog |</span> ב-<bdi dir="ltr">p</bdi> יש לכל היותר פקודת <bdi dir="ltr">while</bdi> אחת <span class="ltr nw">}</span></li>
 <li>HALT</li>
 <li>HALTnil</li>
 </ol>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <ol>
 <li><strong>תכונה של תוכניות, אבל לא סמנטית.</strong> שתי תוכניות שקולות יכולות להיות אחת עם לולאה אחת והשנייה עם שתיים.</li>
 <li><strong>לא תכונה של תוכניות בכלל:</strong> האיברים של <bdi dir="ltr">HALT</bdi> הם זוגות <span class="ltr nw">(p . d)</span>, לא תוכניות.</li>
 <li><strong>תכונה סמנטית:</strong> <span class="ltr">HALTnil = { <span class="ltr nw">p | ⟦p⟧nil ≠ ⊥</span> }</span>, ו-<bdi dir="ltr">p</bdi> מופיעה רק בתוך <span class="ltr nw">⟦ ⟧</span>.</li>
 </ol>
-</details>
+</div></details>
 </div></div>
-<div class="box warn"><div class="box-h"><span class="tag">טעות נפוצה</span> <span class="ht">הופיע <span class="ltr nw">⟦p⟧</span> בהגדרה, אז היא סמנטית?</span></div><div class="box-body">
+<div class="kbox warn"><div class="kbox-h"><span>טעות נפוצה:  <span class="ht">הופיע <span class="ltr nw">⟦p⟧</span> בהגדרה, אז היא סמנטית?</span></span></div><div class="kbox-b">
 <p>לא בהכרח. הופעה של <span class="ltr nw">⟦p⟧</span> בהגדרה לא מספיקה. שתי דוגמאות:</p>
 <ol>
 <li><bdi dir="ltr">HALT</bdi> מוגדרת בעזרת <span class="ltr nw">⟦p⟧d↓</span>, אבל איבריה הם זוגות. היא <strong>בכלל לא תכונה של תוכניות</strong>, ולכן אין טעם לשאול אם היא סמנטית. קודם בודקים "תכונה של תוכניות", ורק אחר כך "סמנטית".</li>
@@ -411,7 +401,7 @@ EQ      = { (p . q) | ⟦p⟧ = ⟦q⟧ }</div>
 <div class="f ltr fl">{ p | (∃ d : ⟦p⟧d↓)  or  (∀ d : ⟦p⟧d↑) }  =  WHILE-prog</div>
 <p>הקריטריון המדויק הוא תמיד ההגדרה: שתי תוכניות עם אותה פונקציה, או ששתיהן בפנים או ששתיהן בחוץ. הטיפ שלמעלה ("<bdi dir="ltr">p</bdi> מופיעה <strong>רק</strong> בתוך הסוגריים") עוזר לנחש, וההגדרה היא זו שמוכיחה.</p>
 </div></div>
-<div class="box example"><div class="box-h"><span class="tag">דוגמה</span> <span class="ht">איך מוכיחים שתכונה סמנטית, ואיך מפריכים</span></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>דוגמה:  <span class="ht">איך מוכיחים שתכונה סמנטית, ואיך מפריכים</span></span></div><div class="kbox-b">
 <p><strong>מוכיחים:</strong> לוקחים שתי תוכניות <em>כלשהן</em> עם אותה פונקציה, ומראים שרשרת "אם ורק אם". עבור <bdi dir="ltr">HALTall</bdi>, נניח <span class="ltr nw">⟦p1⟧ = ⟦p2⟧</span>:</p>
 <div class="f ltr fl">p1 ∈ HALTall  ⟺  ∀ x : ⟦p1⟧x↓      (definition of HALTall)
               ⟺  ∀ x : ⟦p2⟧x↓      (⟦p1⟧ = ⟦p2⟧)
@@ -422,10 +412,10 @@ EQ      = { (p . q) | ⟦p⟧ = ⟦q⟧ }</div>
 p2:  read X; Y := nil; while Y do Y := nil; write X  // 1 loop:  inside</pre>
 <p>שתיהן מחשבות את הזהות, אבל רק <bdi dir="ltr">p2</bdi> בתכונה. לכן התכונה <strong>לא סמנטית.</strong> היא מדברת על הקוד, לא על הפונקציה.</p>
 </div></div>
-<div class="box theory"><div class="box-h"><span class="tag">משפט רייס</span> <span class="ht"><bdi dir="ltr">Rice</bdi></span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>משפט רייס:  <span class="ht"><bdi dir="ltr">Rice</bdi></span></span></div><div class="kbox-b">
 <p>תהי <bdi dir="ltr">L</bdi> שפה מלאה-סבירה, ותהי <bdi dir="ltr">A</bdi> תכונה סמנטית של תוכניות <bdi dir="ltr">L</bdi> שאינה טריוויאלית. אז <strong><bdi dir="ltr">A</bdi> אינה כריעה</strong>.</p>
 </div></div>
-<div class="box summary"><div class="box-h"><span class="tag">שיטת עבודה</span> <span class="ht">איך משתמשים במשפט רייס בפתרון</span></div><div class="box-body">
+<div class="kbox summary"><div class="kbox-h"><span>שיטת עבודה:  <span class="ht">איך משתמשים במשפט רייס בפתרון</span></span></div><div class="kbox-b">
 <p>כדי לכתוב "לפי משפט רייס, <span class="ltr nw">A ∉ R</span>" חייבים להראות קודם <strong>שלושה דברים</strong>:</p>
 <ol>
 <li><strong>תכונה של תוכניות:</strong> כל איבר ב-<bdi dir="ltr">A</bdi> הוא תוכנית (ולא זוג, מספר או עץ כלשהו). בדרך כלל מיידי מההגדרה.</li>
@@ -445,7 +435,7 @@ p2:  read X; Y := nil; while Y do Y := nil; write X  // 1 loop:  inside</pre>
 <li>הוא לא אומר שתכונה <strong>לא</strong> סמנטית היא כריעה. כשהתנאים לא מתקיימים, המשפט פשוט שותק.</li>
 </ul>
 </div></div>
-<div class="box example"><div class="box-h"><span class="tag">הוכחה</span> <span class="ht">משפט רייס</span></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>הוכחה:  <span class="ht">משפט רייס</span></span></div><div class="kbox-b">
 <p><strong>הרעיון:</strong> ידוע ש-<span class="ltr nw">HALTnil ∉ R</span>, ולכן מצמצמים אותה אל התכונה שלנו. קודם מוכיחים לשפת <bdi dir="ltr">WHILE</bdi>, ואז מעבירים לכל שפה מ"ס בעזרת קומפיילר.</p>
 <h4>חלק 1: תוכניות <bdi dir="ltr">WHILE</bdi></h4>
 <p>תהי <bdi dir="ltr">A</bdi> תכונה סמנטית לא טריוויאלית. נראה <span class="ltr nw">HALTnil ≤rec A</span>.</p>
@@ -478,22 +468,22 @@ p ∉ HALTnil  ⟹  Cp never ends  ⟹  ⟦q⟧ = ⟦bad⟧   ⟹  q ∉ A</div>
 </ol>
 <p><span class="ltr nw">A ∉ R</span> ו-<span class="ltr nw">A ≤rec B</span>, ולכן <span class="ltr nw">B ∉ R</span>. ∎</p>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ תרגיל</span> <span class="ht">העברת תכונה בין שפות (מצגת 10)</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">העברת תכונה בין שפות</span></span></div><div class="kbox-b">
 <p>יהיו <bdi dir="ltr">L, M</bdi> שתי שפות מ"ס, ותהי <span class="ltr nw">A<sub>L</sub></span> תכונה סמנטית של תוכניות <bdi dir="ltr">L</bdi>. נגדיר:</p>
 <div class="f ltr">AM = { p ∈ M-prog | ∃ q ∈ AL :  ⟦p⟧M = ⟦q⟧L }</div>
 <p>הוכיחו <span class="ltr"><span class="ltr nw">A<sub>M</sub> ≤rec A<sub>L</sub></span></span>.</p>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p>יהי <bdi dir="ltr">comp</bdi> קומפיילר מ-<bdi dir="ltr">M</bdi> ל-<bdi dir="ltr">L</bdi> (קיים, לפי פרק 7, ועוצר תמיד). הרדוקציה: <span class="ltr nw">p ↦ ⟦comp⟧p</span>. נסמן <span class="ltr"><span class="ltr nw">p' = ⟦comp⟧p</span></span>, אז <span class="ltr"><span class="ltr nw">⟦p'⟧<sup>L</sup> = ⟦p⟧<sup>M</sup></span></span>.</p>
 <ul>
 <li>אם <span class="ltr"><span class="ltr nw">p ∈ A<sub>M</sub></span></span>: יש <span class="ltr"><span class="ltr nw">q ∈ A<sub>L</sub></span></span> עם <span class="ltr"><span class="ltr nw">⟦q⟧ = ⟦p⟧ = ⟦p'⟧</span>. <span class="ltr nw">A<sub>L</sub></span></span> סמנטית, ולכן <span class="ltr"><span class="ltr nw">p' ∈ A<sub>L</sub></span></span>.</li>
 <li>אם <span class="ltr"><span class="ltr nw">p' ∈ A<sub>L</sub></span></span>: אז <span class="ltr nw">q = p'</span> מעיד ש-<span class="ltr"><span class="ltr nw">p ∈ A<sub>M</sub></span></span>.</li>
 </ul>
-</details>
+</div></details>
 </div></div>
-<div class="box theory"><div class="box-h"><span class="tag">משפט</span> <span class="ht">רייס 2</span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>משפט:  <span class="ht">רייס 2</span></span></div><div class="kbox-b">
 <p>תהי <bdi dir="ltr">A</bdi> תת-קבוצה <strong>לא ריקה</strong> של <bdi dir="ltr">HALTall</bdi>, שהיא תכונה סמנטית (בשפה מ"ס). אז <span class="ltr"><span class="ltr nw">A ∉ RE</span></span> וגם <span class="ltr"><span class="ltr nw">A ∉ coRE</span></span>.</p>
 <p><strong>רעיון:</strong> משפט רייס הרגיל נותן רק <span class="ltr nw">A ∉ R</span>. כאן מקבלים הרבה יותר, אבל רק לתת-קבוצות של <bdi dir="ltr">HALTall</bdi>.</p>
-<details class="sol"><summary>הוכחה</summary>
+<details class="sol"><summary>הוכחה</summary><div class="ans">
 <p>מספיק להראות <span class="ltr nw">HALTall ≤rec A</span>. ידוע ש-<bdi dir="ltr">HALTall</bdi> מחוץ ל-<bdi dir="ltr">RE</bdi> ומחוץ ל-<bdi dir="ltr">coRE</bdi>, ולפי שני הסעיפים של משפט הרדוקציה גם <bdi dir="ltr">A</bdi> מחוץ לשתיהן. רדוקציה אחת סוגרת את שני הכיוונים.</p>
 <p><bdi dir="ltr">A</bdi> לא ריקה, אז יש <span class="ltr nw">good ∈ A</span>, ושוב אפשר להניח שיש בה משתנה אחד. הרדוקציה מקבלת <bdi dir="ltr">p</bdi> ומחזירה את <bdi dir="ltr">q</bdi> (המשתנים של <bdi dir="ltr">p</bdi> שונים מ-<span class="ltr nw">X<sub>good</sub></span>):</p>
 <pre class="wh">q:  read Xgood;
@@ -508,11 +498,11 @@ p ∉ HALTnil  ⟹  Cp never ends  ⟹  ⟦q⟧ = ⟦bad⟧   ⟹  q ∉ A</div>
 <li>אם <span class="ltr nw">p ∉ HALTall</span>: יש קלט <bdi dir="ltr">d</bdi> ש-<bdi dir="ltr">p</bdi> לא עוצרת עליו. גם <bdi dir="ltr">q</bdi> לא עוצרת על <bdi dir="ltr">d</bdi>, ולכן <span class="ltr nw">q ∉ HALTall</span>. <span class="ltr nw">A ⊆ HALTall</span>, ולכן <span class="ltr nw">q ∉ A</span>.</li>
 </ul>
 <p>בכיוון השני השתמשנו בזה ש-<bdi dir="ltr">A</bdi> היא תת-קבוצה של <bdi dir="ltr">HALTall</bdi>. ∎</p>
-</details>
+</div></details>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ תרגיל</span> <span class="ht">אינסוף תוכניות שקולות</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">אינסוף תוכניות שקולות</span></span></div><div class="kbox-b">
 <p>תהי <bdi dir="ltr">L</bdi> שפה מ"ס. הוכיחו שלכל תוכנית <bdi dir="ltr">p</bdi> ב-<bdi dir="ltr">L</bdi> יש אינסוף תוכניות שקולות ב-<bdi dir="ltr">L</bdi>. (זו השאלה עם "פשוטה (?)" מפרק 7.)</p>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <div class="f ltr">Ap = { q ∈ L-prog | ⟦q⟧ = ⟦p⟧ }</div>
 <ul>
 <li><strong>סמנטית:</strong> השייכות נקבעת לפי <span class="ltr nw">⟦q⟧</span> בלבד.</li>
@@ -520,10 +510,9 @@ p ∉ HALTnil  ⟹  Cp never ends  ⟹  ⟦q⟧ = ⟦bad⟧   ⟹  q ∉ A</div>
 <li><strong>לא כל התוכניות:</strong> יש תוכנית שמחשבת פונקציה אחרת. למשל, אם <bdi dir="ltr">p</bdi> לא עוצרת על <bdi dir="ltr">nil</bdi>, תוכנית שמחזירה תמיד <bdi dir="ltr">nil</bdi> אינה ב-<span class="ltr nw">A<sub>p</sub></span>; אחרת, תוכנית שלא עוצרת אף פעם אינה ב-<span class="ltr nw">A<sub>p</sub></span>.</li>
 </ul>
 <p>לפי משפט רייס <span class="ltr"><span class="ltr nw">A<sub>p</sub> ∉ R</span></span>. כל קבוצה סופית כריעה (פרק 9), ולכן <span class="ltr nw">A<sub>p</sub></span> <strong>אינסופית</strong>.</p>
-</details>
+</div></details>
 </div></div>
-
-<div class="box exercise"><div class="box-h"><span class="tag">✍ שאלה בסגנון מבחן</span> <span class="ht">שתי תכונות שנראות כמעט אותו דבר</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>שאלה:  <span class="ht">שתי תכונות שנראות כמעט אותו דבר</span></span></div><div class="kbox-b">
 <p><span class="ltr nw">time<sub>p</sub>(nil)</span> הוא מספר הצעדים בריצה של <bdi dir="ltr">p</bdi> על <bdi dir="ltr">nil</bdi>.</p>
 <div class="f ltr fl">A1 = { p ∈ WHILE-prog | time_p(nil) ≤ 2009 }
 A2 = { p ∈ WHILE-prog | ∃ p1 ∈ A1 :  ⟦p1⟧ = ⟦p⟧ }</div>
@@ -534,8 +523,8 @@ A2 = { p ∈ WHILE-prog | ∃ p1 ∈ A1 :  ⟦p1⟧ = ⟦p⟧ }</div>
 <li><span class="ltr nw">A1 ∉ R</span> וגם <span class="ltr nw">A2 ∈ R</span></li>
 <li><span class="ltr nw">A1 ∉ R</span> וגם <span class="ltr nw">A2 ∉ R</span></li>
 </ol>
-<details class="sol"><summary>רמז</summary><p>על כל אחת מהקבוצות שאלו: האם שתי תוכניות שקולות חייבות להיות בה יחד? זמן ריצה הוא לא חלק מהפונקציה שהתוכנית מחשבת.</p></details>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>רמז</summary><div class="ans"><p>על כל אחת מהקבוצות שאלו: האם שתי תוכניות שקולות חייבות להיות בה יחד? זמן ריצה הוא לא חלק מהפונקציה שהתוכנית מחשבת.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p><strong>התשובה: <span class="ltr nw">A1 ∈ R</span> וגם <span class="ltr nw">A2 ∉ R</span>.</strong></p>
 <p><strong><span class="ltr nw">A1 ∈ R</span>:</strong> מריצים את <bdi dir="ltr">p</bdi> על <bdi dir="ltr">nil</bdi> במפרש עם מונה, 2009 צעדים לכל היותר. אם עצרה עד אז מחזירים <bdi dir="ltr">true</bdi>, אחרת <bdi dir="ltr">false</bdi>. ההרצה חסומה, ולכן עוצרת תמיד. זה אותו רעיון כמו בבעיית העצירה בזמן נתון <bdi dir="ltr">TH</bdi>. (אבל <bdi dir="ltr">TH</bdi> עצמה היא לא תכונה של תוכניות: איבריה שלשות.)</p>
 <p>משפט רייס לא סותר את זה, כי <bdi dir="ltr">A1</bdi> <strong>לא סמנטית</strong>. למשל, <bdi dir="ltr">read X; write X</bdi> נמצאת ב-<bdi dir="ltr">A1</bdi>. אם מוסיפים לה 3000 פקודות <span class="ltr nw">Y := nil</span>, מקבלים תוכנית שקולה שרצה יותר מדי זמן, והיא לא ב-<bdi dir="ltr">A1</bdi>.</p>
@@ -546,51 +535,46 @@ A2 = { p ∈ WHILE-prog | ∃ p1 ∈ A1 :  ⟦p1⟧ = ⟦p⟧ }</div>
 <li>סמנטית: אם <span class="ltr nw">⟦p⟧ = ⟦q⟧</span>, אז <span class="ltr nw">∃ p1 ∈ A1 : ⟦p1⟧ = ⟦p⟧</span> אם ורק אם <span class="ltr nw">∃ p1 ∈ A1 : ⟦p1⟧ = ⟦q⟧</span>.</li>
 </ol>
 <p><strong>הטריק:</strong> <bdi dir="ltr">A2</bdi> מוגדרת בעזרת קבוצה לא סמנטית, אבל הדרישה "קיימת תוכנית שקולה" הופכת אותה לסמנטית. זו אותה בנייה כמו הקבוצה <bdi dir="ltr">A</bdi> בחלק 2 של הוכחת רייס.</p>
-</details>
+</div></details>
 </div></div>
 <h2 id="chRed-practice">תרגול סיווג</h2>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ תרגול</span> <span class="ht">חמש קבוצות</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>תרגול:  <span class="ht">חמש קבוצות</span></span></div><div class="kbox-b">
 <p>לכל קבוצה של תוכניות <bdi dir="ltr">WHILE</bdi>: האם היא ב-<bdi dir="ltr">R</bdi>? ב-<bdi dir="ltr">RE</bdi>? ב-<bdi dir="ltr">coRE</bdi>? ובאיזה כלי?</p>
 <div class="part"><p class="ph">קבוצה 1</p>
 <div class="f ltr">{ p | p has fewer than 10 commands }</div>
-<details class="sol"><summary>רמז</summary><p>האם השייכות תלויה רק במה שהתוכנית מחשבת, או במבנה של הקוד?</p></details>
-<details class="sol"><summary>פתרון</summary><p><span class="ltr"><span class="ltr nw">∈ R</span></span>. תכונה תחבירית: סופרים פקודות בעץ התחביר. רייס לא חל, כי היא לא סמנטית.</p></details>
+<details class="sol"><summary>רמז</summary><div class="ans"><p>האם השייכות תלויה רק במה שהתוכנית מחשבת, או במבנה של הקוד?</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans"><p><span class="ltr"><span class="ltr nw">∈ R</span></span>. תכונה תחבירית: סופרים פקודות בעץ התחביר. רייס לא חל, כי היא לא סמנטית.</p></div></details>
 </div>
 <div class="part"><p class="ph">קבוצה 2</p>
 <div class="f ltr">{ p | ⟦p⟧nil = nil }</div>
-<details class="sol"><summary>רמז</summary><p>האם היא סמנטית ולא טריוויאלית? ואיך בודקים חלקית אם תוכנית מחזירה <bdi dir="ltr">nil</bdi> על <bdi dir="ltr">nil</bdi>?</p></details>
-<details class="sol"><summary>פתרון</summary><p><span class="ltr"><span class="ltr nw">∈ RE, ∉ R</span></span>. סמנטית ולא טריוויאלית, אז רייס נותן <span class="ltr"><span class="ltr nw">∉ R</span></span>. ב-<bdi dir="ltr">RE</bdi>: מריצים את <bdi dir="ltr">p</bdi> על <bdi dir="ltr">nil</bdi> ובודקים את הפלט.</p></details>
+<details class="sol"><summary>רמז</summary><div class="ans"><p>האם היא סמנטית ולא טריוויאלית? ואיך בודקים חלקית אם תוכנית מחזירה <bdi dir="ltr">nil</bdi> על <bdi dir="ltr">nil</bdi>?</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans"><p><span class="ltr"><span class="ltr nw">∈ RE, ∉ R</span></span>. סמנטית ולא טריוויאלית, אז רייס נותן <span class="ltr"><span class="ltr nw">∉ R</span></span>. ב-<bdi dir="ltr">RE</bdi>: מריצים את <bdi dir="ltr">p</bdi> על <bdi dir="ltr">nil</bdi> ובודקים את הפלט.</p></div></details>
 </div>
 <div class="part"><p class="ph">קבוצה 3</p>
 <div class="f ltr">{ p | ∃ d :  ⟦p⟧d↓ }          (HALTany)</div>
-<details class="sol"><summary>רמז</summary><p>ל-<bdi dir="ltr">RE</bdi>: איך מחפשים קלט שעליו <bdi dir="ltr">p</bdi> עוצרת, בלי להיתקע על קלט שעליו היא לא עוצרת?</p></details>
-<details class="sol"><summary>פתרון</summary><p><span class="ltr"><span class="ltr nw">∈ RE, ∉ R</span></span>. רייס נותן <span class="ltr"><span class="ltr nw">∉ R</span></span>. ב-<bdi dir="ltr">RE</bdi>: הרצה בדירוג על כל הקלטים (פרק 9).</p></details>
+<details class="sol"><summary>רמז</summary><div class="ans"><p>ל-<bdi dir="ltr">RE</bdi>: איך מחפשים קלט שעליו <bdi dir="ltr">p</bdi> עוצרת, בלי להיתקע על קלט שעליו היא לא עוצרת?</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans"><p><span class="ltr"><span class="ltr nw">∈ RE, ∉ R</span></span>. רייס נותן <span class="ltr"><span class="ltr nw">∉ R</span></span>. ב-<bdi dir="ltr">RE</bdi>: הרצה בדירוג על כל הקלטים (פרק 9).</p></div></details>
 </div>
 <div class="part"><p class="ph">קבוצה 4</p>
 <div class="f ltr">{ p | ⟦p⟧ is total }          (HALTall)</div>
-<details class="sol"><summary>רמז</summary><p>זו בעיה שכבר סווגה בפרק הזה.</p></details>
-<details class="sol"><summary>פתרון</summary><p><span class="ltr"><span class="ltr nw">∉ RE, ∉ coRE</span></span>. דוגמה 5, או רייס 2.</p></details>
+<details class="sol"><summary>רמז</summary><div class="ans"><p>זו בעיה שכבר סווגה בפרק הזה.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans"><p><span class="ltr"><span class="ltr nw">∉ RE, ∉ coRE</span></span>. דוגמה 5, או רייס 2.</p></div></details>
 </div>
 <div class="part"><p class="ph">קבוצה 5</p>
 <div class="f ltr">{ p | ⟦p⟧ = ⟦p⟧ }</div>
-<details class="sol"><summary>רמז</summary><p>אילו תוכניות מקיימות את התנאי?</p></details>
-<details class="sol"><summary>פתרון</summary><p><span class="ltr"><span class="ltr nw">∈ R</span></span>. טריוויאלית: כל התוכניות מקיימות אותה <span class="ltr">(<span class="ltr nw">= L-prog</span>)</span>. רייס לא חל על תכונות טריוויאליות.</p></details>
+<details class="sol"><summary>רמז</summary><div class="ans"><p>אילו תוכניות מקיימות את התנאי?</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans"><p><span class="ltr"><span class="ltr nw">∈ R</span></span>. טריוויאלית: כל התוכניות מקיימות אותה <span class="ltr">(<span class="ltr nw">= L-prog</span>)</span>. רייס לא חל על תכונות טריוויאליות.</p></div></details>
 </div>
 </div></div>
-
-
-<div class="box summary"><div class="box-h"><span class="tag">📌 סיכום</span> <span class="ht">סיכום החלק</span></div><div class="box-body"><ul>
+<div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
 <li>כל בעיה כריעה מצטמצמת לכל בעיה לא טריוויאלית.</li>
 <li><bdi dir="ltr">HALT</bdi> שלמה ב-<bdi dir="ltr">RE</bdi>.</li>
 <li>משפט רייס: בשפה מ"ס, כל תכונה סמנטית לא טריוויאלית של תוכניות אינה כריעה.</li>
 <li>רייס חל רק על תכונות סמנטיות. תכונה של הקוד עצמו, כמו מספר השורות, יכולה להיות כריעה.</li>
 </ul></div></div>
-
-
-<div class="pager" data-static><a class="prev" href="chred.html">הקודם: 10.1 · רדוקציה ומשפט הרדוקציה</a><a class="next" href="chred-exams.html">הבא: 10.3 · מבחני עבר</a></div>
+<div class="pager" data-static=""><a class="prev" href="chred.html">הקודם: 10.1 · רדוקציה ומשפט הרדוקציה</a><a class="next" href="chred-exams.html">הבא: 10.3 · מבחני עבר</a></div>
 </section>
 
-<div class="foot">מבוסס על כל מצגות הקורס חישוביות. התרגילים והפתרונות נכתבו לפי השאלות הפתוחות שבשקפים; את תוכניות הדוגמה אפשר להריץ במעבדות.</div>
 </div></main>
 </div>
 <script>

@@ -310,15 +310,10 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
   </div>
 </aside>
 <main><div class="col">
-<section class="chapter" id="ch2" data-title="תחביר קונקרטי: תוכניות כעצים">
-<div class="eyebrow">פרק 2 · שפת <bdi dir="ltr">WHILE</bdi> · חלק 5 מתוך 5</div>
+<section class="chapter" data-title="תחביר קונקרטי: תוכניות כעצים" id="ch2">
+<div class="chaprow"><div class="eyebrow">פרק 2 · שפת <bdi dir="ltr">WHILE</bdi> · חלק 5 מתוך 5</div><p class="src">מצגת 2 · בספר פרקים 2–3</p></div>
 <h1>תחביר קונקרטי: תוכניות כעצים</h1>
-<p class="hook">כדי שתוכנית תוכל להיות קלט לתוכנית אחרת, מייצגים אותה כעץ. בסוף: מעבדה להרצת תוכניות <bdi dir="ltr">WHILE</bdi>.</p>
-<div class="box theory def"><div class="box-h"><span class="tag">📘 הגדרות</span></div><div class="box-body"><dl class="defs">
-<dt>תחביר קונקרטי</dt><dd>ייצוג של תוכנית כעץ ב-<bdi dir="ltr">D</bdi>, כך שתוכנית יכולה לשמש קלט.</dd>
-<dt>תגית</dt><dd>הקבוע בראש כל רשימה, שאומר איזה סוג יחידה תחבירית זו.</dd>
-<dt><bdi dir="ltr">(var i)</bdi></dt><dd>הייצוג של המשתנה שמספרו <bdi dir="ltr">i</bdi>.</dd>
-</dl><p style="margin:12px 0 0">תוכנית:</p><span class="fline mathl">read Vi ; C ; write Vj   →   ((var i) C (var j))</span><p style="margin:12px 0 0">השמה:</p><span class="fline mathl">Vi := E   →   (:= (var i) E)</span><p style="margin:12px 0 0">לולאה:</p><span class="fline mathl">while E do C   →   (while E C)</span><p style="margin:12px 0 0">קבוע:</p><span class="fline mathl">d   →   (quote d)</span></div></div>
+<p class="hook">כדי שתוכנית תקבל תוכנית אחרת כקלט, צריך לכתוב תוכנית כעץ.</p><p class="klead"><strong>תחביר קונקרטי</strong> הוא הייצוג של תוכנית כעץ ב-<bdi dir="ltr">D</bdi>. כל חלק של התוכנית הוא רשימה שמתחילה ב<strong>תגית</strong>, קבוע שאומר איזה סוג חלק זה. משתנה מספר <bdi dir="ltr">i</bdi> מיוצג כ-<span class="ltr" style="white-space:nowrap">(var i)</span>.</p>
 
 <h2 id="ch2-concrete">תחביר קונקרטי: תוכניות כעצים</h2>
 <p>מכיוון שהגבלנו את עצמנו לטיפוס הנתונים <bdi dir="ltr">D</bdi>, גם התחביר הקונקרטי מייצג תוכנית כעץ. כך תוכנית יכולה לשמש קלט לתוכנית אחרת, וזה הבסיס לפרק 3.</p>
@@ -339,7 +334,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <tr><td class="mono">cons E1 E2</td><td class="mono">(cons E1 E2)</td></tr>
 <tr><td class="mono">hd E  /  tl E</td><td class="mono">(hd E)  /  (tl E)</td></tr>
 </table></div>
-<div class="box example"><div class="box-h"><span class="tag">דוגמה</span> <span class="ht"><bdi dir="ltr">reverse</bdi> בתחביר קונקרטי</span></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>דוגמה:  <span class="ht"><bdi dir="ltr">reverse</bdi> בתחביר קונקרטי</span></span></div><div class="kbox-b">
 <pre>((var 1)
  (while (var 1)
    (; (:= (var 2) (cons (hd (var 1)) (var 2)))
@@ -347,11 +342,9 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
  (var 2))</pre>
 <p>כאן <bdi dir="ltr">X</bdi> הוא (<bdi dir="ltr">var 1</bdi>) ו-<bdi dir="ltr">Y</bdi> הוא (<bdi dir="ltr">var 2</bdi>). הכפתור "תחביר קונקרטי" במעבדה מייצר את הייצוג הזה לכל תוכנית.</p>
 </div></div>
-
-
 <h3 id="ch2-decode">פענוח תחביר קונקרטי, שלב אחר שלב</h3>
 <p>הכיוון ההפוך, מעץ לתוכנית קריאה, הוא קריאה מבחוץ פנימה. בכל רשימה מסתכלים על האיבר הראשון (התגית) ולפיה יודעים כמה חלקים יש ומה כל אחד.</p>
-<div class="box example"><div class="box-h"><span class="tag">דוגמה</span> <span class="ht">פענוח</span></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>דוגמה:  <span class="ht">פענוח</span></span></div><div class="kbox-b">
 <pre>((var 1)
  (if (hd (var 1))
      (:= (var 2) (tl (var 1)))
@@ -374,39 +367,36 @@ write V2</pre>
 ⟦p⟧ nil = nil</div>
 <p>התוכנית תמיד עוצרת (אין לולאה), ולכן ⟦<bdi dir="ltr">p</bdi>⟧ מלאה. כשיש לולאה צריך לשאול גם מתי היא <strong>לא</strong> נגמרת, ובמקרים האלה הערך הוא ⊥.</p>
 </div></div>
-
 <h2 id="ch2-lab">מעבדה: הריצו <bdi dir="ltr">WHILE</bdi></h2>
 <div class="widget" id="lab">
 <h4>מפרש <bdi dir="ltr">WHILE</bdi> בדפדפן</h4>
 <div class="row">
-  <label for="lab-preset">דוגמה:</label>
-  <select id="lab-preset"></select>
+<label for="lab-preset">דוגמה:</label>
+<select id="lab-preset"></select>
 </div>
-<textarea id="lab-src" spellcheck="false" aria-label="קוד WHILE" style="margin-top:8px"></textarea>
+<textarea aria-label="קוד WHILE" id="lab-src" spellcheck="false" style="margin-top:8px"></textarea>
 <div class="row" style="margin-top:6px">
-  <label for="lab-in">קלט:</label>
-  <input type="text" id="lab-in" aria-label="קלט">
-  <button class="primary" id="lab-run">הרץ</button>
-  <button id="lab-conc">תחביר קונקרטי</button>
+<label for="lab-in">קלט:</label>
+<input aria-label="קלט" id="lab-in" type="text"/>
+<button class="primary" id="lab-run">הרץ</button>
+<button id="lab-conc">תחביר קונקרטי</button>
 </div>
 <div class="stats" id="lab-stats"></div>
 <div class="out" id="lab-out"></div>
-<div class="trace" id="lab-trace" hidden></div>
+<div class="trace" hidden="" id="lab-trace"></div>
 <div class="row" style="margin-top:12px">
-  <label for="lab-spec">בדיקה מול אפיון:</label>
-  <select id="lab-spec">
-    <option value="lookup"><bdi dir="ltr">lookup</bdi>: (<bdi dir="ltr">i L</bdi>) ← האיבר ה-<bdi dir="ltr">i</bdi></option>
-    <option value="update"><bdi dir="ltr">update</bdi>: (<bdi dir="ltr">i d L</bdi>) ← <bdi dir="ltr">L</bdi> עם <bdi dir="ltr">d</bdi> במקום ה-<bdi dir="ltr">i</bdi></option>
-  </select>
-  <button id="lab-test">הרץ בדיקות על הקוד שבתיבה</button>
+<label for="lab-spec">בדיקה מול אפיון:</label>
+<select id="lab-spec">
+<option value="lookup"><bdi dir="ltr">lookup</bdi>: (<bdi dir="ltr">i L</bdi>) ← האיבר ה-<bdi dir="ltr">i</bdi></option>
+<option value="update"><bdi dir="ltr">update</bdi>: (<bdi dir="ltr">i d L</bdi>) ← <bdi dir="ltr">L</bdi> עם <bdi dir="ltr">d</bdi> במקום ה-<bdi dir="ltr">i</bdi></option>
+</select>
+<button id="lab-test">הרץ בדיקות על הקוד שבתיבה</button>
 </div>
-<div class="tbl" id="lab-tests" hidden></div>
+<div class="tbl" hidden="" id="lab-tests"></div>
 <p style="font-size:14px;color:var(--muted);margin:8px 0 0">הבדיקות מריצות את הקוד שכתבתם על כמה קלטים, כולל מקרי קצה, ומשוות לאפיון מהמטלה. בטבלה מספר מוצג כספרה: 3 פירושו <bdi dir="ltr">nil</bdi>³. העמודה "זמן" עוזרת לנתח סיבוכיות.</p>
 <p style="font-size:14px;color:var(--muted);margin:8px 0 0">תחביר: גוף של <bdi dir="ltr">while/if</bdi> ארוך משורה אחת נכתב בתוך <code>{ }</code>. נקודה-פסיק בין פקודות אופציונלית. קבועים: <code>nil</code>, <code>true</code>, מספר כמו <code>3</code>, או עץ במירכאות <code>"(nil.nil)"</code>. יש גם <code>list</code>, <code>succ</code>, <code>pred</code> ו-<code>case</code>. הזמן נספר לפי מודל ה-<bdi dir="ltr">unit cost</bdi>.</p>
 </div>
-
-
-<div class="box summary"><div class="box-h"><span class="tag">סיכום</span> <span class="ht">מה לקחת מהפרק כולו</span></div><div class="box-body">
+<div class="kbox summary"><div class="kbox-h"><span>סיכום:  <span class="ht">מה לקחת מהפרק כולו</span></span></div><div class="kbox-b">
 <ul>
 <li>חמש מחלקות תחביריות; משתנים וקבועים אטומיים. הגוף של תוכנית, לולאה ותנאי הוא <strong>פקודה אחת</strong>.</li>
 <li><bdi dir="ltr">nil</bdi> = שקר, כל עץ אחר = אמת. <code>hd nil = tl nil = nil</code>.</li>
@@ -415,14 +405,9 @@ write V2</pre>
 <li>תחביר קונקרטי: כל יחידה היא רשימה עם תגית בראשה; משתנים כ-(<bdi dir="ltr">var i</bdi>). כך תוכניות הן נתונים.</li>
 </ul>
 </div></div>
-
-
-
-
-<div class="pager" data-static><a class="prev" href="ch2-desugar.html">הקודם: 2.4 · מ-case ל-WHILE טהור</a><a class="next" href="ch3.html">הבא: 3.1 · קומפיילר ותיאור רקורסיבי</a></div>
+<div class="pager" data-static=""><a class="prev" href="ch2-desugar.html">הקודם: 2.4 · מ-case ל-WHILE טהור</a><a class="next" href="ch3.html">הבא: 3.1 · קומפיילר ותיאור רקורסיבי</a></div>
 </section>
 
-<div class="foot">מבוסס על כל מצגות הקורס חישוביות. התרגילים והפתרונות נכתבו לפי השאלות הפתוחות שבשקפים; את תוכניות הדוגמה אפשר להריץ במעבדות.</div>
 </div></main>
 </div>
 <script>

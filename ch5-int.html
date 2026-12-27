@@ -310,15 +310,10 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
   </div>
 </aside>
 <main><div class="col">
-<section class="chapter" id="ch5" data-title="מפרש ל-GOTO שכתוב ב-WHILE">
-<div class="eyebrow">פרק 5 · אלגוריתמי קומפילציה · חלק 3 מתוך 4</div>
+<section class="chapter" data-title="מפרש ל-GOTO שכתוב ב-WHILE" id="ch5">
+<div class="chaprow"><div class="eyebrow">פרק 5 · אלגוריתמי קומפילציה · חלק 3 מתוך 4</div><p class="src">מצגת 5 · בספר פרקים 4–5</p></div>
 <h1>מפרש ל-<bdi dir="ltr">GOTO</bdi> שכתוב ב-<bdi dir="ltr">WHILE</bdi></h1>
-<p class="hook">מתווה כללי של כל מפרש, והיישום שלו ל-<bdi dir="ltr">GOTO</bdi>. בסוף: למה המפרש הזה מוכיח בעקיפין ש-<bdi dir="ltr">WHILE</bdi> חזקה לפחות כמו <bdi dir="ltr">GOTO</bdi>.</p>
-<div class="box theory def"><div class="box-h"><span class="tag">📘 הגדרות</span></div><div class="box-body"><dl class="defs">
-<dt>מצב תוכנית</dt><dd>כל מה שצריך כדי להמשיך את הריצה: ערכי המשתנים ומספר ההוראה התורנית.</dd>
-<dt>מאגר</dt><dd>רשימה שמחזיקה את ערכי כל המשתנים. האיבר ה-<bdi dir="ltr">i</bdi> הוא הערך של המשתנה ה-<bdi dir="ltr">i</bdi>.</dd>
-<dt>ייצוג אונרי</dt><dd>מספר <bdi dir="ltr">n</bdi> מיוצג כרשימה של <bdi dir="ltr">n</bdi> פעמים <bdi dir="ltr">nil</bdi>.</dd>
-</dl></div></div>
+<p class="hook">איך כל מפרש בנוי, ולמה מפרש אחד מספיק כדי להוכיח כוח.</p><p class="klead">מפרש שומר את <strong>מצב התוכנית</strong>: ערכי המשתנים ומספר ההוראה הבאה. את המשתנים שומרים ב<strong>מאגר</strong>, רשימה שבה האיבר ה-<bdi dir="ltr">i</bdi> הוא הערך של המשתנה ה-<bdi dir="ltr">i</bdi>. מספרים נשמרים ב<strong>ייצוג אונרי</strong>: רשימה באורך המספר.</p>
 
 <h2 id="ch5-int">מפרש ל-<bdi dir="ltr">GOTO</bdi> שכתוב ב-<bdi dir="ltr">WHILE</bdi></h2>
 <p>קל יותר לפרש שפה פשוטה בשפה מבנית מאשר להפך. תיאור עילי של כל מפרש, שמתאים לשפות רבות:</p>
@@ -341,7 +336,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </table></div>
 <p>משתמשים בהן כמקרו, למשל <code>Res := lookup list I L</code>. אלה בדיוק התוכניות <strong>lookup ו-update שכתבתם במטלה 1</strong> (שאלה 3), ולכן מותר להשתמש בהן כמקרו: הקוד שלהן כבר נכתב.</p>
 <p><strong>הנחה:</strong> מניחים שהקידוד של <bdi dir="ltr">p</bdi> ושל <bdi dir="ltr">d</bdi> חוקי, ולא כותבים בדיקות תקינות. זה מקצר את הקוד ולא משנה את הרעיון.</p>
-<p>בשקפים השמות קצת אחרים: <bdi dir="ltr">CS</bdi> לגוף התוכנית (כאן <bdi dir="ltr">InstLst</bdi>) ו-<bdi dir="ltr">C</bdi> להוראה הנוכחית (כאן <bdi dir="ltr">Inst</bdi>). המשמעות זהה.</p>
+<p>יש מי שמשתמש בשמות אחרים: <bdi dir="ltr">CS</bdi> לגוף התוכנית (כאן <bdi dir="ltr">InstLst</bdi>) ו-<bdi dir="ltr">C</bdi> להוראה הנוכחית (כאן <bdi dir="ltr">Inst</bdi>). המשמעות זהה.</p>
 <pre class="wh">read PD;
 P       := hd PD;                     // decompose input
 D       := tl PD;
@@ -354,19 +349,19 @@ Inst    := hd InstLst;
 while Inst do {                       // main loop
   N := succ N;
   case Inst of
-    (setq I D)      => S := update list I D S
-    (setv I K)      => { V := lookup list K S;  S := update list I V S }
-    (sethd I K)     => { V := lookup list K S;  S := update list I (hd V) S }
-    (settl I K)     => { V := lookup list K S;  S := update list I (tl V) S }
-    (setcons I K L) => { V := lookup list K S;  U := lookup list L S;
+    (setq I D)      =&gt; S := update list I D S
+    (setv I K)      =&gt; { V := lookup list K S;  S := update list I V S }
+    (sethd I K)     =&gt; { V := lookup list K S;  S := update list I (hd V) S }
+    (settl I K)     =&gt; { V := lookup list K S;  S := update list I (tl V) S }
+    (setcons I K L) =&gt; { V := lookup list K S;  U := lookup list L S;
                          S := update list I (cons V U) S }
-    (if I L1 L2)    => { V := lookup list I S;
+    (if I L1 L2)    =&gt; { V := lookup list I S;
                          if V then N := L1 else N := L2 };
   Inst := lookup list N InstLst
 };
 write ???</pre>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ תרגיל</span> <span class="ht">מה חסר?</span></div><div class="box-body">
-<details class="sol"><summary>פתרון</summary>
+<div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">מה חסר?</span></span></div><div class="kbox-b">
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p>אחרי הלולאה צריך לשלוף את ערכו של משתנה הפלט מתוך ה-<bdi dir="ltr">store</bdi> ולהחזיר אותו:</p>
 <pre class="wh">Res := lookup list Out S;
 write Res</pre>
@@ -376,9 +371,9 @@ write Res</pre>
 <li>אם <bdi dir="ltr">p</bdi> לא עוצרת, המונה נשאר תמיד בטווח <span class="ltr nw">1…m</span>, ולכן <bdi dir="ltr">Inst</bdi> אף פעם לא <bdi dir="ltr">nil</bdi> (כל הוראה היא רשימה לא ריקה), והמפרש לא עוצר.</li>
 </ul>
 <p>הלולאה נגמרת בעצמה: כש-<span class="ltr nw">N = m+1</span>, <code>lookup</code> מחזירה <bdi dir="ltr">nil</bdi> (אין הוראה כזו), ו-<span class="ltr nw">Inst = nil</span>. שימו לב גם ש-<bdi dir="ltr">N := succ N</bdi> מתבצע לפני ה-<bdi dir="ltr">case</bdi>, כך שהוראת <bdi dir="ltr">if</bdi> דורסת אותו כשצריך.</p>
-</details>
+</div></details>
 </div></div>
-<div class="box warn"><div class="box-h"><span class="tag">טעות נפוצה</span> <span class="ht"><bdi dir="ltr">N</bdi> מול <bdi dir="ltr">Inst</bdi>, ומצב התוכנית</span></div><div class="box-body">
+<div class="kbox warn"><div class="kbox-h"><span>טעות נפוצה:  <span class="ht"><bdi dir="ltr">N</bdi> מול <bdi dir="ltr">Inst</bdi>, ומצב התוכנית</span></span></div><div class="kbox-b">
 <ul>
 <li><strong>מצב התוכנית = תוכן המשתנים + מונה התוכנית.</strong> צריך את שני המרכיבים.</li>
 <li><bdi dir="ltr">N</bdi> הוא <strong>האינדקס</strong> של ההוראה שמתבצעת עכשיו, ו-<bdi dir="ltr">Inst</bdi> הוא <strong>התוכן</strong> שלה. באתחול <span class="ltr nw">N = 1</span>. בתחילת הסיבוב <bdi dir="ltr">N</bdi> <strong>לא</strong> מסתכל אחד קדימה: <bdi dir="ltr">N := succ N</bdi> מתבצע רק בתוך הלולאה, לפני ה-<bdi dir="ltr">case</bdi>.</li>
@@ -386,12 +381,12 @@ write Res</pre>
 <li>בשורת ה-<bdi dir="ltr">if</bdi> בודקים את <bdi dir="ltr">XI</bdi>, המשתנה שההוראה מציינת, ולא את <bdi dir="ltr">X</bdi>.</li>
 </ul>
 </div></div>
-<div class="box theory"><div class="box-h"><span class="tag">מסקנה</span> <span class="ht">המפרש מוכיח גם ש-<span class="ltr nw">WHILE ⪰ GOTO</span></span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>מסקנה:  <span class="ht">המפרש מוכיח גם ש-<span class="ltr nw">WHILE ⪰ GOTO</span></span></span></div><div class="kbox-b">
 <p>המפרש הזה מוכיח בעקיפין ש-<bdi dir="ltr">WHILE</bdi> חזקה לפחות כמו <bdi dir="ltr">GOTO</bdi>, בלי קומפיילר. לפי <a href="ch4-int.html#ch4-int">המשפט "מפרש ב-<bdi dir="ltr">WHILE</bdi> מוכיח כוח"</a> מפרק 4: יש מפרש ל-<bdi dir="ltr">GOTO</bdi> שכתוב ב-<bdi dir="ltr">WHILE</bdi>, ולכן לכל תוכנית <bdi dir="ltr">GOTO</bdi> <bdi dir="ltr">p</bdi>, התוכנית <span class="ltr nw">⟦spec⟧(int . p)</span> היא תוכנית <bdi dir="ltr">WHILE</bdi> ששקולה לה.</p>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ תרגיל</span> <span class="ht">יעילות המפרש</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">יעילות המפרש</span></span></div><div class="kbox-b">
 <p>מה זמן הריצה של המפרש על קלט (<bdi dir="ltr">p . d</bdi>)?</p>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <ol>
 <li><strong>איטרציה אחת של הלולאה הראשית:</strong> כמה קריאות ל-<bdi dir="ltr">lookup</bdi> ול-<bdi dir="ltr">update</bdi>. כל אחת עוברת על רשימה: ה-<bdi dir="ltr">store</bdi> (באורך מספר המשתנים) או רשימת ההוראות (באורך <bdi dir="ltr">m</bdi>). שתיהן חסומות בגודל התוכנית, ולכן איטרציה עולה <bdi dir="ltr">O</bdi>(|<bdi dir="ltr">p</bdi>|).</li>
 <li><strong>מספר האיטרציות:</strong> בדיוק מספר ההוראות ש-<bdi dir="ltr">p</bdi> מבצעת על <bdi dir="ltr">d</bdi>, כלומר <span class="ltr nw">time<sub>p</sub>(d)</span>.</li>
@@ -399,21 +394,16 @@ write Res</pre>
 </ol>
 <div class="f ltr">time_int(p . d)  ≤  a · |p| · time_p(d)  +  b · |p|</div>
 <p>זו יעילות אופיינית למפרש: <strong>מספר הצעדים כפול תקורת הפירוש</strong> <bdi dir="ltr">(interpretation overhead)</bdi>. בניגוד לקומפילציה, הקבוע כאן תלוי בתוכנית.</p>
-</details>
+</div></details>
 </div></div>
-
-
-<div class="box summary"><div class="box-h"><span class="tag">📌 סיכום</span> <span class="ht">סיכום החלק</span></div><div class="box-body"><ul>
+<div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
 <li>כל מפרש: בונים מצב התחלתי, ועד שהתוכנית מסתיימת קובעים את הצעד הבא, מבצעים ומעדכנים את המצב.</li>
 <li>קל יותר לפרש שפה פשוטה בשפה מבנית מאשר להפך.</li>
 <li>מפרש ל-<bdi dir="ltr">GOTO</bdi> שכתוב ב-<bdi dir="ltr">WHILE</bdi> מוכיח ש-<bdi dir="ltr">WHILE</bdi> חזקה לפחות כמו <bdi dir="ltr">GOTO</bdi>, לפי המשפט מפרק 4.</li>
 </ul></div></div>
-
-
-<div class="pager" data-static><a class="prev" href="ch5-goto.html">הקודם: 5.2 · GOTO: קומפילציה בשני הכיוונים</a><a class="next" href="ch5-1var.html">הבא: 5.4 · משתנה אחד, לולאה אחת ו-stop</a></div>
+<div class="pager" data-static=""><a class="prev" href="ch5-goto.html">הקודם: 5.2 · GOTO: קומפילציה בשני הכיוונים</a><a class="next" href="ch5-1var.html">הבא: 5.4 · משתנה אחד, לולאה אחת ו-stop</a></div>
 </section>
 
-<div class="foot">מבוסס על כל מצגות הקורס חישוביות. התרגילים והפתרונות נכתבו לפי השאלות הפתוחות שבשקפים; את תוכניות הדוגמה אפשר להריץ במעבדות.</div>
 </div></main>
 </div>
 <script>

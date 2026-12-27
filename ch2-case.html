@@ -310,23 +310,18 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
   </div>
 </aside>
 <main><div class="col">
-<section class="chapter" id="ch2" data-title="הממתיק case ותבניות">
-<div class="eyebrow">פרק 2 · שפת <bdi dir="ltr">WHILE</bdi> · חלק 3 מתוך 5</div>
+<section class="chapter" data-title="הממתיק case ותבניות" id="ch2">
+<div class="chaprow"><div class="eyebrow">פרק 2 · שפת <bdi dir="ltr">WHILE</bdi> · חלק 3 מתוך 5</div><p class="src">מצגת 2 · בספר פרקים 2–3</p></div>
 <h1>הממתיק <bdi dir="ltr">case</bdi> ותבניות</h1>
-<p class="hook">הסתעפות לפי צורת העץ. בעמוד הזה: מה זו תבנית, איך קוראים אותה בשלושה שלבים, ולמה התבנית הראשונה מנצחת.</p>
-<div class="box theory def"><div class="box-h"><span class="tag">📘 הגדרות</span></div><div class="box-body"><dl class="defs">
-<dt>תבנית</dt><dd>עץ עם „חורים”. לכל חור יש שם של משתנה.</dd>
-<dt>התאמה</dt><dd>עץ מתאים לתבנית אם בכל מקום קבוע הוא זהה לה. החורים מקבלים את תתי-העצים שבמקומם.</dd>
-<dt><bdi dir="ltr">case</bdi></dt><dd>בודק את התבניות לפי הסדר ומבצע את הפקודה של הראשונה שמתאימה.</dd>
-</dl><p style="margin:12px 0 0">הצורה:</p><span class="fline mathl">case E of  P1 => C1  …  Pk => Ck</span></div></div>
+<p class="hook">במקום הרבה תנאים, מתארים איך העץ נראה.</p><p class="klead"><strong>תבנית</strong> היא עץ עם "חורים", ולכל חור יש שם של משתנה. עץ <strong>מתאים</strong> לתבנית אם הוא זהה לה בכל המקומות הקבועים, ואז החורים מקבלים את תתי-העצים שבמקומם. הפקודה <strong><bdi dir="ltr">case</bdi></strong> בודקת את התבניות לפי הסדר, והראשונה שמתאימה מנצחת.</p>
 
 <h2 id="ch2-case">תרגילים, והממתיק <bdi dir="ltr">case</bdi></h2>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ תרגיל 1</span> <span class="ht">p1</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>תרגיל 1:  <span class="ht">p1</span></span></div><div class="kbox-b">
 <p>כתבו תוכנית <bdi dir="ltr">p1</bdi> (<bdi dir="ltr">a, b, c</bdi> עצים קבועים כלשהם):</p>
 <div class="f ltr">⟦p1⟧ x =  a   if x = nil
           b   if x = (nil.nil)
           c   otherwise</div>
-<details class="sol"><summary>פתרון בלי <bdi dir="ltr">case</bdi></summary>
+<details class="sol"><summary>פתרון בלי <bdi dir="ltr">case</bdi></summary><div class="ans">
 <pre class="wh">read X;
 if X then {
   if hd X then Res := "c"
@@ -335,13 +330,13 @@ if X then {
 } else Res := "a";
 write Res</pre>
 <p><span class="ltr nw">X ≠ nil</span>, ובנוסף הראש והזנב שניהם <bdi dir="ltr">nil</bdi>, פירושו בדיוק <span class="ltr nw">X = (nil.nil)</span>.</p>
-</details>
+</div></details>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ תרגיל 2</span> <span class="ht">p2</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>תרגיל 2:  <span class="ht">p2</span></span></div><div class="kbox-b">
 <div class="f ltr">⟦p2⟧ x =  y   if x = (y)
           z   if x = (w . z) for some z ≠ nil
           c   otherwise</div>
-<details class="sol"><summary>פתרון בלי <bdi dir="ltr">case</bdi></summary>
+<details class="sol"><summary>פתרון בלי <bdi dir="ltr">case</bdi></summary><div class="ans">
 <pre class="wh">read X;
 if X then {
   if tl X then Res := tl X      // x = (w . z), z ≠ nil
@@ -349,16 +344,15 @@ if X then {
 } else Res := "c";              // x = nil
 write Res</pre>
 <p>שימו לב: (<bdi dir="ltr">y</bdi>) הוא (<bdi dir="ltr">y . nil</bdi>), כלומר המקרה "זנב = <bdi dir="ltr">nil</bdi>". המקרה השני הוא "זנב ≠ <bdi dir="ltr">nil</bdi>", ו"אחרת" נשאר רק <span class="ltr nw">x = nil</span>.</p>
-</details>
+</div></details>
 </div></div>
-
-<div class="box theory"><div class="box-h"><span class="tag">ממתיק</span> <span class="ht">case</span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>ממתיק:  <span class="ht">case</span></span></div><div class="kbox-b">
 <p>הסתעפות רב-כיוונית לפי התאמה של עץ לרשימת <strong>תבניות</strong>. תבנית היא עץ עם "חורים" שיש להם שמות של משתנים. עץ רגיל הוא גם תבנית (בלי חורים).</p>
 <pre class="wh">case Expression of
-  Pattern1 => Command1
-  Pattern2 => Command2
+  Pattern1 =&gt; Command1
+  Pattern2 =&gt; Command2
   …
-  Patternk => Commandk</pre>
+  Patternk =&gt; Commandk</pre>
 <p><strong>אופן הביצוע:</strong></p>
 <ol>
 <li>מחשבים את <bdi dir="ltr">Expression</bdi> ומקבלים עץ.</li>
@@ -375,10 +369,9 @@ write Res</pre>
 <li>תבנית שהיא משתנה בודד (למשל <code>Z</code>) מתאימה לכל עץ, ולכן היא משמשת כ"ברירת מחדל" בסוף.</li>
 </ul>
 </div></div>
-
 <h3 id="ch2-pattern">איך קוראים תבנית: שלושה שלבים</h3>
 <p>הקושי בתבניות הוא שהן כתובות בכתיב רשימות, אבל ההתאמה נבדקת על העץ. לכן תמיד עוברים קודם לכתיב עצים.</p>
-<div class="box theory"><div class="box-h"><span class="tag">שיטה</span> <span class="ht">מתבנית למשפט במילים</span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>שיטה:  <span class="ht">מתבנית למשפט במילים</span></span></div><div class="kbox-b">
 <p><strong>שלב 1: כותבים את התבנית בכתיב עצים.</strong> לפי הכלל של פרק 1: רשימה <span class="ltr nw">(a b c)</span> היא <span class="ltr nw">(a . (b . (c . nil)))</span>. כלומר בסוף כל רשימה יש <strong><bdi dir="ltr">nil</bdi> מוסתר</strong>, והוא חלק מהתבנית.</p>
 <p><strong>שלב 2: מסמנים מה קבוע ומה חור.</strong></p>
 <div class="tbl"><table>
@@ -389,7 +382,7 @@ write Res</pre>
 </table></div>
 <p><strong>שלב 3: מתרגמים למילים.</strong> כמה זוגות יש על השדרה הימנית, ובמה היא נגמרת? אם השדרה נגמרת ב-<bdi dir="ltr">nil</bdi>, התבנית תופסת רשימות באורך <strong>מדויק</strong>. אם היא נגמרת במשתנה, התבנית תופסת רשימות באורך <strong>לפחות</strong> מסוים.</p>
 </div></div>
-<figure><svg viewBox="0 0 652 256" width="652" role="img" aria-label="תבניות כעצים עם חורים"><g transform="translate(0,104)"><line x1="53" y1="18" x2="30" y2="70" class="ink" stroke-width="1.4"/><line x1="53" y1="18" x2="76" y2="70" class="ink" stroke-width="1.4"/><polygon points="30,62 13,92 47,92" class="ff"/><text x="30" y="87" text-anchor="middle" class="mtxt" font-size="13" font-weight="700">A</text><text x="76" y="75" text-anchor="middle" class="mtxt" font-size="13" style="fill:var(--nil)">nil</text><circle cx="53" cy="18" r="5" class="accf"/><text x="53" y="144" text-anchor="middle" class="mtxt" font-size="14">(A)</text></g><g transform="translate(136,52)"><line x1="99" y1="70" x2="76" y2="122" class="ink" stroke-width="1.4"/><line x1="99" y1="70" x2="122" y2="122" class="ink" stroke-width="1.4"/><line x1="64" y1="18" x2="30" y2="70" class="ink" stroke-width="1.4"/><line x1="64" y1="18" x2="99" y2="70" class="ink" stroke-width="1.4"/><polygon points="30,62 13,92 47,92" class="ff"/><text x="30" y="87" text-anchor="middle" class="mtxt" font-size="13" font-weight="700">A</text><polygon points="76,114 59,144 93,144" class="ff"/><text x="76" y="139" text-anchor="middle" class="mtxt" font-size="13" font-weight="700">B</text><text x="122" y="127" text-anchor="middle" class="mtxt" font-size="13" style="fill:var(--nil)">nil</text><circle cx="99" cy="70" r="5" class="accf"/><circle cx="64" cy="18" r="5" class="accf"/><text x="76" y="196" text-anchor="middle" class="mtxt" font-size="14">(A B)</text></g><g transform="translate(318,104)"><line x1="53" y1="18" x2="30" y2="70" class="ink" stroke-width="1.4"/><line x1="53" y1="18" x2="76" y2="70" class="ink" stroke-width="1.4"/><polygon points="30,62 13,92 47,92" class="ff"/><text x="30" y="87" text-anchor="middle" class="mtxt" font-size="13" font-weight="700">A</text><polygon points="76,62 59,92 93,92" class="ff"/><text x="76" y="87" text-anchor="middle" class="mtxt" font-size="13" font-weight="700">B</text><circle cx="53" cy="18" r="5" class="accf"/><text x="53" y="144" text-anchor="middle" class="mtxt" font-size="14">(A . B)</text></g><g transform="translate(454,0)"><line x1="145" y1="122" x2="122" y2="174" class="ink" stroke-width="1.4"/><line x1="145" y1="122" x2="168" y2="174" class="ink" stroke-width="1.4"/><line x1="110" y1="70" x2="76" y2="122" class="ink" stroke-width="1.4"/><line x1="110" y1="70" x2="145" y2="122" class="ink" stroke-width="1.4"/><line x1="70" y1="18" x2="30" y2="70" class="ink" stroke-width="1.4"/><line x1="70" y1="18" x2="110" y2="70" class="ink" stroke-width="1.4"/><polygon points="30,62 13,92 47,92" class="ff"/><text x="30" y="87" text-anchor="middle" class="mtxt" font-size="13" font-weight="700">A</text><polygon points="76,114 59,144 93,144" class="ff"/><text x="76" y="139" text-anchor="middle" class="mtxt" font-size="13" font-weight="700">B</text><polygon points="122,166 105,196 139,196" class="ff"/><text x="122" y="191" text-anchor="middle" class="mtxt" font-size="13" font-weight="700">C</text><text x="168" y="179" text-anchor="middle" class="mtxt" font-size="13" style="fill:var(--nil)">nil</text><circle cx="145" cy="122" r="5" class="accf"/><circle cx="110" cy="70" r="5" class="accf"/><circle cx="70" cy="18" r="5" class="accf"/><text x="99" y="248" text-anchor="middle" class="mtxt" font-size="14">(A B C)</text></g></svg><figcaption>ארבע תבניות כעצים. נקודה כחולה היא זוג, <span class="ltr nw">nil</span> חייב להיות <bdi dir="ltr">nil</bdi>, ומשולש הוא חור שמתאים לכל תת-עץ.</figcaption></figure>
+<figure><svg aria-label="תבניות כעצים עם חורים" role="img" viewbox="0 0 652 256" width="652"><g transform="translate(0,104)"><line class="ink" stroke-width="1.4" x1="53" x2="30" y1="18" y2="70"></line><line class="ink" stroke-width="1.4" x1="53" x2="76" y1="18" y2="70"></line><polygon class="ff" points="30,62 13,92 47,92"></polygon><text class="mtxt" font-size="13" font-weight="700" text-anchor="middle" x="30" y="87">A</text><text class="mtxt" font-size="13" style="fill:var(--nil)" text-anchor="middle" x="76" y="75">nil</text><circle class="accf" cx="53" cy="18" r="5"></circle><text class="mtxt" font-size="14" text-anchor="middle" x="53" y="144">(A)</text></g><g transform="translate(136,52)"><line class="ink" stroke-width="1.4" x1="99" x2="76" y1="70" y2="122"></line><line class="ink" stroke-width="1.4" x1="99" x2="122" y1="70" y2="122"></line><line class="ink" stroke-width="1.4" x1="64" x2="30" y1="18" y2="70"></line><line class="ink" stroke-width="1.4" x1="64" x2="99" y1="18" y2="70"></line><polygon class="ff" points="30,62 13,92 47,92"></polygon><text class="mtxt" font-size="13" font-weight="700" text-anchor="middle" x="30" y="87">A</text><polygon class="ff" points="76,114 59,144 93,144"></polygon><text class="mtxt" font-size="13" font-weight="700" text-anchor="middle" x="76" y="139">B</text><text class="mtxt" font-size="13" style="fill:var(--nil)" text-anchor="middle" x="122" y="127">nil</text><circle class="accf" cx="99" cy="70" r="5"></circle><circle class="accf" cx="64" cy="18" r="5"></circle><text class="mtxt" font-size="14" text-anchor="middle" x="76" y="196">(A B)</text></g><g transform="translate(318,104)"><line class="ink" stroke-width="1.4" x1="53" x2="30" y1="18" y2="70"></line><line class="ink" stroke-width="1.4" x1="53" x2="76" y1="18" y2="70"></line><polygon class="ff" points="30,62 13,92 47,92"></polygon><text class="mtxt" font-size="13" font-weight="700" text-anchor="middle" x="30" y="87">A</text><polygon class="ff" points="76,62 59,92 93,92"></polygon><text class="mtxt" font-size="13" font-weight="700" text-anchor="middle" x="76" y="87">B</text><circle class="accf" cx="53" cy="18" r="5"></circle><text class="mtxt" font-size="14" text-anchor="middle" x="53" y="144">(A . B)</text></g><g transform="translate(454,0)"><line class="ink" stroke-width="1.4" x1="145" x2="122" y1="122" y2="174"></line><line class="ink" stroke-width="1.4" x1="145" x2="168" y1="122" y2="174"></line><line class="ink" stroke-width="1.4" x1="110" x2="76" y1="70" y2="122"></line><line class="ink" stroke-width="1.4" x1="110" x2="145" y1="70" y2="122"></line><line class="ink" stroke-width="1.4" x1="70" x2="30" y1="18" y2="70"></line><line class="ink" stroke-width="1.4" x1="70" x2="110" y1="18" y2="70"></line><polygon class="ff" points="30,62 13,92 47,92"></polygon><text class="mtxt" font-size="13" font-weight="700" text-anchor="middle" x="30" y="87">A</text><polygon class="ff" points="76,114 59,144 93,144"></polygon><text class="mtxt" font-size="13" font-weight="700" text-anchor="middle" x="76" y="139">B</text><polygon class="ff" points="122,166 105,196 139,196"></polygon><text class="mtxt" font-size="13" font-weight="700" text-anchor="middle" x="122" y="191">C</text><text class="mtxt" font-size="13" style="fill:var(--nil)" text-anchor="middle" x="168" y="179">nil</text><circle class="accf" cx="145" cy="122" r="5"></circle><circle class="accf" cx="110" cy="70" r="5"></circle><circle class="accf" cx="70" cy="18" r="5"></circle><text class="mtxt" font-size="14" text-anchor="middle" x="99" y="248">(A B C)</text></g></svg><figcaption>ארבע תבניות כעצים. נקודה כחולה היא זוג, <span class="ltr nw">nil</span> חייב להיות <bdi dir="ltr">nil</bdi>, ומשולש הוא חור שמתאים לכל תת-עץ.</figcaption></figure>
 <div class="tbl"><table>
 <tr><th>תבנית</th><th>בכתיב עצים</th><th>במילים: אילו עצים מתאימים</th><th>הצבות</th></tr>
 <tr><td class="mono">(A)</td><td class="mono">(A . nil)</td><td>רשימה עם איבר אחד בדיוק. הזנב חייב להיות <bdi dir="ltr">nil</bdi></td><td><bdi dir="ltr">A</bdi> מקבל את האיבר היחיד</td></tr>
@@ -402,16 +395,15 @@ write Res</pre>
 <tr><td class="mono">A</td><td class="mono">A</td><td>כל עץ</td><td><bdi dir="ltr">A</bdi> מקבל את כל העץ</td></tr>
 </table></div>
 <div class="keypoint">ההבדל בין <span class="ltr nw">(A B)</span> ל-<span class="ltr nw">(A . B)</span> הוא בדיוק ה-<bdi dir="ltr">nil</bdi> המוסתר. ב-<span class="ltr nw">(A B)</span> הזנב של הזנב חייב להיות <bdi dir="ltr">nil</bdi>. ב-<span class="ltr nw">(A . B)</span> אין שום דרישה על הזנב, ו-<bdi dir="ltr">B</bdi> מקבל אותו כולו.</div>
-
-<div class="box exercise"><div class="box-h"><span class="tag">✍ תרגיל</span> <span class="ht">התאמת תבניות (<bdi dir="ltr">comp-3a</bdi>)</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">התאמת תבניות (<bdi dir="ltr">comp-3a</bdi>)</span></span></div><div class="kbox-b">
 <p>נתונה התבנית <span class="ltr nw">(A is . B)</span>, כלומר <span class="ltr nw">(A . (is . B))</span>:</p>
-<figure><svg viewBox="0 0 152 204" width="152" role="img" aria-label="תבניות כעצים עם חורים"><g transform="translate(0,0)"><line x1="99" y1="70" x2="76" y2="122" class="ink" stroke-width="1.4"/><line x1="99" y1="70" x2="122" y2="122" class="ink" stroke-width="1.4"/><line x1="64" y1="18" x2="30" y2="70" class="ink" stroke-width="1.4"/><line x1="64" y1="18" x2="99" y2="70" class="ink" stroke-width="1.4"/><polygon points="30,62 13,92 47,92" class="ff"/><text x="30" y="87" text-anchor="middle" class="mtxt" font-size="13" font-weight="700">A</text><text x="76" y="127" text-anchor="middle" class="mtxt" font-size="13">is</text><polygon points="122,114 105,144 139,144" class="ff"/><text x="122" y="139" text-anchor="middle" class="mtxt" font-size="13" font-weight="700">B</text><circle cx="99" cy="70" r="5" class="accf"/><circle cx="64" cy="18" r="5" class="accf"/><text x="76" y="196" text-anchor="middle" class="mtxt" font-size="14">(A is . B)</text></g></svg></figure>
+<figure><svg aria-label="תבניות כעצים עם חורים" role="img" viewbox="0 0 152 204" width="152"><g transform="translate(0,0)"><line class="ink" stroke-width="1.4" x1="99" x2="76" y1="70" y2="122"></line><line class="ink" stroke-width="1.4" x1="99" x2="122" y1="70" y2="122"></line><line class="ink" stroke-width="1.4" x1="64" x2="30" y1="18" y2="70"></line><line class="ink" stroke-width="1.4" x1="64" x2="99" y1="18" y2="70"></line><polygon class="ff" points="30,62 13,92 47,92"></polygon><text class="mtxt" font-size="13" font-weight="700" text-anchor="middle" x="30" y="87">A</text><text class="mtxt" font-size="13" text-anchor="middle" x="76" y="127">is</text><polygon class="ff" points="122,114 105,144 139,144"></polygon><text class="mtxt" font-size="13" font-weight="700" text-anchor="middle" x="122" y="139">B</text><circle class="accf" cx="99" cy="70" r="5"></circle><circle class="accf" cx="64" cy="18" r="5"></circle><text class="mtxt" font-size="14" text-anchor="middle" x="76" y="196">(A is . B)</text></g></svg></figure>
 <p>אילו מהעצים הבאים מתאימים לה?</p>
 <div class="f ltr">1.  (this is a list)
 2.  (this too is a list)
 3.  ((this too) is a list)
 4.  (this (is) a list)</div>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <div class="tbl"><table>
 <tr><th>#</th><th>מתאים?</th><th>למה</th></tr>
 <tr><td class="c">1</td><td>כן</td><td>האיבר הראשון <bdi dir="ltr">this</bdi> נכנס ל-<bdi dir="ltr">A</bdi>, השני הוא <bdi dir="ltr">is</bdi>, והשאר <span class="ltr nw">(a list)</span> נכנס ל-<bdi dir="ltr">B</bdi>.</td></tr>
@@ -419,16 +411,15 @@ write Res</pre>
 <tr><td class="c">3</td><td>כן</td><td><bdi dir="ltr">A</bdi> יכול להיות כל עץ, גם הרשימה <span class="ltr nw">(this too)</span>. האיבר השני הוא <bdi dir="ltr">is</bdi>.</td></tr>
 <tr><td class="c">4</td><td>לא</td><td>האיבר השני הוא הרשימה <span class="ltr nw">(is)</span>, ולא האטום <bdi dir="ltr">is</bdi>.</td></tr>
 </table></div>
-</details>
+</div></details>
 </div></div>
-
 <h3 id="ch2-firstwins">התבנית הראשונה מנצחת</h3>
 <p>תבנית שמופיעה בהמשך תופסת רק את מה ש<strong>כל</strong> התבניות שלפניה לא תפסו. לכן כשמסבירים ענף, מתארים את הקבוצה שלו <strong>פחות</strong> הקבוצות של הענפים הקודמים. הדרך הבטוחה: לעבור על קלטים לפי אורך ולשאול מי תופס כל אחד.</p>
-<div class="box example"><div class="box-h"><span class="tag">דוגמה</span> <span class="ht">אורך רשימה קצרה (<bdi dir="ltr">comp-3a</bdi>)</span></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>דוגמה:  <span class="ht">אורך רשימה קצרה (<bdi dir="ltr">comp-3a</bdi>)</span></span></div><div class="kbox-b">
 <pre class="wh">case L of
-  (x)   => N := 1
-  (x y) => N := 2
-  Z     => N := 3</pre>
+  (x)   =&gt; N := 1
+  (x y) =&gt; N := 2
+  Z     =&gt; N := 3</pre>
 <div class="tbl"><table>
 <tr><th>הקלט <bdi dir="ltr">L</bdi></th><th>(x)</th><th>(x y)</th><th>Z</th><th>N</th></tr>
 <tr><td class="mono">nil</td><td>✗ (צריך זוג)</td><td>✗ (צריך זוג)</td><td>✓</td><td class="c">3</td></tr>
@@ -438,46 +429,39 @@ write Res</pre>
 </table></div>
 <p><strong>במילים:</strong> הענף של <bdi dir="ltr">Z</bdi> תופס את <bdi dir="ltr">nil</bdi> ואת כל הרשימות באורך 3 ומעלה, אף על פי ש-<bdi dir="ltr">Z</bdi> לבדה מתאימה לכל עץ.</p>
 </div></div>
-
 <div class="widget" id="matcher">
 <h4>בודק התאמת תבניות</h4>
 <p style="font-size:14px;margin:0 0 6px">תבנית אחת בכל שורה, לפי הסדר של ה-<bdi dir="ltr">case</bdi>. הבודק מראה לכל תבנית אם היא מתאימה לקלט, ואם לא, באיזה מקום בדיוק היא נכשלת. המקום כתוב כמסלול של <bdi dir="ltr">hd</bdi> ו-<bdi dir="ltr">tl</bdi> מהשורש <bdi dir="ltr">T</bdi>, בדיוק כמו בתרגום ל-<bdi dir="ltr">WHILE</bdi> טהור.</p>
 <div class="row">
-  <label for="pm-pre">דוגמה:</label>
-  <select id="pm-pre"></select>
+<label for="pm-pre">דוגמה:</label>
+<select id="pm-pre"></select>
 </div>
-<textarea id="pm-pats" spellcheck="false" aria-label="תבניות" style="min-height:90px;margin-top:8px"></textarea>
+<textarea aria-label="תבניות" id="pm-pats" spellcheck="false" style="min-height:90px;margin-top:8px"></textarea>
 <div class="row" style="margin-top:6px">
-  <label for="pm-tree">קלט:</label>
-  <input type="text" id="pm-tree" aria-label="עץ קלט">
-  <button class="primary" id="pm-check">בדוק</button>
+<label for="pm-tree">קלט:</label>
+<input aria-label="עץ קלט" id="pm-tree" type="text"/>
+<button class="primary" id="pm-check">בדוק</button>
 </div>
 <div id="pm-res"></div>
 </div>
-
-<div class="box example"><div class="box-h"><span class="tag">דוגמה</span> <span class="ht"><bdi dir="ltr">p1</bdi> ו-<bdi dir="ltr">p2</bdi> עם <bdi dir="ltr">case</bdi></span></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>דוגמה:  <span class="ht"><bdi dir="ltr">p1</bdi> ו-<bdi dir="ltr">p2</bdi> עם <bdi dir="ltr">case</bdi></span></span></div><div class="kbox-b">
 <pre class="wh">read X;                         read X;
 case X of                       case X of
-  nil       => Res := "a"         (Y)   => Res := Y
-  (nil.nil) => Res := "b"         (W.Z) => Res := Z
-  P         => Res := "c"         P     => Res := "c"
+  nil       =&gt; Res := "a"         (Y)   =&gt; Res := Y
+  (nil.nil) =&gt; Res := "b"         (W.Z) =&gt; Res := Z
+  P         =&gt; Res := "c"         P     =&gt; Res := "c"
 write Res                       write Res</pre>
 <p>ב-<bdi dir="ltr">p2</bdi>, אם <span class="ltr nw">x=(y)</span> התבנית הראשונה תופסת, ולכן כשמגיעים לשנייה ידוע ש-<span class="ltr nw">Z ≠ nil</span>. המשתנה <bdi dir="ltr">Y</bdi> מעודכן רק אם התאימה התבנית הראשונה; <bdi dir="ltr">W</bdi> ו-<bdi dir="ltr">Z</bdi> רק אם התאימה השנייה.</p>
 </div></div>
-
-
-<div class="box summary"><div class="box-h"><span class="tag">📌 סיכום</span> <span class="ht">סיכום החלק</span></div><div class="box-body"><ul>
+<div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
 <li>כדי לקרוא תבנית, כותבים אותה קודם בכתיב עצים. ה-<bdi dir="ltr">nil</bdi> שבסוף כל רשימה הוא חלק מהתבנית.</li>
 <li>נקודה בתבנית דורשת זוג. <bdi dir="ltr">nil</bdi> דורש בדיוק <bdi dir="ltr">nil</bdi>. חור מקבל כל עץ.</li>
 <li>אם השדרה נגמרת ב-<bdi dir="ltr">nil</bdi>, התבנית תופסת רשימות באורך מדויק. אם היא נגמרת בחור, רשימות באורך מינימלי.</li>
 <li>כמה תבניות יכולות להתאים לאותו עץ, ורק הראשונה מהן מתבצעת.</li>
 </ul></div></div>
-
-
-<div class="pager" data-static><a class="prev" href="ch2-sugar.html">הקודם: 2.2 · דוגמאות, זמן ריצה וממתיקים</a><a class="next" href="ch2-desugar.html">הבא: 2.4 · מ-case ל-WHILE טהור</a></div>
+<div class="pager" data-static=""><a class="prev" href="ch2-sugar.html">הקודם: 2.2 · דוגמאות, זמן ריצה וממתיקים</a><a class="next" href="ch2-desugar.html">הבא: 2.4 · מ-case ל-WHILE טהור</a></div>
 </section>
 
-<div class="foot">מבוסס על כל מצגות הקורס חישוביות. התרגילים והפתרונות נכתבו לפי השאלות הפתוחות שבשקפים; את תוכניות הדוגמה אפשר להריץ במעבדות.</div>
 </div></main>
 </div>
 <script>

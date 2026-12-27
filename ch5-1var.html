@@ -310,15 +310,10 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
   </div>
 </aside>
 <main><div class="col">
-<section class="chapter" id="ch5" data-title="WHILE 1VAR, לולאה אחת ופקודת stop">
-<div class="eyebrow">פרק 5 · אלגוריתמי קומפילציה · חלק 4 מתוך 4</div>
+<section class="chapter" data-title="WHILE 1VAR, לולאה אחת ופקודת stop" id="ch5">
+<div class="chaprow"><div class="eyebrow">פרק 5 · אלגוריתמי קומפילציה · חלק 4 מתוך 4</div><p class="src">מצגת 5 · בספר פרקים 4–5</p></div>
 <h1><bdi dir="ltr">WHILE 1VAR</bdi>, לולאה אחת ופקודת <bdi dir="ltr">stop</bdi></h1>
-<p class="hook">שלוש שפות שנראות חלשות או חזקות יותר מ-<bdi dir="ltr">WHILE</bdi>, ומתברר שהן שקולות לה.</p>
-<div class="box theory def"><div class="box-h"><span class="tag">📘 הגדרות</span></div><div class="box-body"><dl class="defs">
-<dt><bdi dir="ltr">WHILE 1VAR</bdi></dt><dd><bdi dir="ltr">WHILE</bdi> שבה מותר להשתמש במשתנה אחד בלבד.</dd>
-<dt><bdi dir="ltr">WHILE 1Loop</bdi></dt><dd><bdi dir="ltr">WHILE</bdi> שבה בכל תוכנית יש לכל היותר פקודת <bdi dir="ltr">while</bdi> אחת.</dd>
-<dt><bdi dir="ltr">WHILE stop</bdi></dt><dd><bdi dir="ltr">WHILE</bdi> עם פקודה שעוצרת את התוכנית מיד ומחזירה את הערך שבמשתנה הפלט.</dd>
-</dl><p style="margin:12px 0 0">המשתנה היחיד מחזיק את כולם:</p><span class="fline mathl">A = (x1 … xn)</span><p style="margin:12px 0 0">גישה למשתנה <bdi dir="ltr">i</bdi>:</p><span class="fline mathl">Xi   →   hd tl^(i−1) A</span></div></div>
+<p class="hook">שלוש שפות שנראות חלשות או חזקות יותר מ-<bdi dir="ltr">WHILE</bdi>, ומתברר שהן שקולות לה.</p><p class="klead">ב-<strong><bdi dir="ltr">WHILE 1VAR</bdi></strong> מותר משתנה אחד בלבד, ב-<strong><bdi dir="ltr">WHILE 1Loop</bdi></strong> מותרת לולאה אחת בלבד, וב-<strong><bdi dir="ltr">WHILE stop</bdi></strong> יש פקודה שעוצרת מיד. לכל אחת מהן נבנה קומפיילר לשני הכיוונים.</p>
 
 <h2 id="ch5-1var">דוגמה מתקדמת: <span class="ltr nw">WHILE<sup>1VAR</sup></span></h2>
 <p><span class="ltr nw">WHILE<sup>1VAR</sup></span> מוגדרת בדיוק כמו <bdi dir="ltr">WHILE</bdi>, אבל מותר להשתמש <strong>במשתנה אחד בלבד</strong>. למשל זו אינה תוכנית חוקית:</p>
@@ -341,7 +336,7 @@ write A</td></tr>
 <tr><td class="mono">cons E1 E2</td><td class="mono">cons E1' E2'</td></tr>
 <tr><td class="mono">hd E  /  tl E</td><td class="mono">hd E'  /  tl E'</td></tr>
 </table></div>
-<div class="box warn"><div class="box-h"><span class="tag">דקויות</span> <span class="ht"></span></div><div class="box-body">
+<div class="kbox warn"><div class="kbox-h"><span>דקויות</span></div><div class="kbox-b">
 <ul>
 <li>בהשמה <span class="ltr nw">X<sub>i</sub> := E</span> <strong>בונים מחדש את כל הרשימה</strong>: כל האיברים מועתקים מ-<bdi dir="ltr">A</bdi> כפי שהם, חוץ מהאיבר ה-<bdi dir="ltr">i</bdi> שמקבל את <bdi dir="ltr">E</bdi>'. הביטויים בצד ימין מחושבים מהערך הישן של <bdi dir="ltr">A</bdi>, ורק אז <bdi dir="ltr">A</bdi> מתעדכן.</li>
 <li><span class="ltr nw">tl<sup>(i−1)</sup></span> פירושו <bdi dir="ltr">i</bdi>−1 פעמים <bdi dir="ltr">tl</bdi>. לכן <span class="ltr nw">X<sub>1</sub></span> הוא <code>hd A</code>, ו-<span class="ltr nw">X<sub>3</sub></span> הוא <code>hd tl tl A</code>.</li>
@@ -349,7 +344,7 @@ write A</td></tr>
 <li>זמן הריצה: כל גישה למשתנה עולה <bdi dir="ltr">O</bdi>(<bdi dir="ltr">n</bdi>), וכל השמה <bdi dir="ltr">O</bdi>(<bdi dir="ltr">n</bdi>), כאשר <bdi dir="ltr">n</bdi> מספר המשתנים. <bdi dir="ltr">n</bdi> קבוע לתוכנית, ולכן ההאטה לינארית בזמן הריצה, עם קבוע שתלוי בתוכנית.</li>
 </ul>
 </div></div>
-<div class="box example"><div class="box-h"><span class="tag">דוגמה</span> <span class="ht">התוכנית הלא חוקית, מתורגמת</span></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>דוגמה:  <span class="ht">התוכנית הלא חוקית, מתורגמת</span></span></div><div class="kbox-b">
 <p><span class="ltr">X = <span class="ltr nw">X<sub>1</sub></span>, Y = <span class="ltr nw">X<sub>2</sub></span>, n = 2</span>, קלט <span class="ltr nw">i=1</span>, פלט <span class="ltr nw">j=2</span>:</p>
 <pre class="wh">read A;
 A := list A nil;                              // (x  nil)
@@ -357,8 +352,7 @@ A := list (hd A) (cons (hd A) (hd A));        // Y := cons X X
 A := hd tl A;                                 // extract X2
 write A</pre>
 </div></div>
-
-<div class="box example"><div class="box-h"><span class="tag">דוגמה</span> <span class="ht"><bdi dir="ltr">reverse</bdi> מתורגמת ל-<span class="ltr nw">WHILE<sup>1VAR</sup></span> (comp-4)</span></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>דוגמה:  <span class="ht"><bdi dir="ltr">reverse</bdi> מתורגמת ל-<span class="ltr nw">WHILE<sup>1VAR</sup></span> (comp-4)</span></span></div><div class="kbox-b">
 <p><bdi dir="ltr">x</bdi> הוא המשתנה הראשון ו-<bdi dir="ltr">y</bdi> השני, ולכן <bdi dir="ltr">A</bdi> מחזיק את הרשימה <span class="ltr nw">(x y)</span>. <bdi dir="ltr">x</bdi> נקרא <code>hd A</code>, ו-<bdi dir="ltr">y</bdi> נקרא <code>hd tl A</code>.</p>
 <div class="tbl"><table>
 <tr><th>WHILE</th><th><span class="ltr nw">WHILE<sup>1VAR</sup></span></th></tr>
@@ -378,33 +372,31 @@ while (hd A) do {
 A := hd tl A;
 write A</td></tr>
 </table></div>
-<p>בכל השמה בונים מחדש את כל הרשימה: ב-<span class="ltr nw">y := …</span> האיבר הראשון (<bdi dir="ltr">x</bdi>) מועתק כמו שהוא והשני מתחלף, וב-<span class="ltr nw">x := …</span> להפך. בדקתי במפרש: על <code>(1 2 3)</code> שתי התוכניות מחזירות <code>(3 2 1)</code>.</p>
+<p>בכל השמה בונים מחדש את כל הרשימה: ב-<span class="ltr nw">y := …</span> האיבר הראשון (<bdi dir="ltr">x</bdi>) מועתק כמו שהוא והשני מתחלף, וב-<span class="ltr nw">x := …</span> להפך. על <code>(1 2 3)</code> שתי התוכניות מחזירות <code>(3 2 1)</code>.</p>
 </div></div>
-
 <h2 id="ch5-more">עוד השוואות ל-<bdi dir="ltr">WHILE</bdi>: לולאה אחת, ופקודת <bdi dir="ltr">stop</bdi> (<bdi dir="ltr">comp-5</bdi>)</h2>
 <p>ראינו ש-<bdi dir="ltr">WHILE</bdi> בלי לולאות (<bdi dir="ltr">NOLOOP</bdi>) חלשה ממש. מה קורה כשמרשים לולאה אחת?</p>
-<div class="box theory"><div class="box-h"><span class="tag">טענה</span> <span class="ht"><span class="ltr"><span class="ltr nw">WHILE<sup>1Loop</sup></span> ≡ WHILE</span></span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>טענה:  <span class="ht"><span class="ltr"><span class="ltr nw">WHILE<sup>1Loop</sup></span> ≡ WHILE</span></span></span></div><div class="kbox-b">
 <p><span class="ltr nw">WHILE<sup>1Loop</sup></span> היא <bdi dir="ltr">WHILE</bdi> שבה בכל תוכנית יש לכל היותר פקודת <bdi dir="ltr">while</bdi> אחת.</p>
 <p><strong>הכיוון הקל צריך להיכתב במפורש:</strong> הגבלה של שפה לא מחזקת אותה, וכל תוכנית בשפה המוגבלת היא תוכנית בשפה המלאה.</p>
 <p><strong>כיוון קל:</strong> כל תוכנית <span class="ltr nw">WHILE<sup>1Loop</sup></span> היא תוכנית <bdi dir="ltr">WHILE</bdi>, ולכן <span class="ltr"><span class="ltr nw">WHILE ⪰ WHILE<sup>1Loop</sup></span></span>.</p>
 <p><strong>הכיוון השני:</strong> לוקחים תוכנית <bdi dir="ltr">WHILE</bdi>, מתרגמים אותה ל-<bdi dir="ltr">GOTO</bdi>, ומתרגמים את התוצאה בחזרה ל-<bdi dir="ltr">WHILE</bdi> לפי הטבלה מ"קומפילציה מ-<bdi dir="ltr">GOTO</bdi> ל-<bdi dir="ltr">WHILE</bdi>". התוכנית שיוצאת היא <strong>לולאה אחת</strong> <span class="ltr nw">while PC do case PC of …</span>, וה-<bdi dir="ltr">case</bdi> הוא רק שרשרת של <bdi dir="ltr">if</bdi>-ים. לכן כל תוכנית <bdi dir="ltr">WHILE</bdi> שקולה לתוכנית עם לולאה אחת.</p>
 </div></div>
-<div class="box warn"><div class="box-h"><span class="tag">שימו לב</span> <span class="ht">למה לא לתרגם ישירות, ולמה מותר לעבור דרך <bdi dir="ltr">GOTO</bdi></span></div><div class="box-body">
+<div class="kbox warn"><div class="kbox-h"><span>שימו לב:  <span class="ht">למה לא לתרגם ישירות, ולמה מותר לעבור דרך <bdi dir="ltr">GOTO</bdi></span></span></div><div class="kbox-b">
 <p><strong>הניסיון הישיר:</strong> להשאיר לולאה חיצונית אחת, ולהחליף כל <bdi dir="ltr">while</bdi> פנימי ב-<bdi dir="ltr">if</bdi>. זה נכשל: אחרי <bdi dir="ltr">if</bdi> אין "חזרה לתנאי", ולכן ה-<bdi dir="ltr">if</bdi> מבצע את הגוף פעם אחת לכל היותר בכל סיבוב של הלולאה החיצונית, וצריך לזכור באיזה שלב של הלולאה הפנימית אנחנו. עם לולאות מקוננות זה דורש דגלים מסובכים.</p>
 <p><strong>הפתרון:</strong> לעבור דרך <bdi dir="ltr">GOTO</bdi>. <bdi dir="ltr">GOTO</bdi> שוברת את המבנה לרשימה שטוחה של הוראות, ומשם התרגום חזרה ל-<bdi dir="ltr">WHILE</bdi> נותן לולאה אחת עם מונה תוכנית (<bdi dir="ltr">PC</bdi>). המונה הוא בדיוק ה"דגל" שחסר בניסיון הישיר.</p>
 <p><strong>מותר לעבור דרך שפה שלישית בהוכחת שקילות:</strong> הרכבה של קומפיילרים היא קומפיילר. בעזרת <bdi dir="ltr">GOTO</bdi> ההוכחה הרבה יותר קלה מתרגום ישיר.</p>
 </div></div>
-<div class="box theory"><div class="box-h"><span class="tag">טענה</span> <span class="ht"><span class="ltr"><span class="ltr nw">WHILE<sup>stop</sup></span> ≡ WHILE</span></span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>טענה:  <span class="ht"><span class="ltr"><span class="ltr nw">WHILE<sup>stop</sup></span> ≡ WHILE</span></span></span></div><div class="kbox-b">
 <p><span class="ltr nw">WHILE<sup>stop</sup></span> היא <bdi dir="ltr">WHILE</bdi> עם פקודה נוספת, <code>stop</code>, שעוצרת את התוכנית מיד ומחזירה את הערך שבמשתנה הפלט.</p>
 <p><strong>כיוון קל:</strong> <span class="ltr"><span class="ltr nw">WHILE<sup>stop</sup> ⪰ WHILE</span></span>, כי כל תוכנית <bdi dir="ltr">WHILE</bdi> היא גם תוכנית <span class="ltr nw">WHILE<sup>stop</sup></span>.</p>
 <p><strong>הכיוון השני:</strong> מוסיפים שורה אחת לטבלת הקומפילציה מ-<span class="ltr nw">WHILE<sup>OP1</sup></span> ל-<bdi dir="ltr">GOTO</bdi>:</p>
 <div class="f ltr">stop   →   goto m+1</div>
 <p>כאשר <span class="ltr nw">m+1</span> היא התווית שאחרי ההוראה האחרונה, כלומר סוף התוכנית. כך מקבלים קומפיילר מ-<span class="ltr nw">WHILE<sup>stop</sup></span> ל-<bdi dir="ltr">GOTO</bdi>, ומשם ל-<bdi dir="ltr">WHILE</bdi>.</p>
 </div></div>
-
 <div class="widget" id="goto-lab">
 <h4>מעבדת <bdi dir="ltr">GOTO</bdi>: הרצה ישירה ותרגום ל-<bdi dir="ltr">WHILE</bdi></h4>
-<textarea id="gl-src" spellcheck="false" aria-label="קוד GOTO">read X;
+<textarea aria-label="קוד GOTO" id="gl-src" spellcheck="false">read X;
 1: if X then 2 else 6
 2: Z := hd X
 3: Y := cons Z Y
@@ -412,16 +404,15 @@ write A</td></tr>
 5: goto 1
 write Y</textarea>
 <div class="row" style="margin-top:6px">
-  <label for="gl-in">קלט:</label><input type="text" id="gl-in" value="(1 2 3)">
-  <button class="primary" id="gl-run">הרץ <bdi dir="ltr">GOTO</bdi></button>
-  <button id="gl-comp">תרגם ל-<bdi dir="ltr">WHILE</bdi> והרץ</button>
+<label for="gl-in">קלט:</label><input id="gl-in" type="text" value="(1 2 3)"/>
+<button class="primary" id="gl-run">הרץ <bdi dir="ltr">GOTO</bdi></button>
+<button id="gl-comp">תרגם ל-<bdi dir="ltr">WHILE</bdi> והרץ</button>
 </div>
 <div class="out" id="gl-out"></div>
-<pre class="wh" id="gl-while" hidden></pre>
+<pre class="wh" hidden="" id="gl-while"></pre>
 <p style="font-size:14px;color:var(--muted);margin:8px 0 0">הוראות: <code>X := d</code>, <code>X := Y</code>, <code>X := hd Y</code>, <code>X := tl Y</code>, <code>X := cons Y Z</code>, <code>if X then L1 else L2</code>, וגם הממתיק <code>goto L</code>. השורה <code>write</code> אינה הוראה.</p>
 </div>
-
-<div class="box summary"><div class="box-h"><span class="tag">סיכום</span> <span class="ht">מה לקחת מהפרק</span></div><div class="box-body">
+<div class="kbox summary"><div class="kbox-h"><span>סיכום:  <span class="ht">מה לקחת מהפרק</span></span></div><div class="kbox-b">
 <div class="tbl"><table>
 <tr><th>קומפילציה</th><th>הרעיון</th><th>זמן היעד</th></tr>
 <tr><td>מ-<bdi dir="ltr">DOWHILE</bdi> ל-<bdi dir="ltr">WHILE</bdi></td><td><span class="ltr">do C while E  →  C ; while E do C</span></td><td>זהה</td></tr>
@@ -432,13 +423,9 @@ write Y</textarea>
 </table></div>
 <p>מסקנות: <bdi dir="ltr">DOWHILE</bdi> ≡ <bdi dir="ltr">WHILE</bdi> ≡ <span class="ltr nw">WHILE<sup>OP1</sup></span> ≡ GOTO ≡ <span class="ltr nw">WHILE<sup>1VAR</sup></span> (הכיוון ההפוך בכל זוג: הכלה של תוכניות, או טרנזיטיביות). מפרש עולה בערך |<bdi dir="ltr">p</bdi>| כפול מספר הצעדים; קומפילציה טובה עולה רק קבוע.</p>
 </div></div>
-
-
-
-<div class="pager" data-static><a class="prev" href="ch5-int.html">הקודם: 5.3 · מפרש ל-GOTO ב-WHILE</a><a class="next" href="chf.html">הבא: 6.1 · שפה פונקציונלית: תחביר וזמן</a></div>
+<div class="pager" data-static=""><a class="prev" href="ch5-int.html">הקודם: 5.3 · מפרש ל-GOTO ב-WHILE</a><a class="next" href="chf.html">הבא: 6.1 · שפה פונקציונלית: תחביר וזמן</a></div>
 </section>
 
-<div class="foot">מבוסס על כל מצגות הקורס חישוביות. התרגילים והפתרונות נכתבו לפי השאלות הפתוחות שבשקפים; את תוכניות הדוגמה אפשר להריץ במעבדות.</div>
 </div></main>
 </div>
 <script>

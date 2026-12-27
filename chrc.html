@@ -311,18 +311,12 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </aside>
 <script>(function(){var M={"chRC-props": "chrc-props", "ahRC": "chrc-props", "chRC-exams": "chrc-props"};var h=decodeURIComponent(location.hash.slice(1));if(M[h])location.replace(M[h]+".html#"+h);})();</script>
 <main><div class="col">
-<section class="chapter" id="chRC" data-title="התזה של צ׳רץ׳ וטיורינג, ושפה מלאה-סבירה">
-<div class="eyebrow">פרק 7 · שפות מלאות-סבירות · חלק 1 מתוך 2</div>
+<section class="chapter" data-title="התזה של צ׳רץ׳ וטיורינג, ושפה מלאה-סבירה" id="chRC">
+<div class="chaprow"><div class="eyebrow">פרק 7 · שפות מלאות-סבירות · חלק 1 מתוך 2</div><p class="src">מצגת 7 + <bdi dir="ltr">comp-6b</bdi> · בספר פרקים 5, 7</p></div>
 <h1>התזה של צ׳רץ׳ וטיורינג, ושפה מלאה-סבירה</h1>
-<p class="hook">ראינו ש-<bdi dir="ltr">WHILE, GOTO</bdi> ו-<bdi dir="ltr">F</bdi> שקולות. כאן התחושה הזו הופכת להגדרה: שפה מלאה-סבירה. מכאן והלאה כל משפט בקורס מנוסח לשפה כזו.</p>
-<div class="box theory def"><div class="box-h"><span class="tag">📘 הגדרות</span></div><div class="box-body"><dl class="defs">
-<dt>התזה של צ׳רץ׳ וטיורינג</dt><dd><bdi dir="ltr">WHILE</bdi>, או כל שפה ששקולה לה, היא מודל הולם למושג האלגוריתם.</dd>
-<dt>שפה מלאה (לפי טיורינג)</dt><dd>שפה שחזקה לפחות כמו <bdi dir="ltr">WHILE</bdi>.</dd>
-<dt>שפה מלאה-סבירה (מ"ס)</dt><dd>יש קומפיילר מ-<bdi dir="ltr">GOTO</bdi> אליה, ויש קומפיילר ממנה ל-<bdi dir="ltr">GOTO</bdi>, שניהם כתובים ב-<bdi dir="ltr">GOTO</bdi>.</dd>
-<dt>תנאי המלאות</dt><dd>יש קומפיילר מ-<bdi dir="ltr">GOTO</bdi> לשפה, שכתוב ב-<bdi dir="ltr">GOTO</bdi>.</dd>
-<dt>תנאי הסבירות</dt><dd>יש קומפיילר מהשפה ל-<bdi dir="ltr">GOTO</bdi>, שכתוב ב-<bdi dir="ltr">GOTO</bdi>.</dd>
-</dl></div></div>
-<p style="color:var(--muted);font-size:.95em;margin:10px 0 18px">📅 מהקורס: מצגת <span class="ltr nw">7 + comp-6b</span> · בספר פרקים 5, 7</p>
+<p class="hook">שלוש שפות שונות התבררו כשקולות. האם זה מקרי?</p><p class="klead">לפי <strong>התזה של צ׳רץ׳ וטיורינג</strong>, <bdi dir="ltr">WHILE</bdi> תופסת בדיוק את מה שאנחנו קוראים לו אלגוריתם. שפה נקראת <strong>מלאה-סבירה</strong> אם אפשר לתרגם אליה מ-<bdi dir="ltr">GOTO</bdi> וגם ממנה ל-<bdi dir="ltr">GOTO</bdi>. מכאן והלאה כל משפט נכון לכל שפה כזו.</p>
+
+
 <h2 id="chRC-thesis">התזה של צ'רץ' וטיורינג</h2>
 <p><strong>סיכום ביניים:</strong></p>
 <ul>
@@ -331,7 +325,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <li>שפות עשירות יותר, עם כל מבני הבקרה הסטנדרטיים של שפות תכנות, <strong>אינן חזקות יותר</strong>.</li>
 </ul>
 <p><strong>מסקנה לא פורמלית:</strong> <bdi dir="ltr">GOTO</bdi> (או <bdi dir="ltr">WHILE</bdi>, או <bdi dir="ltr">F</bdi>) היא שפה "מקסימלית" מבחינת חישוביות. סיבה נוספת לחשוב כך: מאז שנות השלושים המציאו חוקרים רבים, ובהם צ'רץ', קליני וטיורינג, מודלים פורמליים למושג האלגוריתם, וכולם שקולים לשפת <bdi dir="ltr">WHILE</bdi>.</p>
-<div class="box theory"><div class="box-h"><span class="tag">התזה</span> <span class="ht">צ'רץ' וטיורינג</span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>התזה:  <span class="ht">צ'רץ' וטיורינג</span></span></div><div class="kbox-b">
 <p>שפת <bdi dir="ltr">WHILE</bdi>, או כל שפה השקולה לה, מהווה מודל פורמלי הולם למושג האלגוריתם (כשמדובר בחישוב דטרמיניסטי על נתונים בדידים).</p>
 <ul>
 <li>זה ניסוח מחדש של הנוסח המקורי: צ'רץ' עסק בתחשיב למדא, וטיורינג חקר מכונות חישוב פשוטות. שני המודלים שקולים ל-<bdi dir="ltr">WHILE</bdi>.</li>
@@ -339,9 +333,8 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </ul>
 <p><strong>ומה עם חישוב קוונטי?</strong> הוא מחוץ לתזה הזו. הקורס עוסק רק בחישוב הסטנדרטי, הדטרמיניסטי, ולכן ההסתייגות "חישוב דטרמיניסטי על נתונים בדידים" בניסוח התזה.</p>
 </div></div>
-
 <h2 id="chRC-def">שתי הגדרות</h2>
-<div class="box theory"><div class="box-h"><span class="tag">הגדרה 1</span> <span class="ht">שפה מלאה לפי טיורינג</span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>הגדרה 1:  <span class="ht">שפה מלאה לפי טיורינג</span></span></div><div class="kbox-b">
 <p>שפת תכנות <bdi dir="ltr">L</bdi> שמקיימת</p>
 <div class="f ltr">L ⪰ WHILE</div>
 <p>נקראת <strong>מלאה לפי טיורינג</strong> <bdi dir="ltr">(Turing-complete)</bdi>, או בקיצור "מלאה".</p>
@@ -350,7 +343,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <li>המשמעות לפי התזה: השפה חזקה מספיק כדי לממש כל אלגוריתם.</li>
 </ul>
 </div></div>
-<div class="box theory"><div class="box-h"><span class="tag">הגדרה 2</span> <span class="ht">שפה מלאה-סבירה (מ"ס)</span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>הגדרה 2:  <span class="ht">שפה מלאה-סבירה (מ"ס)</span></span></div><div class="kbox-b">
 <p>שפת תכנות <bdi dir="ltr">L</bdi> נקראת <strong>מלאה-סבירה</strong> אם מתקיימים שני התנאים:</p>
 <ol>
 <li><strong>תנאי המלאות</strong>: קיים קומפיילר מ-<bdi dir="ltr">GOTO</bdi> ל-<bdi dir="ltr">L</bdi>, שכתוב ב-<bdi dir="ltr">GOTO</bdi> (או בשפה שקולה לה).</li>
@@ -363,8 +356,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <li>כל שפת תכנות מעשית היא מ"ס, במגבלות הרגילות: קלט בהתחלה ופלט בסוף, חישוב דטרמיניסטי, טיפוסי נתונים בדידים.</li>
 </ul>
 </div></div>
-
-<div class="box warn"><div class="box-h"><span class="tag">שימו לב</span> <span class="ht">למה צריך את דרישת הסבירות: שפה "מוגדרת"</span></div><div class="box-body">
+<div class="kbox warn"><div class="kbox-h"><span>שימו לב:  <span class="ht">למה צריך את דרישת הסבירות: שפה "מוגדרת"</span></span></div><div class="kbox-b">
 <p>ניסוי מחשבה: נגדיר שפה <bdi dir="ltr">L</bdi> פשוט בתור "שפה שחזקה לפחות כמו <bdi dir="ltr">WHILE</bdi>":</p>
 <div class="f ltr">L  is defined so that  L ⪰ WHILE</div>
 <ul>
@@ -373,32 +365,25 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </ul>
 <p>דרישת הסבירות (קומפיילר מ-<bdi dir="ltr">L</bdi> ל-<bdi dir="ltr">GOTO</bdi>, שכתוב ב-<bdi dir="ltr">GOTO</bdi>) פוסלת שפות כאלה: היא מבטיחה שאת השפה אפשר באמת להריץ.</p>
 </div></div>
-
-<div class="box exercise"><div class="box-h"><span class="tag">✍ שאלה</span> <span class="ht">למה דרשנו שהקומפיילרים ימומשו ב-<bdi dir="ltr">GOTO</bdi>?</span></div><div class="box-body">
-<details class="sol"><summary>פתרון</summary>
+<div class="kbox exercise"><div class="kbox-h"><span>שאלה:  <span class="ht">למה דרשנו שהקומפיילרים ימומשו ב-<bdi dir="ltr">GOTO</bdi>?</span></span></div><div class="kbox-b">
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p>כדי שהקומפיילרים יהיו <strong>תוכניות שאפשר להריץ ולשלב בתוך תוכניות אחרות</strong>, ולא רק פונקציות מתמטיות שקיימות. כל ההוכחות בפרק הזה בונות תוכנית <bdi dir="ltr">GOTO</bdi> שמפעילה קומפיילר על הקלט שלה (למשל: מתרגמים את התוכנית שהתקבלה ואז מריצים אותה במפרש). אם הקומפיילר היה רק "קיים", בלי מימוש בשפה שקולה ל-<bdi dir="ltr">GOTO</bdi>, לא היינו יכולים לכתוב תוכנית כזו.</p>
-</details>
+</div></details>
 </div></div>
-
-<div class="box exercise"><div class="box-h"><span class="tag">✍ תרגיל</span> <span class="ht">קומפיילרים שכתובים ב-<bdi dir="ltr">L</bdi> עצמה</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">קומפיילרים שכתובים ב-<bdi dir="ltr">L</bdi> עצמה</span></span></div><div class="kbox-b">
 <p>תהי <bdi dir="ltr">L</bdi> שפה שבה קיימים קומפיילר מ-<bdi dir="ltr">L</bdi> ל-<bdi dir="ltr">GOTO</bdi> וקומפיילר מ-<bdi dir="ltr">GOTO</bdi> ל-<bdi dir="ltr">L</bdi> (שניהם כתובים ב-<bdi dir="ltr">L</bdi>). האם <bdi dir="ltr">L</bdi> מלאה-סבירה?</p>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p><strong>כן.</strong> קומפיילר מ-<bdi dir="ltr">L</bdi> ל-<bdi dir="ltr">GOTO</bdi> מוכיח <span class="ltr"><span class="ltr nw">GOTO ⪰ L</span></span>, וקומפיילר מ-<bdi dir="ltr">GOTO</bdi> ל-<bdi dir="ltr">L</bdi> מוכיח <span class="ltr"><span class="ltr nw">L ⪰ GOTO</span></span>. לכן <span class="ltr"><span class="ltr nw">L ≡ GOTO</span></span>. ההגדרה מתירה שהקומפיילרים יהיו כתובים "ב-<bdi dir="ltr">GOTO</bdi> או בשפה שקולה לה", ו-<bdi dir="ltr">L</bdi> היא שפה כזו. שני התנאים מתקיימים.</p>
-</details>
+</div></details>
 </div></div>
-
-
-<div class="box summary"><div class="box-h"><span class="tag">📌 סיכום</span> <span class="ht">סיכום החלק</span></div><div class="box-body"><ul>
+<div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
 <li>התזה היא טענה על מושג לא פורמלי, אלגוריתם, ולכן היא לא משפט שמוכיחים.</li>
 <li>תנאי המלאות חזק יותר ממלאות לפי טיורינג: לא רק שהשפה חזקה מספיק, אלא שהתרגום עצמו הוא תוכנית שאפשר להריץ.</li>
 <li>כמעט כל שפת תכנות בשימוש היא מלאה.</li>
 </ul></div></div>
-
-
-<div class="pager" data-static><a class="prev" href="chf-int.html">הקודם: 6.4 · מפרש ב-F, מעבדה ומבחנים</a><a class="next" href="chrc-props.html">הבא: 7.2 · תכונות של שפות מ"ס</a></div>
+<div class="pager" data-static=""><a class="prev" href="chf-int.html">הקודם: 6.4 · מפרש ב-F, מעבדה ומבחנים</a><a class="next" href="chrc-props.html">הבא: 7.2 · תכונות של שפות מ"ס</a></div>
 </section>
 
-<div class="foot">מבוסס על כל מצגות הקורס חישוביות. התרגילים והפתרונות נכתבו לפי השאלות הפתוחות שבשקפים; את תוכניות הדוגמה אפשר להריץ במעבדות.</div>
 </div></main>
 </div>
 <script>

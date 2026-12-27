@@ -311,15 +311,12 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </aside>
 <script>(function(){var M={"chRed-rank": "chred-rice", "chRed-rice": "chred-rice", "chRed-practice": "chred-rice", "chRed-exams": "chred-exams"};var h=decodeURIComponent(location.hash.slice(1));if(M[h])location.replace(M[h]+".html#"+h);})();</script>
 <main><div class="col">
-<section class="chapter" id="chRed" data-title="רדוקציית התאמה ומשפט הרדוקציה">
-<div class="eyebrow">פרק 10 · רדוקציות ומשפט רייס · חלק 1 מתוך 3</div>
+<section class="chapter" data-title="רדוקציית התאמה ומשפט הרדוקציה" id="chRed">
+<div class="chaprow"><div class="eyebrow">פרק 10 · רדוקציות ומשפט רייס · חלק 1 מתוך 3</div><p class="src">מצגת 10 + <bdi dir="ltr">comp-9a, comp-9b</bdi> · בספר פרק 11</p></div>
 <h1>רדוקציית התאמה ומשפט הרדוקציה</h1>
-<p class="hook">הכלי החזק ביותר לסיווג: רדוקציה, שמשווה בין שתי בעיות ומעבירה מידע מאחת לשנייה. בעמוד הזה: ההגדרה, המשפט, ודוגמאות.</p>
-<div class="box theory def"><div class="box-h"><span class="tag">📘 הגדרות</span></div><div class="box-body"><dl class="defs">
-<dt>רדוקציית התאמה</dt><dd>תוכנית שעוצרת תמיד, ושולחת כל איבר של <bdi dir="ltr">A</bdi> לאיבר של <bdi dir="ltr">B</bdi>, וכל איבר שאינו ב-<bdi dir="ltr">A</bdi> למשהו שאינו ב-<bdi dir="ltr">B</bdi>.</dd>
-<dt>משפט הרדוקציה</dt><dd>אם <bdi dir="ltr">A</bdi> מצטמצמת ל-<bdi dir="ltr">B</bdi>, אז כל שייכות של <bdi dir="ltr">B</bdi> ל-<bdi dir="ltr">R, RE</bdi> או <bdi dir="ltr">coRE</bdi> עוברת ל-<bdi dir="ltr">A</bdi>.</dd>
-</dl><p style="margin:12px 0 0">רדוקציה:</p><span class="fline mathl">A ≤rec B   ⟺   ∀ d ∈ D :   d ∈ A  ⟺  ⟦r⟧d ∈ B</span><p style="margin:12px 0 0">משפט הרדוקציה:</p><span class="fline mathl">A ≤rec B  and  B ∈ R    ⟹   A ∈ R    (same for RE, coRE)</span></div></div>
-<p style="color:var(--muted);font-size:.95em;margin:10px 0 18px">📅 מהקורס: מצגת <span class="ltr nw">10 + comp-9a + comp-9b</span> · בספר פרק 11</p>
+<p class="hook">אם בעיה חדשה היא בעיה ישנה בתחפושת, כבר יודעים עליה הכול.</p><p class="klead"><strong>רדוקציה</strong> מ-<bdi dir="ltr">A</bdi> ל-<bdi dir="ltr">B</bdi> היא תוכנית שהופכת כל שאלה על <bdi dir="ltr">A</bdi> לשאלה על <bdi dir="ltr">B</bdi> עם אותה תשובה. לפי <strong>משפט הרדוקציה</strong>, אם <bdi dir="ltr">B</bdi> קלה אז גם <bdi dir="ltr">A</bdi> קלה. ולהפך: אם <bdi dir="ltr">A</bdi> קשה, גם <bdi dir="ltr">B</bdi> קשה.</p>
+
+
 <h2 id="chRed-what">מהי רדוקציה</h2>
 <p>רדוקציה היא <strong>תרגום של בעיה אחת לבעיה אחרת</strong>.</p>
 <ul>
@@ -327,8 +324,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <li><strong>בחישוביות</strong> משתמשים בה לרוב בכיוון ההפוך: כדי להוכיח שבעיה <em>אינה</em> ניתנת לפתרון. אם יש רדוקציה מ-<bdi dir="ltr">A</bdi> ל-<bdi dir="ltr">B</bdi> ו-<bdi dir="ltr">A</bdi> אינה ניתנת לפתרון, גם <bdi dir="ltr">B</bdi> אינה ניתנת לפתרון.</li>
 </ul>
 <p>מתמקדים <strong>רק בתרגום</strong>, לא בפתרון של אף אחת מהבעיות, ורק ברדוקציות בין בעיות הכרעה. הרדוקציה מתרגמת רק את הקלט; את הפלט (כן/לא) לא משנים.</p>
-
-<div class="box theory"><div class="box-h"><span class="tag">הגדרה</span> <span class="ht">רדוקציית התאמה</span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>הגדרה:  <span class="ht">רדוקציית התאמה</span></span></div><div class="kbox-b">
 <p>תהיינה <span class="ltr"><span class="ltr nw">A, B ⊆ D</span></span>. תוכנית <bdi dir="ltr">r</bdi> נקראת <strong>רדוקציית התאמה</strong> של <bdi dir="ltr">A</bdi> ל-<bdi dir="ltr">B</bdi> אם <bdi dir="ltr">r</bdi> <strong>עוצרת תמיד</strong> ומקיימת:</p>
 <div class="f ltr">∀ d ∈ D :   d ∈ A   ⟺   ⟦r⟧d ∈ B</div>
 <p>סימון:</p>
@@ -336,44 +332,43 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <p>(אפשר להגדיר באותו אופן רדוקציה בין פונקציות: <span class="ltr"><span class="ltr nw">f(d) = g(⟦r⟧d)</span></span> לכל <bdi dir="ltr">d</bdi>.)</p>
 </div></div>
 <figure>
-<svg viewBox="0 0 560 230" width="560" role="img" aria-label="רדוקציה מעבירה את A לתוך B ואת המשלים לתוך המשלים">
-  <defs><marker id="ahRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="accf"/></marker></defs>
-  <g font-size="14">
-    <rect x="20" y="20" width="180" height="190" rx="12" class="pap"/>
-    <rect x="360" y="20" width="180" height="190" rx="12" class="pap"/>
-    <line x1="20" y1="110" x2="200" y2="110" class="ink" stroke-dasharray="5 5"/>
-    <line x1="360" y1="110" x2="540" y2="110" class="ink" stroke-dasharray="5 5"/>
-    <text x="110" y="70" text-anchor="middle" class="mtxt" font-size="18">A</text>
-    <text x="110" y="165" text-anchor="middle" class="mtxt" font-size="18">Ā</text>
-    <text x="450" y="70" text-anchor="middle" class="mtxt" font-size="18">B</text>
-    <text x="450" y="165" text-anchor="middle" class="mtxt" font-size="18">B̄</text>
-    <path d="M150 62 C 240 30, 300 30, 410 58" class="acc" stroke-width="2" marker-end="url(#ahRed)"/>
-    <path d="M150 158 C 240 190, 300 190, 410 160" class="acc" stroke-width="2" marker-end="url(#ahRed)"/>
-    <text x="280" y="28" text-anchor="middle" class="mtxt">r</text>
-    <text x="280" y="210" text-anchor="middle" class="mtxt">r</text>
-  </g>
+<svg aria-label="רדוקציה מעבירה את A לתוך B ואת המשלים לתוך המשלים" role="img" viewbox="0 0 560 230" width="560">
+<defs><marker id="ahRed" markerheight="7" markerwidth="7" orient="auto" refx="9" refy="5" viewbox="0 0 10 10"><path class="accf" d="M0,0 L10,5 L0,10 z"></path></marker></defs>
+<g font-size="14">
+<rect class="pap" height="190" rx="12" width="180" x="20" y="20"></rect>
+<rect class="pap" height="190" rx="12" width="180" x="360" y="20"></rect>
+<line class="ink" stroke-dasharray="5 5" x1="20" x2="200" y1="110" y2="110"></line>
+<line class="ink" stroke-dasharray="5 5" x1="360" x2="540" y1="110" y2="110"></line>
+<text class="mtxt" font-size="18" text-anchor="middle" x="110" y="70">A</text>
+<text class="mtxt" font-size="18" text-anchor="middle" x="110" y="165">Ā</text>
+<text class="mtxt" font-size="18" text-anchor="middle" x="450" y="70">B</text>
+<text class="mtxt" font-size="18" text-anchor="middle" x="450" y="165">B̄</text>
+<path class="acc" d="M150 62 C 240 30, 300 30, 410 58" marker-end="url(#ahRed)" stroke-width="2"></path>
+<path class="acc" d="M150 158 C 240 190, 300 190, 410 160" marker-end="url(#ahRed)" stroke-width="2"></path>
+<text class="mtxt" text-anchor="middle" x="280" y="28">r</text>
+<text class="mtxt" text-anchor="middle" x="280" y="210">r</text>
+</g>
 </svg>
 <figcaption><bdi dir="ltr">r</bdi> שולחת איברים של <bdi dir="ltr">A</bdi> לתוך <bdi dir="ltr">B</bdi>, ואיברים שאינם ב-<bdi dir="ltr">A</bdi> אל מחוץ ל-<bdi dir="ltr">B</bdi>. היא לא חייבת להיות חד-חד-ערכית או על.</figcaption>
 </figure>
-<div class="box warn"><div class="box-h"><span class="tag">שתי הערות חשובות</span> <span class="ht"></span></div><div class="box-body">
+<div class="kbox warn"><div class="kbox-h"><span>שתי הערות חשובות</span></div><div class="kbox-b">
 <ol>
 <li>רדוקציה היא תהליך שממיר קלטים של <bdi dir="ltr">A</bdi> לקלטים של <bdi dir="ltr">B</bdi>. <strong>היא לא תוכנית הכרעה</strong> של אף אחת מהבעיות, והיא צריכה לעצור תמיד, גם כשהבעיות עצמן לא כריעות.</li>
 <li>אין דרישה ש-<bdi dir="ltr">r</bdi> תהיה חד-חד-ערכית. מספיק שהיא "מבחינה" בין הקבוצות למשלימות שלהן.</li>
 </ol>
 </div></div>
-<div class="box theory"><div class="box-h"><span class="tag">טענות</span> <span class="ht">תכונות של ≤<bdi dir="ltr">rec</bdi></span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>טענות:  <span class="ht">תכונות של ≤<bdi dir="ltr">rec</bdi></span></span></div><div class="kbox-b">
 <p><strong>טענה 1:</strong> אם <span class="ltr"><span class="ltr nw">A ≤rec B</span></span> אז <span class="ltr"><span class="ltr nw">Ā ≤rec B̄</span></span>, עם אותה רדוקציה בדיוק. (התנאי <span class="ltr nw">d ∈ A ⟺ r(d) ∈ B</span> שקול ל-<span class="ltr nw">d ∉ A ⟺ r(d) ∉ B</span>.)</p>
 <p><strong>טענה 2:</strong> היחס <span class="ltr"><span class="ltr nw">≤rec</span></span> טרנזיטיבי. אם <span class="ltr nw">r<sub>1</sub></span> רדוקציה מ-<bdi dir="ltr">A</bdi> ל-<bdi dir="ltr">B</bdi> ו-<span class="ltr nw">r<sub>2</sub></span> מ-<bdi dir="ltr">B</bdi> ל-<bdi dir="ltr">C</bdi>, אז ההרכבה "הרץ את <span class="ltr nw">r<sub>1</sub></span>, ועל התוצאה את <span class="ltr nw">r<sub>2</sub></span>" עוצרת תמיד, והיא רדוקציה מ-<bdi dir="ltr">A</bdi> ל-<bdi dir="ltr">C</bdi>.</p>
 </div></div>
-
 <h2 id="chRed-thm">משפט הרדוקציה</h2>
-<div class="box theory"><div class="box-h"><span class="tag">משפט</span> <span class="ht">רדוקציה ככלי השוואה</span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>משפט:  <span class="ht">רדוקציה ככלי השוואה</span></span></div><div class="kbox-b">
 <p>אם <span class="ltr"><span class="ltr nw">A ≤rec B</span></span>, אז:</p>
 <div class="f ltr">(1)  B ∈ R     ⟹  A ∈ R
 (2)  B ∈ RE    ⟹  A ∈ RE
 (3)  B ∈ coRE  ⟹  A ∈ coRE</div>
 <p><strong>הוכחה בקצרה:</strong> אם <span class="ltr nw">p<sub>B</sub></span> מכריעה את <bdi dir="ltr">B</bdi>, אז "הרץ את <bdi dir="ltr">r</bdi>, ועל התוצאה הרץ את <span class="ltr nw">p<sub>B</sub></span>" מכריעה את <bdi dir="ltr">A</bdi>. סעיף (2) זהה עם הכרעה חלקית, וסעיף (3) נובע מסעיף (2) ומטענה 1.</p>
-<details class="sol"><summary>ההוכחה המלאה</summary>
+<details class="sol"><summary>ההוכחה המלאה</summary><div class="ans">
 <p><strong>סעיף (1).</strong> נתון: <span class="ltr nw">B ∈ R</span>, כלומר יש תוכנית הכרעה <span class="ltr nw">p<sub>B</sub></span>. ונתונה רדוקציה <bdi dir="ltr">r</bdi> מ-<bdi dir="ltr">A</bdi> ל-<bdi dir="ltr">B</bdi>. נגדיר את <span class="ltr nw">p<sub>A</sub></span>:</p>
 <pre class="wh">read X;
 Z := r(X);       // translate the input
@@ -394,7 +389,7 @@ d ∉ A
 <div class="f ltr fl">d ∈ A  ⟹  r(d) ∈ B  ⟹  pB(r(d)) = true  ⟹  pA(d) = true
 d ∉ A  ⟹  r(d) ∉ B  ⟹  pB(r(d)) = ⊥     ⟹  pA(d) = ⊥</div>
 <p><strong>סעיף (3).</strong> נובע מסעיף (2). <span class="ltr nw">B ∈ coRE</span> פירושו <span class="ltr nw">B̄ ∈ RE</span>. לפי טענה 1, אותה <bdi dir="ltr">r</bdi> היא גם רדוקציה מ-<span class="ltr nw">Ā</span> ל-<span class="ltr nw">B̄</span>. לכן לפי סעיף (2) <span class="ltr nw">Ā ∈ RE</span>, כלומר <span class="ltr nw">A ∈ coRE</span>. ∎</p>
-</details>
+</div></details>
 <p><strong>המשמעות של <span class="ltr nw">≤</span>:</strong> זה אי-שוויון של <strong>קושי חישובי</strong>, לא של גודל הקבוצות. רדוקציה מ-<bdi dir="ltr">A</bdi> ל-<bdi dir="ltr">B</bdi> נותנת דרך עוקפת לפתור את <bdi dir="ltr">A</bdi> בעזרת <bdi dir="ltr">B</bdi>. לכן <bdi dir="ltr">A</bdi> לא יכולה להיות קשה יותר מ-<bdi dir="ltr">B</bdi>, אבל היא יכולה להיות קלה יותר: אם <span class="ltr nw">B ∈ RE</span>, אז <bdi dir="ltr">A</bdi> יכולה להיות ב-<span class="ltr nw">RE \ R</span> או כבר ב-<bdi dir="ltr">R</bdi>, אבל לא מחוץ ל-<bdi dir="ltr">RE</bdi>.</p>
 <p><strong>מסקנות</strong> (אותו משפט, בניסוח השלילה). אם <span class="ltr"><span class="ltr nw">A ≤rec B</span></span>, אז:</p>
 <div class="f ltr">(1)  A ∉ R     ⟹  B ∉ R
@@ -403,16 +398,15 @@ d ∉ A  ⟹  r(d) ∉ B  ⟹  pB(r(d)) = ⊥     ⟹  pA(d) = ⊥</div>
 <p>כלומר <bdi dir="ltr">B</bdi> "קשה לחישוב לפחות כמו <bdi dir="ltr">A</bdi>". הקושי של <bdi dir="ltr">B</bdi> חוסם מלמעלה את הקושי של <bdi dir="ltr">A</bdi>.</p>
 </div></div>
 <div class="keypoint">כלל אצבע לכיוון: כדי להוכיח ש-<bdi dir="ltr">B</bdi> <strong>קשה</strong> (לא ב-<bdi dir="ltr">R</bdi>), מראים רדוקציה <strong>מבעיה קשה ידועה אל <bdi dir="ltr">B</bdi></strong>. כדי להוכיח ש-<bdi dir="ltr">A</bdi> <strong>קלה</strong> (ב-<bdi dir="ltr">R</bdi>), מראים רדוקציה <strong>מ-<bdi dir="ltr">A</bdi> אל בעיה קלה ידועה</strong>. הטעות הנפוצה ביותר במבחן היא רדוקציה בכיוון ההפוך.</div>
-<div class="box theory"><div class="box-h"><span class="tag">שיטות סיווג</span> <span class="ht">שלוש דרכים (<bdi dir="ltr">comp-9a</bdi>)</span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>שיטות סיווג:  <span class="ht">שלוש דרכים (<bdi dir="ltr">comp-9a</bdi>)</span></span></div><div class="kbox-b">
 <ol>
 <li><strong>מתן אלגוריתם</strong> הכרעה או הכרעה חלקית. מגבלה: מוכיח רק שייכות, לא אי-שייכות.</li>
 <li><strong>תכונות סגירות</strong> של המחלקות (פרק 9).</li>
 <li><strong>רדוקציה</strong> מבעיה אחרת או אליה, שהסיווג שלה ידוע.</li>
 </ol>
 </div></div>
-
 <h2 id="chRed-ex">דוגמאות לרדוקציות</h2>
-<div class="box summary"><div class="box-h"><span class="tag">שיטת עבודה</span> <span class="ht">איך בונים רדוקציה</span></div><div class="box-body">
+<div class="kbox summary"><div class="kbox-h"><span>שיטת עבודה:  <span class="ht">איך בונים רדוקציה</span></span></div><div class="kbox-b">
 <p>אותם שלבים חוזרים בכל הדוגמאות. הניתוח (שלב 2) הוא טיוטה בשבילנו, ולא חלק מההוכחה.</p>
 <ol>
 <li><strong>כיוון:</strong> מה רוצים להוכיח? שייכות למחלקה: רדוקציה <em>מהבעיה שלנו</em> לבעיה שכבר במחלקה. אי-שייכות: רדוקציה <em>מבעיה שכבר ידוע שאינה במחלקה</em> לבעיה שלנו. רדוקציה לא סימטרית, ולכן הכיוון קובע הכול.</li>
@@ -423,20 +417,20 @@ d ∉ A  ⟹  r(d) ∉ B  ⟹  pB(r(d)) = ⊥     ⟹  pA(d) = ⊥</div>
 </ol>
 <p>חשוב לזכור: הרדוקציה לא פותרת אף אחת מהבעיות. היא לא בודקת אם הקלט שייך ל-<bdi dir="ltr">A</bdi>, אלא רק מתרגמת אותו.</p>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ 1</span> <span class="ht">רדוקציה בין שתי בעיות קלות</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>1:  <span class="ht">רדוקציה בין שתי בעיות קלות</span></span></div><div class="kbox-b">
 <div class="f ltr">A = {nil}
 B = {(nil . nil)}</div>
 <p>הראו <span class="ltr nw">A ≤rec B</span>. (המטרה: לראות שהרדוקציה לא מכריעה את הבעיות, רק מתווכת ביניהן.)</p>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <pre class="wh">read X; Y := cons X nil; write Y</pre>
 <p>אם <span class="ltr nw">X = nil</span>, הפלט הוא <span class="ltr"><span class="ltr nw">(nil . nil) ∈ B</span></span>. אחרת הפלט הוא <span class="ltr nw">(X . nil)</span> עם <span class="ltr nw">X ≠ nil</span>, ולכן הוא לא <span class="ltr nw">(nil . nil)</span>. התוכנית עוצרת תמיד.</p>
-</details>
+</div></details>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ 2</span> <span class="ht">מבעיה קלה לבעיה קשה</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>2:  <span class="ht">מבעיה קלה לבעיה קשה</span></span></div><div class="kbox-b">
 <div class="f ltr">A = {nil}
 B = HALT = { (p . d) | ⟦p⟧d↓ }</div>
 <p>הראו <span class="ltr"><span class="ltr nw">A ≤rec HALT</span></span>.</p>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p>נקבע שתי תוכניות: <bdi dir="ltr">good</bdi> שעוצרת תמיד (<code>read X; write X</code>), ו-<bdi dir="ltr">bad</bdi> שלא עוצרת אף פעם (<code>read X; while true do X := X; write X</code>).</p>
 <pre class="wh">read X;
 if X then Y := (bad . nil) else Y := (good . nil);
@@ -452,21 +446,21 @@ write Y</pre>
 x ∈ A  ⟺  x = nil  ⟺  ⟦p⟧x↓  ⟺  (p . x) ∈ HALT</div>
 <p><strong>עצירה:</strong> <bdi dir="ltr">r</bdi> לא מריצה את <bdi dir="ltr">p</bdi>, היא רק עושה <bdi dir="ltr">cons</bdi> של עץ קבוע עם הקלט. אילו <bdi dir="ltr">r</bdi> הייתה מריצה את <bdi dir="ltr">p</bdi>, היא לא הייתה עוצרת תמיד.</p>
 <p><strong>אין רדוקציה בכיוון ההפוך:</strong> אילו <span class="ltr nw">HALT ≤rec A</span>, אז כי <span class="ltr nw">A ∈ R</span> היה יוצא <span class="ltr nw">HALT ∈ R</span>. רדוקציה מבעיה קלה לקשה אפשרית, אבל לא להפך.</p>
-</details>
+</div></details>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ 3</span> <span class="ht"><bdi dir="ltr">HALT∧</bdi></span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>3:  <span class="ht"><bdi dir="ltr">HALT∧</bdi></span></span></div><div class="kbox-b">
 <div class="f ltr">HALT∧ = { (p q d) | ⟦p⟧d↓ and ⟦q⟧d↓ }</div>
 <p>הוכיחו <span class="ltr"><span class="ltr nw">HALT∧ ∉ R</span></span>.</p>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p>רדוקציה <span class="ltr"><span class="ltr nw">HALT ≤rec HALT∧</span></span>:</p>
 <div class="f ltr">(p . d)  ↦  (p p d)</div>
 <p>מתקיים <span class="ltr">(p . d) ∈ HALT ⟺ (p p d) ∈ HALT∧</span>, והתרגום עוצר תמיד (רק בונה רשימה). <span class="ltr nw">HALT ∉ R</span>, ולכן לפי המסקנה <span class="ltr"><span class="ltr nw">HALT∧ ∉ R</span></span>.</p>
-</details>
+</div></details>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ 4</span> <span class="ht">HALTnil</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>4:  <span class="ht">HALTnil</span></span></div><div class="kbox-b">
 <div class="f ltr">HALTnil = { p | ⟦p⟧nil↓ }</div>
 <p>הוכיחו: <span class="ltr"><span class="ltr nw">HALTnil ∈ RE</span></span> ו-<span class="ltr"><span class="ltr nw">HALTnil ∉ R</span></span>.</p>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p><strong><span class="ltr"><span class="ltr nw">HALTnil ∈ RE</span></span></strong>, ע"י <span class="ltr"><span class="ltr nw">HALTnil ≤rec HALT</span></span>: <span class="ltr nw">p ↦ (p . nil)</span>. (אינטואיטיבית: לבדוק עצירה על <bdi dir="ltr">nil</bdi> לא קשה יותר מלבדוק עצירה בכלל.)</p>
 <p><strong><span class="ltr"><span class="ltr nw">HALTnil ∉ R</span></span></strong>, ע"י <span class="ltr"><span class="ltr nw">HALT ≤rec HALTnil</span></span>, וזה פחות אינטואיטיבי. בהינתן <span class="ltr nw">(p . d)</span>, בונים תוכנית <bdi dir="ltr">q</bdi> שמתעלמת מהקלט שלה ומריצה את <bdi dir="ltr">p</bdi> על <bdi dir="ltr">d</bdi>. זה בדיוק <strong>המקבע</strong> מפרק 3:</p>
 <div class="f ltr">(p . d)  ↦  q = ⟦fix⟧(p . d)</div>
@@ -478,12 +472,12 @@ x ∈ A  ⟺  x = nil  ⟺  ⟦p⟧x↓  ⟺  (p . x) ∈ HALT</div>
 <li>זו דוגמה ל<strong>רדוקציה על ידי מטה-תכנות</strong>: המקבע מפרק 3 "צץ" כאן בתור הרדוקציה עצמה.</li>
 <li><strong>מסקנה:</strong> <span class="ltr nw">HALTnil ∈ RE \ R</span>, ולכן המשלים שלה, התוכניות שלא עוצרות על <bdi dir="ltr">nil</bdi>, נמצא ב-<bdi dir="ltr">coRE</bdi> ולא ב-<bdi dir="ltr">RE</bdi>. אילו גם המשלים היה ב-<bdi dir="ltr">RE</bdi>, לפי משפט המשלים <span class="ltr nw">HALTnil ∈ R</span>.</li>
 </ul>
-</details>
+</div></details>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ 5</span> <span class="ht">HALTall</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>5:  <span class="ht">HALTall</span></span></div><div class="kbox-b">
 <div class="f ltr">HALTall = { p | ∀ d ∈ D :  ⟦p⟧d↓ }</div>
 <p>הוכיחו: <span class="ltr"><span class="ltr nw">HALTall ∉ RE</span></span> ו-<span class="ltr"><span class="ltr nw">HALTall ∉ coRE</span></span>.</p>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p><strong><span class="ltr"><span class="ltr nw">HALTall ∉ coRE</span></span></strong>, ע"י <span class="ltr"><span class="ltr nw">HALT ≤rec HALTall</span></span> עם אותו מקבע: <span class="ltr nw">(p . d) ↦ ⟦fix⟧(p . d)</span>. <bdi dir="ltr">q</bdi> עוצרת על <strong>כל</strong> קלט ⟺ <bdi dir="ltr">p</bdi> עוצרת על <bdi dir="ltr">d</bdi>. <span class="ltr nw">HALT ∉ coRE</span> (אחרת, יחד עם <span class="ltr"><span class="ltr nw">HALT ∈ RE</span></span>, היה <span class="ltr nw">HALT ∈ R</span>), ולכן <span class="ltr"><span class="ltr nw">HALTall ∉ coRE</span></span>.</p>
 <p><strong><span class="ltr"><span class="ltr nw">HALTall ∉ RE</span></span></strong>, ע"י <span class="ltr"><span class="ltr nw">co-HALT ≤rec HALTall</span></span>. בהינתן <span class="ltr nw">(p . d)</span> בונים תוכנית <bdi dir="ltr">q</bdi>:</p>
 <pre class="wh">q:  read Y;
@@ -495,43 +489,37 @@ x ∈ A  ⟺  x = nil  ⟺  ⟦p⟧x↓  ⟺  (p . x) ∈ HALT</div>
 <li>אם <bdi dir="ltr">p</bdi> עוצרת על <bdi dir="ltr">d</bdi> אחרי <bdi dir="ltr">t</bdi> צעדים: על כל קלט <bdi dir="ltr">Y</bdi> שגודלו לפחות <bdi dir="ltr">t, q</bdi> נכנסת ללולאה. כלומר <span class="ltr"><span class="ltr nw">q ∉ HALTall</span></span>.</li>
 </ul>
 <p>בניית <bdi dir="ltr">q</bdi> מ-<span class="ltr nw">(p . d)</span> היא מניפולציה תחבירית שעוצרת תמיד. <span class="ltr"><span class="ltr nw">co-HALT ∉ RE</span></span>, ולכן <span class="ltr"><span class="ltr nw">HALTall ∉ RE</span></span>.</p>
-</details>
+</div></details>
 </div></div>
-
 <figure>
-<svg viewBox="0 0 680 270" width="680" role="img" aria-label="מפת המחלקות עם הבעיות שסיווגנו">
-  <g font-size="13">
-    <rect x="10" y="10" width="660" height="250" rx="14" class="pap"/>
-    <text x="230" y="34" class="txt" font-weight="700" direction="rtl">כל בעיות ההכרעה</text>
-    <ellipse cx="430" cy="140" rx="200" ry="92" class="soft"/>
-    <ellipse cx="250" cy="140" rx="200" ry="92" class="wf" fill-opacity="0.55"/>
-    <text x="570" y="78" class="txt" font-weight="700">RE</text>
-    <text x="90" y="78" class="txt" font-weight="700">coRE</text>
-    <text x="340" y="112" text-anchor="middle" class="txt" font-weight="700">R</text>
-    <text x="340" y="136" text-anchor="middle" class="mtxt">PRIME, TH, ∅, D</text>
-    <text x="530" y="130" text-anchor="middle" class="mtxt">HALT, HALTnil</text>
-    <text x="530" y="152" text-anchor="middle" class="mtxt">HALT∧, HALTany</text>
-    <text x="150" y="130" text-anchor="middle" class="mtxt">co-HALT</text>
-    <text x="150" y="152" text-anchor="middle" class="mtxt">co-HALTnil</text>
-    <text x="590" y="244" text-anchor="middle" class="mtxt">HALTall, EQ</text>
-  </g>
+<svg aria-label="מפת המחלקות עם הבעיות שסיווגנו" role="img" viewbox="0 0 680 270" width="680">
+<g font-size="13">
+<rect class="pap" height="250" rx="14" width="660" x="10" y="10"></rect>
+<text class="txt" direction="rtl" font-weight="700" x="230" y="34">כל בעיות ההכרעה</text>
+<ellipse class="soft" cx="430" cy="140" rx="200" ry="92"></ellipse>
+<ellipse class="wf" cx="250" cy="140" fill-opacity="0.55" rx="200" ry="92"></ellipse>
+<text class="txt" font-weight="700" x="570" y="78">RE</text>
+<text class="txt" font-weight="700" x="90" y="78">coRE</text>
+<text class="txt" font-weight="700" text-anchor="middle" x="340" y="112">R</text>
+<text class="mtxt" text-anchor="middle" x="340" y="136">PRIME, TH, ∅, D</text>
+<text class="mtxt" text-anchor="middle" x="530" y="130">HALT, HALTnil</text>
+<text class="mtxt" text-anchor="middle" x="530" y="152">HALT∧, HALTany</text>
+<text class="mtxt" text-anchor="middle" x="150" y="130">co-HALT</text>
+<text class="mtxt" text-anchor="middle" x="150" y="152">co-HALTnil</text>
+<text class="mtxt" text-anchor="middle" x="590" y="244">HALTall, EQ</text>
+</g>
 </svg>
 <figcaption><bdi dir="ltr">HALTall</bdi> ו-<bdi dir="ltr">EQ</bdi> נמצאות מחוץ ל-<span class="ltr nw">RE ∪ coRE</span>.</figcaption>
 </figure>
-
-
-<div class="box summary"><div class="box-h"><span class="tag">📌 סיכום</span> <span class="ht">סיכום החלק</span></div><div class="box-body"><ul>
+<div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
 <li>רדוקציה מ-<bdi dir="ltr">A</bdi> ל-<bdi dir="ltr">B</bdi> אומרת ש-<bdi dir="ltr">B</bdi> קשה לפחות כמו <bdi dir="ltr">A</bdi>.</li>
 <li>כדי להוכיח שבעיה <bdi dir="ltr">B</bdi> אינה כריעה, עושים רדוקציה מבעיה ידועה שאינה כריעה אל <bdi dir="ltr">B</bdi>, ולא להפך.</li>
 <li>אותה רדוקציה עובדת גם בין המשלימים, והיחס טרנזיטיבי.</li>
 <li>שלוש דרכים לסווג: אלגוריתם, תכונות סגירות, ורדוקציה.</li>
 </ul></div></div>
-
-
-<div class="pager" data-static><a class="prev" href="chdec-dovetail.html">הקודם: 9.3 · הרצה לסירוגין, משלים ו-coRE</a><a class="next" href="chred-rice.html">הבא: 10.2 · דירוג בעיות ומשפט רייס</a></div>
+<div class="pager" data-static=""><a class="prev" href="chdec-dovetail.html">הקודם: 9.3 · הרצה לסירוגין, משלים ו-coRE</a><a class="next" href="chred-rice.html">הבא: 10.2 · דירוג בעיות ומשפט רייס</a></div>
 </section>
 
-<div class="foot">מבוסס על כל מצגות הקורס חישוביות. התרגילים והפתרונות נכתבו לפי השאלות הפתוחות שבשקפים; את תוכניות הדוגמה אפשר להריץ במעבדות.</div>
 </div></main>
 </div>
 <script>

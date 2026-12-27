@@ -22,6 +22,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </style>
 </head><body>
 <title>תוכניות לדוגמה, מודל הזמן וממתיקים · חישוביות</title>
+<link rel="stylesheet" href="../main/katex/katex.min.css">
 <script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -310,17 +311,10 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
   </div>
 </aside>
 <main><div class="col">
-<section class="chapter" id="ch2" data-title="תוכניות לדוגמה, מודל הזמן וממתיקים">
-<div class="eyebrow">פרק 2 · שפת <bdi dir="ltr">WHILE</bdi> · חלק 2 מתוך 5</div>
+<section class="chapter" data-title="תוכניות לדוגמה, מודל הזמן וממתיקים" id="ch2">
+<div class="chaprow"><div class="eyebrow">פרק 2 · שפת <bdi dir="ltr">WHILE</bdi> · חלק 2 מתוך 5</div><p class="src">מצגת 2 · בספר פרקים 2–3</p></div>
 <h1>תוכניות לדוגמה, מודל הזמן וממתיקים</h1>
-<p class="hook">איך תוכנית נראית כעץ, אוסף תוכניות בסיסיות, איך סופרים זמן ריצה, וקיצורי כתיבה שאפשר לתרגם ל-<bdi dir="ltr">WHILE</bdi> טהור.</p>
-<div class="box theory def"><div class="box-h"><span class="tag">📘 הגדרות</span></div><div class="box-body"><dl class="defs">
-<dt>עץ תחביר מופשט</dt><dd>ציור של התוכנית כעץ: כל צומת הוא יחידה תחבירית, והילדים שלו הם החלקים שלה.</dd>
-<dt><bdi dir="ltr">unit cost</bdi></dt><dd>מודל זמן שבו כל פעולה בסיסית עולה יחידת זמן אחת.</dd>
-<dt>פעולה בסיסית</dt><dd>גישה למשתנה או לקבוע, הפעלת <bdi dir="ltr">hd, tl</bdi> או <bdi dir="ltr">cons</bdi>, השמה, ובדיקת תנאי.</dd>
-<dt>ממתיק תחבירי</dt><dd>קיצור כתיבה שאפשר לתרגם ל-<bdi dir="ltr">WHILE</bdi> טהור. לא מוסיף כוח לשפה.</dd>
-<dt>ציטוט תוכנית</dt><dd>שימוש בתוכנית אחרת כמו בפונקציה. מתורגם בארבעה שלבים: שינוי שמות, קלט, אתחול ופלט.</dd>
-</dl><p style="margin:12px 0 0"><bdi dir="ltr">reverse</bdi>:</p><span class="fline mathl">⟦reverse⟧ (d1 … dn) = (dn … d1)</span><p style="margin:12px 0 0"><bdi dir="ltr">len</bdi>:</p><span class="fline mathl">⟦len⟧ d = nil^(#d)</span><p style="margin:12px 0 0">זמן הריצה של <bdi dir="ltr">len</bdi> על רשימה באורך <bdi dir="ltr">n</bdi>:</p><span class="fline mathl">time(d) = 9n + 4</span></div></div>
+<p class="hook">תוכניות בסיסיות ב-<bdi dir="ltr">WHILE</bdi>, כמה זמן הן רצות, ואיך כותבים אותן קצר יותר.</p><p class="klead">זמן ריצה סופרים במודל <strong><bdi dir="ltr">unit cost</bdi></strong>: כל פעולה בסיסית עולה יחידה אחת. <strong>ממתיק תחבירי</strong> הוא קיצור כתיבה שאפשר לתרגם ל-<bdi dir="ltr">WHILE</bdi> רגיל, ולכן הוא לא מוסיף כוח לשפה. אחד מהם הוא <strong>ציטוט</strong>: שימוש בתוכנית אחרת כאילו הייתה פונקציה.</p>
 
 <h2 id="ch2-ast">עץ התחביר המופשט ותוכנית <bdi dir="ltr">reverse</bdi></h2>
 <p>עץ התחביר המופשט מתאר את מבנה התוכנית בלי להתעסק בכתיב ובסוגריים. יש בו צומת לכל יחידה תחבירית. הנה התוכנית <code>reverse</code> והעץ שלה:</p>
@@ -331,27 +325,26 @@ while X do {
 };
 write Y</pre>
 <figure>
-<svg viewBox="0 0 720 330" width="720" role="img" aria-label="עץ תחביר מופשט של reverse">
-  <g font-size="13">
-    <rect x="300" y="10" width="120" height="30" rx="6" class="soft"/><text x="360" y="30" text-anchor="middle" class="txt" font-weight="700">Program</text>
-    <rect x="60" y="80" width="90" height="28" rx="6" class="pap"/><text x="105" y="99" text-anchor="middle" class="mtxt">X (read)</text>
-    <rect x="290" y="80" width="140" height="28" rx="6" class="wf"/><text x="360" y="99" text-anchor="middle" class="txt" direction="rtl">פקודת while</text>
-    <rect x="570" y="80" width="100" height="28" rx="6" class="pap"/><text x="620" y="99" text-anchor="middle" class="mtxt">Y (write)</text>
-    <line x1="340" y1="40" x2="105" y2="80" class="ink"/><line x1="360" y1="40" x2="360" y2="80" class="ink"/><line x1="380" y1="40" x2="620" y2="80" class="ink"/>
-    <rect x="160" y="150" width="120" height="28" rx="6" class="ff"/><text x="220" y="169" text-anchor="middle" class="txt" direction="rtl">ביטוי: משתנה X</text>
-    <rect x="410" y="150" width="140" height="28" rx="6" class="wf"/><text x="480" y="169" text-anchor="middle" class="txt" direction="rtl">פקודת שרשור ;</text>
-    <line x1="340" y1="108" x2="220" y2="150" class="ink"/><line x1="380" y1="108" x2="480" y2="150" class="ink"/>
-    <rect x="300" y="220" width="140" height="28" rx="6" class="wf"/><text x="370" y="239" text-anchor="middle" class="mtxt">Y := …</text>
-    <rect x="520" y="220" width="140" height="28" rx="6" class="wf"/><text x="590" y="239" text-anchor="middle" class="mtxt">X := …</text>
-    <line x1="460" y1="178" x2="370" y2="220" class="ink"/><line x1="500" y1="178" x2="590" y2="220" class="ink"/>
-    <rect x="280" y="285" width="180" height="28" rx="6" class="ff"/><text x="370" y="304" text-anchor="middle" class="mtxt">cons (hd X) Y</text>
-    <rect x="540" y="285" width="100" height="28" rx="6" class="ff"/><text x="590" y="304" text-anchor="middle" class="mtxt">tl X</text>
-    <line x1="370" y1="248" x2="370" y2="285" class="ink"/><line x1="590" y1="248" x2="590" y2="285" class="ink"/>
-  </g>
+<svg aria-label="עץ תחביר מופשט של reverse" role="img" viewbox="0 0 720 330" width="720">
+<g font-size="13">
+<rect class="soft" height="30" rx="6" width="120" x="300" y="10"></rect><text class="txt" font-weight="700" text-anchor="middle" x="360" y="30">Program</text>
+<rect class="pap" height="28" rx="6" width="90" x="60" y="80"></rect><text class="mtxt" text-anchor="middle" x="105" y="99">X (read)</text>
+<rect class="wf" height="28" rx="6" width="140" x="290" y="80"></rect><text class="txt" direction="rtl" text-anchor="middle" x="360" y="99">פקודת while</text>
+<rect class="pap" height="28" rx="6" width="100" x="570" y="80"></rect><text class="mtxt" text-anchor="middle" x="620" y="99">Y (write)</text>
+<line class="ink" x1="340" x2="105" y1="40" y2="80"></line><line class="ink" x1="360" x2="360" y1="40" y2="80"></line><line class="ink" x1="380" x2="620" y1="40" y2="80"></line>
+<rect class="ff" height="28" rx="6" width="120" x="160" y="150"></rect><text class="txt" direction="rtl" text-anchor="middle" x="220" y="169">ביטוי: משתנה X</text>
+<rect class="wf" height="28" rx="6" width="140" x="410" y="150"></rect><text class="txt" direction="rtl" text-anchor="middle" x="480" y="169">פקודת שרשור ;</text>
+<line class="ink" x1="340" x2="220" y1="108" y2="150"></line><line class="ink" x1="380" x2="480" y1="108" y2="150"></line>
+<rect class="wf" height="28" rx="6" width="140" x="300" y="220"></rect><text class="mtxt" text-anchor="middle" x="370" y="239">Y := …</text>
+<rect class="wf" height="28" rx="6" width="140" x="520" y="220"></rect><text class="mtxt" text-anchor="middle" x="590" y="239">X := …</text>
+<line class="ink" x1="460" x2="370" y1="178" y2="220"></line><line class="ink" x1="500" x2="590" y1="178" y2="220"></line>
+<rect class="ff" height="28" rx="6" width="180" x="280" y="285"></rect><text class="mtxt" text-anchor="middle" x="370" y="304">cons (hd X) Y</text>
+<rect class="ff" height="28" rx="6" width="100" x="540" y="285"></rect><text class="mtxt" text-anchor="middle" x="590" y="304">tl X</text>
+<line class="ink" x1="370" x2="370" y1="248" y2="285"></line><line class="ink" x1="590" x2="590" y1="248" y2="285"></line>
+</g>
 </svg>
 <figcaption>כתום: פקודות (שתי ההשמות מסומנות לפי המשתנה שמקבל ערך). סגול: ביטויים. השרשור הוא פקודה אחת עם שני ילדים, ולכן הלולאה מקבלת גוף יחיד.</figcaption>
 </figure>
-
 <h3>הרצה יבשה של <bdi dir="ltr">reverse</bdi> על (<bdi dir="ltr">d1 d2 d3</bdi>)</h3>
 <div class="tbl"><table>
 <tr><th>צעד</th><th>X</th><th>Y</th></tr>
@@ -361,14 +354,13 @@ write Y</pre>
 <tr><td>איטרציה 3</td><td class="mono">()</td><td class="mono">(d3 d2 d1)</td></tr>
 <tr><td>בדיקת <bdi dir="ltr">while</bdi> נכשלת, פלט</td><td class="mono">()</td><td class="mono">(d3 d2 d1)</td></tr>
 </table></div>
-
 <h2 id="ch2-basic">אוסף דוגמאות בסיסיות</h2>
-<div class="box formula"><div class="box-h"><span class="tag">אפיון</span> <span class="ht"><bdi dir="ltr">reverse</bdi> ו-<bdi dir="ltr">len</bdi></span></div><div class="box-body">
+<div class="kbox formula"><div class="kbox-h"><span>אפיון:  <span class="ht"><bdi dir="ltr">reverse</bdi> ו-<bdi dir="ltr">len</bdi></span></span></div><div class="kbox-b">
 <div class="f ltr">∀ d1,…,dn ∈ D, n ≥ 0 :   ⟦reverse⟧ (d1 … dn) = (dn … d1)
 ∀ d ∈ D :   ⟦len⟧ d = nil^(#d)</div>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ תרגיל</span> <span class="ht">כתבו את <bdi dir="ltr">len</bdi></span></div><div class="box-body">
-<details class="sol"><summary>פתרון</summary>
+<div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">כתבו את <bdi dir="ltr">len</bdi></span></span></div><div class="kbox-b">
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <pre class="wh">read X;
 Y := nil;
 while X do {
@@ -377,22 +369,21 @@ while X do {
 };
 write Y</pre>
 <p>השורה <code>Y := nil</code> מיותרת (<bdi dir="ltr">Y</bdi> כבר מאותחל ל-<bdi dir="ltr">nil</bdi>), אבל מבהירה את הכוונה.</p>
-</details>
+</div></details>
 </div></div>
 <div class="tbl"><table>
 <tr><th>תוכנית</th><th>קוד</th><th>אפיון</th></tr>
 <tr><td><strong>succ</strong> (הוספת 1)</td><td class="mono">read X; X := cons nil X; write X</td><td class="mono"><span class="ltr nw">⟦succ⟧ nil^n = nil^(n+1)</span></td></tr>
 <tr><td><strong>pred</strong> (החסרת 1)</td><td class="mono">read X; X := tl X; write X</td><td class="mono"><span class="ltr">⟦pred⟧ nil^(n+1) = nil^n,  ⟦pred⟧ nil = nil</span></td></tr>
 </table></div>
-<div class="box warn"><div class="box-h"><span class="tag">שימו לב</span> <span class="ht">מלכודת ב-<bdi dir="ltr">succ</bdi>: הסדר של <bdi dir="ltr">cons</bdi></span></div><div class="box-body">
+<div class="kbox warn"><div class="kbox-h"><span>שימו לב:  <span class="ht">מלכודת ב-<bdi dir="ltr">succ</bdi>: הסדר של <bdi dir="ltr">cons</bdi></span></span></div><div class="kbox-b">
 <p><code>cons nil X</code> מוסיף <bdi dir="ltr">nil</bdi> <strong>בתחילת</strong> הרשימה <bdi dir="ltr">X</bdi>, ולכן מגדיל את המספר ב-1. הכתיב ההפוך, <code>cons X nil</code>, עושה משהו אחר לגמרי: הוא עוטף את <bdi dir="ltr">X</bdi> ברשימה עם איבר אחד.</p>
 <div class="f ltr">X = nil²  = (nil nil)
 cons nil X  =  (nil nil nil)  =  nil³       correct
 cons X nil  =  ((nil nil))                 a list of length 1</div>
 <p>וגם ב-<bdi dir="ltr">pred</bdi> כדאי לבדוק את מקרה הקצה: <span class="ltr nw">tl nil = nil</span>, ולכן הקודם של 0 יוצא 0. תמיד כדאי לבדוק מה התוכנית עושה על 0.</p>
 </div></div>
-
-<div class="box example"><div class="box-h"><span class="tag">דוגמה</span> <span class="ht"><bdi dir="ltr">add</bdi>: חיבור מספרים אונריים</span></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>דוגמה:  <span class="ht"><bdi dir="ltr">add</bdi>: חיבור מספרים אונריים</span></span></div><div class="kbox-b">
 <p>הקלט הוא זוג <span class="ltr nw">(n . m)</span> של שני מספרים אונריים. האפיון:</p>
 <div class="f ltr">∀ n, m ∈ ℕ :   ⟦add⟧ (n . m) = n + m</div>
 <pre class="wh">read X;
@@ -403,17 +394,16 @@ while M do {
   M := pred M       // M := tl M
 };
 write N</pre>
-<p>הרעיון: מעבירים 1 מ-<bdi dir="ltr">M</bdi> ל-<bdi dir="ltr">N</bdi> עד ש-<bdi dir="ltr">M</bdi> מתאפס. מספר האיטרציות הוא <bdi dir="ltr">m</bdi>, ולכן זמן הריצה <span class="ltr nw">Θ(m)</span>. בדקתי במפרש: על <span class="ltr nw">(3 . 4)</span> הפלט הוא <span class="ltr nw">nil<sup>7</sup></span>.</p>
+<p>הרעיון: מעבירים 1 מ-<bdi dir="ltr">M</bdi> ל-<bdi dir="ltr">N</bdi> עד ש-<bdi dir="ltr">M</bdi> מתאפס. מספר האיטרציות הוא <bdi dir="ltr">m</bdi>, ולכן זמן הריצה <span class="ltr nw">Θ(m)</span>. על <span class="ltr nw">(3 . 4)</span> הפלט הוא <span class="ltr nw">nil<sup>7</sup></span>.</p>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ תרגיל</span> <span class="ht">קלט כרשימה</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">קלט כרשימה</span></span></div><div class="kbox-b">
 <p>איך תשתנה התוכנית אם שני המספרים נתונים כרשימה <span class="ltr nw">(n m)</span> ולא כזוג <span class="ltr nw">(n . m)</span>?</p>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p>ברשימה <span class="ltr"><span class="ltr nw">(n m) = (n . (m . nil))</span></span>, ה-<bdi dir="ltr">m</bdi> הוא האיבר השני, כלומר <code>hd (tl X)</code> ולא <code>tl X</code>. רק השורה הזו משתנה:</p>
 <pre class="wh">M := hd (tl X);</pre>
-<p>בדקתי במפרש: על <code>(3 4)</code> הפלט הוא <span class="ltr nw">nil<sup>7</sup></span>.</p>
-</details>
+<p>על <code>(3 4)</code> הפלט הוא <span class="ltr nw">nil<sup>7</sup></span>.</p>
+</div></details>
 </div></div>
-
 <h2 id="ch2-time">מודל הזמן</h2>
 <p><bdi dir="ltr">WHILE</bdi> משתמשת במודל <bdi dir="ltr">unit cost</bdi>: כל פעולה בסיסית עולה יחידת זמן אחת. פעולה בסיסית היא:</p>
 <ul>
@@ -422,11 +412,11 @@ write N</pre>
 <li>השמה</li>
 <li>בדיקת התנאי ב-<bdi dir="ltr">if</bdi> וב-<bdi dir="ltr">while</bdi></li>
 </ul>
-<div class="box example"><div class="box-h"><span class="tag">דוגמה</span> <span class="ht">ספירה</span></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>דוגמה:  <span class="ht">ספירה</span></span></div><div class="kbox-b">
 <p>חישוב הביטוי <code>cons (hd X) nil</code> עולה 4: גישה ל-<bdi dir="ltr">X</bdi>, הפעלת <bdi dir="ltr">hd</bdi>, גישה לקבוע <bdi dir="ltr">nil</bdi>, הפעלת <bdi dir="ltr">cons</bdi>.</p>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ תרגיל</span> <span class="ht">מה זמן הריצה של <bdi dir="ltr">len</bdi>?</span></div><div class="box-body">
-<details class="sol"><summary>פתרון</summary>
+<div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">מה זמן הריצה של <bdi dir="ltr">len</bdi>?</span></span></div><div class="kbox-b">
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p>נספור לקלט באורך <bdi dir="ltr">n</bdi>, עם הגרסה שלמעלה:</p>
 <div class="tbl"><table>
 <tr><th>חלק</th><th>עלות</th><th>כמה פעמים</th></tr>
@@ -436,16 +426,14 @@ write N</pre>
 <tr><td class="mono">X := tl X</td><td>3 (משתנה, <bdi dir="ltr">tl</bdi>, השמה)</td><td>n</td></tr>
 </table></div>
 <div class="f ltr">time_len(d) = 2 + 2(n+1) + 4n + 3n = 9n + 4        ∈ Θ(n)</div>
-<p>בשקף מסתפקים ב-Θ(<bdi dir="ltr">n</bdi>). המעבדה למטה סופרת את הזמן בדיוק לפי המודל הזה: הריצו את <bdi dir="ltr">len</bdi> על רשימה באורך 5 וקבלו 49.</p>
-</details>
+<p>מספיק לדעת שזה ב-Θ(<bdi dir="ltr">n</bdi>). המעבדה למטה סופרת את הזמן בדיוק לפי המודל הזה: הריצו את <bdi dir="ltr">len</bdi> על רשימה באורך 5 וקבלו 49.</p>
+</div></details>
 </div></div>
-
-<div class="box example"><div class="box-h"><span class="tag">דוגמה</span> <span class="ht">זמן הריצה של <bdi dir="ltr">reverse</bdi></span></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>דוגמה:  <span class="ht">זמן הריצה של <bdi dir="ltr">reverse</bdi></span></span></div><div class="kbox-b">
 <p>בכל איטרציה: בדיקת התנאי (2), <code>Y := cons (hd X) Y</code> (<bdi dir="ltr">5: X, hd, Y, cons</bdi>, השמה), ו-<code>X := tl X</code> (3). בסוף עוד בדיקה אחת שנכשלת (2). לרשימה באורך <bdi dir="ltr">n</bdi>:</p>
 <div class="f ltr">time_reverse(d) = 10n + 2        ∈ Θ(n)</div>
-<p>המעבדה סופרת בדיוק כך (על רשימה באורך 3 יוצא 32). בשקפים של <bdi dir="ltr">comp-3a</bdi> כתוב <span class="ltr"><span class="ltr nw">11n + 2</span></span>: ההבדל בקבוע תלוי בפרטים של מה סופרים, והמסקנה <span class="ltr nw">Θ(n)</span> זהה.</p>
+<p>המעבדה סופרת בדיוק כך, ועל רשימה באורך 3 יוצא 32. בספירה אחרת אפשר לקבל <span class="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>11</mn><mi>n</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">11n + 2</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">11</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span></span>. ההבדל בקבוע תלוי בפרטים של מה סופרים, והמסקנה <span class="ltr" style="white-space:nowrap">Θ(n)</span> זהה.</p>
 </div></div>
-
 <h2 id="ch2-sugar">ממתיקים תחביריים</h2>
 <p>ממתיק תחבירי הוא סימון חדש למשהו שכבר קיים בשפה. הוא לא מוסיף כוח, רק נוחות, בדומה ל-<code>#define</code>. כשמגדירים ממתיק מציינים איזו יחידה תחבירית הוא, ומה התחביר המקורי שהוא מחליף.</p>
 <div class="tbl"><table>
@@ -455,9 +443,8 @@ write N</pre>
 <tr><td class="mono">if E then C</td><td>פקודה</td><td class="mono">if E then C else X := X</td></tr>
 <tr><td class="mono">list E1 E2 … En</td><td>ביטוי</td><td class="mono">cons E1 (cons E2 … (cons En nil)…)</td></tr>
 </table></div>
-
 <h3>ציטוט תוכניות (מקרו)</h3>
-<p>משתמשים בתוכנית שנכתבה קודם כאילו הייתה פונקציה: <code>RevA := reverse A</code>. המשמעות היא שתילת גוף התוכנית במקום, עם התאמת שמות משתנים. הדוגמה מהשקפים היא <code>append</code>:</p>
+<p>משתמשים בתוכנית שנכתבה קודם כאילו הייתה פונקציה: <code>RevA := reverse A</code>. המשמעות היא שתילת גוף התוכנית במקום, עם התאמת שמות משתנים. דוגמה: <code>append</code>:</p>
 <div class="f ltr">∀ ai, bi ∈ D :   ⟦append⟧ ((a1 … an) . (b1 … bm)) = (a1 … an b1 … bm)</div>
 <pre class="wh">read X;
 A := hd X;
@@ -469,7 +456,7 @@ while RevA do {
 };
 write B</pre>
 <p>הרעיון: הופכים את <bdi dir="ltr">A</bdi>, ואז מעבירים את איבריה אחד אחד לראש <bdi dir="ltr">B</bdi>. האיבר האחרון של <bdi dir="ltr">A</bdi> נכנס ראשון, ולכן בסוף הסדר נשמר.</p>
-<div class="box theory"><div class="box-h"><span class="tag">מימוש הציטוט</span> <span class="ht">ארבעה שלבים</span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>מימוש הציטוט:  <span class="ht">ארבעה שלבים</span></span></div><div class="kbox-b">
 <ol>
 <li>לוקחים את גוף <code>reverse</code> (הפקודה <bdi dir="ltr">C</bdi> בין <bdi dir="ltr">read</bdi> ל-<bdi dir="ltr">write</bdi>).</li>
 <li><strong>שינוי שמות:</strong> כל משתנה של <bdi dir="ltr">reverse</bdi> מקבל שם חדש שלא מופיע בתוכנית החיצונית (<code>Xrev, Yrev</code>), כדי לא לדרוס משתנים.</li>
@@ -489,20 +476,15 @@ RevA := Yrev</pre>
 <li>אם אותה תוכנית מצוטטת פעמיים, כל ציטוט מקבל שמות חדשים משלו (<code>Xrev1, Yrev1</code> ואז <code>Xrev2, Yrev2</code>).</li>
 </ul>
 </div></div>
-
-
-<div class="box summary"><div class="box-h"><span class="tag">📌 סיכום</span> <span class="ht">סיכום החלק</span></div><div class="box-body"><ul>
+<div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
 <li>כדי לחשב זמן ריצה: לכל חלק, העלות שלו כפול מספר הפעמים שהוא מתבצע.</li>
 <li>בדיקת התנאי של לולאה מתבצעת פעם אחת יותר ממספר הסיבובים.</li>
 <li>בציטוט תוכנית, בלי שינוי שמות המשתנים של התוכנית המצוטטת דורסים משתנים של התוכנית החיצונית.</li>
 <li><bdi dir="ltr">true, false, list</bdi> ו-<bdi dir="ltr">if</bdi> בלי <bdi dir="ltr">else</bdi> הם ממתיקים: נוחים לכתיבה, בלי כוח נוסף.</li>
 </ul></div></div>
-
-
-<div class="pager" data-static><a class="prev" href="ch2.html">הקודם: 2.1 · תחביר וסמנטיקה</a><a class="next" href="ch2-case.html">הבא: 2.3 · הממתיק case</a></div>
+<div class="pager" data-static=""><a class="prev" href="ch2.html">הקודם: 2.1 · תחביר וסמנטיקה</a><a class="next" href="ch2-case.html">הבא: 2.3 · הממתיק case</a></div>
 </section>
 
-<div class="foot">מבוסס על כל מצגות הקורס חישוביות. התרגילים והפתרונות נכתבו לפי השאלות הפתוחות שבשקפים; את תוכניות הדוגמה אפשר להריץ במעבדות.</div>
 </div></main>
 </div>
 <script>

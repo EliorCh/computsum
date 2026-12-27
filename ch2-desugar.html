@@ -310,25 +310,19 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
   </div>
 </aside>
 <main><div class="col">
-<section class="chapter" id="ch2" data-title="מ-case ל-WHILE טהור">
-<div class="eyebrow">פרק 2 · שפת <bdi dir="ltr">WHILE</bdi> · חלק 4 מתוך 5</div>
+<section class="chapter" data-title="מ-case ל-WHILE טהור" id="ch2">
+<div class="chaprow"><div class="eyebrow">פרק 2 · שפת <bdi dir="ltr">WHILE</bdi> · חלק 4 מתוך 5</div><p class="src">מצגת 2 · בספר פרקים 2–3</p></div>
 <h1>מ-<bdi dir="ltr">case</bdi> ל-<bdi dir="ltr">WHILE</bdi> טהור</h1>
-<p class="hook">מתכון של שישה שלבים שמתרגם <bdi dir="ltr">case</bdi>, ואת כל שאר הממתיקים, ל-<bdi dir="ltr">WHILE</bdi> טהור. בסוף: חישוב גודל של עץ.</p>
-<div class="box theory def"><div class="box-h"><span class="tag">📘 הגדרות</span></div><div class="box-body"><dl class="defs">
-<dt><bdi dir="ltr">WHILE</bdi> טהור</dt><dd><bdi dir="ltr">WHILE</bdi> בלי ממתיקים.</dd>
-<dt>משתנה עזר</dt><dd>עותק של הערך שעליו עושים <bdi dir="ltr">case</bdi>. הבדיקות וההצבות נעשות ממנו, כדי שהצבה לא תקלקל בדיקה שאחריה.</dd>
-<dt>טבלת דרישות</dt><dd>לכל תבנית: אילו בדיקות צריך לעשות, לפי המסלול מהמשתנה, ואילו הצבות.</dd>
-<dt>נקודת כישלון</dt><dd>מקום בשרשרת התנאים שבו בדיקה נכשלת. משם ממשיכים לתבנית הבאה.</dd>
-</dl></div></div>
+<p class="hook">מתכון של שישה שלבים שמתרגם <bdi dir="ltr">case</bdi> ל-<bdi dir="ltr">WHILE</bdi> רגיל.</p><p class="klead"><strong><bdi dir="ltr">WHILE</bdi> טהור</strong> הוא השפה בלי שום קיצור. כדי לתרגם <bdi dir="ltr">case</bdi>, שומרים את הערך ב<strong>משתנה עזר</strong>, בודקים כל תבנית בעזרת <strong>טבלת דרישות</strong>, ורק אז מציבים. אם בדיקה נכשלת, ממשיכים לתבנית הבאה.</p>
 
 <h3 id="ch2-desugar">מתכון: מ-<bdi dir="ltr">case</bdi> ל-<bdi dir="ltr">WHILE</bdi> טהור, דוגמה מלאה</h3>
 <p>ב-<bdi dir="ltr">WHILE</bdi> טהור אין <bdi dir="ltr">case</bdi>, אין <bdi dir="ltr">list</bdi>, אין ציטוט תוכניות, אין <code>and</code> ואין <code>not</code>. יש רק השמה, <code>while</code>, <code>if</code> עם <code>else</code>, ו-<code>hd</code>, <code>tl</code>, <code>cons</code>. נעבור על כל השלבים על תוכנית לדוגמה. (התוכנית שונה מזו שבמטלה, אבל כל השלבים אותם שלבים.)</p>
-<div class="box example"><div class="box-h"><span class="tag">התוכנית</span> <span class="ht">P</span></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>התוכנית:  <span class="ht">P</span></span></div><div class="kbox-b">
 <pre class="wh">read L
 case L of
-  (A)     => R := reverse A
-  (A B C) => R := list C B
-  Q       => while Q do Q := tl Q
+  (A)     =&gt; R := reverse A
+  (A B C) =&gt; R := list C B
+  Q       =&gt; while Q do Q := tl Q
 write R</pre>
 <p><bdi dir="ltr">reverse</bdi> היא התוכנית שהופכת רשימה:</p>
 <pre class="wh">read X;
@@ -339,7 +333,6 @@ while X do {
 };
 write Y</pre>
 </div></div>
-
 <h4>חלק 1: הסבר במילים (מה שנדרש ב"הסבירו כל שורה")</h4>
 <div class="tbl"><table>
 <tr><th>שורה</th><th>התבנית תופסת</th><th>מה קורה בענף</th></tr>
@@ -347,7 +340,7 @@ write Y</pre>
 <tr><td class="mono">(A B C)</td><td>רשימה עם שלושה איברים בדיוק (אין חפיפה עם הקודמת).</td><td><bdi dir="ltr">R</bdi> היא רשימה של השלישי ואז השני: <span class="ltr nw">(C B)</span>.</td></tr>
 <tr><td class="mono">Q</td><td>כל השאר: <bdi dir="ltr">nil</bdi>, רשימות באורך 2, ורשימות באורך 4 ומעלה. <bdi dir="ltr">Q</bdi> מקבל את כל הקלט.</td><td>הלולאה מורידה איבר מ-<bdi dir="ltr">Q</bdi> בכל סיבוב, ולכן <strong>עוצרת</strong> אחרי <span class="ltr nw">#L</span> סיבובים. <bdi dir="ltr">R</bdi> לא מקבל ערך בענף הזה, ולכן נשאר <bdi dir="ltr">nil</bdi> (כל משתנה מתחיל כ-<bdi dir="ltr">nil</bdi>).</td></tr>
 </table></div>
-<div class="box warn"><div class="box-h"><span class="tag">איך מנתחים לולאה בענף</span> <span class="ht"></span></div><div class="box-body">
+<div class="kbox warn"><div class="kbox-h"><span>איך מנתחים לולאה בענף</span></div><div class="kbox-b">
 <p>שואלים שתי שאלות על <code>while E do C</code>:</p>
 <ol>
 <li>אילו משתנים התנאי <bdi dir="ltr">E</bdi> בודק?</li>
@@ -358,13 +351,12 @@ write Y</pre>
 <li>אם <bdi dir="ltr">C</bdi> <strong>לא נוגע</strong> במשתנה שהתנאי בודק, יש רק שתי אפשרויות: אם התנאי <bdi dir="ltr">nil</bdi> כבר בכניסה, לא נכנסים ללולאה בכלל. אחרת, התנאי נשאר לא-<bdi dir="ltr">nil</bdi> לנצח, והתוכנית לא עוצרת (⊥).</li>
 </ul>
 </div></div>
-
 <h4>חלק 2: התרגום, שלב אחר שלב</h4>
-<div class="box theory"><div class="box-h"><span class="tag">שלב 1</span> <span class="ht">משתנה עזר</span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>שלב 1:  <span class="ht">משתנה עזר</span></span></div><div class="kbox-b">
 <pre class="wh">T := L</pre>
 <p>כל הבדיקות וההצבות ייעשו מ-<bdi dir="ltr">T</bdi>. כך אף הצבה לא יכולה לקלקל את הבדיקות שאחריה. זה <strong>חובה</strong> כשאחד ממשתני התבניות הוא המשתנה שעליו עושים <bdi dir="ltr">case</bdi> (ראו מלכודת 2 למטה).</p>
 </div></div>
-<div class="box theory"><div class="box-h"><span class="tag">שלב 2</span> <span class="ht">טבלת דרישות</span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>שלב 2:  <span class="ht">טבלת דרישות</span></span></div><div class="kbox-b">
 <p>לכל תבנית: כותבים אותה בכתיב עצים, ולכל נקודה ולכל <bdi dir="ltr">nil</bdi> כותבים את המסלול שלהם מ-<bdi dir="ltr">T</bdi>.</p>
 <div class="tbl"><table>
 <tr><th>תבנית</th><th>בכתיב עצים</th><th>דרישות (לפי הסדר)</th><th>הצבות</th></tr>
@@ -380,7 +372,7 @@ C := hd (tl (tl T))</td></tr>
 </table></div>
 <p><strong>בדיקה עצמית:</strong> כל נקודה בכתיב העצים נותנת דרישה "≠ <bdi dir="ltr">nil</bdi>", וכל <bdi dir="ltr">nil</bdi> נותן דרישה "= <bdi dir="ltr">nil</bdi>". ב-<span class="ltr nw">(A B C)</span> יש שלוש נקודות ו-<bdi dir="ltr">nil</bdi> אחד, ולכן ארבע דרישות.</p>
 </div></div>
-<div class="box theory"><div class="box-h"><span class="tag">שלב 3</span> <span class="ht">שרשרת <bdi dir="ltr">if</bdi></span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>שלב 3:  <span class="ht">שרשרת <bdi dir="ltr">if</bdi></span></span></div><div class="kbox-b">
 <p>אין "וגם", אז כל דרישה היא <bdi dir="ltr">if</bdi> נפרד בתוך הקודם. דרישה "= <bdi dir="ltr">nil</bdi>" נכתבת הפוך: <code>if tl T then (נכשל) else (מצליח)</code>.</p>
 <p><strong>הנקודה החשובה:</strong> בכל מקום שבו בדיקה נכשלת, עוברים לתבנית הבאה. התבנית <bdi dir="ltr">Q</bdi> תופסת את כל הכישלונות, ולכן הקוד של <bdi dir="ltr">Q</bdi> מופיע בכל נקודת כישלון. כאן יש שלוש נקודות כאלה: <span class="ltr nw">T = nil</span>, אורך 2, ואורך 4 ומעלה.</p>
 <div class="tbl"><table>
@@ -392,10 +384,10 @@ C := hd (tl (tl T))</td></tr>
 </table></div>
 <p>(שימו לב: כשבודקים את <span class="ltr nw">(A B C)</span>, כבר ידוע ש-<span class="ltr nw">T ≠ nil</span> ו-<span class="ltr"><span class="ltr nw">tl T ≠ nil</span></span> מהבדיקות של <span class="ltr nw">(A)</span>, אז לא בודקים אותן שוב.)</p>
 </div></div>
-<div class="box theory"><div class="box-h"><span class="tag">שלב 4</span> <span class="ht">פותחים את <bdi dir="ltr">list</bdi></span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>שלב 4:  <span class="ht">פותחים את <bdi dir="ltr">list</bdi></span></span></div><div class="kbox-b">
 <div class="f ltr">list C B   =   cons C (cons B nil)</div>
 </div></div>
-<div class="box theory"><div class="box-h"><span class="tag">שלב 5</span> <span class="ht">פותחים את ציטוט <bdi dir="ltr">reverse</bdi>, לפי ארבעת השלבים</span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>פותחים את ציטוט <bdi dir="ltr">reverse</bdi>, לפי ארבעת השלבים</span></div><div class="kbox-b">
 <div class="tbl"><table>
 <tr><th>שלב הציטוט</th><th>מה כותבים כאן</th></tr>
 <tr><td>שינוי שמות</td><td>המשתנים של <bdi dir="ltr">reverse</bdi> הם <bdi dir="ltr">X</bdi> ו-<bdi dir="ltr">Y</bdi>. משנים ל-<bdi dir="ltr">Xrev</bdi> ו-<bdi dir="ltr">Yrev</bdi>, שמות שלא קיימים ב-<bdi dir="ltr">P</bdi>.</td></tr>
@@ -405,10 +397,10 @@ C := hd (tl (tl T))</td></tr>
 <tr><td>פלט</td><td><code>R := Yrev</code> (המשתנה שבצד שמאל של ההשמה המקורית מקבל את משתנה ה-<bdi dir="ltr">write</bdi>)</td></tr>
 </table></div>
 </div></div>
-<div class="box theory"><div class="box-h"><span class="tag">שלב 6</span> <span class="ht">עוברים על כל הממתיקים שנשארו</span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>שלב 6:  <span class="ht">עוברים על כל הממתיקים שנשארו</span></span></div><div class="kbox-b">
 <p>רשימת בדיקה: <code>if</code> בלי <code>else</code>? <bdi dir="ltr">true/false</bdi>? מספרים כמו <code>1</code> (שהם <span class="ltr nw">nil¹ = (nil)</span>)? קבועים במרכאות? כאן לא נשאר אף אחד, כי כתבנו כל <bdi dir="ltr">if</bdi> עם <bdi dir="ltr">else</bdi>.</p>
 </div></div>
-<div class="box example"><div class="box-h"><span class="tag">שלב 7</span> <span class="ht">התוצאה: <bdi dir="ltr">P</bdi> ב-<bdi dir="ltr">WHILE</bdi> טהור</span></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>שלב 7:  <span class="ht">התוצאה: <bdi dir="ltr">P</bdi> ב-<bdi dir="ltr">WHILE</bdi> טהור</span></span></div><div class="kbox-b">
 <pre class="wh">read L;
 T := L;
 if T then {
@@ -444,17 +436,17 @@ if T then {
 write R</pre>
 <p><strong>בדיקה:</strong> שתי הגרסאות (עם <bdi dir="ltr">case</bdi>, ובתרגום הטהור) הורצו במפרש של האתר על 3000 קלטים אקראיים, והפלטים זהים בכולם. אפשר לבדוק בעצמכם במעבדה: מעתיקים את הקוד שלמעלה ומריצים על <code>nil</code>, <code>((1 2 3))</code>, <code>(1 2)</code>, <code>(5 6 7)</code>, <code>(1 2 3 4)</code>.</p>
 </div></div>
-<div class="box warn"><div class="box-h"><span class="tag">שתי מלכודות</span> <span class="ht"></span></div><div class="box-body">
+<div class="kbox warn"><div class="kbox-h"><span>שתי מלכודות</span></div><div class="kbox-b">
 <p><strong>מלכודת 1: לבדוק שהשורש הוא זוג.</strong> כי <code>hd nil = nil</code> ו-<code>tl nil = nil</code>. אם <span class="ltr nw">T = nil</span>, אז גם <bdi dir="ltr">hd T</bdi> וגם <bdi dir="ltr">tl T</bdi> הם <bdi dir="ltr">nil</bdi>, ולכן הבדיקה "<span class="ltr nw">tl T = nil</span>" לבדה לא מבדילה בין <bdi dir="ltr">nil</bdi> לבין רשימה עם איבר אחד. צריך לבדוק קודם ש-<span class="ltr nw">T ≠ nil</span>.</p>
 <p><strong>מלכודת 2: תבנית שדורסת את המשתנה שעליו עושים <bdi dir="ltr">case</bdi>.</strong> נניח:</p>
 <pre class="wh">case X of
-  (X . R) => Y := R</pre>
+  (X . R) =&gt; Y := R</pre>
 <p>תרגום נאיבי בלי משתנה עזר:</p>
 <pre class="wh">X := hd X;       // X already changed here
 R := tl X;       // so this is the tail of the HEAD, not of the input</pre>
 <p>על הקלט <code>((nil) nil nil)</code> התוצאה הנכונה היא <code>(nil nil)</code>, אבל התרגום הנאיבי מחזיר <bdi dir="ltr">nil</bdi>. עם <code>T := X</code> בהתחלה, וכל ההצבות מ-<bdi dir="ltr">T</bdi>, הבעיה נעלמת. <strong>וגם:</strong> אחרי ההצבה <code>X := hd T</code>, מה שהענף עושה עם <bdi dir="ltr">X</bdi> פועל על הערך <strong>החדש</strong> של <bdi dir="ltr">X</bdi> (תת-העץ מהתבנית), לא על הקלט המקורי.</p>
 </div></div>
-<div class="box theory"><div class="box-h"><span class="tag">שאר הממתיקים</span> <span class="ht">לאן כל אחד מתורגם</span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>שאר הממתיקים:  <span class="ht">לאן כל אחד מתורגם</span></span></div><div class="kbox-b">
 <div class="tbl"><table>
 <tr><th>ממתיק</th><th><bdi dir="ltr">WHILE</bdi> טהור</th></tr>
 <tr><td class="mono">true  /  false</td><td class="mono">(nil.nil)  /  nil</td></tr>
@@ -465,42 +457,36 @@ R := tl X;       // so this is the tail of the HEAD, not of the input</pre>
 <tr><td>"לא <bdi dir="ltr">E</bdi>"</td><td class="mono">if E then Z := false else Z := true</td></tr>
 </table></div>
 </div></div>
-
 <h3>חישוב גודל של עץ</h3>
 <p>הרעיון דומה ל-<bdi dir="ltr">len</bdi>: בכל איטרציה מורידים צומת מהעץ ומקדמים מונה. כש-<span class="ltr nw">X = (nil . Y)</span> זה קל: הראש <bdi dir="ltr">nil</bdi> תורם 1, צומת הזיווג תורם 1, וממשיכים עם <bdi dir="ltr">Y</bdi>. המקרה הקשה הוא <span class="ltr nw">X = ((S . T) . Y)</span>. אז <strong>מסובבים</strong> את העץ ל-(<bdi dir="ltr">S</bdi> . (<bdi dir="ltr">T . Y</bdi>)) בלי לשנות את גודלו, ומנסים שוב.</p>
 <pre class="wh">read X;
 Cnt := 1;
 while X do
   case X of
-    ((S.T).Y) => X := cons S (cons T Y)
-    (nil.X)   => Cnt := cons nil (cons nil Cnt)
+    ((S.T).Y) =&gt; X := cons S (cons T Y)
+    (nil.X)   =&gt; Cnt := cons nil (cons nil Cnt)
 write Cnt</pre>
 <div class="keypoint">למה זה עוצר? הסיבוב לא משנה את הגודל, אבל מקצר את תת-העץ השמאלי של השורש. אחרי מספר סופי של סיבובים הראש הופך ל-<bdi dir="ltr">nil</bdi>, ואז הענף השני מוריד שני צמתים. המונה מתחיל ב-1 עבור ה-<bdi dir="ltr">nil</bdi> שבסוף השדרה.</div>
 <p>נסו במעבדה: הקלט <code>((nil.nil).(nil.nil))</code> מחזיר <span class="ltr nw">nil<sup>7</sup></span>, בהתאם לתרגיל מפרק 1.</p>
 <div class="widget" id="size-trace">
 <h4>הרצה מצוירת של התוכנית</h4>
-<p style="font-size:14px;color:var(--muted);margin:0 0 6px">אותו עץ כמו בשקפים: <code>((nil) (nil nil))</code>, שגודלו 11. בכל לחיצה מתבצעת איטרציה אחת של הלולאה.</p>
+<p style="font-size:14px;color:var(--muted);margin:0 0 6px">העץ בדוגמה: <code>((nil) (nil nil))</code>, שגודלו 11. בכל לחיצה מתבצעת איטרציה אחת של הלולאה.</p>
 <div class="row">
-  <button id="sz-prev">איטרציה קודמת</button>
-  <button class="primary" id="sz-next">האיטרציה הבאה</button>
-  <span class="stat" id="sz-count"></span>
+<button id="sz-prev">איטרציה קודמת</button>
+<button class="primary" id="sz-next">האיטרציה הבאה</button>
+<span class="stat" id="sz-count"></span>
 </div>
 <div id="sz-view" style="margin-top:8px"></div>
 </div>
-
-
-<div class="box summary"><div class="box-h"><span class="tag">📌 סיכום</span> <span class="ht">סיכום החלק</span></div><div class="box-body"><ul>
+<div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
 <li>השלבים: משתנה עזר, טבלת דרישות, שרשרת <bdi dir="ltr">if</bdi>, פתיחת <bdi dir="ltr">list</bdi>, פתיחת ציטוטים, ובדיקה שלא נשארו ממתיקים.</li>
 <li>אין „וגם”, ולכן כל דרישה היא <bdi dir="ltr">if</bdi> נפרד בתוך הקודם.</li>
 <li>התבנית האחרונה תופסת את כל הכישלונות, ולכן הקוד שלה מופיע בכל נקודת כישלון.</li>
 <li>משתנה העזר הכרחי כשאחד ממשתני התבניות הוא המשתנה שעליו עושים <bdi dir="ltr">case</bdi>.</li>
 </ul></div></div>
-
-
-<div class="pager" data-static><a class="prev" href="ch2-case.html">הקודם: 2.3 · הממתיק case</a><a class="next" href="ch2-concrete.html">הבא: 2.5 · תחביר קונקרטי ומעבדה</a></div>
+<div class="pager" data-static=""><a class="prev" href="ch2-case.html">הקודם: 2.3 · הממתיק case</a><a class="next" href="ch2-concrete.html">הבא: 2.5 · תחביר קונקרטי ומעבדה</a></div>
 </section>
 
-<div class="foot">מבוסס על כל מצגות הקורס חישוביות. התרגילים והפתרונות נכתבו לפי השאלות הפתוחות שבשקפים; את תוכניות הדוגמה אפשר להריץ במעבדות.</div>
 </div></main>
 </div>
 <script>

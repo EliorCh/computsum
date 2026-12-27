@@ -311,24 +311,15 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </aside>
 <script>(function(){var M={"ch1-trees": "ch1-trees", "ch1-lists": "ch1-trees", "stepper": "ch1-trees", "st-dir": "ch1-trees", "st-preset": "ch1-trees", "st-in": "ch1-trees", "st-load": "ch1-trees", "st-prev": "ch1-trees", "st-next": "ch1-trees", "st-count": "ch1-trees", "st-view": "ch1-trees", "drill": "ch1-cons", "dr-kind": "ch1-cons", "dr-new": "ch1-cons", "dr-q": "ch1-cons", "dr-ans": "ch1-cons", "dr-check": "ch1-cons", "dr-show": "ch1-cons", "dr-out": "ch1-cons", "dr-score": "ch1-cons", "ch1-rep": "ch1-cons", "tree-widget": "ch1-cons", "tw-in": "ch1-cons", "tw-go": "ch1-cons", "tw-stats": "ch1-cons", "tw-names": "ch1-cons", "tw-svg": "ch1-cons", "eq-a": "ch1-cons", "eq-b": "ch1-cons", "eq-go": "ch1-cons", "eq-out": "ch1-cons"};var h=decodeURIComponent(location.hash.slice(1));if(M[h])location.replace(M[h]+".html#"+h);})();</script>
 <main><div class="col">
-<section class="chapter" id="ch1" data-title="חישוביות, סמנטיקה ופונקציות חלקיות">
-<div class="eyebrow">פרק 1 · מבוא, פונקציות חלקיות ועצים · חלק 1 מתוך 3</div>
+<section class="chapter" data-title="חישוביות, סמנטיקה ופונקציות חלקיות" id="ch1">
+<div class="chaprow"><div class="eyebrow">פרק 1 · מבוא, פונקציות חלקיות ועצים · חלק 1 מתוך 3</div><p class="src">מצגת 1 · בספר פרקים 1–3</p></div>
 <h1>חישוביות, סמנטיקה ופונקציות חלקיות</h1>
-<p class="hook">לפני שמוכיחים ש„אין תוכנית שפותרת את <bdi dir="ltr">X</bdi>”, צריך להגדיר בדיוק מה תוכנית עושה. בעמוד הזה: בעיה אלגוריתמית, הפונקציה שתוכנית מחשבת, ופונקציות חלקיות.</p>
-<div class="box theory def"><div class="box-h"><span class="tag">📘 הגדרות</span></div><div class="box-body"><dl class="defs">
-<dt>בעיה אלגוריתמית</dt><dd>תיאור של הקלט האפשרי, והגדרה מדויקת של הפלט הנכון לכל קלט.</dd>
-<dt>אלגוריתם נכון</dt><dd>אלגוריתם שעוצר על כל קלט ומחזיר את הפלט הנכון. בקורס, אלגוריתם הוא תוכנית.</dd>
-<dt>סמנטיקה של תוכנית</dt><dd>הפונקציה שהתוכנית מחשבת. מסמנים אותה בסוגריים סמנטיים.</dd>
-<dt>אפיון פונקציונלי</dt><dd>דרישה על הפונקציה שהתוכנית מחשבת, ולא על הקוד שלה.</dd>
-<dt>פונקציה חלקית</dt><dd>לכל קלט מתאים לכל היותר פלט אחד. על חלק מהקלטים היא יכולה להיות לא מוגדרת.</dd>
-<dt>פונקציה מלאה</dt><dd>פונקציה שמוגדרת על כל קלט.</dd>
-<dt>השלמה</dt><dd>פונקציה מלאה שמסכימה עם פונקציה חלקית בכל מקום שבו החלקית מוגדרת.</dd>
-</dl><p style="margin:12px 0 0">הסמנטיקה של <bdi dir="ltr">p</bdi>:</p><span class="fline mathl">⟦p⟧ : D → D⊥</span><p style="margin:12px 0 0"><bdi dir="ltr">p</bdi> לא עוצרת על <bdi dir="ltr">d</bdi>:</p><span class="fline mathl">⟦p⟧ d = ⊥</span><p style="margin:12px 0 0">שקילות סמנטית:</p><span class="fline mathl">p ≡ q   ⟺   ⟦p⟧ = ⟦q⟧</span></div></div>
-<p style="color:var(--muted);font-size:.95em;margin:10px 0 18px">📅 מהקורס: מצגת 1 · בספר פרקים <bdi dir="ltr">1–3</bdi></p>
+<p class="hook">לפני שמוכיחים שאין תוכנית שפותרת בעיה, צריך להגדיר בדיוק מה תוכנית עושה.</p><p class="klead"><strong>הסמנטיקה</strong> של תוכנית היא הפונקציה שהיא מחשבת. תוכנית יכולה לא לעצור על חלק מהקלטים, ולכן זו <strong>פונקציה חלקית</strong>: היא מוגדרת רק על חלק מהקלטים. שתי תוכניות שונות יכולות לחשב אותה פונקציה, ואז הן <strong>שקולות</strong>.</p>
+
+
 <h2 id="ch1-what">במה עוסקת החישוביות</h2>
 <p>תורת החישוביות שואלת שתי שאלות: האם קיימות בעיות שאי אפשר לפתור בעזרת מחשב, ואם כן, אילו. התשובה לראשונה חיובית, אבל טענה כזו חסרת ערך בלי הוכחה קפדנית, וכדי להוכיח צריך הגדרות פורמליות.</p>
-
-<div class="box theory"><div class="box-h"><span class="tag">הגדרות</span> <span class="ht">בעיה אלגוריתמית ופתרון</span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>הגדרות:  <span class="ht">בעיה אלגוריתמית ופתרון</span></span></div><div class="kbox-b">
 <ul>
 <li><strong>בעיה אלגוריתמית:</strong> תיאור של הקלט המצופה (מופע הבעיה) והגדרה מדויקת של הפלט הרצוי לכל קלט.</li>
 <li><strong>פתרון:</strong> אלגוריתם <em>נכון</em>, כלומר כזה שעוצר על כל קלט אפשרי ומחזיר את הפלט הנכון.</li>
@@ -336,14 +327,12 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <li><strong>אלגוריתם בקורס הזה:</strong> פתרון לבעיה אלגוריתמית שמיוצג כתוכנית בשפת תכנות מתאימה. בקיצור, אלגוריתם = תוכנית.</li>
 </ul>
 </div></div>
-
 <div class="tbl"><table>
 <tr><th>תחום</th><th>השאלה</th><th>מה מודדים</th></tr>
 <tr><td><strong>חישוביות</strong></td><td>לאילו בעיות יש פתרון בכלל?</td><td>קיום תוכנית</td></tr>
 <tr><td><strong>סיבוכיות</strong></td><td>לאילו בעיות יש פתרון יעיל?</td><td>זמן ריצה וזיכרון כפונקציה של גודל הקלט</td></tr>
 <tr><td><strong>תורת שפות התכנות</strong></td><td>באיזה כלי מנסחים את התוכנית?</td><td>תחביר, סמנטיקה, קומפילציה</td></tr>
 </table></div>
-
 <h3>ההיסטוריה בקצרה: התזה של צ'רץ' וטיורינג</h3>
 <p>בסביבות 1936 הוכח לראשונה שבעיה מתמטית מסוימת אינה ניתנת לפתרון אלגוריתמי. לשם כך הומצאו שלושה מודלים פורמליים למושג "אלגוריתם":</p>
 <ul>
@@ -352,8 +341,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <li><strong><bdi dir="ltr">Alan Turing</bdi>:</strong> מכונת חישוב מופשטת, מכונת טיורינג.</li>
 </ul>
 <div class="keypoint">המפתיע: שלושת המודלים התבררו כשקולים. מכאן התזה של צ'רץ'–טיורינג: המודלים האלה תופסים את מושג האלגוריתם כולו, ולכן הוכחה שאין תוכנית במודל היא הוכחה שאין אלגוריתם בכלל. בקורס משתמשים במודל מודרני יותר: שפות תכנות פשוטות.</div>
-
-<div class="box theory"><div class="box-h"><span class="tag">רעיון</span> <span class="ht">למה בכלל יש בעיות שאין להן פתרון?</span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>רעיון:  <span class="ht">למה בכלל יש בעיות שאין להן פתרון?</span></span></div><div class="kbox-b">
 <p>הטיעון הבא לא מראה בעיה מסוימת שאין לה פתרון. הוא רק מראה שחייבת להיות כזו, בספירה: יש יותר בעיות מאשר תוכניות.</p>
 <div class="tbl"><table>
 <tr><th>קבוצה</th><th>למה היא בגודל הזה</th><th>עוצמה</th></tr>
@@ -363,11 +351,9 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <p>כל תוכנית דטרמיניסטית מחשבת פונקציה אחת בלבד, ולכן פותרת לכל היותר בעיה אחת. מכיוון ש-<span class="ltr nw">ℵ₀ &lt; ℵ</span>, אין מספיק תוכניות לכל הבעיות. כלומר יש בעיות (ולמעשה רוב הבעיות) שאין להן פתרון אלגוריתמי.</p>
 <p>הטיעון לא תלוי בכוח המחשב: לא משנה כמה זיכרון או מעבד יהיו, מספר התוכניות האפשריות נשאר בן-מנייה. לכן צריך מודל חישובי פורמלי. תשובה חיובית ("יש פתרון") מראים פשוט בכתיבת תוכנית, אבל תשובה שלילית ("אין פתרון") אפשר רק להוכיח, ולשם כך צריך הגדרה מדויקת של "תוכנית".</p>
 </div></div>
-
 <h2 id="ch1-sem">"מה" לעומת "איך": הסמנטיקה של תוכנית</h2>
 <p>זו האבחנה המרכזית של הקורס. <strong>מה</strong> התוכנית עושה דורש לדעת רק את הקלט והפלט. <strong>איך</strong> זה ממומש דורש לקרוא את הקוד. מבחינת "מה", תוכנית היא המרה של קלט לפלט, כלומר פונקציה מתמטית.</p>
-
-<div class="box formula"><div class="box-h"><span class="tag">סימון</span> <span class="ht">סוגריים סמנטיים</span></div><div class="box-body">
+<div class="kbox formula"><div class="kbox-h"><span>סימון:  <span class="ht">סוגריים סמנטיים</span></span></div><div class="kbox-b">
 <p>תהי <bdi dir="ltr">p</bdi> תוכנית. הפונקציה שהיא מחשבת מסומנת:</p>
 <div class="f ltr">⟦p⟧</div>
 <p>ונקראת <strong>הסמנטיקה של <bdi dir="ltr">p</bdi></strong>. מניחים שהקלט הוא איבר יחיד מתחום ידוע, וכך גם הפלט.</p>
@@ -377,18 +363,15 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <div class="f ltr">⟦p⟧ = ⟦q⟧</div>
 <p>אומרים שהתוכניות <bdi dir="ltr">p</bdi> ו-<bdi dir="ltr">q</bdi> שקולות. הן יכולות להיות כתובות אחרת לגמרי.</p>
 </div></div>
-
-<div class="box warn"><div class="box-h"><span class="tag">שאלות מהשקף</span> <span class="ht">שתי הערות על ההגדרה</span></div><div class="box-body">
+<div class="kbox warn"><div class="kbox-h"><span>שאלות:  <span class="ht">שתי הערות על ההגדרה</span></span></div><div class="kbox-b">
 <ul>
 <li><strong>האם מוצדק לומר "הפונקציה"?</strong> כן, רק בתנאי שהשפה דטרמיניסטית: לתוכנית וקלט נתונים יש התנהגות אחת בלבד. בקורס זו הנחת ברירת המחדל לכל שפה.</li>
 <li><strong>האם זו בעיה שהקלט והפלט הם איבר אחד?</strong> לא. אפשר לארוז כמה ערכים באיבר אחד (למשל זוג עצים <bdi dir="ltr">(a.b)</bdi>), כפי שנראה בטיפוס הנתונים של עצים.</li>
 </ul>
 </div></div>
-
 <h2 id="ch1-partial">פונקציות חלקיות ו-⊥</h2>
 <p><strong>בעיית הפלט החסר:</strong> תוכנית לא תמיד מחזירה תשובה. היא יכולה להיכנס ללולאה אינסופית. לכן ההתאמה בין קלט לפלט אינה פונקציה במובן הרגיל, ומשתמשים במושג רחב יותר.</p>
-
-<div class="box theory"><div class="box-h"><span class="tag">הגדרה</span> <span class="ht">פונקציה חלקית</span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>הגדרה:  <span class="ht">פונקציה חלקית</span></span></div><div class="kbox-b">
 <p>פונקציה חלקית היא התאמה בין קבוצת התחום לקבוצת הטווח, כך שלכל איבר בתחום מתאים <strong>לכל היותר</strong> איבר אחד בטווח.</p>
 <div class="tbl"><table>
 <tr><th>כתיב</th><th>משמעות</th></tr>
@@ -399,8 +382,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <p><strong>הגדרה מתוקנת של הסמנטיקה:</strong> <span class="ltr nw">⟦p⟧</span> היא הפונקציה <em>החלקית</em> ש-<bdi dir="ltr">p</bdi> מחשבת. אם <bdi dir="ltr">p</bdi> אינה עוצרת על <bdi dir="ltr">d</bdi>, אין פלט, ורושמים:</p>
 <div class="f ltr">⟦p⟧ d = ⊥</div>
 </div></div>
-
-<div class="box theory"><div class="box-h"><span class="tag">הגדרות</span> <span class="ht">פונקציה מלאה והשלמה</span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>הגדרות:  <span class="ht">פונקציה מלאה והשלמה</span></span></div><div class="kbox-b">
 <ul>
 <li><strong>פונקציה מלאה:</strong> פונקציה שערכה מוגדר תמיד (פונקציה במובן הרגיל).</li>
 <li><strong>השלמה:</strong> אם <bdi dir="ltr">f</bdi> חלקית ו-<bdi dir="ltr">g</bdi> מלאה, ו-<bdi dir="ltr">g</bdi> מסכימה עם <bdi dir="ltr">f</bdi> בכל מקום ש-<bdi dir="ltr">f</bdi> מוגדרת, אז <bdi dir="ltr">g</bdi> היא השלמה של <bdi dir="ltr">f</bdi>.</li>
@@ -414,26 +396,23 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
          ⊥      if y = 0                 −1      if y = 0</div>
 <p>כאן <bdi dir="ltr">g</bdi> היא השלמה של <bdi dir="ltr">f</bdi>: היא זהה ל-<bdi dir="ltr">f</bdi> בכל מקום ש-<bdi dir="ltr">f</bdi> מוגדרת, ובנוסף נותנת ערך כלשהו (−1) כש-<span class="ltr nw">y=0</span>.</p>
 </div></div>
-
-<div class="box exercise"><div class="box-h"><span class="tag">✍ תרגיל</span> <span class="ht">מתי <span class="ltr nw">⟦p⟧</span> מלאה?</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">מתי <span class="ltr nw">⟦p⟧</span> מלאה?</span></span></div><div class="kbox-b">
 <p>השלימו: <span class="ltr nw">⟦p⟧</span> היא פונקציה מלאה אם ורק אם ______</p>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p>אם ורק אם <bdi dir="ltr">p</bdi> <strong>עוצרת על כל קלט</strong>. כלומר לכל <bdi dir="ltr">d</bdi> מתקיים <span class="ltr"><span class="ltr nw">⟦p⟧d ≠ ⊥</span></span>.</p>
-</details>
+</div></details>
 </div></div>
-
-<div class="box exercise"><div class="box-h"><span class="tag">✍ תרגיל</span> <span class="ht">כמה השלמות?</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">כמה השלמות?</span></span></div><div class="kbox-b">
 <p>בהינתן פונקציה חלקית מטבעיים לטבעיים, כמה השלמות יש לה?</p>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p>זה תלוי בכמה נקודות <bdi dir="ltr">f</bdi> אינה מוגדרת:</p>
 <ul>
 <li>אם <bdi dir="ltr">f</bdi> כבר מלאה: <strong>השלמה אחת בדיוק</strong>, <bdi dir="ltr">f</bdi> עצמה.</li>
 <li>אם יש לפחות נקודה אחת שבה <span class="ltr nw">f=⊥</span>: <strong>אינסוף השלמות</strong>, כי בכל נקודה כזו אפשר לבחור כל אחד מאינסוף הטבעיים כערך.</li>
 </ul>
 <p>להעמקה: אם קבוצת הנקודות הלא מוגדרות סופית, יש מספר בן-מנייה של השלמות. אם היא אינסופית, יש עוצמת הרצף.</p>
-</details>
+</div></details>
 </div></div>
-
 <h2 id="ch1-types">טיפוסי נתונים ושקילותם</h2>
 <p>איזו קבוצה תשמש תחום וטווח לפונקציות? שלוש האפשרויות העיקריות:</p>
 <div class="tbl"><table>
@@ -443,20 +422,15 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <tr><td class="c"><bdi dir="ltr">D</bdi></td><td>העצים הבינאריים (מוגדר מיד)</td></tr>
 </table></div>
 <p>לשפת תכנות נתונה יש טיפוס קלט/פלט אחד בלבד. זה לא מגביל, כי אפשר לייצג נתונים מסוג אחד בעזרת סוג אחר: מספרים כמחרוזות, מחרוזות כמספרים, וכל אחד מהם כעצים.</p>
-
-
-<div class="box summary"><div class="box-h"><span class="tag">📌 סיכום</span> <span class="ht">סיכום החלק</span></div><div class="box-body"><ul>
+<div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
 <li>תוכנית מחשבת פונקציה חלקית. אם היא לא עוצרת על קלט, הערך עליו אינו מוגדר.</li>
 <li>הפונקציה של תוכנית מלאה בדיוק כשהתוכנית עוצרת על כל קלט.</li>
 <li>יש יותר בעיות מתוכניות, ולכן בהכרח יש בעיות שאין להן פתרון. הטיעון לא מראה בעיה מסוימת.</li>
 <li>לפונקציה חלקית שאינה מלאה יש אינסוף השלמות.</li>
 </ul></div></div>
-
-
-<div class="pager" data-static><span></span><a class="next" href="ch1-trees.html">הבא: 1.2 · עצים בינאריים וכתיב רשימות</a></div>
+<div class="pager" data-static=""><span></span><a class="next" href="ch1-trees.html">הבא: 1.2 · עצים בינאריים וכתיב רשימות</a></div>
 </section>
 
-<div class="foot">מבוסס על כל מצגות הקורס חישוביות. התרגילים והפתרונות נכתבו לפי השאלות הפתוחות שבשקפים; את תוכניות הדוגמה אפשר להריץ במעבדות.</div>
 </div></main>
 </div>
 <script>

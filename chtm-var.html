@@ -310,25 +310,19 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
   </div>
 </aside>
 <main><div class="col">
-<section class="chapter" id="chTM" data-title="וריאציות, קידוד ושקילות לשפות">
+<section class="chapter" data-title="וריאציות, קידוד ושקילות לשפות" id="chTM">
 <div class="eyebrow">פרק 11 · מכונות טיורינג · חלק 2 מתוך 3</div>
 <h1>וריאציות, קידוד ושקילות לשפות</h1>
-<p class="hook">שינויים במודל שלא משנים את הכוח, איך מקודדים מכונה כמחרוזת, למה המכונות שקולות ל-<bdi dir="ltr">GOTO</bdi>, ואיך כל המושגים עוברים למודל הזה.</p>
-<div class="box theory def"><div class="box-h"><span class="tag">📘 הגדרות</span></div><div class="box-body"><dl class="defs">
-<dt>מכונה עם <bdi dir="ltr">k</bdi> סרטים</dt><dd>בכל צעד קוראת וכותבת תו בכל סרט, ומזיזה כל ראש בנפרד.</dd>
-<dt>קידוד של מכונה</dt><dd>מחרוזת שמתארת את המכונה, כך שמכונה אחרת יכולה לקבל אותה כקלט.</dd>
-<dt>מכונת טיורינג אוניברסלית</dt><dd>מקבלת קידוד של מכונה וקלט, ומחזירה את מה שהמכונה מחזירה על הקלט.</dd>
-<dt>השפה של מכונה</dt><dd>כל הקלטים שהמכונה מקבלת.</dd>
-</dl><p style="margin:12px 0 0">המכונה האוניברסלית:</p><span class="fline mathl">⟦MU⟧ (M, x) = ⟦M⟧ x</span><p style="margin:12px 0 0">השפה של מכונה:</p><span class="fline mathl">L(M) = { x ∈ Σ* | M accepts x }</span></div></div>
+<p class="hook">עוד סרטים לא מוסיפים כוח, וגם מכונה יכולה לקבל מכונה כקלט.</p><p class="klead">מכונה עם <strong><bdi dir="ltr">k</bdi> סרטים</strong> שקולה למכונה רגילה. אפשר <strong>לקודד</strong> מכונה כמחרוזת, ולכן יש <strong>מכונה אוניברסלית</strong>, שמריצה כל מכונה אחרת, כמו מפרש. <strong>השפה של מכונה</strong> היא אוסף הקלטים שהיא מקבלת. המודל שקול ל-<bdi dir="ltr">GOTO</bdi>, וכל המושגים מהפרקים הקודמים עוברים אליו.</p>
 
 <h2 id="chTM-var">וריאציות של המודל</h2>
 <p>כמו בשפות <span class="ltr">(<span class="ltr nw">WHILE ≡ WHILE1var</span>, <span class="ltr nw">F ≡ F+</span>)</span>, גם כאן מראים שווריאציות של המודל שקולות למקורי. במקום קומפיילרים, בונים לכל מכונה מכונה שקולה בווריאנט השני, ומראים <span class="ltr"><span class="ltr nw">⟦M1⟧(x) = ⟦M2⟧(x)</span></span> לכל <bdi dir="ltr">x</bdi>.</p>
-<div class="box theory"><div class="box-h"><span class="tag">וריאנט 1</span> <span class="ht">הראש יכול להישאר במקום</span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>וריאנט 1:  <span class="ht">הראש יכול להישאר במקום</span></span></div><div class="kbox-b">
 <div class="f ltr">δ : Q × Γ  →  Q × Γ × {L, R, S}</div>
 <p><strong>סטנדרטית ⟸ עם <bdi dir="ltr">S</bdi>:</strong> טריוויאלי. מכונה סטנדרטית היא בפרט מכונה מהסוג הזה (שלא משתמשת ב-<bdi dir="ltr">S</bdi>).</p>
 <p><strong>עם <bdi dir="ltr">S</bdi> ⟸ סטנדרטית:</strong> כל מעבר <span class="ltr nw">γ/α,S</span> מ-<bdi dir="ltr">q</bdi> ל-<bdi dir="ltr">p</bdi> מוחלף בשני מעברים, דרך מצב חדש <span class="ltr nw">p<sub>stay</sub></span>: קודם <span class="ltr nw">γ/α,R</span> מ-<bdi dir="ltr">q</bdi> ל-<span class="ltr nw">p<sub>stay</sub></span>, ואז <span class="ltr nw">β/β,L</span> מ-<span class="ltr nw">p<sub>stay</sub></span> ל-<bdi dir="ltr">p</bdi> לכל <span class="ltr nw">β ∈ Γ</span>. זזים ימינה וחוזרים מיד, בלי לשנות את התא.</p>
 </div></div>
-<div class="box theory"><div class="box-h"><span class="tag">וריאנט 2</span> <span class="ht"><bdi dir="ltr">k</bdi> סרטים</span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>וריאנט 2:  <span class="ht"><bdi dir="ltr">k</bdi> סרטים</span></span></div><div class="kbox-b">
 <div class="f ltr">δ : Q × Γ^k  →  Q × Γ^k × {L, R}^k</div>
 <p>בכל צעד המכונה קוראת <bdi dir="ltr">k</bdi> תווים (אחד מכל סרט), כותבת <bdi dir="ltr">k</bdi> תווים, ומזיזה כל ראש בנפרד. בהתחלה הקלט על הסרט הראשון, הראש שלו על התו השמאלי, ושאר הסרטים ריקים.</p>
 <p><strong>דוגמה (צעד אחד, 3 סרטים):</strong></p>
@@ -336,10 +330,9 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <p>קוראים <bdi dir="ltr">a</bdi> מסרט 1, <bdi dir="ltr">B</bdi> מסרט 2, ו-<bdi dir="ltr">b</bdi> מסרט 3. כותבים <bdi dir="ltr">B, b, a</bdi> בהתאמה, ומזיזים את הראשים ימינה, שמאלה, ימינה.</p>
 <p><strong>טענה:</strong> פונקציה חשיבה במכונה סטנדרטית ⟺ חשיבה במכונה עם <bdi dir="ltr">k</bdi> סרטים. את הכיוון הלא טריוויאלי מוכיחים בשני שלבים: קודם שקילות למודל ביניים שבו כל הראשים זזים יחד, ואז הכללה לראשים שזזים בנפרד (ההוכחה בספרות).</p>
 </div></div>
-
 <h2 id="chTM-enc">תחביר קונקרטי למכונות טיורינג</h2>
 <p><strong>מטרה:</strong> לתת מכונת טיורינג כ(חלק מ)קלט למכונת טיורינג. צריך ייצוג חח"ע ובר-פענוח של מכונה כמחרוזת מעל <span class="ltr nw">{0,1}</span>. הסימון: <span class="ltr"><span class="ltr nw">&lt;M&gt;</span></span>.</p>
-<div class="box theory"><div class="box-h"><span class="tag">אופן הקידוד</span> <span class="ht">שרשור של 5 חלקים</span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>אופן הקידוד:  <span class="ht">שרשור של 5 חלקים</span></span></div><div class="kbox-b">
 <div class="tbl"><table>
 <tr><th>#</th><th>חלק</th><th>צורה</th></tr>
 <tr><td class="c">1</td><td>מספר המצבים, באונרי, ואחריו 0</td><td class="mono">1^|Q| 0</td></tr>
@@ -349,7 +342,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <tr><td class="c">5</td><td>δ כרשימת חמישיות בבינארי: מצב נוכחי, תו נוכחי, מצב הבא, תו לכתיבה, כיוון <span class="ltr nw">(0 = L, 1 = R)</span></td><td class="mono">q a p b d …</td></tr>
 </table></div>
 </div></div>
-<div class="box example"><div class="box-h"><span class="tag">דוגמה</span> <span class="ht">קידוד המכונה שמכריעה את <span class="ltr nw">{ε}</span></span></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>דוגמה:  <span class="ht">קידוד המכונה שמכריעה את <span class="ltr nw">{ε}</span></span></span></div><div class="kbox-b">
 <p>בתחביר אבסטרקטי:</p>
 <div class="f ltr">Σ = {1}    Γ = {1, B}    Q = {qstart, qaccept, qreject}    F = {qaccept, qreject}</div>
 <p>משנים שמות למספרים: <span class="ltr"><span class="ltr nw">qstart = 1</span>, <span class="ltr nw">qreject = 2</span>, <span class="ltr nw">qaccept = 3</span></span>, התו 1 הוא 1 והתו <bdi dir="ltr">B</bdi> הוא 2:</p>
@@ -368,9 +361,8 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </table></div>
 <div class="f ltr">&lt;M&gt; = 11101010101100011011100010110010</div>
 </div></div>
-
 <h2 id="chTM-eq">שקילות המודלים</h2>
-<div class="box theory"><div class="box-h"><span class="tag">משפט</span> <span class="ht">מכונות טיורינג ≡ <bdi dir="ltr">GOTO</bdi></span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>משפט:  <span class="ht">מכונות טיורינג ≡ <bdi dir="ltr">GOTO</bdi></span></span></div><div class="kbox-b">
 <p><strong>סימון:</strong> לעץ <span class="ltr"><span class="ltr nw">d ∈ D</span></span> נסמן ב-<span class="ltr nw">d̄</span> את המחרוזת שמקודדת אותו, ולמחרוזת <span class="ltr nw">x ∈ {0,1}*</span> נסמן ב-<span class="ltr nw">x̄</span> את העץ שמקודד אותה.</p>
 <ul>
 <li>לפונקציה <span class="ltr nw">f : D → D</span> מתאימים פונקציה על מחרוזות: אם <span class="ltr"><span class="ltr nw">f(d) = e</span></span> אז <span class="ltr nw">f̄(d̄) = ē</span>.</li>
@@ -389,7 +381,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <tr><td>תת-מכונות על קידודי עצים</td><td>הפעולות <bdi dir="ltr">hd, tl, cons</bdi></td></tr>
 </table></div>
 </div></div>
-<div class="box example"><div class="box-h"><span class="tag">דוגמה</span> <span class="ht">הפעולה <bdi dir="ltr">Head</bdi> על קידוד של עץ</span></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>דוגמה:  <span class="ht">הפעולה <bdi dir="ltr">Head</bdi> על קידוד של עץ</span></span></div><div class="kbox-b">
 <div class="f ltr">⟦Head⟧(x) = H     if x = (H . T)
 ⟦Head⟧(x) = nil   if x = nil</div>
 <div class="f ltr">(((nil.nil).nil).nil)   ↦   ((nil.nil).nil)</div>
@@ -400,19 +392,18 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <li>מחליפים את התו הבא (הנקודה) בתו הריק, ומשם עד הסוף. חוזרים לתחילת הקלט.</li>
 </ol>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ תרגילים</span> <span class="ht">מהשקפים</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>תרגילים</span></div><div class="kbox-b">
 <ol>
 <li>ממשו את התיאור של <bdi dir="ltr">Head</bdi> ע"י מכונת טיורינג (אפשר עם כמה סרטים).</li>
 <li>תארו מימושים דומים של <bdi dir="ltr">Tail</bdi> ושל <bdi dir="ltr">Cons</bdi>.</li>
 </ol>
-<details class="sol"><summary>רמז ל-<bdi dir="ltr">Tail</bdi></summary>
+<details class="sol"><summary>רמז ל-<bdi dir="ltr">Tail</bdi></summary><div class="ans">
 <p>אותה ספירה של סוגריים מוצאת את הנקודה שמפרידה בין <bdi dir="ltr">H</bdi> ל-<bdi dir="ltr">T</bdi>. ב-<bdi dir="ltr">Tail</bdi> מוחקים את כל מה שמשמאל לנקודה (כולל הסוגר הפותח והנקודה עצמה), ואת הסוגר הסוגר האחרון בסוף הקלט.</p>
-</details>
-<details class="sol"><summary>רמז ל-<bdi dir="ltr">Cons</bdi></summary>
+</div></details>
+<details class="sol"><summary>רמז ל-<bdi dir="ltr">Cons</bdi></summary><div class="ans">
 <p>עם שני סרטים, אחד לכל ארגומנט: כותבים "(", מעתיקים את הסרט הראשון, כותבים ".", מעתיקים את הסרט השני, וכותבים ")".</p>
-</details>
+</div></details>
 </div></div>
-
 <h2 id="chTM-analog">אנלוגיה בין המושגים</h2>
 <p>השקילות משרה התאמה בין המושגים הבסיסיים של שתי התאוריות. ההבדלים הם רק בשמות ובסימונים:</p>
 <div class="tbl"><table>
@@ -425,7 +416,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <tr><td><bdi dir="ltr">A</bdi> כריעה</td><td>יש תוכנית הכרעה (עוצרת תמיד) לפונקציה האופיינית</td><td>יש מכונת הכרעה שעוצרת על כל קלט ו-<span class="ltr"><span class="ltr nw">L(M) = A</span></span></td></tr>
 <tr><td><bdi dir="ltr">A</bdi> כריעה חלקית</td><td>יש תוכנית הכרעה חלקית</td><td>יש מכונת הכרעה <bdi dir="ltr">M</bdi> עם <span class="ltr"><span class="ltr nw">L(M) = A</span></span></td></tr>
 </table></div>
-<div class="box theory"><div class="box-h"><span class="tag">מכונת טיורינג אוניברסלית</span> <span class="ht"><span class="ltr nw">MU</span></span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>מכונת טיורינג אוניברסלית:  <span class="ht"><span class="ltr nw">MU</span></span></span></div><div class="kbox-b">
 <div class="f ltr">∀ M Turing, ∀ x ∈ Σ* :   ⟦MU⟧(M, x) = ⟦M⟧x</div>
 <p>הבנייה דומה למפרש עצמי: במקום עץ שמקודד תוכנית, מקבלים את הקידוד <span class="ltr nw">&lt;M&gt;</span>. במקום לסמלץ פקודות ולעדכן מספר פקודה וערכי משתנים, מסמלצים את <bdi dir="ltr">M</bdi> בעזרת פונקציית המעברים שלה.</p>
 <p><strong>מימוש:</strong> מכונה עם 5 סרטים:</p>
@@ -438,9 +429,8 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <tr><td>אורך תו</td><td>אורך הקידוד ב-<span class="ltr nw">{0,1}</span> של תו מהא"ב המקורי של <bdi dir="ltr">M</bdi></td></tr>
 </table></div>
 </div></div>
-
 <h2 id="chTM-classes">מחלקות חישוביות במודל טיורינג</h2>
-<div class="box theory"><div class="box-h"><span class="tag">הגדרות</span> <span class="ht">R, RE, coRE</span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>הגדרות:  <span class="ht">R, RE, coRE</span></span></div><div class="kbox-b">
 <p><strong>סימון:</strong> למכונת הכרעה <bdi dir="ltr">M</bdi> מעל Σ, <span class="ltr nw">L(M)</span> היא השפה ש-<bdi dir="ltr">M</bdi> מזהה:</p>
 <div class="f ltr">L(M) = { x ∈ Σ* | M accepts x }</div>
 <div class="f ltr">R    = { A ⊆ Σ* | some Turing machine decides A }
@@ -449,7 +439,7 @@ RE   = { A ⊆ Σ* | some Turing machine partially decides A }
      = { A ⊆ Σ* | L(M) = A for some decision machine M }
 coRE = { A ⊆ Σ* | Ā ∈ RE }</div>
 </div></div>
-<div class="box theory"><div class="box-h"><span class="tag">סיווג</span> <span class="ht">אותן שלוש דרכים</span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>סיווג:  <span class="ht">אותן שלוש דרכים</span></span></div><div class="kbox-b">
 <ol>
 <li><strong>ישירות:</strong> תיאור מכונת הכרעה (חלקית).</li>
 <li><strong>תכונות סגירות:</strong> כל משפטי הסגירות מפרק 9 תקפים גם כאן.</li>
@@ -458,26 +448,21 @@ coRE = { A ⊆ Σ* | Ā ∈ RE }</div>
 <div class="f ltr">∀ x ∈ Σ* :   x ∈ A  ⟺  f(x) ∈ B</div>
 <p>(במקום פונקציה אפשר לדבר על תוכנית <bdi dir="ltr">r</bdi> שמחשבת את <bdi dir="ltr">f</bdi> ועוצרת תמיד. במודל טיורינג נוהגים לדבר על פונקציות, כי זה מודל מתמטי בלי "תוכניות".) משפט הרדוקציה ומסקנותיו מפרק 10 תקפים כלשונם.</p>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ תרגיל</span> <span class="ht">משפט הרדוקציה במודל טיורינג</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">משפט הרדוקציה במודל טיורינג</span></span></div><div class="kbox-b">
 <p>הוכיחו: אם <span class="ltr"><span class="ltr nw">A ≤rec B</span></span> ו-<span class="ltr"><span class="ltr nw">B ∈ R</span></span>, אז <span class="ltr"><span class="ltr nw">A ∈ R</span></span>, הפעם במודל מכונות טיורינג.</p>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <p><bdi dir="ltr">f</bdi> מלאה וחשיבה, ולכן יש מכונה <span class="ltr nw">M<sub>f</sub></span> שמחשבת אותה ועוצרת תמיד. לפי הטענה על ראש בתחילת הפלט, אפשר להניח שבסיום הראש בתחילת <span class="ltr nw">f(x)</span>. תהי <span class="ltr nw">M<sub>B</sub></span> מכונת הכרעה ל-<bdi dir="ltr">B</bdi>. ההרכבה (מאחדים את האוטומטים ומפנים את המצבים הסופיים של <span class="ltr nw">M<sub>f</sub></span> למצב ההתחלתי של <span class="ltr nw">M<sub>B</sub></span>) עוצרת תמיד, ומגיעה ל-<bdi dir="ltr">qaccept</bdi> ⟺ <span class="ltr"><span class="ltr nw">f(x) ∈ B</span></span> ⟺ <span class="ltr"><span class="ltr nw">x ∈ A</span></span>.</p>
-</details>
+</div></details>
 </div></div>
-
-
-<div class="box summary"><div class="box-h"><span class="tag">📌 סיכום</span> <span class="ht">סיכום החלק</span></div><div class="box-body"><ul>
+<div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
 <li>ראש שיכול להישאר במקום, או כמה סרטים, לא מוסיפים כוח.</li>
 <li>מכונות טיורינג שקולות ל-<bdi dir="ltr">GOTO</bdi>, ולכן לכל שפה מ"ס.</li>
 <li>המכונה האוניברסלית היא המקבילה של המפרש העצמי.</li>
 <li><bdi dir="ltr">R, RE</bdi> ו-<bdi dir="ltr">coRE</bdi> מוגדרות באותו אופן, ומסווגים באותן שלוש דרכים.</li>
 </ul></div></div>
-
-
-<div class="pager" data-static><a class="prev" href="chtm.html">הקודם: 11.1 · הגדרה, חשיבות והכרעה</a><a class="next" href="chtm-exs.html">הבא: 11.3 · דוגמאות סיווג ומבחנים</a></div>
+<div class="pager" data-static=""><a class="prev" href="chtm.html">הקודם: 11.1 · הגדרה, חשיבות והכרעה</a><a class="next" href="chtm-exs.html">הבא: 11.3 · דוגמאות סיווג ומבחנים</a></div>
 </section>
 
-<div class="foot">מבוסס על כל מצגות הקורס חישוביות. התרגילים והפתרונות נכתבו לפי השאלות הפתוחות שבשקפים; את תוכניות הדוגמה אפשר להריץ במעבדות.</div>
 </div></main>
 </div>
 <script>

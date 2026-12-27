@@ -311,18 +311,12 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </aside>
 <script>(function(){var M={"chDec-RE": "chdec-re", "chDec-closure": "chdec-re", "chDec-dovetail": "chdec-dovetail", "dove": "chdec-dovetail", "dv-mode": "chdec-dovetail", "dv-reset": "chdec-dovetail", "dv-next": "chdec-dovetail", "dv-round": "chdec-dovetail", "dv-svg": "chdec-dovetail", "dv-msg": "chdec-dovetail", "chDec-coRE": "chdec-dovetail", "chDec-examples": "chdec-dovetail", "chDec-exams": "chdec-dovetail"};var h=decodeURIComponent(location.hash.slice(1));if(M[h])location.replace(M[h]+".html#"+h);})();</script>
 <main><div class="col">
-<section class="chapter" id="chDec" data-title="בעיות הכרעה והמחלקה R">
-<div class="eyebrow">פרק 9 · בעיות הכרעה: <bdi dir="ltr">R, RE, coRE</bdi> · חלק 1 מתוך 3</div>
+<section class="chapter" data-title="בעיות הכרעה והמחלקה R" id="chDec">
+<div class="chaprow"><div class="eyebrow">פרק 9 · בעיות הכרעה: <bdi dir="ltr">R, RE, coRE</bdi> · חלק 1 מתוך 3</div><p class="src">מצגת 9 + <bdi dir="ltr">comp-8</bdi> · בספר פרקים 9–10</p></div>
 <h1>בעיות הכרעה והמחלקה <bdi dir="ltr">R</bdi></h1>
-<p class="hook">בעיות „כן או לא” הן רוב מה ששואלים בחישוביות. בעמוד הזה: בעיה כקבוצה, הפונקציה האופיינית, והמחלקה <bdi dir="ltr">R</bdi> של הבעיות הכריעות.</p>
-<div class="box theory def"><div class="box-h"><span class="tag">📘 הגדרות</span></div><div class="box-body"><dl class="defs">
-<dt>בעיית הכרעה</dt><dd>קבוצת המופעים שהתשובה עליהם „כן”.</dd>
-<dt>פונקציה אופיינית</dt><dd>מחזירה <bdi dir="ltr">true</bdi> על איבר של הקבוצה, ו-<bdi dir="ltr">false</bdi> על כל איבר אחר.</dd>
-<dt>תוכנית הכרעה</dt><dd>תוכנית שמחשבת את הפונקציה האופיינית. עוצרת תמיד.</dd>
-<dt>כריעה</dt><dd>יש תוכנית שמכריעה את הקבוצה.</dd>
-<dt><bdi dir="ltr">R</bdi></dt><dd>המחלקה של כל הקבוצות הכריעות.</dd>
-</dl><p style="margin:12px 0 0">הפונקציה האופיינית:</p><span class="fline mathl">χA(d) = true  if d ∈ A ,    false  if d ∉ A</span><p style="margin:12px 0 0"><bdi dir="ltr">R</bdi>:</p><span class="fline mathl">R = { A ⊆ D | some program decides A }</span></div></div>
-<p style="color:var(--muted);font-size:.95em;margin:10px 0 18px">📅 מהקורס: מצגת <span class="ltr nw">9 + comp-8</span> · בספר פרקים <bdi dir="ltr">9–10</bdi></p>
+<p class="hook">בעיה של "כן או לא" היא פשוט קבוצה: כל הקלטים שהתשובה עליהם היא כן.</p><p class="klead"><strong>הפונקציה האופיינית</strong> של קבוצה מחזירה <bdi dir="ltr">true</bdi> על איבר שלה ו-<bdi dir="ltr">false</bdi> על כל השאר. אם יש תוכנית שמחשבת אותה, ותמיד עוצרת, הקבוצה <strong>כריעה</strong>. המחלקה <strong><bdi dir="ltr">R</bdi></strong> היא אוסף כל הקבוצות הכריעות.</p>
+
+
 <h2 id="chDec-def">בעיית הכרעה</h2>
 <p><strong>הגדרה:</strong> בעיית הכרעה היא בעיה שבה הפלט הנדרש הוא "כן" או "לא".</p>
 <div class="tbl"><table>
@@ -336,8 +330,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <tr><td>טאוטולוגיה</td><td>האם הקלט מייצג נוסחה לוגית שנכונה בכל השמה?</td></tr>
 </table></div>
 <p>קלט בצורה הרלוונטית לבעיה נקרא <strong>מופע</strong> <bdi dir="ltr">(instance)</bdi>. בבעיית הראשוניות, מופע הוא ייצוג של מספר. בבעיית העצירה, מופע הוא זוג <span class="ltr nw">(p . d)</span> שבו <bdi dir="ltr">p</bdi> תוכנית.</p>
-
-<div class="box theory"><div class="box-h"><span class="tag">הגדרה</span> <span class="ht">הבעיה כקבוצה</span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>הגדרה:  <span class="ht">הבעיה כקבוצה</span></span></div><div class="kbox-b">
 <p>מגדירים את הבעיה פורמלית ע"י <strong>קבוצת המופעים החיוביים</strong> <span class="ltr"><span class="ltr nw">A ⊆ D</span></span>. כדי להכריע אותה צריך תוכנית שמחשבת את <strong>פונקציית ההכרעה</strong> (הפונקציה האופיינית):</p>
 <div class="f ltr">χA(d) = true  = (nil . nil)     if d ∈ A
 χA(d) = false = nil             if d ∉ A</div>
@@ -354,26 +347,24 @@ HALT_L = { (p . d) | ⟦p⟧L d↓ }</div>
 <p><strong>היתרון:</strong> אפשר להשתמש בכלים של תורת הקבוצות. למשל, הבעיה "האם עץ מייצג רשימה באורך אי-זוגי" היא המשלים:</p>
 <div class="f ltr">ODD = complement of EVEN = D \ EVEN</div>
 </div></div>
-
-<div class="box exercise"><div class="box-h"><span class="tag">✍ תרגיל</span> <span class="ht">אפיון של תוכנית הכרעה</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">אפיון של תוכנית הכרעה</span></span></div><div class="kbox-b">
 <p>תוכנית <bdi dir="ltr">p</bdi> שמחשבת את פונקציית ההכרעה של <bdi dir="ltr">A</bdi> נקראת <strong>תוכנית הכרעה</strong>, ואומרים ש-<bdi dir="ltr">p</bdi> מכריעה את <bdi dir="ltr">A</bdi>. כתבו אפיון פונקציונלי עבור <bdi dir="ltr">p</bdi>.</p>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <div class="f ltr">∀ d ∈ D :   ⟦p⟧d = true     if d ∈ A
             ⟦p⟧d = false    if d ∉ A</div>
 <p>בפרט <bdi dir="ltr">p</bdi> <strong>עוצרת על כל קלט</strong>.</p>
-</details>
+</div></details>
 </div></div>
-
 <h2 id="chDec-R">המחלקה <bdi dir="ltr">R</bdi>: בעיות כריעות</h2>
-<div class="box theory"><div class="box-h"><span class="tag">הגדרה</span> <span class="ht">כריעה</span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>הגדרה:  <span class="ht">כריעה</span></span></div><div class="kbox-b">
 <p>קבוצה <bdi dir="ltr">A</bdi> נקראת <strong>כריעה</strong> <bdi dir="ltr">(decidable)</bdi> אם יש תוכנית (בשפה מ"ס כלשהי) שמכריעה את <bdi dir="ltr">A</bdi>. אם <bdi dir="ltr">A</bdi> כריעה, יש תוכניות רבות שמכריעות אותה.</p>
 <p>מחלקת הקבוצות הכריעות נקראת <strong>R</strong>. שימו לב: <bdi dir="ltr">R</bdi> היא קבוצה של קבוצות.</p>
 <div class="f ltr">R = { A ⊆ D | there is a decision program for A }</div>
 <p>דוגמאות: <span class="ltr"><span class="ltr nw">PRIME ∈ R</span>, <span class="ltr nw">EVEN ∈ R</span></span>, ו-<span class="ltr"><span class="ltr nw">HALT<sub>L</sub> ∉ R</span></span> לכל שפה <bdi dir="ltr">L</bdi> מ"ס (פרק 8).</p>
 </div></div>
-<div class="box exercise"><div class="box-h"><span class="tag">✍ תרגיל</span> <span class="ht">דוגמאות פשוטות</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">דוגמאות פשוטות</span></span></div><div class="kbox-b">
 <p>הוכיחו: <span class="ltr"><span class="ltr nw">D ∈ R</span>, <span class="ltr nw">∅ ∈ R</span></span>, ו-<span class="ltr nw">{nil, nil<sup>8</sup>} ∈ R</span>.</p>
-<details class="sol"><summary>פתרון</summary>
+<details class="sol"><summary>פתרון</summary><div class="ans">
 <ul>
 <li><span class="ltr"><span class="ltr nw">D ∈ R</span></span>: <code>read X; Y := true; write Y</code>.</li>
 <li><span class="ltr"><span class="ltr nw">∅ ∈ R</span></span>: <code>read X; Y := false; write Y</code>.</li>
@@ -381,27 +372,27 @@ HALT_L = { (p . d) | ⟦p⟧L d↓ }</div>
 </ul>
 <pre class="wh">read X;
 case X of
-  nil => Y := true
-  8   => Y := true
-  Z   => Y := false
+  nil =&gt; Y := true
+  8   =&gt; Y := true
+  Z   =&gt; Y := false
 write Y</pre>
 <p><bdi dir="ltr">D</bdi> ו-∅ נקראות <strong>הבעיות הטריוויאליות</strong>.</p>
-</details>
+</div></details>
 </div></div>
-<div class="box theory"><div class="box-h"><span class="tag">משפט</span> <span class="ht">כל קבוצה סופית כריעה</span></div><div class="box-body">
+<div class="kbox theory"><div class="kbox-h"><span>משפט:  <span class="ht">כל קבוצה סופית כריעה</span></span></div><div class="kbox-b">
 <p><strong>הוכחה:</strong> אם <bdi dir="ltr">A</bdi> סופית, אפשר לרשום אותה <span class="ltr nw">A = {d1, …, dn}</span>. תוכנית ההכרעה:</p>
 <pre class="wh">read X;
 case X of
-  d1 => Y := true
+  d1 =&gt; Y := true
   …
-  dn => Y := true
-  Z  => Y := false
+  dn =&gt; Y := true
+  Z  =&gt; Y := false
 write Y</pre>
 <p>שימו לב: ההוכחה מראה ש<strong>קיימת</strong> תוכנית, גם אם אנחנו לא יודעים מה האיברים של <bdi dir="ltr">A</bdi>.</p>
 <p>קבוצה סופית תמיד כריעה: מכריעים אותה ב-<bdi dir="ltr">brute force</bdi>, כלומר משווים את הקלט לכל איבר. מה שמעניין הוא רק בעיות הכרעה <strong>אינסופיות</strong>.</p>
 <p>כל הבעיות מקורס אלגוריתמים (קשירות, מעגל המילטון, וכו') הן ב-<bdi dir="ltr">R</bdi>, כי נתנו להן אלגוריתם. החדש בקורס הזה הוא הבעיות <strong>שמחוץ</strong> ל-<bdi dir="ltr">R</bdi>.</p>
 </div></div>
-<div class="box example"><div class="box-h"><span class="tag">דוגמה</span> <span class="ht">קבוצה אינסופית כריעה: עצים גדולים</span></div><div class="box-body">
+<div class="kbox example"><div class="kbox-h"><span>דוגמה:  <span class="ht">קבוצה אינסופית כריעה: עצים גדולים</span></span></div><div class="kbox-b">
 <div class="f ltr">A = { d ∈ D | |d| ≥ 100 }</div>
 <p><strong>תוכנית ההכרעה:</strong> מחשבים את <span class="ltr nw">size(d)</span> כמספר <span class="ltr nw">nil<sup>|d|</sup></span> (התוכנית מ-<a href="chf-examples.html#chF-examples">פרק F</a>, או גרסת <bdi dir="ltr">WHILE</bdi> שלה), ובודקים אם התוצאה היא לפחות <span class="ltr nw">nil<sup>100</sup></span>:</p>
 <pre class="wh">read X;
@@ -412,20 +403,18 @@ write Y</pre>
 <p>אחרי 99 פעמים <code>tl</code>, הרשימה <bdi dir="ltr">N</bdi> לא ריקה בדיוק כש-<span class="ltr nw">|d| ≥ 100</span>.</p>
 <p><strong>התוכנית עוצרת תמיד:</strong> <bdi dir="ltr">size</bdi> עוצרת על כל עץ, ואחריה יש מספר קבוע של פקודות. לכן <span class="ltr nw">A ∈ R</span>, אף ש-<bdi dir="ltr">A</bdi> אינסופית.</p>
 </div></div>
-
-<div class="box warn"><div class="box-h"><span class="tag">שימו לב</span> <span class="ht">אינטואיציה לבד לא מספיקה: הוספת תנאי יכולה להקל</span></div><div class="box-body">
+<div class="kbox warn"><div class="kbox-h"><span>שימו לב:  <span class="ht">אינטואיציה לבד לא מספיקה: הוספת תנאי יכולה להקל</span></span></div><div class="kbox-b">
 <p>דוגמה נגדית לאינטואיציה "<bdi dir="ltr">HALT</bdi> ועוד תנאי, ולכן קשה לפחות כמו <bdi dir="ltr">HALT</bdi>":</p>
 <div class="f ltr">A = { (p . d) | ⟦p⟧d↓  and  false }</div>
 <p>התנאי <bdi dir="ltr">false</bdi> אף פעם לא מתקיים, ולכן אף זוג לא נכנס לקבוצה:</p>
 <div class="f ltr">A = ∅    ⟹    A ∈ R</div>
 <p>תוכנית ההכרעה: <code>read X; Y := false; write Y</code>. התנאי הנוסף דווקא הקל. וגם בכיוון ההפוך: <bdi dir="ltr">TH</bdi> למטה נראית "קשה יותר" מ-<bdi dir="ltr">HALT</bdi> (יש בה גם חסם זמן), ודווקא היא כריעה. אינטואיציה לבד לא מספיקה, וצריך הוכחה.</p>
 </div></div>
-
-<div class="box exercise"><div class="box-h"><span class="tag">✍ תרגיל</span> <span class="ht">וריאציות על בעיית העצירה</span></div><div class="box-body">
+<div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">וריאציות על בעיית העצירה</span></span></div><div class="kbox-b">
 <div class="f ltr fl">1.  HALT∧ = { (p q d) | ⟦p⟧d↓ and ⟦q⟧d↓ }
 2.  TH    = { (p d n) | p ∈ GOTO-prog,  ⟦p⟧d↓,  time_p(d) ≤ n }     (timed halting)</div>
 <p>האם הן כריעות?</p>
-<details class="sol"><summary>פתרון: <span class="ltr nw">TH ∈ R</span></summary>
+<details class="sol"><summary>פתרון: <span class="ltr nw">TH ∈ R</span></summary><div class="ans">
 <p><strong>תוכנית ההכרעה:</strong> מריצים את <bdi dir="ltr">p</bdi> על <bdi dir="ltr">d</bdi> במפרש <bdi dir="ltr">GOTO</bdi> מפרק 5 (<a href="ch5-int.html#ch5-int">המפרש</a>), עם מונה צעדים <bdi dir="ltr">c</bdi>:</p>
 <ul>
 <li>כל הוראה שמתבצעת מגדילה את <bdi dir="ltr">c</bdi> ב-1.</li>
@@ -460,8 +449,8 @@ in general:  time_p(d) = 3·#d + 1</div>
 <div class="f ltr fl">c = 1, 2, 3  :  still running
 c = 4 = n+1  :  return false      (only 4 steps were simulated)</div>
 <p>(ספירת הצעדים נבדקה בסימולציה: על קלטים באורך 0 עד 4 יוצא <span class="ltr nw">1, 4, 7, 10, 13</span>.)</p>
-</details>
-<details class="sol"><summary>פתרון: <span class="ltr nw">HALT∧ ∉ R</span>, הוכחה מלאה</summary>
+</div></details>
+<details class="sol"><summary>פתרון: <span class="ltr nw">HALT∧ ∉ R</span>, הוכחה מלאה</summary><div class="ans">
 <p>זה אותו תהליך כמו בהוכחות על פונקציות לא חשיבות: מניחים בשלילה שיש תוכנית הכרעה, בונים ממנה תוכנית שמכריעה בעיה שכבר ידוע שאינה כריעה, ומקבלים סתירה. כאן הבעיה הידועה היא <bdi dir="ltr">HALT</bdi>, כי זו הבעיה הלא-כריעה היחידה שאנחנו מכירים בשלב הזה. (בפרק 10 זה ייקרא <a href="chred.html#chRed-what">רדוקציה</a>.)</p>
 <div class="f ltr fl">HALT∧ = { (p q d) | ⟦p⟧d↓  and  ⟦q⟧d↓ }
 HALT  = { (p . d) | ⟦p⟧d↓ }</div>
@@ -491,31 +480,25 @@ write Y</pre>
 <p><strong>שלב 6, סתירה:</strong> <bdi dir="ltr">H'</bdi> מכריעה את <bdi dir="ltr">HALT</bdi>, אבל <span class="ltr nw">HALT ∉ R</span>. לכן ההנחה שגויה, ו-<span class="ltr nw">HALT∧ ∉ R</span>. ∎</p>
 <p><strong>איפה הסתירה:</strong> בקיום של <bdi dir="ltr">H</bdi>. התוכנית <bdi dir="ltr">H'</bdi> עצמה חוקית, היא רק "קוראת ל-<bdi dir="ltr">H</bdi>". זו אותה נקודה כמו ב-<a href="chcomp-halt.html#chComp-indirect">הוכחה בדרך השלילה</a>.</p>
 <p>עם זאת, <span class="ltr nw">HALT∧ ∈ RE</span>, כפי שנראה בהמשך הפרק (<a href="chdec-re.html#chDec-closure">סגירות לחיתוך</a>).</p>
-</details>
-<details class="sol"><summary>ובשפה שאינה מ"ס?</summary>
+</div></details>
+<details class="sol"><summary>ובשפה שאינה מ"ס?</summary><div class="ans">
 <p>שאלה מ-<bdi dir="ltr">comp-8</bdi>: האם בעיית העצירה עבור שפה שאינה בהכרח מ"ס לא כריעה? <strong>לא בהכרח.</strong> למשל ב-<bdi dir="ltr">NOLOOP</bdi> כל תוכנית עוצרת, ולכן <span class="ltr nw">HALT<sub>NOLOOP</sub></span> היא כל הזוגות, וכריעה.</p>
 <p><strong>מוסכמה:</strong> כשכותבים <bdi dir="ltr">HALT</bdi> בלי אינדקס, מתכוונים לשפה מלאה-סבירה כלשהי.</p>
-</details>
+</div></details>
 </div></div>
-
-<div class="box warn"><div class="box-h"><span class="tag">טעות נפוצה</span> <span class="ht">"עצירה" בהגדרה לא אומרת "לא ב-<bdi dir="ltr">R</bdi>"</span></div><div class="box-body">
+<div class="kbox warn"><div class="kbox-h"><span>טעות נפוצה:  <span class="ht">"עצירה" בהגדרה לא אומרת "לא ב-<bdi dir="ltr">R</bdi>"</span></span></div><div class="kbox-b">
 <p>המסקנה: גם כשבהגדרה של קבוצה כתובה עצירה, היא לא בהכרח לא כריעה. ב-<bdi dir="ltr">TH</bdi> מופיעה עצירה, ובכל זאת <span class="ltr nw">TH ∈ R</span>, כי החסם <bdi dir="ltr">n</bdi> נותן נקודת החלטה.</p>
 <p>אותה מלכודת בפונקציות: <a href="chcomp-ex.html#chComp-ex">f10 בפרק 8</a>, שמוגדרת לפי עצירה ובכל זאת קבועה.</p>
 <p><strong>ולמה טיימר לא עוזר ב-<bdi dir="ltr">HALT</bdi>?</strong> כשסף הזמן עובר, עדיין לא יודעים אם התוכנית לא תעצור לעולם או שהיא פשוט איטית. ב-<bdi dir="ltr">TH</bdi> הסף הוא <strong>חלק מהקלט</strong>, ולכן אחריו התשובה ידועה.</p>
 </div></div>
-
-
-<div class="box summary"><div class="box-h"><span class="tag">📌 סיכום</span> <span class="ht">סיכום החלק</span></div><div class="box-body"><ul>
+<div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
 <li><bdi dir="ltr">R</bdi> היא קבוצה של קבוצות.</li>
 <li>כל קבוצה סופית כריעה: <bdi dir="ltr">case</bdi> עם כל האיברים, ותבנית אחרונה שעונה <bdi dir="ltr">false</bdi>.</li>
 <li>ההוכחה מראה שקיימת תוכנית, גם כשלא יודעים לכתוב אותה בפועל.</li>
 </ul></div></div>
-
-
-<div class="pager" data-static><a class="prev" href="chcomp-exams.html">הקודם: 8.4 · מבחני עבר</a><a class="next" href="chdec-re.html">הבא: 9.2 · RE ותכונות סגירות</a></div>
+<div class="pager" data-static=""><a class="prev" href="chcomp-exams.html">הקודם: 8.4 · מבחני עבר</a><a class="next" href="chdec-re.html">הבא: 9.2 · RE ותכונות סגירות</a></div>
 </section>
 
-<div class="foot">מבוסס על כל מצגות הקורס חישוביות. התרגילים והפתרונות נכתבו לפי השאלות הפתוחות שבשקפים; את תוכניות הדוגמה אפשר להריץ במעבדות.</div>
 </div></main>
 </div>
 <script>
