@@ -344,10 +344,10 @@ write Int(hd tl hd PD, tl PD)
 <li><strong>השמה:</strong> הערך החדש של <bdi dir="ltr">X</bdi> הוא פשוט הערך של <bdi dir="ltr">E</bdi>.</li>
 <li><strong>שרשור:</strong> קודם מבצעים <bdi dir="ltr">C1</bdi> על <bdi dir="ltr">X</bdi>, ואת התוצאה (הערך של <bdi dir="ltr">X</bdi> אחרי <bdi dir="ltr">C1</bdi>) מעבירים כ-<bdi dir="ltr">X</bdi> ל-<bdi dir="ltr">C2</bdi>.</li>
 <li><strong>while:</strong> זו השורה המעניינת. אם התנאי מתקיים, מבצעים את הגוף פעם אחת ו<strong>מפרשים שוב את כל פקודת ה-<bdi dir="ltr">while</bdi></strong> (<bdi dir="ltr">S</bdi> עצמה) על התוצאה. הרקורסיה מחליפה את הלולאה. אם התנאי לא מתקיים, <bdi dir="ltr">X</bdi> לא משתנה.</li>
-<li><strong>if:</strong> חישוב התנאי <span class="ltr nw">Int(E, X)</span> לא משנה את <bdi dir="ltr">X</bdi>, ולכן <bdi dir="ltr">C1</bdi> או <bdi dir="ltr">C2</bdi> רצות על ה-<bdi dir="ltr">X</bdi> המקורי. סטודנט שאל את זה בשיעור 11, והמרצה: "האיקס לא משתנה כאן". ביטוי רק מחשב ערך. <bdi dir="ltr">X</bdi> יכול להשתנות רק בתוך פקודה.</li>
+<li><strong>if:</strong> חישוב התנאי <span class="ltr nw">Int(E, X)</span> לא משנה את <bdi dir="ltr">X</bdi>, ולכן <bdi dir="ltr">C1</bdi> או <bdi dir="ltr">C2</bdi> רצות על ה-<bdi dir="ltr">X</bdi> המקורי. ביטוי רק מחשב ערך. <bdi dir="ltr">X</bdi> יכול להשתנות רק בתוך פקודה.</li>
 </ul>
-<div class="box warn"><div class="box-h"><span class="tag">דגש מהשיעור</span> <span class="ht"><bdi dir="ltr">C</bdi> מול <bdi dir="ltr">C*</bdi> בשורת ה-<bdi dir="ltr">while</bdi></span></div><div class="box-body">
-<p>המרצה כתב בלוח את השורה עם שני שמות שונים, וביקש: "הבדילו בין <bdi dir="ltr">C</bdi> ל-<bdi dir="ltr">C*</bdi>".</p>
+<div class="box warn"><div class="box-h"><span class="tag">שימו לב</span> <span class="ht"><bdi dir="ltr">C</bdi> מול <bdi dir="ltr">C*</bdi> בשורת ה-<bdi dir="ltr">while</bdi></span></div><div class="box-body">
+<p>כדאי לכתוב את השורה עם שני שמות שונים, <bdi dir="ltr">C</bdi> ו-<bdi dir="ltr">C*</bdi>, כדי לא לבלבל ביניהם.</p>
 <div class="f ltr fl">C  = (while E C*)        the whole while command
 C* = the body
 
@@ -356,11 +356,11 @@ Int(C, X) = if Int(E, X) then Int(C, Int(C*, X)) else X</div>
 <li>הקריאה <strong>הפנימית</strong>, <span class="ltr nw">Int(C*, X)</span>, מבצעת את הגוף פעם אחת.</li>
 <li>הקריאה <strong>החיצונית</strong>, <span class="ltr nw">Int(C, …)</span>, היא שוב על <strong>כל</strong> פקודת ה-<bdi dir="ltr">while</bdi>, כדי לבדוק שוב את התנאי.</li>
 </ul>
-<p>בקוד למעלה <bdi dir="ltr">S</bdi> הוא <bdi dir="ltr">C</bdi> של המרצה, ו-<bdi dir="ltr">C</bdi> שבתבנית <span class="ltr nw">(while E C)</span> הוא <bdi dir="ltr">C*</bdi>. המרצה: "המקרה הכי מורכב ... יש לנו שתי רקורסיות".</p>
+<p>בקוד למעלה <bdi dir="ltr">S</bdi> הוא <bdi dir="ltr">C</bdi>, ו-<bdi dir="ltr">C</bdi> שבתבנית <span class="ltr nw">(while E C)</span> הוא <bdi dir="ltr">C*</bdi>. זה המקרה המורכב ביותר, כי יש בו שתי קריאות רקורסיביות.</p>
 </div></div>
 
-<div class="box example"><div class="box-h"><span class="tag">דוגמה מהשיעור</span> <span class="ht">הרצה יבשה של <bdi dir="ltr">Int</bdi> על ביטוי</span></div><div class="box-body">
-<p>המרצה חישב בלוח את <code>hd tl X</code> בשיטת "פתיחה וקיפול": קודם פותחים את הרקורסיה עד <span class="ltr nw">(var 1)</span>, ואז מקפלים חזרה. הקלט בתמלול לא ברור, ולכן כאן נבחר:</p>
+<div class="box example"><div class="box-h"><span class="tag">דוגמה</span> <span class="ht">הרצה יבשה של <bdi dir="ltr">Int</bdi> על ביטוי</span></div><div class="box-body">
+<p>מחשבים את <code>hd tl X</code> בשיטת "פתיחה וקיפול": קודם פותחים את הרקורסיה עד <span class="ltr nw">(var 1)</span>, ואז מקפלים חזרה. הקלט:</p>
 <div class="f ltr">X = (nil nil) = (nil . (nil . nil))</div>
 <div class="f ltr fl">Int((hd (tl (var 1))), X)
   = hd Int((tl (var 1)), X)
@@ -368,7 +368,7 @@ Int(C, X) = if Int(E, X) then Int(C, Int(C*, X)) else X</div>
   = hd tl (nil . (nil . nil))
   = hd (nil . nil)
   = nil</div>
-<p>ההמשך בשיעור: התוכנית <code>read X; X := hd tl X; write X</code> בתחביר קונקרטי, והמפרש קורא ל-<bdi dir="ltr">Int</bdi> על הגוף שלה:</p>
+<p>ההמשך: התוכנית <code>read X; X := hd tl X; write X</code> בתחביר קונקרטי, והמפרש קורא ל-<bdi dir="ltr">Int</bdi> על הגוף שלה:</p>
 <div class="f ltr fl">p  = ((var 1) (:= (var 1) (hd (tl (var 1)))) (var 1))
 Cp = hd tl p = (:= (var 1) (hd (tl (var 1))))
 
@@ -392,8 +392,8 @@ X  = (nil nil)</div>
 <p>בדקתי את המפרש הזה במפרש <bdi dir="ltr">F</bdi> של המעבדה: על שלוש תוכניות <span class="ltr nw">WHILE<sup>1VAR</sup></span> שונות, כולל <bdi dir="ltr">reverse</bdi> מפרק 5, ועל שלושה קלטים לכל אחת, הוא נותן בדיוק את מה שמפרש ה-<bdi dir="ltr">WHILE</bdi> נותן.</p>
 </div></div>
 
-<div class="box summary"><div class="box-h"><span class="tag">יהיה בתרגיל</span> <span class="ht">תבנית לשאלות <bdi dir="ltr">F</bdi> במטלה 3</span></div><div class="box-body">
-<p>המרצה בשיעור 11: מבנה המפרש "יעזור לכם בשאלות בתרגיל 3 שמתייחסות לשפת <bdi dir="ltr">F</bdi>". מטלה 3 היא האחרונה על המודל החישובי. התבנית:</p>
+<div class="box summary"><div class="box-h"><span class="tag">תבנית</span> <span class="ht">שאלות על <bdi dir="ltr">F</bdi> בעזרת מפרש</span></div><div class="box-body">
+<p>מבנה המפרש שימושי גם בשאלות אחרות על שפת <bdi dir="ltr">F</bdi>. התבנית:</p>
 <ol>
 <li><strong>פונקציה אחת</strong> שמקבלת את הקלט ואת "המצב".</li>
 <li>בתוכה <code>case</code> על <strong>כל סוגי הקלט</strong>: שורה לכל צורה בתחביר הקונקרטי (ביטויים ופקודות).</li>
@@ -410,7 +410,7 @@ write Int("Cp", X)
 <p>אז לכל <bdi dir="ltr">d</bdi> מתקיים:</p>
 <div class="f ltr">⟦q⟧ d  =  ⟦int⟧ (p . d)  =  ⟦p⟧ d</div>
 <p>כלומר <bdi dir="ltr">q</bdi> שקולה ל-<bdi dir="ltr">p</bdi>. ∎</p>
-<p>שימו לב: כאן לא צריך מצמצם (כמו במשפט "מפרש ב-<bdi dir="ltr">WHILE</bdi> מוכיח כוח" בפרק 4). את "הקיבוע" של <bdi dir="ltr">p</bdi> עושים ישירות, כי מחליפים את <code>hd tl hd PD</code> בקבוע. המרצה על כתיבת מצמצם ב-<bdi dir="ltr">F</bdi>: "אל תדאגו, לא נעשה את זה".</p>
+<p>שימו לב: כאן לא צריך מצמצם (כמו במשפט "מפרש ב-<bdi dir="ltr">WHILE</bdi> מוכיח כוח" בפרק 4). את "הקיבוע" של <bdi dir="ltr">p</bdi> עושים ישירות, כי מחליפים את <code>hd tl hd PD</code> בקבוע.</p>
 </div></div>
 
 <div class="box summary"><div class="box-h"><span class="tag">מסקנה</span> <span class="ht"><span class="ltr nw">F ≡ WHILE ≡ GOTO</span></span></div><div class="box-body">

@@ -351,13 +351,13 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <li><strong><bdi dir="ltr">U</bdi> אינה מלאה.</strong> יש תוכניות שלא עוצרות על קלטים מסוימים (למשל <code>while true do X := X</code>), ועליהם <span class="ltr"><span class="ltr nw">U(p, d) = ⊥</span></span>.</li>
 <li><strong><bdi dir="ltr">U</bdi> חשיבה.</strong> המפרש העצמי של השפה מחשב אותה בדיוק (פרק 7: לכל שפה מ"ס יש מפרש עצמי).</li>
 </ul>
-<p><strong>ולמה חשוב שהשפה מ"ס?</strong> המרצה הדגיש את הניגוד: "יש שפות למשל כמו <bdi dir="ltr">NOLOOP</bdi> שהתוכניות תמיד עוצרות". שם:</p>
+<p><strong>ולמה חשוב שהשפה מ"ס?</strong> בשפות כמו <bdi dir="ltr">NOLOOP</bdi> כל התוכניות עוצרות תמיד. שם:</p>
 <div class="f ltr">U_NOLOOP(p, d) ≠ ⊥     for every p, d</div>
 <p>כלומר ב-<bdi dir="ltr">NOLOOP</bdi> הפונקציה <bdi dir="ltr">U</bdi> <strong>מלאה</strong>, וההשלמה היחידה שלה היא היא עצמה. המשפט "שום השלמה של <bdi dir="ltr">U</bdi> אינה חשיבה" (בהמשך הפרק) לא חל עליה, כי <bdi dir="ltr">NOLOOP</bdi> אינה מ"ס.</p>
 </details>
 </div></div>
 <div class="box warn"><div class="box-h"><span class="tag">טעות נפוצה</span> <span class="ht"><bdi dir="ltr">U</bdi> היא פונקציה, המפרש הוא תוכנית</span></div><div class="box-body">
-<p>סטודנט בשיעור 12 (26/11) ערבב בין השניים. המרצה: מגדירים <strong>פונקציות</strong> ומריצים <strong>תוכניות</strong>. "אינטרפרטר זו תוכנית שמריצים".</p>
+<p>קל לערבב בין השניים. מגדירים <strong>פונקציות</strong> ומריצים <strong>תוכניות</strong>. המפרש הוא תוכנית, ולכן אפשר להריץ אותו.</p>
 <div class="tbl"><table>
 <tr><th></th><th><bdi dir="ltr">U</bdi></th><th>המפרש העצמי <bdi dir="ltr">int</bdi></th></tr>
 <tr><td>מה זה</td><td>פונקציה מתמטית: <span class="ltr nw">U(p, d) = ⟦p⟧d</span></td><td>תוכנית בשפה</td></tr>
@@ -367,8 +367,8 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </div></div>
 
 <h3><bdi dir="ltr">U</bdi> כטבלה</h3>
-<p>אפשר לצייר את <bdi dir="ltr">U</bdi> כטבלה אינסופית, כמו שהמרצה צייר בשיעור 12: <strong>שורה לכל תוכנית</strong> <span class="ltr nw">p<sub>1</sub>, p<sub>2</sub>, …</span>, <strong>עמודה לכל קלט</strong>, ובתא שבשורה <bdi dir="ltr">i</bdi> ובעמודה <bdi dir="ltr">j</bdi> את <span class="ltr nw">⟦p<sub>i</sub>⟧d<sub>j</sub></span>.</p>
-<p><strong>למה אפשר לסדר את כל התוכניות בשורות?</strong> המרצה: "כל תוכנית היא מחרוזת באורך סופי, מעל איזשהו אלף בית סופי". לכן אפשר למנות אותן: קודם התוכניות באורך 1, אחר כך באורך 2, וכן הלאה (פרק 1, <a href="ch1.html#ch1-what">במה עוסקת החישוביות</a>).</p>
+<p>אפשר לצייר את <bdi dir="ltr">U</bdi> כטבלה אינסופית: <strong>שורה לכל תוכנית</strong> <span class="ltr nw">p<sub>1</sub>, p<sub>2</sub>, …</span>, <strong>עמודה לכל קלט</strong>, ובתא שבשורה <bdi dir="ltr">i</bdi> ובעמודה <bdi dir="ltr">j</bdi> את <span class="ltr nw">⟦p<sub>i</sub>⟧d<sub>j</sub></span>.</p>
+<p><strong>למה אפשר לסדר את כל התוכניות בשורות?</strong> כל תוכנית היא מחרוזת סופית מעל א"ב סופי. לכן אפשר למנות אותן: קודם התוכניות באורך 1, אחר כך באורך 2, וכן הלאה (פרק 1, <a href="ch1.html#ch1-what">במה עוסקת החישוביות</a>).</p>
 <figure>
 <svg viewBox="0 0 640 300" width="640" role="img" aria-label="טבלת הפונקציה האוניברסלית עם האלכסון">
   <g font-size="13">
@@ -391,7 +391,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
     </g>
   </g>
 </svg>
-<figcaption>שורה <bdi dir="ltr">i</bdi>: התוכנית <span class="ltr nw">p<sub>i</sub></span> רצה על כל הקלטים. עמודה <bdi dir="ltr">j</bdi>: הקלט <span class="ltr nw">d<sub>j</sub></span>, שהוא העץ של התוכנית ה-<bdi dir="ltr">j</bdi> (תוכנית היא עץ, ולכן גם קלט). המרצה בתשובה לסטודנט: בעמודות יש רק עצים שמייצגים תוכניות, לא כל העצים. התאים המודגשים הם האלכסון: כל תוכנית רצה על עצמה.</figcaption>
+<figcaption>שורה <bdi dir="ltr">i</bdi>: התוכנית <span class="ltr nw">p<sub>i</sub></span> רצה על כל הקלטים. עמודה <bdi dir="ltr">j</bdi>: הקלט <span class="ltr nw">d<sub>j</sub></span>, שהוא העץ של התוכנית ה-<bdi dir="ltr">j</bdi> (תוכנית היא עץ, ולכן גם קלט). בעמודות יש רק עצים שמייצגים תוכניות, לא כל העצים. התאים המודגשים הם האלכסון: כל תוכנית רצה על עצמה.</figcaption>
 </figure>
 <div class="box theory"><div class="box-h"><span class="tag">למה "אוניברסלית"</span> <span class="ht"></span></div><div class="box-body">
 <p>תהי <bdi dir="ltr">f</bdi> חשיבה ב-<bdi dir="ltr">L</bdi>. אז יש <bdi dir="ltr">p</bdi> המחשבת אותה:</p>
@@ -403,8 +403,8 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </div></div>
 
 <h2 id="chComp-diag">שיטת הלכסון</h2>
-<div class="box example"><div class="box-h"><span class="tag">דוגמה מהשיעור</span> <span class="ht">האדם שלא נמצא בחדר</span></div><div class="box-body">
-<p>כך המרצה פתח את הנושא בשיעור 11 (23/11). בחדר יש <bdi dir="ltr">n</bdi> אנשים, ולכל אחד רושמים <bdi dir="ltr">n</bdi> תכונות: גובה, משקל, צבע עיניים, וכן הלאה. מקבלים טבלה של <bdi dir="ltr">n</bdi> על <bdi dir="ltr">n</bdi>.</p>
+<div class="box example"><div class="box-h"><span class="tag">דוגמה</span> <span class="ht">האדם שלא נמצא בחדר</span></div><div class="box-body">
+<p>בחדר יש <bdi dir="ltr">n</bdi> אנשים, ולכל אחד רושמים <bdi dir="ltr">n</bdi> תכונות: גובה, משקל, צבע עיניים, וכן הלאה. מקבלים טבלה של <bdi dir="ltr">n</bdi> על <bdi dir="ltr">n</bdi>.</p>
 <p><strong>נבנה אדם חדש:</strong> בתכונה ה-<bdi dir="ltr">i</bdi> הוא שונה מהאדם ה-<bdi dir="ltr">i</bdi>. בגובה הוא שונה מאדם 1, במשקל הוא שונה מאדם 2, וכן הלאה, לאורך האלכסון של הטבלה.</p>
 <p><strong>האם הוא אחד מהאנשים בחדר?</strong> נניח שהוא האדם ה-<bdi dir="ltr">j</bdi>. לפי הבנייה, בתכונה ה-<bdi dir="ltr">j</bdi> הוא שונה מהאדם ה-<bdi dir="ltr">j</bdi>, כלומר שונה מעצמו. סתירה. לכן הוא לא נמצא בחדר.</p>
 <p><strong>אותו מבנה עם תוכניות:</strong> האנשים הם התוכניות, התכונות הן הקלטים (שגם הם תוכניות), והאדם החדש הוא פונקציה ששונה מכל תוכנית "בתכונה שלה", כלומר בריצה על עצמה. פונקציה כזו לא נמצאת "בחדר" של הפונקציות החשיבות.</p>
@@ -415,7 +415,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <p><strong>משפט:</strong> פונקציה שמקיימת את תנאי הלכסון ביחס ל-<bdi dir="ltr">L</bdi> <strong>אינה חשיבה ב-<bdi dir="ltr">L</bdi></strong>. אם <bdi dir="ltr">L</bdi> מלאה, היא אינה חשיבה בכלל.</p>
 <p>הסיבה: לכל <bdi dir="ltr">p</bdi>, הפונקציה <bdi dir="ltr">f</bdi> שונה מ-<span class="ltr nw">⟦p⟧</span> לפחות בנקודה אחת (בנקודה <bdi dir="ltr">p</bdi>). כלומר <span class="ltr"><span class="ltr nw">f ≠ ⟦p⟧</span></span> לכל <bdi dir="ltr">p</bdi>, וזו בדיוק המשמעות של "<bdi dir="ltr">f</bdi> אינה חשיבה".</p>
 <p>היתרון: בדרך כלל <strong>קל לבדוק</strong> אם תנאי הלכסון מתקיים.</p>
-<p><strong>דרישה "שלילית":</strong> התנאי קובע רק מה אסור ל-<span class="ltr nw">f(p)</span> להיות, ולא מה הוא כן. המרצה: "אני רק אומר מה היא לא צריכה לקבל". לכן יש <strong>אינסוף</strong> פונקציות שמקיימות אותו (ראו ההכללה אחרי ניסיון 3).</p>
+<p><strong>דרישה "שלילית":</strong> התנאי קובע רק מה אסור ל-<span class="ltr nw">f(p)</span> להיות, ולא מה הוא כן. לכן יש <strong>אינסוף</strong> פונקציות שמקיימות אותו (ראו ההכללה אחרי ניסיון 3).</p>
 </div></div>
 <div class="box warn"><div class="box-h"><span class="tag">חשוב</span> <span class="ht">מה זה "שונה" כש-⊥ מעורב</span></div><div class="box-body">
 <p>⊥ הוא ערך כמו כל ערך אחר לצורך ההשוואה: <span class="ltr"><span class="ltr nw">f(p) ≠ ⟦p⟧p</span></span> מתקיים אם אחד מהם מוגדר והשני לא, או ששניהם מוגדרים ושונים. אם שניהם ⊥, הם <strong>שווים</strong>, והתנאי נכשל.</p>
@@ -454,8 +454,8 @@ f(p) = x               if ⟦p⟧p = ⊥</div>
 <p>לכן <bdi dir="ltr">f</bdi> מקיימת את תנאי הלכסון ו<strong>אינה חשיבה</strong>. (ב-<bdi dir="ltr">comp-7</bdi> אותה פונקציה מופיעה עם הזיווג בכיוון ההפוך, <span class="ltr nw">(⟦p⟧p . nil)</span>, והטיעון זהה.)</p>
 </details>
 </div></div>
-<div class="box example"><div class="box-h"><span class="tag">דוגמה מהשיעור</span> <span class="ht">משפחה אינסופית: <span class="ltr nw">G(p)</span> במקום קבוע</span></div><div class="box-body">
-<p>בשיעור 12 המרצה הכליל את ניסיון 3: במקום העץ הקבוע <bdi dir="ltr">x</bdi> אפשר לשים "כל פונקציה מלאה <bdi dir="ltr">G</bdi> על <bdi dir="ltr">p</bdi>". למשל הגודל של <bdi dir="ltr">p</bdi>:</p>
+<div class="box example"><div class="box-h"><span class="tag">הכללה</span> <span class="ht">משפחה אינסופית: <span class="ltr nw">G(p)</span> במקום קבוע</span></div><div class="box-body">
+<p>אפשר להכליל את ניסיון 3: במקום העץ הקבוע <bdi dir="ltr">x</bdi> שמים <span class="ltr nw">G(p)</span>, כש-<bdi dir="ltr">G</bdi> היא פונקציה מלאה כלשהי. למשל הגודל של <bdi dir="ltr">p</bdi>:</p>
 <div class="f ltr fl">f(p) = (⟦p⟧p . nil)    if ⟦p⟧p↓
 f(p) = nil^|p|         if ⟦p⟧p↑</div>
 <p><strong>בדיקת תנאי הלכסון, מקרה 1:</strong> <bdi dir="ltr">p</bdi> עוצרת על <bdi dir="ltr">p</bdi> עם ערך <bdi dir="ltr">v</bdi>.</p>
@@ -468,8 +468,8 @@ f(p) ≠ v = ⟦p⟧p</div>
 f(p) ≠ ⟦p⟧p</div>
 <p>בשני המקרים התנאי מתקיים, ולכן <bdi dir="ltr">f</bdi> אינה חשיבה. כל פונקציה מלאה <span class="ltr nw">G(p)</span> מתאימה, כל עוד הערך מוגדר.</p>
 </div></div>
-<div class="box warn"><div class="box-h"><span class="tag">שאלה מהשיעור</span> <span class="ht">"איך הפונקציה יודעת ש-<bdi dir="ltr">p</bdi> לא עוצרת?"</span></div><div class="box-body">
-<p>סטודנט בשיעור 12 טען שהגדרה כזו "לא חוקית". המרצה: "כהגדרה של פונקציה זו הגדרה לגיטימית". פונקציה היא רק התאמה בין קלט לפלט, והיא לא צריכה "לדעת" כלום. מי שצריכה לדעת היא <strong>תוכנית</strong> שמחשבת אותה, ובדיוק בגלל זה אין תוכנית כזו.</p>
+<div class="box warn"><div class="box-h"><span class="tag">שאלה נפוצה</span> <span class="ht">"איך הפונקציה יודעת ש-<bdi dir="ltr">p</bdi> לא עוצרת?"</span></div><div class="box-body">
+<p>ההגדרה הזו חוקית לגמרי. פונקציה היא רק התאמה בין קלט לפלט, והיא לא צריכה "לדעת" כלום. מי שצריכה לדעת היא <strong>תוכנית</strong> שמחשבת אותה, ובדיוק בגלל זה אין תוכנית כזו.</p>
 </div></div>
 <div class="keypoint">ההבדל בין ניסיון 2 לניסיון 3 הוא כל הסיפור: ב-3 הפונקציה צריכה "לדעת" אם <bdi dir="ltr">p</bdi> עוצרת על <bdi dir="ltr">p</bdi>, כדי להחזיר <bdi dir="ltr">x</bdi>. זה מה שאף תוכנית לא יכולה לעשות.</div>
 

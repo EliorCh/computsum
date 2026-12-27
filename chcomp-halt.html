@@ -350,11 +350,11 @@ write Y</pre>
 </ol>
 </div></div>
 <div class="box warn"><div class="box-h"><span class="tag">טעות נפוצה</span> <span class="ht">איפה בדיוק הסתירה?</span></div><div class="box-body">
-<p>השאלה הזו חזרה בשני שיעורים (12 ו-13). סטודנטים לא הבינו את "הקפיצה האחרונה", ושאלו: "אולי יש תוכנית אחרת שמחשבת את <bdi dir="ltr">g</bdi>, בדרך אחרת?"</p>
+<p>הצעד האחרון בהוכחה מבלבל. אפשר לשאול: "אולי יש תוכנית אחרת שמחשבת את <bdi dir="ltr">g</bdi>, בדרך אחרת?"</p>
 <ul>
 <li>התוכנית שבנינו (<bdi dir="ltr">trick</bdi> או <bdi dir="ltr">Q</bdi>) היא <strong>חוקית לגמרי</strong>: השמות, קריאה לתוכנית אחרת, <bdi dir="ltr">hd</bdi>. אין בה שום דבר בעייתי.</li>
-<li>הדבר היחיד שבעייתי הוא <strong>ההנחה</strong> שיש תוכנית <code>compute-g</code>. המרצה: "מה הדבר היחידי שיכול להיות בעייתי ... זו הנחה בשלילה".</li>
-<li>הסתירה לא תלויה באיזו תוכנית בחרנו בשביל <bdi dir="ltr">g</bdi>. היא מראה שאם יש <strong>תוכנית כלשהי</strong> שמחשבת את <bdi dir="ltr">g</bdi>, אז יש תוכנית שמחשבת פונקציה לא חשיבה. לכן אין אף תוכנית כזו. המרצה: "זאת הסתירה, לא התוכנית עצמה".</li>
+<li>הדבר היחיד שבעייתי הוא <strong>ההנחה</strong> שיש תוכנית <code>compute-g</code>. זו ההנחה בשלילה, ולכן היא זו שנופלת.</li>
+<li>הסתירה לא תלויה באיזו תוכנית בחרנו בשביל <bdi dir="ltr">g</bdi>. היא מראה שאם יש <strong>תוכנית כלשהי</strong> שמחשבת את <bdi dir="ltr">g</bdi>, אז יש תוכנית שמחשבת פונקציה לא חשיבה. לכן אין אף תוכנית כזו.</li>
 </ul>
 </div></div>
 
@@ -386,12 +386,12 @@ if H(P . D) then Y := int(P . D)    // safe: P halts on D
 else Y := nil;
 write Y</pre>
 <p>התוכנית הזו עוצרת תמיד, ומחזירה את <span class="ltr nw">⟦p⟧d</span> בכל מקום שהוא מוגדר. זו השלמה של <bdi dir="ltr">U</bdi>, ולפי המשפט היא לא חשיבה. סתירה.</p>
-<p>בשיעור 13 אותה הוכחה הופיעה כ"<bdi dir="ltr">F6</bdi> אינה חשיבה, ברדוקציה מ-<bdi dir="ltr">F1</bdi>" (<a href="chcomp-ex.html#chComp-ex">ראו f6 למטה</a>). זו <strong>אותה תוכנית</strong>: <bdi dir="ltr">F1</bdi> היא בדיוק השלמה של <bdi dir="ltr">U</bdi>.</p>
+<p>אותה הוכחה מופיעה גם בצורה "<bdi dir="ltr">f6</bdi> אינה חשיבה, ברדוקציה מ-<bdi dir="ltr">f1</bdi>" (<a href="chcomp-ex.html#chComp-ex">ראו שם</a>). זו <strong>אותה תוכנית</strong>: <bdi dir="ltr">f1</bdi> היא בדיוק השלמה של <bdi dir="ltr">U</bdi>.</p>
 </div></div>
-<div class="box warn"><div class="box-h"><span class="tag">דגש מהשיעור</span> <span class="ht">"לכל תוכנית ולכל קלט"</span></div><div class="box-body">
-<p>לתוכניות מסוימות קל מאוד לדעת אם הן עוצרות. למשל, תוכנית שתמיד מחזירה 2 עוצרת על כל קלט. המרצה: "יש תוכניות קונקרטיות שקל להחליט אם הן עוצרות".</p>
+<div class="box warn"><div class="box-h"><span class="tag">שימו לב</span> <span class="ht">"לכל תוכנית ולכל קלט"</span></div><div class="box-body">
+<p>לתוכניות מסוימות קל מאוד לדעת אם הן עוצרות. למשל, תוכנית שתמיד מחזירה 2 עוצרת על כל קלט.</p>
 <p>הטענה היא שאין <strong>אלגוריתם אחד</strong> שעונה נכון <strong>לכל</strong> זוג של תוכנית וקלט.</p>
-<p>עוד הערה מהשיעור: ההסבר בלוח עם תרשים של <bdi dir="ltr">Q</bdi> "לא ממש הוכחה". ההוכחה המלאה היא דרך המשפט על השלמות של <bdi dir="ltr">U</bdi>, כמו למעלה. על ההוכחות בפרק המרצה אמר: "תחזרו על זה בבית".</p>
+<p>תרשים של <bdi dir="ltr">Q</bdi> עוזר לאינטואיציה, אבל הוא לא הוכחה. ההוכחה המלאה היא דרך המשפט על השלמות של <bdi dir="ltr">U</bdi>, כמו למעלה.</p>
 </div></div>
 
 

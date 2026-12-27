@@ -384,12 +384,12 @@ write Y</pre>
 <tr><td><strong>succ</strong> (הוספת 1)</td><td class="mono">read X; X := cons nil X; write X</td><td class="mono"><span class="ltr nw">⟦succ⟧ nil^n = nil^(n+1)</span></td></tr>
 <tr><td><strong>pred</strong> (החסרת 1)</td><td class="mono">read X; X := tl X; write X</td><td class="mono"><span class="ltr">⟦pred⟧ nil^(n+1) = nil^n,  ⟦pred⟧ nil = nil</span></td></tr>
 </table></div>
-<div class="box warn"><div class="box-h"><span class="tag">מההרצאה</span> <span class="ht">מלכודת ב-<bdi dir="ltr">succ</bdi>: הסדר של <bdi dir="ltr">cons</bdi></span></div><div class="box-body">
+<div class="box warn"><div class="box-h"><span class="tag">שימו לב</span> <span class="ht">מלכודת ב-<bdi dir="ltr">succ</bdi>: הסדר של <bdi dir="ltr">cons</bdi></span></div><div class="box-body">
 <p><code>cons nil X</code> מוסיף <bdi dir="ltr">nil</bdi> <strong>בתחילת</strong> הרשימה <bdi dir="ltr">X</bdi>, ולכן מגדיל את המספר ב-1. הכתיב ההפוך, <code>cons X nil</code>, עושה משהו אחר לגמרי: הוא עוטף את <bdi dir="ltr">X</bdi> ברשימה עם איבר אחד.</p>
 <div class="f ltr">X = nil²  = (nil nil)
 cons nil X  =  (nil nil nil)  =  nil³       correct
 cons X nil  =  ((nil nil))                 a list of length 1</div>
-<p>וגם ב-<bdi dir="ltr">pred</bdi> כדאי לבדוק את מקרה הקצה: <span class="ltr nw">tl nil = nil</span>, ולכן הקודם של 0 יוצא 0. בשיעור הודגש לבדוק תמיד מה התוכנית עושה על 0.</p>
+<p>וגם ב-<bdi dir="ltr">pred</bdi> כדאי לבדוק את מקרה הקצה: <span class="ltr nw">tl nil = nil</span>, ולכן הקודם של 0 יוצא 0. תמיד כדאי לבדוק מה התוכנית עושה על 0.</p>
 </div></div>
 
 <div class="box example"><div class="box-h"><span class="tag">דוגמה</span> <span class="ht"><bdi dir="ltr">add</bdi>: חיבור מספרים אונריים</span></div><div class="box-body">

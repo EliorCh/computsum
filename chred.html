@@ -373,7 +373,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 (2)  B ∈ RE    ⟹  A ∈ RE
 (3)  B ∈ coRE  ⟹  A ∈ coRE</div>
 <p><strong>הוכחה בקצרה:</strong> אם <span class="ltr nw">p<sub>B</sub></span> מכריעה את <bdi dir="ltr">B</bdi>, אז "הרץ את <bdi dir="ltr">r</bdi>, ועל התוצאה הרץ את <span class="ltr nw">p<sub>B</sub></span>" מכריעה את <bdi dir="ltr">A</bdi>. סעיף (2) זהה עם הכרעה חלקית, וסעיף (3) נובע מסעיף (2) ומטענה 1.</p>
-<details class="sol"><summary>ההוכחה המלאה, כמו בשיעור 16 (10/12)</summary>
+<details class="sol"><summary>ההוכחה המלאה</summary>
 <p><strong>סעיף (1).</strong> נתון: <span class="ltr nw">B ∈ R</span>, כלומר יש תוכנית הכרעה <span class="ltr nw">p<sub>B</sub></span>. ונתונה רדוקציה <bdi dir="ltr">r</bdi> מ-<bdi dir="ltr">A</bdi> ל-<bdi dir="ltr">B</bdi>. נגדיר את <span class="ltr nw">p<sub>A</sub></span>:</p>
 <pre class="wh">read X;
 Z := r(X);       // translate the input
@@ -395,7 +395,7 @@ d ∉ A
 d ∉ A  ⟹  r(d) ∉ B  ⟹  pB(r(d)) = ⊥     ⟹  pA(d) = ⊥</div>
 <p><strong>סעיף (3).</strong> נובע מסעיף (2). <span class="ltr nw">B ∈ coRE</span> פירושו <span class="ltr nw">B̄ ∈ RE</span>. לפי טענה 1, אותה <bdi dir="ltr">r</bdi> היא גם רדוקציה מ-<span class="ltr nw">Ā</span> ל-<span class="ltr nw">B̄</span>. לכן לפי סעיף (2) <span class="ltr nw">Ā ∈ RE</span>, כלומר <span class="ltr nw">A ∈ coRE</span>. ∎</p>
 </details>
-<p><strong>המשמעות של <span class="ltr nw">≤</span>:</strong> זה אי-שוויון של <strong>קושי חישובי</strong>, לא של גודל הקבוצות. המרצה: רדוקציה מ-<bdi dir="ltr">A</bdi> ל-<bdi dir="ltr">B</bdi> נותנת דרך עוקפת לפתור את <bdi dir="ltr">A</bdi> בעזרת <bdi dir="ltr">B</bdi>. לכן <bdi dir="ltr">A</bdi> לא יכולה להיות קשה יותר מ-<bdi dir="ltr">B</bdi>, אבל היא יכולה להיות קלה יותר: אם <span class="ltr nw">B ∈ RE</span>, אז <bdi dir="ltr">A</bdi> יכולה להיות ב-<span class="ltr nw">RE \ R</span> או כבר ב-<bdi dir="ltr">R</bdi>, אבל לא מחוץ ל-<bdi dir="ltr">RE</bdi>.</p>
+<p><strong>המשמעות של <span class="ltr nw">≤</span>:</strong> זה אי-שוויון של <strong>קושי חישובי</strong>, לא של גודל הקבוצות. רדוקציה מ-<bdi dir="ltr">A</bdi> ל-<bdi dir="ltr">B</bdi> נותנת דרך עוקפת לפתור את <bdi dir="ltr">A</bdi> בעזרת <bdi dir="ltr">B</bdi>. לכן <bdi dir="ltr">A</bdi> לא יכולה להיות קשה יותר מ-<bdi dir="ltr">B</bdi>, אבל היא יכולה להיות קלה יותר: אם <span class="ltr nw">B ∈ RE</span>, אז <bdi dir="ltr">A</bdi> יכולה להיות ב-<span class="ltr nw">RE \ R</span> או כבר ב-<bdi dir="ltr">R</bdi>, אבל לא מחוץ ל-<bdi dir="ltr">RE</bdi>.</p>
 <p><strong>מסקנות</strong> (אותו משפט, בניסוח השלילה). אם <span class="ltr"><span class="ltr nw">A ≤rec B</span></span>, אז:</p>
 <div class="f ltr">(1)  A ∉ R     ⟹  B ∉ R
 (2)  A ∉ RE    ⟹  B ∉ RE

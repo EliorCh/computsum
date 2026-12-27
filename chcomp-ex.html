@@ -319,12 +319,12 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <dt>מקרה אי-העצירה</dt><dd>הקלטים שעליהם התוכנית לא עוצרת. אם הפונקציה צריכה להחזיר שם ערך, צריך לזהות את המקרה.</dd>
 </dl></div></div>
 
-<h2 id="chComp-ex">בדיקת חישוביות: עשר דוגמאות (<bdi dir="ltr">comp-7</bdi>, שיעור 13)</h2>
-<p>בכל הדוגמאות <span class="ltr nw">p ∈ WHILE-prog</span> ו-<span class="ltr nw">d ∈ D</span>. לכל אחת: האם היא חשיבה, ובאיזו שיטה? המספור של f1 עד f5 זהה למספור במצגת ובשיעור 13 (30/11). את f6 עד f10 המרצה הוסיף בשיעור.</p>
-<div class="box warn"><div class="box-h"><span class="tag">המסר המרכזי של השיעור</span> <span class="ht">הקושי הוא לזהות באיזה מקרה אנחנו</span></div><div class="box-body">
-<p>בכל הפונקציות כאן הפעולות עצמן טריוויאליות: להוסיף <bdi dir="ltr">nil</bdi>, להוריד <bdi dir="ltr">nil</bdi>, להחזיר קבוע. המרצה: "הקושי הוא לא החישוב עצמו של הפונקציה, אלא זיהוי באיזה מקרה" אנחנו.</p>
+<h2 id="chComp-ex">בדיקת חישוביות: עשר דוגמאות (<bdi dir="ltr">comp-7</bdi>)</h2>
+<p>בכל הדוגמאות <span class="ltr nw">p ∈ WHILE-prog</span> ו-<span class="ltr nw">d ∈ D</span>. לכל אחת: האם היא חשיבה, ובאיזו שיטה?</p>
+<div class="box warn"><div class="box-h"><span class="tag">המסר המרכזי</span> <span class="ht">הקושי הוא לזהות באיזה מקרה אנחנו</span></div><div class="box-body">
+<p>בכל הפונקציות כאן הפעולות עצמן טריוויאליות: להוסיף <bdi dir="ltr">nil</bdi>, להוריד <bdi dir="ltr">nil</bdi>, להחזיר קבוע. הקושי הוא לא החישוב עצמו, אלא הזיהוי באיזה מקרה אנחנו.</p>
 <ul>
-<li>אם במקרה של אי-עצירה הפונקציה היא ⊥, <strong>לא צריך לזהות</strong> את המקרה. מריצים במפרש "בלי חשש": אם <bdi dir="ltr">p</bdi> לא עוצרת, גם המפרש לא עוצר, וזה בדיוק ⊥. המרצה: "דווקא החלקיות ... היא זו שמאפשרת".</li>
+<li>אם במקרה של אי-עצירה הפונקציה היא ⊥, <strong>לא צריך לזהות</strong> את המקרה. מריצים במפרש "בלי חשש": אם <bdi dir="ltr">p</bdi> לא עוצרת, גם המפרש לא עוצר, וזה בדיוק ⊥. כלומר, דווקא החלקיות של הפונקציה היא שמאפשרת לחשב אותה.</li>
 <li>אם במקרה של אי-עצירה הפונקציה מחזירה ערך (למשל <bdi dir="ltr">nil</bdi>), צריך לזהות שהתוכנית לא עוצרת. זו מהות בעיית העצירה, ולכן בדרך כלל הפונקציה לא חשיבה.</li>
 </ul>
 </div></div>
@@ -363,7 +363,7 @@ f5(p, d) = ⊥         if ⟦p⟧d↑</div>
 <p><strong>חשיבה:</strong></p>
 <pre class="wh">read (P . D); X := int(P . D); Y := int(P . nil); write Y</pre>
 <p>אם <bdi dir="ltr">p</bdi> לא עוצרת על <bdi dir="ltr">d</bdi>, השורה הראשונה לא מסתיימת (⊥, כנדרש). אחרת מריצים את <bdi dir="ltr">p</bdi> על <bdi dir="ltr">nil</bdi>, ומחזירים את התוצאה. אם גם הריצה הזו לא עוצרת, אז <span class="ltr"><span class="ltr nw">⟦p⟧nil = ⊥</span></span>, וזה עדיין מה ש-<bdi dir="ltr">f5</bdi> מגדירה.</p>
-<p><strong>טעות נפוצה מהשיעור:</strong> לנסות "להחליף" את <bdi dir="ltr">d</bdi> ב-<bdi dir="ltr">nil</bdi>, או לחשוב שצריך לבדוק עצירה על <bdi dir="ltr">nil</bdi>. <bdi dir="ltr">d</bdi> קבוע, הערך מוגדר בנקודה <span class="ltr nw">(p . d)</span>, ואין בעיה להריץ את המפרש פעמיים.</p>
+<p><strong>טעות נפוצה:</strong> לנסות "להחליף" את <bdi dir="ltr">d</bdi> ב-<bdi dir="ltr">nil</bdi>, או לחשוב שצריך לבדוק עצירה על <bdi dir="ltr">nil</bdi>. <bdi dir="ltr">d</bdi> קבוע, הערך מוגדר בנקודה <span class="ltr nw">(p . d)</span>, ואין בעיה להריץ את המפרש פעמיים.</p>
 </details>
 </div></div>
 
@@ -390,7 +390,7 @@ f7(p, d) = nil       if ⟦p⟧d↑</div>
 QP := fix(P . D);        // QP satisfies ⟦QP⟧x = ⟦P⟧D for every x
 Y  := p7(QP . D);
 write Y</pre>
-<p><strong>הרעיון:</strong> המקבע בונה תוכנית <bdi dir="ltr">QP</bdi> שמתעלמת מהקלט שלה ומחזירה תמיד את <span class="ltr nw">⟦p⟧d</span>. לכן "הערך על <bdi dir="ltr">nil</bdi>" שלה הוא בדיוק הערך שאנחנו רוצים. המרצה: "זה בדיוק הפלט של" המקבע.</p>
+<p><strong>הרעיון:</strong> המקבע בונה תוכנית <bdi dir="ltr">QP</bdi> שמתעלמת מהקלט שלה ומחזירה תמיד את <span class="ltr nw">⟦p⟧d</span>. לכן "הערך על <bdi dir="ltr">nil</bdi>" שלה הוא בדיוק הערך שאנחנו רוצים.</p>
 <p><strong>מקרה 1:</strong> <bdi dir="ltr">p</bdi> עוצרת על <bdi dir="ltr">d</bdi>.</p>
 <div class="f ltr fl">⟦QP⟧x = ⟦p⟧d ≠ ⊥    for every x
 in particular ⟦QP⟧d↓
@@ -424,7 +424,7 @@ C  := p9(P1 . D);
 if C then Y := true else Y := false;
 write Y</pre>
 <p>אם <bdi dir="ltr">p</bdi> עוצרת, <bdi dir="ltr">C</bdi> הוא מספר הצעדים, שונה מ-<bdi dir="ltr">nil</bdi>, ו-<bdi dir="ltr">Q</bdi> מחזירה <bdi dir="ltr">true</bdi>. אם לא, <span class="ltr nw">C = nil</span>, ו-<bdi dir="ltr">Q</bdi> מחזירה <bdi dir="ltr">false</bdi>. סתירה.</p>
-<p><strong>למה <code>add-skip</code>? נקודה עדינה שלא עלתה בשיעור.</strong> תוכנית <bdi dir="ltr">GOTO</bdi> בלי הוראות עוצרת אחרי 0 צעדים, ו-0 מקודד כ-<bdi dir="ltr">nil</bdi>. בלי התיקון, <bdi dir="ltr">Q</bdi> הייתה מחזירה <bdi dir="ltr">false</bdi> על תוכנית שעוצרת. מוסיפים ל-<bdi dir="ltr">p</bdi> הוראה ריקה בהתחלה (כמו בדוגמה 3 של <a href="chdec-dovetail.html#chDec-examples">דוגמאות לסיווג</a>), וכך כל ריצה שעוצרת לוקחת לפחות צעד אחד. ההוראה הנוספת לא משנה אם <bdi dir="ltr">p</bdi> עוצרת.</p>
+<p><strong>למה <code>add-skip</code>? נקודה עדינה.</strong> תוכנית <bdi dir="ltr">GOTO</bdi> בלי הוראות עוצרת אחרי 0 צעדים, ו-0 מקודד כ-<bdi dir="ltr">nil</bdi>. בלי התיקון, <bdi dir="ltr">Q</bdi> הייתה מחזירה <bdi dir="ltr">false</bdi> על תוכנית שעוצרת. מוסיפים ל-<bdi dir="ltr">p</bdi> הוראה ריקה בהתחלה (כמו בדוגמה 3 של <a href="chdec-dovetail.html#chDec-examples">דוגמאות לסיווג</a>), וכך כל ריצה שעוצרת לוקחת לפחות צעד אחד. ההוראה הנוספת לא משנה אם <bdi dir="ltr">p</bdi> עוצרת.</p>
 </details>
 </div>
 </div></div>
@@ -441,7 +441,7 @@ f10(p) = 3      in both cases</div>
 </details>
 </div></div>
 <div class="box warn"><div class="box-h"><span class="tag">אזהרה</span> <span class="ht">"מוגדרת לפי עצירה" זו אינטואיציה, לא הוכחה</span></div><div class="box-body">
-<p>ההגדרה של <bdi dir="ltr">f10</bdi> "נראית" תלויה בעצירה, אבל יש לה ייצוג אחר שלא תלוי בעצירה. המרצה: "לפעמים האינטואיציה מתעתעת".</p>
+<p>ההגדרה של <bdi dir="ltr">f10</bdi> "נראית" תלויה בעצירה, אבל יש לה ייצוג אחר שלא תלוי בעצירה. כאן האינטואיציה מטעה.</p>
 <p>לכן במבחן לא כותבים "הפונקציה תלויה בשאלה אם <bdi dir="ltr">p</bdi> עוצרת, ולכן לא חשיבה". צריך הוכחה: לכסון, השלמה של <bdi dir="ltr">U</bdi>, או רדוקציה.</p>
 </div></div>
 
@@ -452,8 +452,8 @@ f10(p) = 3      in both cases</div>
 <li><strong>דרך השלילה:</strong> "נניח שאפשר לחשב את <bdi dir="ltr">g</bdi>, אז אפשר לחשב גם את <bdi dir="ltr">h</bdi>, אבל <bdi dir="ltr">h</bdi> ידועה כלא חשיבה".</li>
 </ol>
 <p>וסימן מהיר לחשיבות: אם בכל מקרה שבו התוכנית לא עוצרת, גם הפונקציה היא ⊥ (כמו <bdi dir="ltr">f4, f5, f8</bdi>), כנראה שמספיק להריץ במפרש.</p>
-<p><strong>הרדוקציה היא הטכניקה הנפוצה ביותר</strong>, כי רוב הפונקציות לא "נופלות בדיוק" על הלכסון או על ההשלמה של <bdi dir="ltr">U</bdi>. המרצה: "לא חייבים להגיע לאף אחת כל הזמן". מספיק להגיע לפונקציה כלשהי שכבר ידוע שהיא לא חשיבה, כמו ש-<bdi dir="ltr">f9</bdi> מגיעה ל-<bdi dir="ltr">f6</bdi>.</p>
-<p><strong>פונקציה ושיטה</strong> (המרצה סיכם את ארבע הראשונות: "<bdi dir="ltr">F1</bdi> בדיוק טענה 2, <bdi dir="ltr">F2</bdi> רדוקציה מ-<bdi dir="ltr">F1</bdi>, <bdi dir="ltr">F3</bdi> טענה 1"):</p>
+<p><strong>הרדוקציה היא הטכניקה הנפוצה ביותר</strong>, כי רוב הפונקציות לא "נופלות בדיוק" על הלכסון או על ההשלמה של <bdi dir="ltr">U</bdi>. לא חייבים להגיע דווקא לאחת מהן. מספיק להגיע לפונקציה כלשהי שכבר ידוע שהיא לא חשיבה, כמו ש-<bdi dir="ltr">f9</bdi> מגיעה ל-<bdi dir="ltr">f6</bdi>.</p>
+<p><strong>פונקציה ושיטה:</strong></p>
 <div class="tbl"><table>
 <tr><th>פונקציה</th><th>חשיבה?</th><th>שיטה</th></tr>
 <tr><td>f1</td><td>לא</td><td>השלמה של <bdi dir="ltr">U</bdi> (טענה 2)</td></tr>

@@ -374,7 +374,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <div class="box warn"><div class="box-h"><span class="tag">טעות נפוצה</span> <span class="ht">כיוון הגרירה: שפת <bdi dir="ltr">FOR</bdi></span></div><div class="box-body">
 <p>המשפט אומר:</p>
 <div class="f ltr">L is reasonably complete   ⟹   L has a self-interpreter</div>
-<p>לשפת <bdi dir="ltr">FOR</bdi> (<bdi dir="ltr">WHILE</bdi> עם לולאת מונה במקום <bdi dir="ltr">while</bdi>, ממטלה 2) <strong>אין</strong> מפרש עצמי. אבל המרצה הדגיש בשיעור 11: "זה נכון שאין לה, אבל זה לא נובע מהטענה הזאת". המשפט לא אומר שום דבר על שפות שאינן מ"ס.</p>
+<p>לשפת <bdi dir="ltr">FOR</bdi> (<bdi dir="ltr">WHILE</bdi> עם לולאת מונה במקום <bdi dir="ltr">while</bdi>, ממטלה 2) <strong>אין</strong> מפרש עצמי. אבל זה לא נובע מהמשפט הזה: המשפט לא אומר שום דבר על שפות שאינן מ"ס.</p>
 <div class="tbl"><table>
 <tr><th>מה ידוע</th><th>מה מותר להסיק</th></tr>
 <tr><td>השפה מ"ס</td><td>יש לה מפרש עצמי (המשפט)</td></tr>
@@ -397,7 +397,7 @@ write R</pre>
 <div class="box theory"><div class="box-h"><span class="tag">משפט</span> <span class="ht">קומפיילר בין כל שתי שפות מ"ס</span></div><div class="box-body">
 <p>אם <bdi dir="ltr">S</bdi> ו-<bdi dir="ltr">T</bdi> הן שתי שפות מ"ס, אז קיים קומפיילר מ-<bdi dir="ltr">S</bdi> ל-<bdi dir="ltr">T</bdi>, הממומש בשפה מ"ס (ב-<bdi dir="ltr">GOTO</bdi>).</p>
 <p><strong>הוכחה:</strong> <bdi dir="ltr">S</bdi> מ"ס, ולכן יש ב-<bdi dir="ltr">GOTO</bdi> קומפיילר מ-<bdi dir="ltr">S</bdi> ל-<bdi dir="ltr">GOTO</bdi>. <bdi dir="ltr">T</bdi> מ"ס, ולכן יש ב-<bdi dir="ltr">GOTO</bdi> קומפיילר מ-<bdi dir="ltr">GOTO</bdi> ל-<bdi dir="ltr">T</bdi>. לפי טענת העזר (עם <bdi dir="ltr">I = GOTO, L1 = S, L2 = GOTO, L3 = T</bdi>), יש ב-<bdi dir="ltr">GOTO</bdi> קומפיילר מ-<bdi dir="ltr">S</bdi> ל-<bdi dir="ltr">T</bdi>. ∎</p>
-<p><strong>למה זה חשוב:</strong> המרצה קרא לזה "לא טענה עמוקה מדי, אבל טענה מאוד שימושית". בזכותה, בכל הוכחה על שפה מ"ס אפשר לקפוץ ישר ל-<bdi dir="ltr">WHILE</bdi> (שבה כבר יש מקבע, מצמצם ומפרש), בלי לעבור דרך <bdi dir="ltr">GOTO</bdi>. כך בדיוק בנויה ההוכחה של המקבע והמצמצם למטה.</p>
+<p><strong>למה זה חשוב:</strong> זו טענה פשוטה אבל שימושית מאוד. בזכותה, בכל הוכחה על שפה מ"ס אפשר לקפוץ ישר ל-<bdi dir="ltr">WHILE</bdi> (שבה כבר יש מקבע, מצמצם ומפרש), בלי לעבור דרך <bdi dir="ltr">GOTO</bdi>. כך בדיוק בנויה ההוכחה של המקבע והמצמצם למטה.</p>
 </div></div>
 
 <h3>מקבע ומצמצם</h3>

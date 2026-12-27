@@ -330,12 +330,12 @@ write f(hd x, tl x)
   where f(x, y) = if x then cons nil f(tl x, y)
                   else y</pre>
 <p>הרעיון זהה ל-<bdi dir="ltr">add</bdi> ב-<bdi dir="ltr">WHILE</bdi>: מורידים 1 מ-<bdi dir="ltr">x</bdi> ומוסיפים 1 לתוצאה, עד ש-<bdi dir="ltr">x</bdi> מתאפס, ואז מחזירים את <bdi dir="ltr">y</bdi>. מספר הקריאות <span class="ltr nw">n+1</span>, כלומר <span class="ltr nw">Θ(n)</span>. בדקתי: על <span class="ltr nw">(3 . 4)</span> הפלט <span class="ltr nw">nil<sup>7</sup></span>.</p>
-<p><strong>הרצה יבשה מהשיעור</strong>, "פתיחה וקיפול", על <span class="ltr nw">(2 . 3)</span>:</p>
+<p><strong>הרצה יבשה</strong>, "פתיחה וקיפול", על <span class="ltr nw">(2 . 3)</span>:</p>
 <div class="f ltr fl">add(2, 3)  =  cons nil add(1, 3)
            =  cons nil cons nil add(0, 3)
            =  cons nil cons nil 3
            =  5</div>
-<p>האינטואיציה שהמרצה כתב: "כתבתי משהו פשוט בצורה מסובכת", אבל מבחינה רקורסיבית זה חיבור של מספרים קטנים יותר:</p>
+<p>האינטואיציה: זו דרך מסובכת לכתוב משהו פשוט, אבל מבחינה רקורסיבית זה חיבור של מספרים קטנים יותר:</p>
 <div class="f ltr">n + m  =  1 + ((n − 1) + m)</div>
 </details>
 </div></div>
@@ -346,12 +346,12 @@ write f(x, nil)
   where f(x, N) = if x then cons nil f(tl x, f(hd x, N))
                   else cons nil N</pre>
 <p>הפרמטר <bdi dir="ltr">N</bdi> הוא "צובר": כמה צמתים כבר נספרו. על עץ <span class="ltr nw">(h . t)</span>: קודם סופרים את <bdi dir="ltr">h</bdi> (הקריאה הפנימית <span class="ltr nw">f(hd x, N)</span>), את התוצאה מעבירים כצובר לספירת <bdi dir="ltr">t</bdi>, ומוסיפים 1 עבור צומת הזוג. על <bdi dir="ltr">nil</bdi> מוסיפים 1 לצובר. בדקתי: על <code>((nil) (nil nil))</code> הפלט באורך 11, והגודל של העץ אכן 11.</p>
-<p><strong>האפיון של פונקציית העזר</strong> (המרצה ניסח אותו במפורש בשיעור 10): הצובר מתווסף לגודל.</p>
+<p><strong>האפיון של פונקציית העזר:</strong> הצובר מתווסף לגודל.</p>
 <div class="f ltr">∀ x ∈ D, ∀ n ∈ ℕ :   f(x, nil^n) = nil^(|x| + n)</div>
 <p>לכן <span class="ltr nw">f(x, nil)</span> מחזירה בדיוק את <span class="ltr nw">|x|</span>. (נבדק במפרש על כמה עצים וערכי <bdi dir="ltr">n</bdi>.)</p>
-<p>המרצה קרא לצורה <span class="ltr nw">f(tl x, f(hd x, N))</span> <strong>"רקורסיה מסדר שני"</strong>: קריאה רקורסיבית שנמצאת בתוך ארגומנט של קריאה רקורסיבית אחרת.</p>
+<p>הצורה <span class="ltr nw">f(tl x, f(hd x, N))</span> נקראת <strong>"רקורסיה מסדר שני"</strong>: קריאה רקורסיבית שנמצאת בתוך ארגומנט של קריאה רקורסיבית אחרת.</p>
 </div></div>
-<div class="box example"><div class="box-h"><span class="tag">מהשיעור</span> <span class="ht">הרצה יבשה של <bdi dir="ltr">size</bdi> על עץ עם 5 צמתים</span></div><div class="box-body">
+<div class="box example"><div class="box-h"><span class="tag">דוגמה</span> <span class="ht">הרצה יבשה של <bdi dir="ltr">size</bdi> על עץ עם 5 צמתים</span></div><div class="box-body">
 <p>הקלט <span class="ltr nw">(nil nil)</span>, כלומר <span class="ltr nw">(nil . (nil . nil))</span>: 3 עלים ו-2 זוגות. כותבים את המספרים בקיצור: 1 במקום <span class="ltr nw">(nil)</span> וכו'.</p>
 <div class="f ltr fl">f(x, 0)     =  cons nil f(tl x, f(hd x, 0))     hd x = nil
 f(nil, 0)   =  1                                tl x = (nil . nil)
@@ -360,9 +360,9 @@ f(tl x, 1)  =  cons nil f(nil, f(nil, 1))
             =  cons nil 3
             =  4
 f(x, 0)     =  cons nil 4  =  5</div>
-<p>הצובר עובר דרך כל העלים לפי הסדר (1, 2, 3), וכל זוג מוסיף 1 בקיפול (4, 5). (בתמלול לא ברור לגמרי איזה עץ צויר בלוח; העץ כאן נותן בדיוק את הסדר 1 עד 5 שנכתב, ונבדק במפרש.)</p>
+<p>הצובר עובר דרך כל העלים לפי הסדר (1, 2, 3), וכל זוג מוסיף 1 בקיפול (4, 5).</p>
 </div></div>
-<div class="box theory"><div class="box-h"><span class="tag">מהשיעור</span> <span class="ht">איטרציה ב-<bdi dir="ltr">WHILE</bdi> מול רקורסיה ב-<bdi dir="ltr">F</bdi></span></div><div class="box-body">
+<div class="box theory"><div class="box-h"><span class="tag">השוואה</span> <span class="ht">איטרציה ב-<bdi dir="ltr">WHILE</bdi> מול רקורסיה ב-<bdi dir="ltr">F</bdi></span></div><div class="box-body">
 <p>"פה אין לי לולאה, אבל יש לי פה רקורסיה." אותן תוכניות בשתי השפות:</p>
 <div class="tbl"><table>
 <tr><th>תוכנית</th><th><bdi dir="ltr">WHILE</bdi>: לולאה ומשתנים</th><th><bdi dir="ltr">F</bdi>: רקורסיה ופרמטרים</th></tr>
@@ -396,7 +396,7 @@ write last(L)
 <ul>
 <li>רשימה עם איבר אחד, <code>(x)</code>: הוא האחרון.</li>
 <li>אחרת, אם יש ראש וזנב: ממשיכים ברקורסיה על הזנב. הסדר חשוב: התבנית <code>(x)</code> נבדקת קודם, כי גם היא מתאימה ל-<code>(h . t)</code>.</li>
-<li>רשימה ריקה: <code>last(L)</code> קוראת לעצמה עם אותו קלט בדיוק, ולכן לא עוצרת. זו הדרך לממש "אין פלט", כלומר ⊥. המרצה הדגיש: זה לא "לולאה" (אין לולאות ב-<bdi dir="ltr">F</bdi>), אלא <strong>חישוב רקורסיבי אינסופי</strong>.</li>
+<li>רשימה ריקה: <code>last(L)</code> קוראת לעצמה עם אותו קלט בדיוק, ולכן לא עוצרת. זו הדרך לממש "אין פלט", כלומר ⊥. זה לא "לולאה" (אין לולאות ב-<bdi dir="ltr">F</bdi>), אלא <strong>חישוב רקורסיבי אינסופי</strong>.</li>
 </ul>
 <p>בדקתי במעבדה: על <code>(1 2 3)</code> הפלט <span class="ltr nw">nil<sup>3</sup></span>, ועל <bdi dir="ltr">nil</bdi> התוכנית לא עוצרת.</p>
 </details>
@@ -404,8 +404,8 @@ write last(L)
 
 <h2 id="chF-variants">גרסאות של <bdi dir="ltr">F</bdi>: פרמטר אחד, וכמה פונקציות (<bdi dir="ltr">comp-6a</bdi>)</h2>
 <div class="box theory"><div class="box-h"><span class="tag">טענה</span> <span class="ht"><span class="ltr">F ≡ <span class="ltr nw">F<sup>1prm</sup></span></span></span></div><div class="box-body">
-<p><span class="ltr nw">F<sup>1prm</sup></span> היא <bdi dir="ltr">F</bdi> שבה לפונקציית העזר יש <strong>פרמטר אחד בלבד</strong>. (המרצה קורא לה "F one par", <span class="ltr nw">F<sup>1par</sup></span>: זה אותו דבר.)</p>
-<p>המרצה הדגיש: הארגומנט היחיד, הרשימה, מחושב לפני הקריאה. האריזה ברשימה קורית בכל קריאה, גם בקריאות הרקורסיביות שבתוך <bdi dir="ltr">B</bdi>.</p>
+<p><span class="ltr nw">F<sup>1prm</sup></span> היא <bdi dir="ltr">F</bdi> שבה לפונקציית העזר יש <strong>פרמטר אחד בלבד</strong>. (שם נוסף: <span class="ltr nw">F<sup>1par</sup></span>.)</p>
+<p>שימו לב: הארגומנט היחיד, הרשימה, מחושב לפני הקריאה. האריזה ברשימה קורית בכל קריאה, גם בקריאות הרקורסיביות שבתוך <bdi dir="ltr">B</bdi>.</p>
 <p><strong>כיוון אחד</strong> ברור: כל תוכנית <span class="ltr nw">F<sup>1prm</sup></span> היא תוכנית <bdi dir="ltr">F</bdi>.</p>
 <p><strong>הכיוון השני</strong>: קומפיילר שאורז את כל הפרמטרים לרשימה אחת, כמו שארזנו את כל המשתנים ב-<span class="ltr nw">WHILE<sup>1VAR</sup></span>:</p>
 <div class="tbl"><table>
@@ -443,12 +443,11 @@ write f(list (hd x) (tl x))
 <div class="f ltr">size(nil) = 1          size((h . t)) = 1 + size(h) + size(t)</div>
 <p>ב-<bdi dir="ltr">F</bdi> יש פונקציה אחת בלבד, ואין "פונקציית חיבור" לקרוא לה. לכן הגרסה עם פונקציה אחת מעבירה את התוצאה החלקית כצובר. זו בדיוק הסיבה לגרסה המסובכת יותר של <bdi dir="ltr">size</bdi> למעלה.</p>
 <div class="box warn"><div class="box-h"><span class="tag">יהיה בתרגיל</span> <span class="ht">הוכחה מדויקת של <span class="ltr nw">F ≡ F<sup>+</sup></span></span></div><div class="box-body">
-<p>המרצה (שיעור 10): "יש לכם שאלה בתרגיל הבא שבה אתם מתבקשים להראות" את השקילות במדויק. בשיעור הוא הציג רק את הרעיון.</p>
 </div></div>
-<p><strong>הכיוון הקשה</strong>, <span class="ltr"><span class="ltr nw">F ⪰ F<sup>+</sup></span></span>. המרצה קרא לזה "אלגוריתם קומפילציה" ולא "קומפיילר", כי יש בו שני שלבים:</p>
+<p><strong>הכיוון הקשה</strong>, <span class="ltr"><span class="ltr nw">F ⪰ F<sup>+</sup></span></span>. אלגוריתם הקומפילציה עובד בשני שלבים:</p>
 <ol>
 <li><strong>אריזת פרמטרים:</strong> כמו ב-<span class="ltr nw">F<sup>1prm</sup></span>, לכל פונקציה פרמטר יחיד <bdi dir="ltr">x</bdi>.</li>
-<li><strong>מיזוג הפונקציות:</strong> פונקציה אחת <bdi dir="ltr">f</bdi> עם פרמטר נוסף <bdi dir="ltr">i</bdi>. לפי המרצה, האינדקס אומר "איזה ביטוי לחשב", ולא ממש "לאיזו פונקציה לקרוא". כל קריאה <span class="ltr nw">fi(X)</span> מוחלפת ב-<span class="ltr nw">f(i, X)</span>:</li>
+<li><strong>מיזוג הפונקציות:</strong> פונקציה אחת <bdi dir="ltr">f</bdi> עם פרמטר נוסף <bdi dir="ltr">i</bdi>. האינדקס אומר "איזה ביטוי לחשב", ולא ממש "לאיזו פונקציה לקרוא". כל קריאה <span class="ltr nw">fi(X)</span> מוחלפת ב-<span class="ltr nw">f(i, X)</span>:</li>
 </ol>
 <pre class="wh">read x; write E'
   where f(i, x) = case i of

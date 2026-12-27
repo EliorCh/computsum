@@ -435,7 +435,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <p style="font-size:14px;color:var(--muted);margin:8px 0 0">העצים נוצרים באקראי, כך שאפשר להתאמן כמה שרוצים. ספירה של תשובות נכונות: <b id="dr-score">0</b></p>
 </div>
 
-<div class="box formula"><div class="box-h"><span class="tag">מההרצאה</span> <span class="ht">הגודל של רשימה, וראש וזנב</span></div><div class="box-body">
+<div class="box formula"><div class="box-h"><span class="tag">כלל</span> <span class="ht">הגודל של רשימה, וראש וזנב</span></div><div class="box-body">
 <p>רשימה היא עץ, ולכן יש לה גודל. בציור רואים מאיפה באים הצמתים: כל האיברים, ועוד <bdi dir="ltr">n</bdi> צמתי זיווג על השדרה, ועוד ה-<bdi dir="ltr">nil</bdi> שבסוף:</p>
 <div class="f ltr">|(d1 d2 … dn)|  =  |d1| + |d2| + … + |dn|  +  n  +  1</div>
 <p>דוגמה:</p>
@@ -454,7 +454,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <li><strong>מחרוזות:</strong> בוחרים עץ קבוע לכל אות, ו-<code>"abc"</code> מיוצגת כרשימה <code>(a b c)</code>.</li>
 <li><strong>מספרים, השיטה האונרית:</strong> המספר <bdi dir="ltr">n</bdi> מיוצג כרשימה של <bdi dir="ltr">n</bdi> פעמים <bdi dir="ltr">nil</bdi>, ומסמנים <span class="ltr nw">nil<sup>n</sup></span>.</li>
 </ul>
-<div class="box theory"><div class="box-h"><span class="tag">מההרצאה</span> <span class="ht">מה צריך מקידוד</span></div><div class="box-body">
+<div class="box theory"><div class="box-h"><span class="tag">רעיון</span> <span class="ht">מה צריך מקידוד</span></div><div class="box-body">
 <p>כדי לעבוד רק עם עצים, מקודדים כל טיפוס נתונים אחר בעצים. קידוד טוב צריך שתי תכונות:</p>
 <ul>
 <li><strong>חד-חד-ערכי:</strong> שני ערכים שונים מקודדים לשני עצים שונים.</li>
@@ -462,7 +462,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </ul>
 <p><strong>מחרוזות:</strong> קובעים "מקרא", עץ שונה לכל אות ב-<bdi dir="ltr">Σ</bdi>, והמחרוזת היא הרשימה של העצים של האותיות שלה. למשל <span class="ltr nw">"ABBC"</span> היא רשימה של ארבעה איברים: העץ של <bdi dir="ltr">A</bdi>, פעמיים העץ של <bdi dir="ltr">B</bdi>, והעץ של <bdi dir="ltr">C</bdi>. שתי מחרוזות שונות נבדלות לפחות בתו אחד, ולכן הרשימות שלהן נבדלות לפחות באיבר אחד. כדי לפענח, עוברים על השדרה ומחפשים כל איבר במקרא. זו דוגמה למקום שבו נוח לחשוב על עצים כרשימות.</p>
 </div></div>
-<div class="box example"><div class="box-h"><span class="tag">מההרצאה</span> <span class="ht">שתי דרכים לקודד מספרים</span></div><div class="box-body">
+<div class="box example"><div class="box-h"><span class="tag">דוגמה</span> <span class="ht">שתי דרכים לקודד מספרים</span></div><div class="box-body">
 <div class="tbl"><table>
 <tr><th>דרך</th><th>איך</th><th>יתרון</th><th>חיסרון</th></tr>
 <tr><td>א: לפי ספרות</td><td>מקרא לעשר הספרות, והמספר הוא רשימת הספרות שלו (למשל 3742 היא רשימה של ארבעה עצים)</td><td>חסכוני במקום</td><td>תלוי במקרא. גם פעולה פשוטה כמו עוקב מסובכת: 3742 הופך ל-3743, אבל 3799 הופך ל-3800</td></tr>
@@ -470,7 +470,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </table></div>
 <p>בקורס משתמשים בדרך ב: לחישוביות חשוב שאפשר לקודד, לא כמה מקום זה תופס. ה-0 הוא <bdi dir="ltr">nil</bdi>, כלומר הרשימה הריקה.</p>
 </div></div>
-<div class="box theory"><div class="box-h"><span class="tag">מההרצאה</span> <span class="ht">בכיוון ההפוך: עץ כמחרוזת בינארית</span></div><div class="box-body">
+<div class="box theory"><div class="box-h"><span class="tag">רעיון</span> <span class="ht">בכיוון ההפוך: עץ כמחרוזת בינארית</span></div><div class="box-body">
 <p>כדי להראות שכל הטיפוסים שקולים, צריך גם לקודד עצים במחרוזות. קידוד אפשרי מעל <span class="ltr nw">{0,1}</span>:</p>
 <div class="f ltr">C(nil)      = 0
 C((h . t))  = 1 · C(h) · C(t)        (· is concatenation)</div>

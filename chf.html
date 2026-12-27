@@ -354,14 +354,14 @@ f(x) = (nil . nil)    if x = nil</div>
 <h2 id="chF-if">ביטוי מותנה</h2>
 <p>אין פקודות, ולכן מבנה התנאי הוא <strong>ביטוי</strong> מותנה:</p>
 <pre class="wh">if E then E1 else E2</pre>
-<div class="box warn"><div class="box-h"><span class="tag">מהשיעור</span> <span class="ht">אותה מילה <bdi dir="ltr">if</bdi>, משמעות אחרת בכל שפה</span></div><div class="box-body">
+<div class="box warn"><div class="box-h"><span class="tag">שימו לב</span> <span class="ht">אותה מילה <bdi dir="ltr">if</bdi>, משמעות אחרת בכל שפה</span></div><div class="box-body">
 <div class="tbl"><table>
 <tr><th>שפה</th><th>הצורה</th><th>סוג</th><th>מה זה עושה</th></tr>
 <tr><td><bdi dir="ltr">WHILE</bdi></td><td class="mono">if E then C1 else C2</td><td>פקודה מותנית</td><td>בוחרת איזו <strong>פקודה</strong> לבצע: <bdi dir="ltr">C1</bdi> או <bdi dir="ltr">C2</bdi></td></tr>
 <tr><td><bdi dir="ltr">GOTO</bdi></td><td class="mono">if X then L1 else L2</td><td>קפיצה מותנית</td><td>לפי <strong>משתנה</strong> (לא ביטוי) בוחרת לאיזו <strong>תווית</strong> לקפוץ</td></tr>
 <tr><td><bdi dir="ltr">F</bdi></td><td class="mono">if E then E1 else E2</td><td>ביטוי מותנה</td><td>בוחרת איזה <strong>ערך</strong> יהיה לביטוי: של <bdi dir="ltr">E1</bdi> או של <bdi dir="ltr">E2</bdi></td></tr>
 </table></div>
-<p>המרצה הדגיש: "המילה <bdi dir="ltr">if</bdi> היא אותה מילה, אבל בכל שפה הייתה לה משמעות שונה". במבחן כדאי לשים לב באיזו שפה מדובר.</p>
+<p>המילה <bdi dir="ltr">if</bdi> זהה, אבל בכל שפה יש לה משמעות אחרת. במבחן כדאי לשים לב באיזו שפה מדובר.</p>
 </div></div>
 <p><strong>סמנטיקה:</strong> אם הערך של <bdi dir="ltr">E</bdi> שונה מ-<bdi dir="ltr">nil</bdi>, ערך הביטוי כולו הוא הערך של <bdi dir="ltr">E1</bdi>. אחרת, הערך של <bdi dir="ltr">E2</bdi>. (בדומה לביטוי <code>c ? a : b</code> בשפת <bdi dir="ltr">C</bdi>.)</p>
 <div class="box exercise"><div class="box-h"><span class="tag">✍ דוגמה 2</span> <span class="ht">מה התוכנית מחשבת?</span></div><div class="box-body">
@@ -376,14 +376,9 @@ g(x) = nil        if x = nil</div>
 </details>
 </div></div>
 
-<div class="box warn"><div class="box-h"><span class="tag">סתירה: שקף מול הרצאה</span> <span class="ht">האם <bdi dir="ltr">where</bdi> הוא חובה?</span></div><div class="box-body">
-<div class="tbl"><table>
-<tr><th>מקור</th><th>מה נאמר</th></tr>
-<tr><td>השקפים (<bdi dir="ltr">comp-6a</bdi>)</td><td>ליד דוגמאות 1 ו-2 כתוב "זו אינה תוכנית חוקית בשפת <bdi dir="ltr">F</bdi>": לפי התחביר המופשט, כל תוכנית כוללת הגדרה של פונקציית עזר אחת, <code>where f(…) = B</code>.</td></tr>
-<tr><td>המרצה בשיעור 9 (16/11)</td><td>על דוגמה 1 (בלי <bdi dir="ltr">where</bdi>): "התוכנית חוקית מבחינה תחבירית". החלק של <bdi dir="ltr">where</bdi> "לא הכרחי" כשהביטוי לא משתמש בפונקציה.</td></tr>
-<tr><td>המרצה בשיעור 10 (19/11)</td><td>בתחביר הקונקרטי, כשאין פונקציה, כותבים <bdi dir="ltr">nil</bdi> במקום <bdi dir="ltr">B</bdi>: התוכנית היא <span class="ltr nw">(E nil)</span>.</td></tr>
-</table></div>
-<p><strong>מה לעשות בפועל:</strong> לפי המרצה מותר לכתוב תוכנית בלי <bdi dir="ltr">where</bdi>. אם רוצים להיות בטוחים, אפשר תמיד להוסיף פונקציית עזר שלא משתמשים בה, וזה מתאים לשתי הגרסאות.</p>
+<div class="box warn"><div class="box-h"><span class="tag">שימו לב</span> <span class="ht">האם <bdi dir="ltr">where</bdi> הוא חובה?</span></div><div class="box-body">
+<p>לפי התחביר המופשט, כל תוכנית כוללת הגדרה של פונקציית עזר אחת: <code>where f(…) = B</code>. כשהביטוי הראשי לא קורא לפונקציה, כתיבה בלי <bdi dir="ltr">where</bdi> היא קיצור מקובל. בתחביר הקונקרטי כותבים אז <bdi dir="ltr">nil</bdi> במקום <bdi dir="ltr">B</bdi>, והתוכנית היא <span class="ltr nw">(E nil)</span>.</p>
+<p><strong>הדרך הבטוחה:</strong> תמיד אפשר להוסיף פונקציית עזר שלא משתמשים בה.</p>
 </div></div>
 
 <h2 id="chF-aux">פונקציית העזר, ורקורסיה</h2>
@@ -395,7 +390,7 @@ write if X then f(X) else nil
 <li>זו תוכנית חוקית ב-<bdi dir="ltr">F</bdi>, והיא מחשבת את אותה פונקציה <bdi dir="ltr">g</bdi> מדוגמה 2.</li>
 <li>בגוף הפונקציה <bdi dir="ltr">f</bdi>, המזהה <bdi dir="ltr">Y</bdi> מתייחס לפרמטר של <bdi dir="ltr">f</bdi>. גם אם היינו קוראים לו <bdi dir="ltr">X</bdi>, הוא היה מתייחס לפרמטר של <bdi dir="ltr">f</bdi> ולא לקלט של התוכנית.</li>
 <li><strong>פונקציית העזר מאפשרת רקורסיה</strong>: <bdi dir="ltr">f</bdi> יכולה לקרוא לעצמה. זה התחליף של <bdi dir="ltr">F</bdi> ללולאות.</li>
-<li>מותר לתת לפרמטר שם אחר כדי שהקוד יהיה קריא, למשל <bdi dir="ltr">L</bdi> במקום <bdi dir="ltr">X</bdi> כשחושבים על הקלט כרשימה. זה לא משנה את המשמעות (המרצה, שיעור 9).</li>
+<li>מותר לתת לפרמטר שם אחר כדי שהקוד יהיה קריא, למשל <bdi dir="ltr">L</bdi> במקום <bdi dir="ltr">X</bdi> כשחושבים על הקלט כרשימה. זה לא משנה את המשמעות.</li>
 </ul>
 <div class="box exercise"><div class="box-h"><span class="tag">✍ דוגמה 3</span> <span class="ht">אפיון סמנטי</span></div><div class="box-body">
 <pre class="wh">read X
@@ -409,8 +404,8 @@ write f(X)
 </details>
 </div></div>
 
-<div class="box example"><div class="box-h"><span class="tag">מהשיעור</span> <span class="ht">הרצה יבשה של <bdi dir="ltr">len</bdi> על <span class="ltr nw">((nil))</span> ועל <span class="ltr nw">(nil nil)</span></span></div><div class="box-body">
-<p>בכיתה רבים הסתבכו כאן, בגלל המעבר בין כתיב רשימות לכתיב עצים. <span class="ltr nw">((nil))</span> היא רשימה עם <strong>איבר אחד</strong>, והאיבר הוא בעצמו הרשימה <span class="ltr nw">(nil)</span>. בכתיב עצים זה <span class="ltr nw">((nil.nil).nil)</span>. לכן יש קריאה רקורסיבית אחת בלבד לפני שמגיעים ל-<bdi dir="ltr">nil</bdi>:</p>
+<div class="box example"><div class="box-h"><span class="tag">דוגמה</span> <span class="ht">הרצה יבשה של <bdi dir="ltr">len</bdi> על <span class="ltr nw">((nil))</span> ועל <span class="ltr nw">(nil nil)</span></span></div><div class="box-body">
+<p>קל להסתבך כאן, בגלל המעבר בין כתיב רשימות לכתיב עצים. <span class="ltr nw">((nil))</span> היא רשימה עם <strong>איבר אחד</strong>, והאיבר הוא בעצמו הרשימה <span class="ltr nw">(nil)</span>. בכתיב עצים זה <span class="ltr nw">((nil.nil).nil)</span>. לכן יש קריאה רקורסיבית אחת בלבד לפני שמגיעים ל-<bdi dir="ltr">nil</bdi>:</p>
 <div class="f ltr fl">len( ((nil)) )  =  cons nil len( nil )        tl ((nil)) = nil
                =  cons nil nil
                =  (nil)                        the encoding of 1</div>
@@ -421,7 +416,7 @@ write f(X)
                  =  (nil nil)                  the encoding of 2</div>
 <p>הקלט <span class="ltr nw">(nil nil)</span> הוא גם המספר 2, והפלט שווה לו. זה לא מקרה: האורך של <span class="ltr nw">nil<sup>n</sup></span> הוא <bdi dir="ltr">n</bdi>. (נבדק במפרש של האתר.)</p>
 </div></div>
-<div class="box warn"><div class="box-h"><span class="tag">מהשיעור</span> <span class="ht">תנאי עצירה בכל הגדרה רקורסיבית</span></div><div class="box-body">
+<div class="box warn"><div class="box-h"><span class="tag">שימו לב</span> <span class="ht">תנאי עצירה בכל הגדרה רקורסיבית</span></div><div class="box-body">
 <p>אם ב-<bdi dir="ltr">len</bdi> כותבים <code>f(Y)</code> במקום <code>f(tl Y)</code>, הקריאה הרקורסיבית מקבלת את אותו קלט, והחישוב לא עוצר על אף רשימה לא ריקה. כך <bdi dir="ltr">F</bdi> מחשבת גם פונקציות חלקיות. לכן בכל הגדרה רקורסיבית בודקים: יש מקרה בסיס, וכל קריאה מתקרבת אליו.</p>
 </div></div>
 
@@ -438,8 +433,8 @@ E, B, E1,…,Ek ∈ Expression ::= d
 
 X, X1,…,Xk ∈ Parameter        d ∈ D</pre>
 <p>לפונקציית העזר יכולים להיות כמה פרמטרים (<bdi dir="ltr">k</bdi> כלשהו), אבל יש <strong>רק פונקציה אחת</strong>.</p>
-<div class="box theory"><div class="box-h"><span class="tag">מהשיעור</span> <span class="ht">למה רק פונקציה אחת?</span></div><div class="box-body">
-<p>המרצה (שיעור 10): עם פונקציה אחת קל יותר להגדיר את התחביר הקונקרטי, כי בקריאה <code>(call …)</code> לא צריך לציין איזו פונקציה נקראת. "פחות נוח לכתוב תוכניות, אבל יותר נוח לכתוב את התחביר." בהמשך הפרק מראים ש-<span class="ltr nw">F<sup>+</sup></span>, עם כמה פונקציות, לא חזקה יותר.</p>
+<div class="box theory"><div class="box-h"><span class="tag">רעיון</span> <span class="ht">למה רק פונקציה אחת?</span></div><div class="box-body">
+<p>עם פונקציה אחת קל יותר להגדיר את התחביר הקונקרטי, כי בקריאה <code>(call …)</code> לא צריך לציין איזו פונקציה נקראת. פחות נוח לכתוב תוכניות, אבל נוח יותר להגדיר את השפה. בהמשך הפרק מראים ש-<span class="ltr nw">F<sup>+</sup></span>, עם כמה פונקציות, לא חזקה יותר.</p>
 </div></div>
 <div class="tbl"><table>
 <tr><th>תחביר טקסטואלי</th><th>תחביר קונקרטי</th></tr>
@@ -453,7 +448,7 @@ X, X1,…,Xk ∈ Parameter        d ∈ D</pre>
 <tr><td class="mono">if E then E1 else E2</td><td class="mono">(if E E1 E2)</td></tr>
 <tr><td class="mono">f(E1,…,Ek)</td><td class="mono">(call E1 … Ek)</td></tr>
 </table></div>
-<p>השורה <span class="ltr nw">(E nil)</span> היא לפי המרצה (שיעור 10): כשאין פונקציית עזר, במקום <bdi dir="ltr">B</bdi> כותבים <bdi dir="ltr">nil</bdi>.</p>
+<p>השורה <span class="ltr nw">(E nil)</span>: כשאין פונקציית עזר, במקום <bdi dir="ltr">B</bdi> כותבים <bdi dir="ltr">nil</bdi>.</p>
 <p>שימו לב: בקריאה <code>(call …)</code> לא כתוב שם הפונקציה, כי יש רק פונקציה אחת. הקלט של התוכנית הוא <span class="ltr nw">(var nil)</span> כלומר "משתנה מספר 0", והפרמטרים של <bdi dir="ltr">f</bdi> הם <span class="ltr nw">(var nil^1)</span> עד <span class="ltr nw">(var nil^k)</span>.</p>
 
 <h2 id="chF-time">מודל זמן הריצה</h2>

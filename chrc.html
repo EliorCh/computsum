@@ -337,7 +337,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <li>זה ניסוח מחדש של הנוסח המקורי: צ'רץ' עסק בתחשיב למדא, וטיורינג חקר מכונות חישוב פשוטות. שני המודלים שקולים ל-<bdi dir="ltr">WHILE</bdi>.</li>
 <li><strong>התזה אינה ניתנת להוכחה</strong>, כי "אלגוריתם" במובן האינטואיטיבי אינו מושג מתמטי. היא טענה על הקשר בין מושג אינטואיטיבי למודל פורמלי.</li>
 </ul>
-<p><strong>ומה עם חישוב קוונטי?</strong> סטודנט שאל בשיעור 11 (23/11). המרצה: "זה כבר יכול להיות משחק אחר". הקורס עוסק רק בחישוב הסטנדרטי, הדטרמיניסטי, ולכן ההסתייגות "חישוב דטרמיניסטי על נתונים בדידים" בניסוח התזה.</p>
+<p><strong>ומה עם חישוב קוונטי?</strong> הוא מחוץ לתזה הזו. הקורס עוסק רק בחישוב הסטנדרטי, הדטרמיניסטי, ולכן ההסתייגות "חישוב דטרמיניסטי על נתונים בדידים" בניסוח התזה.</p>
 </div></div>
 
 <h2 id="chRC-def">שתי הגדרות</h2>
@@ -353,23 +353,23 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <div class="box theory"><div class="box-h"><span class="tag">הגדרה 2</span> <span class="ht">שפה מלאה-סבירה (מ"ס)</span></div><div class="box-body">
 <p>שפת תכנות <bdi dir="ltr">L</bdi> נקראת <strong>מלאה-סבירה</strong> אם מתקיימים שני התנאים:</p>
 <ol>
-<li><strong>תנאי המלאות</strong> (בשיעור: "דרישת המלאות"): קיים קומפיילר מ-<bdi dir="ltr">GOTO</bdi> ל-<bdi dir="ltr">L</bdi>, שכתוב ב-<bdi dir="ltr">GOTO</bdi> (או בשפה שקולה לה).</li>
-<li><strong>תנאי הסבירות</strong> (בשיעור: "דרישת הסבירות"): קיים קומפיילר מ-<bdi dir="ltr">L</bdi> ל-<bdi dir="ltr">GOTO</bdi>, שכתוב ב-<bdi dir="ltr">GOTO</bdi> (או בשפה שקולה לה).</li>
+<li><strong>תנאי המלאות</strong>: קיים קומפיילר מ-<bdi dir="ltr">GOTO</bdi> ל-<bdi dir="ltr">L</bdi>, שכתוב ב-<bdi dir="ltr">GOTO</bdi> (או בשפה שקולה לה).</li>
+<li><strong>תנאי הסבירות</strong>: קיים קומפיילר מ-<bdi dir="ltr">L</bdi> ל-<bdi dir="ltr">GOTO</bdi>, שכתוב ב-<bdi dir="ltr">GOTO</bdi> (או בשפה שקולה לה).</li>
 </ol>
 <ul>
-<li>תנאי 1 חזק יותר ממלאות לפי טיורינג: לא רק <span class="ltr"><span class="ltr nw">L ⪰ GOTO</span></span>, אלא שהתרגום עצמו הוא תוכנית שאפשר להריץ. המרצה: "דרישת המלאות היא דרישה יותר חזקה". כדי להראות רק כוח יש דרכים אחרות: מפרש ומצמצם, הגדרה ישירה, או קומפיילר כלשהו.</li>
+<li>תנאי 1 חזק יותר ממלאות לפי טיורינג: לא רק <span class="ltr"><span class="ltr nw">L ⪰ GOTO</span></span>, אלא שהתרגום עצמו הוא תוכנית שאפשר להריץ. כדי להראות רק כוח יש דרכים אחרות: מפרש ומצמצם, הגדרה ישירה, או קומפיילר כלשהו.</li>
 <li>תנאי 2 אומר שאפשר להציג את <bdi dir="ltr">L</bdi> במונחים של "שפת מכונה", כלומר יש לה מימוש. שפה בלי קומפיילר לא ניתנת לשימוש.</li>
 <li>דוגמאות: <bdi dir="ltr">GOTO</bdi> עצמה, <bdi dir="ltr">WHILE, F</bdi>, והווריאציות השקולות שלהן שראינו. לא מימשנו את הקומפיילרים ב-<bdi dir="ltr">GOTO</bdi>, אבל זה אפשרי: מדובר רק במניפולציות על עצים.</li>
 <li>כל שפת תכנות מעשית היא מ"ס, במגבלות הרגילות: קלט בהתחלה ופלט בסוף, חישוב דטרמיניסטי, טיפוסי נתונים בדידים.</li>
 </ul>
 </div></div>
 
-<div class="box warn"><div class="box-h"><span class="tag">דגש מהשיעור</span> <span class="ht">למה צריך את דרישת הסבירות: שפה "מוגדרת"</span></div><div class="box-body">
-<p>דוגמת המחשבה של המרצה בשיעור 11 (23/11): נגדיר שפה <bdi dir="ltr">L</bdi> פשוט בתור "שפה שחזקה לפחות כמו <bdi dir="ltr">WHILE</bdi>":</p>
+<div class="box warn"><div class="box-h"><span class="tag">שימו לב</span> <span class="ht">למה צריך את דרישת הסבירות: שפה "מוגדרת"</span></div><div class="box-body">
+<p>ניסוי מחשבה: נגדיר שפה <bdi dir="ltr">L</bdi> פשוט בתור "שפה שחזקה לפחות כמו <bdi dir="ltr">WHILE</bdi>":</p>
 <div class="f ltr">L  is defined so that  L ⪰ WHILE</div>
 <ul>
 <li>לפי ההגדרה <bdi dir="ltr">L</bdi> <strong>מלאה</strong> לפי טיורינג.</li>
-<li>אבל אין לה מימוש: אין תחביר שאפשר לכתוב בו, ואין קומפיילר ל"שפת מכונה". בלשון המרצה: "שום דבר לא יכול עכשיו ללכת ולעבוד איתה".</li>
+<li>אבל אין לה מימוש: אין תחביר שאפשר לכתוב בו, ואין קומפיילר ל"שפת מכונה". לכן אי אפשר להריץ בה שום דבר.</li>
 </ul>
 <p>דרישת הסבירות (קומפיילר מ-<bdi dir="ltr">L</bdi> ל-<bdi dir="ltr">GOTO</bdi>, שכתוב ב-<bdi dir="ltr">GOTO</bdi>) פוסלת שפות כאלה: היא מבטיחה שאת השפה אפשר באמת להריץ.</p>
 </div></div>

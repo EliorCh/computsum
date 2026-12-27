@@ -340,8 +340,8 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <tr><td><strong>lookup</strong></td><td><span class="ltr"><span class="ltr nw">⟦lookup⟧ (nil^i (x1 … xn))</span></span> מחזירה את <span class="ltr nw">x<sub>i</sub></span>, או <bdi dir="ltr">nil</bdi> אם <span class="ltr nw">i&gt;n</span>.</td></tr>
 </table></div>
 <p>משתמשים בהן כמקרו, למשל <code>Res := lookup list I L</code>. אלה בדיוק התוכניות <strong>lookup ו-update שכתבתם במטלה 1</strong> (שאלה 3), ולכן מותר להשתמש בהן כמקרו: הקוד שלהן כבר נכתב.</p>
-<p><strong>הנחה:</strong> מניחים שהקידוד של <bdi dir="ltr">p</bdi> ושל <bdi dir="ltr">d</bdi> חוקי, ולא כותבים בדיקות תקינות. המרצה: "אנחנו מוותרים על בדיקות תקינות כדי לחסוך קצת בקוד".</p>
-<p>בשקף ובהרצאה השמות קצת אחרים: <bdi dir="ltr">CS</bdi> לגוף התוכנית (כאן <bdi dir="ltr">InstLst</bdi>) ו-<bdi dir="ltr">C</bdi> להוראה הנוכחית (כאן <bdi dir="ltr">Inst</bdi>). המשמעות זהה.</p>
+<p><strong>הנחה:</strong> מניחים שהקידוד של <bdi dir="ltr">p</bdi> ושל <bdi dir="ltr">d</bdi> חוקי, ולא כותבים בדיקות תקינות. זה מקצר את הקוד ולא משנה את הרעיון.</p>
+<p>בשקפים השמות קצת אחרים: <bdi dir="ltr">CS</bdi> לגוף התוכנית (כאן <bdi dir="ltr">InstLst</bdi>) ו-<bdi dir="ltr">C</bdi> להוראה הנוכחית (כאן <bdi dir="ltr">Inst</bdi>). המשמעות זהה.</p>
 <pre class="wh">read PD;
 P       := hd PD;                     // decompose input
 D       := tl PD;
@@ -370,7 +370,7 @@ write ???</pre>
 <p>אחרי הלולאה צריך לשלוף את ערכו של משתנה הפלט מתוך ה-<bdi dir="ltr">store</bdi> ולהחזיר אותו:</p>
 <pre class="wh">Res := lookup list Out S;
 write Res</pre>
-<p><strong>למה הלולאה עוצרת אם ורק אם התוכנית עוצרת</strong> (שאלה שהמרצה שאל בכיתה):</p>
+<p><strong>למה הלולאה עוצרת אם ורק אם התוכנית עוצרת:</strong></p>
 <ul>
 <li>אם <bdi dir="ltr">p</bdi> עוצרת, זה קורה כשמונה התוכנית מגיע ל-<span class="ltr nw">m+1</span>, אם בהתקדמות רגילה ואם בקפיצה. אז <bdi dir="ltr">lookup</bdi> מחזירה <bdi dir="ltr">nil</bdi>, ו-<span class="ltr nw">Inst = nil</span>.</li>
 <li>אם <bdi dir="ltr">p</bdi> לא עוצרת, המונה נשאר תמיד בטווח <span class="ltr nw">1…m</span>, ולכן <bdi dir="ltr">Inst</bdi> אף פעם לא <bdi dir="ltr">nil</bdi> (כל הוראה היא רשימה לא ריקה), והמפרש לא עוצר.</li>
@@ -380,14 +380,14 @@ write Res</pre>
 </div></div>
 <div class="box warn"><div class="box-h"><span class="tag">טעות נפוצה</span> <span class="ht"><bdi dir="ltr">N</bdi> מול <bdi dir="ltr">Inst</bdi>, ומצב התוכנית</span></div><div class="box-body">
 <ul>
-<li><strong>מצב התוכנית = תוכן המשתנים + מונה התוכנית.</strong> המרצה דרש את שני המרכיבים.</li>
-<li><bdi dir="ltr">N</bdi> הוא <strong>האינדקס</strong> של ההוראה שמתבצעת עכשיו, ו-<bdi dir="ltr">Inst</bdi> הוא <strong>התוכן</strong> שלה. באתחול <span class="ltr nw">N = 1</span>. בכיתה סטודנט חשב ש-<bdi dir="ltr">N</bdi> "מסתכל אחד קדימה". זה לא נכון בתחילת הסיבוב: <bdi dir="ltr">N := succ N</bdi> מתבצע רק בתוך הלולאה, לפני ה-<bdi dir="ltr">case</bdi>.</li>
-<li>בהוראת <bdi dir="ltr">if</bdi>, המפרש מבצע השמה ל-<bdi dir="ltr">N</bdi> של <strong>מספר</strong> השורה <bdi dir="ltr">L1</bdi> או <bdi dir="ltr">L2</bdi>, ודורס את ה-<bdi dir="ltr">succ N</bdi> שבוצע קודם. המרצה: "עושים לו השמה של המספר".</li>
-<li>בשקף של המפרש, בשורת ה-<bdi dir="ltr">if</bdi> צריך להופיע <bdi dir="ltr">XI</bdi> ולא <bdi dir="ltr">X</bdi>. המרצה אמר בכיתה "יש פה טעות". הקוד כאן נכון.</li>
+<li><strong>מצב התוכנית = תוכן המשתנים + מונה התוכנית.</strong> צריך את שני המרכיבים.</li>
+<li><bdi dir="ltr">N</bdi> הוא <strong>האינדקס</strong> של ההוראה שמתבצעת עכשיו, ו-<bdi dir="ltr">Inst</bdi> הוא <strong>התוכן</strong> שלה. באתחול <span class="ltr nw">N = 1</span>. בתחילת הסיבוב <bdi dir="ltr">N</bdi> <strong>לא</strong> מסתכל אחד קדימה: <bdi dir="ltr">N := succ N</bdi> מתבצע רק בתוך הלולאה, לפני ה-<bdi dir="ltr">case</bdi>.</li>
+<li>בהוראת <bdi dir="ltr">if</bdi>, המפרש מבצע השמה ל-<bdi dir="ltr">N</bdi> של <strong>מספר</strong> השורה <bdi dir="ltr">L1</bdi> או <bdi dir="ltr">L2</bdi>, ודורס את ה-<bdi dir="ltr">succ N</bdi> שבוצע קודם.</li>
+<li>בשורת ה-<bdi dir="ltr">if</bdi> בודקים את <bdi dir="ltr">XI</bdi>, המשתנה שההוראה מציינת, ולא את <bdi dir="ltr">X</bdi>.</li>
 </ul>
 </div></div>
-<div class="box theory"><div class="box-h"><span class="tag">מהשיעור</span> <span class="ht">המפרש מוכיח גם ש-<span class="ltr nw">WHILE ⪰ GOTO</span></span></div><div class="box-body">
-<p>המרצה (שיעור 9): המפרש הזה "מוכיח בעקיפין" ש-<bdi dir="ltr">WHILE</bdi> חזקה לפחות כמו <bdi dir="ltr">GOTO</bdi>, בלי קומפיילר. לפי <a href="ch4-int.html#ch4-int">המשפט "מפרש ב-<bdi dir="ltr">WHILE</bdi> מוכיח כוח"</a> מפרק 4: יש מפרש ל-<bdi dir="ltr">GOTO</bdi> שכתוב ב-<bdi dir="ltr">WHILE</bdi>, ולכן לכל תוכנית <bdi dir="ltr">GOTO</bdi> <bdi dir="ltr">p</bdi>, התוכנית <span class="ltr nw">⟦spec⟧(int . p)</span> היא תוכנית <bdi dir="ltr">WHILE</bdi> ששקולה לה.</p>
+<div class="box theory"><div class="box-h"><span class="tag">מסקנה</span> <span class="ht">המפרש מוכיח גם ש-<span class="ltr nw">WHILE ⪰ GOTO</span></span></div><div class="box-body">
+<p>המפרש הזה מוכיח בעקיפין ש-<bdi dir="ltr">WHILE</bdi> חזקה לפחות כמו <bdi dir="ltr">GOTO</bdi>, בלי קומפיילר. לפי <a href="ch4-int.html#ch4-int">המשפט "מפרש ב-<bdi dir="ltr">WHILE</bdi> מוכיח כוח"</a> מפרק 4: יש מפרש ל-<bdi dir="ltr">GOTO</bdi> שכתוב ב-<bdi dir="ltr">WHILE</bdi>, ולכן לכל תוכנית <bdi dir="ltr">GOTO</bdi> <bdi dir="ltr">p</bdi>, התוכנית <span class="ltr nw">⟦spec⟧(int . p)</span> היא תוכנית <bdi dir="ltr">WHILE</bdi> ששקולה לה.</p>
 </div></div>
 <div class="box exercise"><div class="box-h"><span class="tag">✍ תרגיל</span> <span class="ht">יעילות המפרש</span></div><div class="box-body">
 <p>מה זמן הריצה של המפרש על קלט (<bdi dir="ltr">p . d</bdi>)?</p>

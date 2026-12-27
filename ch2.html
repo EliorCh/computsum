@@ -474,7 +474,7 @@ while X do X := tl X</pre>
 </details>
 </div></div>
 
-<div class="box example"><div class="box-h"><span class="tag">מההרצאה</span> <span class="ht">איך בודקים שתוכנית חוקית: מלמעלה למטה</span></div><div class="box-body">
+<div class="box example"><div class="box-h"><span class="tag">שיטה</span> <span class="ht">איך בודקים שתוכנית חוקית: מלמעלה למטה</span></div><div class="box-body">
 <p>כמו שקומפיילר עושה: מתחילים מהמחלקה הכי גדולה (תוכנית), ובכל צעד בודקים איזו שורה של ה-<bdi dir="ltr">BNF</bdi> מתאימה, ויורדים לחלקים שלה. על התוכנית <bdi dir="ltr">reverse</bdi>:</p>
 <pre class="wh">read X;
 while X do { Y := cons (hd X) Y; X := tl X };
@@ -488,7 +488,7 @@ write Y</pre>
 <tr><td class="c">5</td><td class="mono">X := tl X</td><td>השמה: משתנה, ובימין <code>tl X</code>. הכל חוקי</td></tr>
 </table></div>
 <p><strong>איך מתגלה שגיאה:</strong> אם היה כתוב <code>X := tl X X</code>, הבדיקה הייתה מוצאת את <code>tl X</code> כביטוי שלם, ואז נתקעת על ה-<bdi dir="ltr">X</bdi> הנוסף: הוא לא מתאים לאף שורה שיכולה לבוא אחרי ביטוי. כך קומפיילר יודע להצביע בערך על מקום השגיאה.</p>
-<p><strong>עוד שלוש הערות מהשיעור:</strong></p>
+<p><strong>עוד שלוש הערות:</strong></p>
 <ul>
 <li>שם משתנה יכול להיות כל רצף של אותיות, ספרות וסימנים, חוץ מהמילים השמורות (<bdi dir="ltr">hd</bdi>, <bdi dir="ltr">tl</bdi>, <bdi dir="ltr">cons</bdi>, <bdi dir="ltr">while</bdi>, <bdi dir="ltr">do</bdi>, <bdi dir="ltr">if</bdi>, <bdi dir="ltr">then</bdi>, <bdi dir="ltr">else</bdi>, <bdi dir="ltr">read</bdi>, <bdi dir="ltr">write</bdi>).</li>
 <li>יש בדיוק <bdi dir="ltr">read</bdi> אחד בהתחלה ו-<bdi dir="ltr">write</bdi> אחד בסוף. הם לא פקודות, ולא יכולים להופיע בגוף. זה מתאים לפונקציה עם קלט אחד ופלט אחד. כמה ערכים מכניסים כרשימה אחת, ומפרקים בפנים.</li>

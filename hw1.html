@@ -449,12 +449,12 @@ output:  (a1 d a3 a4)</div>
 <p>הורדת 1 היא <code>tl</code>, הוספת 1 היא <code>cons nil</code>, ו"האם המספר הוא 0" היא בדיקה אם הוא <bdi dir="ltr">nil</bdi>.</p>
 <p><strong>מקרי קצה של <bdi dir="ltr">hd</bdi> ו-<bdi dir="ltr">tl</bdi>:</strong></p>
 <div class="f ltr">hd nil = nil        tl nil = nil</div>
-<p><strong>אפיון פורמלי, דוגמה מהשיעור:</strong></p>
+<p><strong>אפיון פורמלי, דוגמה:</strong></p>
 <div class="f ltr">∀ d1,…,dn ∈ D, n ≥ 0 :   ⟦reverse⟧ (d1 … dn) = (dn … d1)
 ∀ d ∈ D :   ⟦len⟧ d = nil^(#d)</div>
 <p>מותר לפצל למקרים, למשל לפי היחס בין <bdi dir="ltr">i</bdi> לאורך הרשימה.</p>
 <p><strong>מודל הזמן (<bdi dir="ltr">unit cost</bdi>):</strong> כל אחת מהפעולות האלה עולה 1: גישה למשתנה או לקבוע, <bdi dir="ltr">hd, tl, cons</bdi>, השמה, בדיקת תנאי ב-<bdi dir="ltr">if</bdi> או ב-<bdi dir="ltr">while</bdi>. למשל <span class="ltr nw">X := tl X</span> עולה 3 (גישה ל-<bdi dir="ltr">X, tl</bdi>, השמה), ובדיקת <span class="ltr nw">while X</span> עולה 2.</p>
-<p><strong>שתי תוכניות מהשיעור שכדאי להכיר:</strong></p>
+<p><strong>שתי תוכניות שכדאי להכיר:</strong></p>
 <pre class="wh">read X;                         read X;
 Y := nil;                       Y := nil;
 while X do {                    while X do {
@@ -583,7 +583,7 @@ write Y</pre>
 </ul>
 </div></div>
 <div class="box theory"><div class="box-h"><span class="tag">מה צריך לדעת</span> <span class="ht"></span></div><div class="box-body">
-<p><strong>len</strong>, התוכנית מהשיעור:</p>
+<p><strong>התוכנית <bdi dir="ltr">len</bdi>:</strong></p>
 <pre class="wh">read X;
 Y := nil;
 while X do {
