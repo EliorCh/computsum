@@ -430,7 +430,7 @@ write Y</pre>
 <ul>
 <li>כל הוראה שמתבצעת מגדילה את <bdi dir="ltr">c</bdi> ב-1.</li>
 <li>אם <bdi dir="ltr">p</bdi> סיימה כש-<span class="ltr nw">c ≤ n</span>, מחזירים <bdi dir="ltr">true</bdi>. מה ש-<bdi dir="ltr">p</bdi> החזירה לא משנה.</li>
-<li>אם <bdi dir="ltr">c</bdi> הגיע ל-<span class="ltr nw">n+1</span> לפני ש-<bdi dir="ltr">p</bdi> סיימה, מחזירים <bdi dir="ltr">false</bdi>, "בין אם המפרש עצר ובין אם הוא עדיין לא עצר".</li>
+<li>אם <bdi dir="ltr">c</bdi> הגיע ל-<span class="ltr nw">n+1</span> לפני ש-<bdi dir="ltr">p</bdi> סיימה, מחזירים <bdi dir="ltr">false</bdi>. אז כבר לא משנה אם <bdi dir="ltr">p</bdi> תעצור בהמשך.</li>
 </ul>
 <p><strong>למה היא עוצרת תמיד:</strong> הסימולציה מבצעת לכל היותר <span class="ltr nw">n+1</span> צעדים. זה ההבדל מ-<bdi dir="ltr">HALT</bdi>, ואפשר לקרוא לו <strong>"נקודת החלטה":</strong> ב-<bdi dir="ltr">HALT</bdi>, כל עוד התוכנית רצה, אי אפשר לדעת אם היא לא תעצור לעולם או שעוד לא חיכינו מספיק. ב-<bdi dir="ltr">TH</bdi>, ברגע שהמונה עבר את <bdi dir="ltr">n</bdi>, ההמשך כבר לא משנה.</p>
 <p><strong>הרצה יבשה.</strong> התוכנית מוחקת את הקלט איבר אחרי איבר (<span class="ltr nw">m = 3</span>, וקפיצה ל-4 היא סיום):</p>

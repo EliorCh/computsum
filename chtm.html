@@ -419,7 +419,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <div class="f ltr">⟦M⟧(x) = 2x   if x ≠ ε
 ⟦M⟧(x) = ε    if x = ε</div>
 <p><strong>רעיון:</strong> הכפלה ב-2 בבינארי היא הוספת 0 מימין. אם הקלט ריק, עוצרים. אחרת זזים ימינה עד ה-<bdi dir="ltr">B</bdi> הראשון וכותבים במקומו 0.</p>
-<p>ההשוואה ל-<bdi dir="ltr">WHILE</bdi> מהשקף: המצב ההתחלתי מתאים ל-<code>read</code> ולבדיקת הקלט, מצבי הביניים לחישוב, והמצב הסופי ל-<code>write</code>.</p>
+<p>השוואה ל-<bdi dir="ltr">WHILE</bdi>: המצב ההתחלתי מתאים ל-<code>read</code> ולבדיקת הקלט, מצבי הביניים לחישוב, והמצב הסופי ל-<code>write</code>.</p>
 <pre class="wh">read x;
 if x then { n := len(x); n := succ(n); x := update(n, 0, x) };
 write x</pre>

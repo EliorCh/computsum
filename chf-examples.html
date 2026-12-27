@@ -363,7 +363,7 @@ f(x, 0)     =  cons nil 4  =  5</div>
 <p>הצובר עובר דרך כל העלים לפי הסדר (1, 2, 3), וכל זוג מוסיף 1 בקיפול (4, 5).</p>
 </div></div>
 <div class="box theory"><div class="box-h"><span class="tag">השוואה</span> <span class="ht">איטרציה ב-<bdi dir="ltr">WHILE</bdi> מול רקורסיה ב-<bdi dir="ltr">F</bdi></span></div><div class="box-body">
-<p>"פה אין לי לולאה, אבל יש לי פה רקורסיה." אותן תוכניות בשתי השפות:</p>
+<p>ב-<bdi dir="ltr">F</bdi> אין לולאות, ובמקומן יש רקורסיה. אותן תוכניות בשתי השפות:</p>
 <div class="tbl"><table>
 <tr><th>תוכנית</th><th><bdi dir="ltr">WHILE</bdi>: לולאה ומשתנים</th><th><bdi dir="ltr">F</bdi>: רקורסיה ופרמטרים</th></tr>
 <tr><td><bdi dir="ltr">len</bdi></td><td>בכל סיבוב <code>Y := cons nil Y</code> ו-<code>X := tl X</code></td><td><span class="ltr nw">f(Y) = cons nil f(tl Y)</span>, ובסוף <bdi dir="ltr">nil</bdi></td></tr>

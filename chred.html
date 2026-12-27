@@ -417,11 +417,11 @@ d ∉ A  ⟹  r(d) ∉ B  ⟹  pB(r(d)) = ⊥     ⟹  pA(d) = ⊥</div>
 <ol>
 <li><strong>כיוון:</strong> מה רוצים להוכיח? שייכות למחלקה: רדוקציה <em>מהבעיה שלנו</em> לבעיה שכבר במחלקה. אי-שייכות: רדוקציה <em>מבעיה שכבר ידוע שאינה במחלקה</em> לבעיה שלנו. רדוקציה לא סימטרית, ולכן הכיוון קובע הכול.</li>
 <li><strong>ניתוח</strong> (טיוטה): מה הקלט של <bdi dir="ltr">r</bdi>, מה הפלט, ומה צריך להתקיים ביניהם. למשל: "<bdi dir="ltr">r</bdi> מקבלת <bdi dir="ltr">x</bdi>, מחזירה זוג <span class="ltr nw">(p . d)</span>, כך ש-<span class="ltr nw">x = nil</span> אם ורק אם <bdi dir="ltr">p</bdi> עוצרת על <bdi dir="ltr">d</bdi>".</li>
-<li><strong>בנייה:</strong> מתארים מה <bdi dir="ltr">r</bdi> עושה. לא חייבים לכתוב את הקוד שלה. "הרבה פעמים נעשה את זה: לא לכתוב את הרדוקציה, אלא לתאר מה היא צריכה לעשות".</li>
+<li><strong>בנייה:</strong> מתארים מה <bdi dir="ltr">r</bdi> עושה. לא חייבים לכתוב את הקוד שלה.</li>
 <li><strong>עצירה:</strong> <bdi dir="ltr">r</bdi> רק בונה עצים. היא לא מריצה את התוכניות שהיא בונה, ולכן היא עוצרת תמיד.</li>
 <li><strong>נכונות:</strong> שרשרת של "אם ורק אם" מ-<span class="ltr nw">d ∈ A</span> עד <span class="ltr nw">⟦r⟧d ∈ B</span>.</li>
 </ol>
-<p>והתזכורת שחזרה בכל דוגמה: הרדוקציה לא פותרת אף אחת מהבעיות. "היא לא בודקת אם הקלט שייך ל-<bdi dir="ltr">A</bdi>. היא רק עושה טרנספורמציה".</p>
+<p>חשוב לזכור: הרדוקציה לא פותרת אף אחת מהבעיות. היא לא בודקת אם הקלט שייך ל-<bdi dir="ltr">A</bdi>, אלא רק מתרגמת אותו.</p>
 </div></div>
 <div class="box exercise"><div class="box-h"><span class="tag">✍ 1</span> <span class="ht">רדוקציה בין שתי בעיות קלות</span></div><div class="box-body">
 <div class="f ltr">A = {nil}
@@ -474,7 +474,7 @@ x ∈ A  ⟺  x = nil  ⟺  ⟦p⟧x↓  ⟺  (p . x) ∈ HALT</div>
 <p><strong>מה לומדים מהדוגמה:</strong></p>
 <ul>
 <li>את <span class="ltr nw">HALTnil ∈ RE</span> אפשר להוכיח גם ישירות: תוכנית הכרעה חלקית מקבלת <bdi dir="ltr">p</bdi>, מריצה אותה על <bdi dir="ltr">nil</bdi> במפרש, ומחזירה <bdi dir="ltr">true</bdi> אם המפרש עצר. את <span class="ltr nw">HALTnil ∉ R</span> אי אפשר להוכיח ישירות, כי צריך להראות שאין תוכנית. לכן כאן חייבים רדוקציה, או משפטי סגירות.</li>
-<li>הכיוון השני "פחות טריוויאלי": הוא אומר שלבדוק עצירה על קלט מסוים אחד קשה לא פחות מלבדוק עצירה על קלט כלשהו. "ולכן כאן היינו צריכים לעבוד קשה יותר".</li>
+<li>הכיוון השני "פחות טריוויאלי": הוא אומר שלבדוק עצירה על קלט מסוים אחד קשה לא פחות מלבדוק עצירה על קלט כלשהו. לכן הבנייה כאן מורכבת יותר.</li>
 <li>זו דוגמה ל<strong>רדוקציה על ידי מטה-תכנות</strong>: המקבע מפרק 3 "צץ" כאן בתור הרדוקציה עצמה.</li>
 <li><strong>מסקנה:</strong> <span class="ltr nw">HALTnil ∈ RE \ R</span>, ולכן המשלים שלה, התוכניות שלא עוצרות על <bdi dir="ltr">nil</bdi>, נמצא ב-<bdi dir="ltr">coRE</bdi> ולא ב-<bdi dir="ltr">RE</bdi>. אילו גם המשלים היה ב-<bdi dir="ltr">RE</bdi>, לפי משפט המשלים <span class="ltr nw">HALTnil ∈ R</span>.</li>
 </ul>

@@ -322,7 +322,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 
 <h2 id="chF-compile">קומפילציה מ-<bdi dir="ltr">F</bdi> ל-<bdi dir="ltr">GOTO</bdi></h2>
 <p><strong>הרעיון:</strong> ב-<bdi dir="ltr">GOTO</bdi> אין רקורסיה ואין ביטויים מקוננים. לכן התוכנית המתורגמת משתמשת בשתי <strong>מחסניות</strong>:</p>
-<div class="box warn"><div class="box-h"><span class="tag">רעיון</span> <span class="ht">מה האתגר האמיתי כאן</span></div><div class="box-body">
+<div class="box theory"><div class="box-h"><span class="tag">רעיון</span> <span class="ht">מה האתגר האמיתי כאן</span></div><div class="box-body">
 <ul>
 <li><strong>האתגר העיקרי הוא שבירת הרקורסיה</strong>, לא הביטויים המקוננים. ביטויים כבר יודעים לפרק בעזרת משתני עזר (כמו ב-<span class="ltr nw">WHILE<sup>OP1</sup></span>).</li>
 <li><strong>למה שתי מחסניות:</strong> מחסנית הערכים שומרת תוצאות ביניים. מחסנית כתובות החזרה אומרת לאן לחזור בסוף קריאה. יש כמה מקומות בתוכנית שקוראים לפונקציה, ובקריאות מקוננות צריך לחזור אליהם בסדר הפוך (<bdi dir="ltr">LIFO</bdi>), ולכן משתנה אחד לא מספיק. ("כמו באסמבלי": קריאה דוחפת, חזרה מוציאה.)</li>

@@ -425,12 +425,12 @@ B = { (p q d) | ⟦q⟧d↓ }</div>
 <p><strong>טעות נפוצה:</strong> לכתוב <span class="ltr nw">HALT∧ = HALT ∩ HALT</span>, כלומר חיתוך של "עצירה של <bdi dir="ltr">p</bdi>" עם "עצירה של <bdi dir="ltr">q</bdi>". שתי בעיות:</p>
 <ul>
 <li>זו <strong>אותה קבוצה</strong> פעמיים. שינוי שם המשתנה מ-<bdi dir="ltr">p</bdi> ל-<bdi dir="ltr">q</bdi> לא משנה את הקבוצה.</li>
-<li>חיתוך של קבוצות של <strong>זוגות</strong> נותן זוגות, ולא שלשות. "אי אפשר לחתוך תפוחים ולקבל אגסים".</li>
+<li>חיתוך של קבוצות של <strong>זוגות</strong> נותן זוגות, ולא שלשות. החיתוך תמיד מאותו סוג כמו הקבוצות עצמן.</li>
 </ul>
 <p>הפתרון הנכון מגדיר שתי קבוצות <strong>שונות</strong> של <strong>שלשות</strong>:</p>
 <div class="f ltr fl">A = { (p q d) | ⟦p⟧d↓ }        (q is ignored)
 B = { (p q d) | ⟦q⟧d↓ }        (p is ignored)</div>
-<p>כל אחת מהן היא בעיית העצירה, "רק שהפכתי אותה במונחים של שלשות". החיתוך שלהן הוא בדיוק השלשות שבהן גם <bdi dir="ltr">p</bdi> וגם <bdi dir="ltr">q</bdi> עוצרות על <bdi dir="ltr">d</bdi>.</p>
+<p>כל אחת מהן היא בעיית העצירה, כתובה כקבוצה של שלשות. החיתוך שלהן הוא בדיוק השלשות שבהן גם <bdi dir="ltr">p</bdi> וגם <bdi dir="ltr">q</bdi> עוצרות על <bdi dir="ltr">d</bdi>.</p>
 </details>
 </div></div>
 <div class="box exercise"><div class="box-h"><span class="tag">✍ 3</span> <span class="ht">עצירה אחרי יותר מ-<bdi dir="ltr">n</bdi> צעדים</span></div><div class="box-body">
@@ -451,7 +451,7 @@ TH = { (p d n) | ⟦p⟧d↓  and  time_p(d) ≤ n }</div>
 <p><strong>שתי נקודות חשובות:</strong></p>
 <ul>
 <li><strong>אינטואיציה:</strong> כאן אין "נקודת החלטה" כמו ב-<bdi dir="ltr">TH</bdi>. אם עוד לא נעצרנו אחרי <bdi dir="ltr">n</bdi> צעדים, עדיין לא יודעים אם התוכנית תעצור עוד מעט או לעולם לא.</li>
-<li><strong>משפטי הסגירות מוכיחים גם אי-שייכות.</strong> המשפטים מנוסחים "בכיוון החיובי", אבל כאן הם הראו ש-<span class="ltr nw">A ∉ R</span>. זה "אחד השימושים הכי חשובים של המשפטים האלה", כי אלגוריתם ישיר יכול להראות רק שייכות.</li>
+<li><strong>משפטי הסגירות מוכיחים גם אי-שייכות.</strong> המשפטים מנוסחים "בכיוון החיובי", אבל כאן הם הראו ש-<span class="ltr nw">A ∉ R</span>. זה שימוש חשוב במשפטים האלה, כי אלגוריתם ישיר יכול להראות רק שייכות.</li>
 </ul>
 </details>
 </div></div>

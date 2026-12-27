@@ -339,8 +339,8 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <p>קבוצה <bdi dir="ltr">A</bdi> נקראת <strong>כריעה חלקית</strong> <bdi dir="ltr">(semidecidable)</bdi> אם יש עבורה תוכנית הכרעה חלקית. המחלקה נקראת <strong>RE</strong>.</p>
 <p>דוגמאות: <span class="ltr nw">HALT ∈ RE</span> (האלגוריתם של התלמיד). <span class="ltr nw">{nil} ∈ RE</span>. כל קבוצה סופית, וכל קבוצה כריעה.</p>
 </div></div>
-<div class="box warn"><div class="box-h"><span class="tag">רעיון</span> <span class="ht">למה צריך את <bdi dir="ltr">RE</bdi>: "ערפל"</span></div><div class="box-body">
-<p><strong>המוטיבציה:</strong> יש בעיות, כמו <bdi dir="ltr">HALT</bdi>, ש"חשובות מדי מכדי להגיד אוקיי, לא שייכות ל-<bdi dir="ltr">R</bdi>". רוצים להגיד עליהן משהו <strong>חיובי</strong>.</p>
+<div class="box theory"><div class="box-h"><span class="tag">רעיון</span> <span class="ht">למה צריך את <bdi dir="ltr">RE</bdi>: "ערפל"</span></div><div class="box-body">
+<p><strong>המוטיבציה:</strong> יש בעיות חשובות, כמו <bdi dir="ltr">HALT</bdi>, שאינן ב-<bdi dir="ltr">R</bdi>. במקום לעצור שם, רוצים להגיד עליהן משהו <strong>חיובי</strong>: מה כן אפשר לחשב.</p>
 <p><strong>הדימוי:</strong> בהכרעה חלקית אנחנו בערפל. כל עוד התוכנית רצה, לא יודעים אם התשובה עוד תגיע.</p>
 <div class="tbl"><table>
 <tr><th>מה קרה</th><th>מה יודעים</th></tr>
@@ -403,7 +403,7 @@ if Y = false then
 write Y</pre>
 <p><bdi dir="ltr">q</bdi> היא תוכנית הכרעה חלקית עבור <bdi dir="ltr">A</bdi>. ∎</p>
 <p><strong>וההכלה ממש:</strong> <span class="ltr"><span class="ltr nw">R ⊊ RE</span></span>, כי <span class="ltr"><span class="ltr nw">HALT ∈ RE</span></span> אבל <span class="ltr"><span class="ltr nw">HALT ∉ R</span></span>.</p>
-<p><strong>איך מוכיחים הכלה ממש:</strong> שני חלקים. הכלה: "אני צריך להראות שכל מה שנמצא כאן נמצא גם כאן". ועוד <strong>עד:</strong> איבר אחד שנמצא ב-<bdi dir="ltr">RE</bdi> ולא ב-<bdi dir="ltr">R</bdi> (כאן <bdi dir="ltr">HALT</bdi>).</p>
+<p><strong>איך מוכיחים הכלה ממש:</strong> שני חלקים. הכלה: כל איבר של הקבוצה הראשונה נמצא גם בשנייה. ועוד <strong>עד:</strong> איבר אחד שנמצא ב-<bdi dir="ltr">RE</bdi> ולא ב-<bdi dir="ltr">R</bdi> (כאן <bdi dir="ltr">HALT</bdi>).</p>
 <p><strong>"לאבד מידע זה קל":</strong> מהכרעה מלאה תמיד אפשר לעבור להכרעה חלקית. במקום <bdi dir="ltr">false</bdi> נכנסים ללולאה, וזה מה שההוכחה למעלה עושה. הבעיה היא בכיוון ההפוך: מהכרעה חלקית לא תמיד אפשר לעבור להכרעה מלאה.</p>
 </div></div>
 
@@ -418,8 +418,8 @@ write Y</pre>
 <p>שני המקרים בטבלה:</p>
 <div class="tbl"><table>
 <tr><th>הנחה</th><th>מה נובע מהכרעה חלקית</th><th>מה נובע מהגדרת <bdi dir="ltr">N</bdi></th><th>סתירה?</th></tr>
-<tr><td><span class="ltr nw">p<sub>N</sub> ∈ N</span></td><td><span class="ltr nw">⟦p<sub>N</sub>⟧p<sub>N</sub> = true</span>, כלומר עוצרת על עצמה</td><td><span class="ltr nw">⟦p<sub>N</sub>⟧p<sub>N</sub>↑</span></td><td>כן</td></tr>
-<tr><td><span class="ltr nw">p<sub>N</sub> ∉ N</span></td><td><span class="ltr nw">⟦p<sub>N</sub>⟧p<sub>N</sub> = ⊥</span>, כלומר לא עוצרת על עצמה</td><td><span class="ltr nw">⟦p<sub>N</sub>⟧p<sub>N</sub>↓</span></td><td>כן</td></tr>
+<tr><td><span class="ltr nw">q ∈ N</span></td><td><span class="ltr nw">⟦q⟧q = true</span>, כלומר עוצרת על עצמה</td><td><span class="ltr nw">⟦q⟧q↑</span></td><td>כן</td></tr>
+<tr><td><span class="ltr nw">q ∉ N</span></td><td><span class="ltr nw">⟦q⟧q = ⊥</span>, כלומר לא עוצרת על עצמה</td><td><span class="ltr nw">⟦q⟧q↓</span></td><td>כן</td></tr>
 </table></div>
 <p>בשני המקרים קיבלנו סתירה, ולכן הבעיה היא בהנחה ש-<bdi dir="ltr">q</bdi> קיימת. ומכאן מסקנה נוספת:</p>
 <div class="f ltr fl">N ∉ RE
