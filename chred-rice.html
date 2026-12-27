@@ -364,16 +364,16 @@ EQ      = { (p . q) | ⟦p⟧ = ⟦q⟧ }</div>
 </details>
 </div></div>
 
-<div class="box theory"><div class="box-h"><span class="tag">טענה מהשיעור</span> <span class="ht">מספיקה רדוקציה אחת מ-<bdi dir="ltr">HALT</bdi></span></div><div class="box-body">
-<p>בשיעור 18 (17/12): אם <span class="ltr nw">HALT ≤rec B</span>, אז:</p>
+<div class="box theory"><div class="box-h"><span class="tag">טענה</span> <span class="ht">מספיקה רדוקציה אחת מ-<bdi dir="ltr">HALT</bdi></span></div><div class="box-body">
+<p>אם <span class="ltr nw">HALT ≤rec B</span>, אז:</p>
 <ol>
 <li><bdi dir="ltr">B</bdi> קשה ב-<bdi dir="ltr">RE</bdi>.</li>
 <li>אם בנוסף <span class="ltr nw">B ∈ RE</span>, אז <bdi dir="ltr">B</bdi> שלמה ב-<bdi dir="ltr">RE</bdi>.</li>
 </ol>
 <p><strong>הוכחה:</strong> תהי <span class="ltr nw">A ∈ RE</span>. <bdi dir="ltr">HALT</bdi> שלמה ב-<bdi dir="ltr">RE</bdi>, ולכן <span class="ltr nw">A ≤rec HALT</span>. היחס טרנזיטיבי, ולכן <span class="ltr nw">A ≤rec B</span>. זה התנאי השני לכל <bdi dir="ltr">A</bdi>, כלומר <bdi dir="ltr">B</bdi> קשה. אם <span class="ltr nw">B ∈ RE</span>, מתקיים גם התנאי הראשון.</p>
 <p><strong>דוגמה:</strong> <bdi dir="ltr">HALTall</bdi> קשה ב-<bdi dir="ltr">RE</bdi>, כי <span class="ltr nw">HALT ≤rec HALTall</span> (דוגמה 5 ב-<a href="chred.html#chRed-ex">10.1</a>), אבל היא <strong>לא</strong> שלמה, כי <span class="ltr nw">HALTall ∉ RE</span>.</p>
-<p><strong>למה אין בעיה שלמה ב-<bdi dir="ltr">RE</bdi> שגם כריעה:</strong> אילו <bdi dir="ltr">A</bdi> שלמה ב-<bdi dir="ltr">RE</bdi> וגם <span class="ltr nw">A ∈ R</span>, אז <span class="ltr nw">HALT ≤rec A</span>, ולפי משפט הרדוקציה <span class="ltr nw">HALT ∈ R</span>. סתירה. לכן הבעיות השלמות ב-<bdi dir="ltr">RE</bdi> זרות ל-<bdi dir="ltr">R</bdi>. המרצה תיאר אותן כ"חור שחור ששואב את כל הבעיות שב-<bdi dir="ltr">RE</bdi>".</p>
-<p><strong>"למה בכלל לדרג?"</strong> סטודנט שאל, והמרצה ענה: רוצים לדעת איפה בעיה נמצאת "באופן אובייקטיבי", וגם לדעת אם אפשר להיעזר בבעיות אחרות כדי לפתור אותה, באופן מלא או חלקי.</p>
+<p><strong>למה אין בעיה שלמה ב-<bdi dir="ltr">RE</bdi> שגם כריעה:</strong> אילו <bdi dir="ltr">A</bdi> שלמה ב-<bdi dir="ltr">RE</bdi> וגם <span class="ltr nw">A ∈ R</span>, אז <span class="ltr nw">HALT ≤rec A</span>, ולפי משפט הרדוקציה <span class="ltr nw">HALT ∈ R</span>. סתירה. לכן הבעיות השלמות ב-<bdi dir="ltr">RE</bdi> זרות ל-<bdi dir="ltr">R</bdi>.</p>
+<p><strong>למה בכלל לדרג?</strong> כדי לדעת איפה בעיה נמצאת ביחס לאחרות, ואם אפשר להיעזר בבעיות אחרות כדי לפתור אותה, באופן מלא או חלקי.</p>
 </div></div>
 <h2 id="chRed-rice">משפט רייס</h2>
 <p><strong>מוטיבציה:</strong> ראינו כמה תכונות לא כריעות של תוכניות: <bdi dir="ltr">HALTnil</bdi> (עוצרות על <bdi dir="ltr">nil</bdi>), <bdi dir="ltr">HALTany</bdi> (עוצרות על קלט כלשהו), <bdi dir="ltr">HALTall</bdi> (עוצרות על כל קלט). המשותף לכולן: הן נובעות <strong>מהסמנטיקה</strong> של התוכניות, בניגוד לתכונות תחביריות כמו מספר המשתנים או הלולאות. משפט רייס מכליל: כל תכונה סמנטית לא טריוויאלית אינה כריעה.</p>
@@ -403,7 +403,7 @@ EQ      = { (p . q) | ⟦p⟧ = ⟦q⟧ }</div>
 </details>
 </div></div>
 <div class="box warn"><div class="box-h"><span class="tag">טעות נפוצה</span> <span class="ht">הופיע <span class="ltr nw">⟦p⟧</span> בהגדרה, אז היא סמנטית?</span></div><div class="box-body">
-<p>בשיעור 19 (21/12) סטודנט הציע את הקיצור הזה, והמרצה עצר: "צריך להיזהר". הופעה של <span class="ltr nw">⟦p⟧</span> בהגדרה לא מספיקה. שתי דוגמאות:</p>
+<p>לא בהכרח. הופעה של <span class="ltr nw">⟦p⟧</span> בהגדרה לא מספיקה. שתי דוגמאות:</p>
 <ol>
 <li><bdi dir="ltr">HALT</bdi> מוגדרת בעזרת <span class="ltr nw">⟦p⟧d↓</span>, אבל איבריה הם זוגות. היא <strong>בכלל לא תכונה של תוכניות</strong>, ולכן אין טעם לשאול אם היא סמנטית. קודם בודקים "תכונה של תוכניות", ורק אחר כך "סמנטית".</li>
 <li>התכונה הבאה כתובה כולה בסוגריים סמנטיים, אבל כל תוכנית מקיימת אותה. היא <strong>טריוויאלית</strong>, ומשפט רייס לא חל עליה:</li>
@@ -426,7 +426,7 @@ p2:  read X; Y := nil; while Y do Y := nil; write X  // 1 loop:  inside</pre>
 <p>תהי <bdi dir="ltr">L</bdi> שפה מלאה-סבירה, ותהי <bdi dir="ltr">A</bdi> תכונה סמנטית של תוכניות <bdi dir="ltr">L</bdi> שאינה טריוויאלית. אז <strong><bdi dir="ltr">A</bdi> אינה כריעה</strong>.</p>
 </div></div>
 <div class="box summary"><div class="box-h"><span class="tag">שיטת עבודה</span> <span class="ht">איך משתמשים במשפט רייס בפתרון</span></div><div class="box-body">
-<p>כדי לכתוב "לפי משפט רייס, <span class="ltr nw">A ∉ R</span>" חייבים להראות קודם <strong>שלושה דברים</strong>. המרצה חזר עליהם בכל דוגמה:</p>
+<p>כדי לכתוב "לפי משפט רייס, <span class="ltr nw">A ∉ R</span>" חייבים להראות קודם <strong>שלושה דברים</strong>:</p>
 <ol>
 <li><strong>תכונה של תוכניות:</strong> כל איבר ב-<bdi dir="ltr">A</bdi> הוא תוכנית (ולא זוג, מספר או עץ כלשהו). בדרך כלל מיידי מההגדרה.</li>
 <li><strong>לא טריוויאלית:</strong> מציגים תוכנית אחת ב-<bdi dir="ltr">A</bdi> ותוכנית אחת מחוץ ל-<bdi dir="ltr">A</bdi>.</li>
@@ -444,7 +444,6 @@ p2:  read X; Y := nil; while Y do Y := nil; write X  // 1 loop:  inside</pre>
 <li>הוא לא אומר איפה <bdi dir="ltr">A</bdi> <strong>כן</strong> נמצאת. <bdi dir="ltr">HALTnil</bdi> ו-<bdi dir="ltr">HALTall</bdi> שתיהן מקיימות את התנאים, אבל הראשונה ב-<bdi dir="ltr">RE</bdi> והשנייה מחוץ ל-<span class="ltr nw">RE ∪ coRE</span>. את הסיווג המלא צריך להשלים בכלים אחרים.</li>
 <li>הוא לא אומר שתכונה <strong>לא</strong> סמנטית היא כריעה. כשהתנאים לא מתקיימים, המשפט פשוט שותק.</li>
 </ul>
-<p><strong>"צריך לזכור הוכחות בעל פה?"</strong> סטודנט שאל, והמרצה ענה: צריך <em>להבין</em> את ההוכחות. לשנן בלי להבין לא יעזור, ובתרגילים תצטרכו להשתמש ברעיונות שלהן.</p>
 </div></div>
 <div class="box example"><div class="box-h"><span class="tag">הוכחה</span> <span class="ht">תקציר (<bdi dir="ltr">comp-9b</bdi>)</span></div><div class="box-body">
 <p><strong>שלב א: <span class="ltr nw">L = WHILE</span></strong>, ע"י רדוקציה <span class="ltr"><span class="ltr nw">HALTnil ≤rec A</span></span>.</p>
@@ -467,8 +466,11 @@ p2:  read X; Y := nil; while Y do Y := nil; write X  // 1 loop:  inside</pre>
 <div class="f ltr">A = { p ∈ WHILE-prog | ∃ q ∈ B :  ⟦q⟧L = ⟦p⟧WHILE }</div>
 <p>זו תכונה סמנטית לא טריוויאלית של תוכניות <bdi dir="ltr">WHILE</bdi>, ולכן לפי שלב א <span class="ltr"><span class="ltr nw">A ∉ R</span></span>. בנוסף <span class="ltr"><span class="ltr nw">A ≤rec B</span></span>, והרדוקציה היא הקומפיילר מ-<bdi dir="ltr">WHILE</bdi> ל-<bdi dir="ltr">L</bdi>. לכן <span class="ltr"><span class="ltr nw">B ∉ R</span></span>. ∎</p>
 </div></div>
-<div class="box example"><div class="box-h"><span class="tag">הוכחה מלאה</span> <span class="ht">משפט רייס, צעד אחר צעד, כמו על הלוח (שיעור 19)</span></div><div class="box-body">
-<p>התקציר שלמעלה הוא מהשקף. המרצה כתב על הלוח גרסה מפורטת יותר, והצדיק כל הנחה. נסו לענות על כל שאלה לפני שפותחים.</p>
+<div class="box example"><div class="box-h"><span class="tag">הוכחה מלאה</span> <span class="ht">משפט רייס, צעד אחר צעד</span></div><div class="box-body">
+<p>כאן כל הנחה מהתקציר מקבלת הצדקה. נסו לענות על כל שאלה לפני שפותחים.</p>
+<details class="ctx"><summary>🎓 מההרצאה: מה צריך לדעת מההוכחה</summary>
+<p>לא צריך לשנן אותה. צריך להבין כל מעבר ולדעת להשתמש ברעיון: בונים מ-<bdi dir="ltr">p</bdi> תוכנית <bdi dir="ltr">q</bdi> שמתנהגת כמו <bdi dir="ltr">good</bdi> או כמו <bdi dir="ltr">bad</bdi>. בתרגילים משתמשים ברעיון הזה.</p>
+</details>
 <details class="sol"><summary>שלב א: למה מותר להניח <span class="ltr nw">bad ∉ A</span>?</summary>
 <p><bdi dir="ltr">bad</bdi> היא תוכנית שלא עוצרת על אף קלט. אם במקרה <span class="ltr nw">bad ∈ A</span>, עוברים למשלים <span class="ltr nw">Ā = WHILE-prog \ A</span>. עכשיו <span class="ltr nw">bad ∉ Ā</span>, ו-<span class="ltr nw">Ā</span> מקיימת את אותן הנחות:</p>
 <ul>
@@ -496,7 +498,7 @@ p2:  read X; Y := nil; while Y do Y := nil; write X  // 1 loop:  inside</pre>
 <p><strong>נכונות:</strong> הקטע <span class="ltr nw">X<sub>p</sub> := nil; C<sub>p</sub></span> הוא בדיוק ריצה של <bdi dir="ltr">p</bdi> על <bdi dir="ltr">nil</bdi>.</p>
 <div class="f ltr fl">p ∈ HALTnil  ⟹  Cp ends, Xgood is untouched  ⟹  ⟦q⟧ = ⟦good⟧  ⟹  q ∈ A
 p ∉ HALTnil  ⟹  q never gets past Cp         ⟹  ⟦q⟧ = ⟦bad⟧   ⟹  q ∉ A</div>
-<p>המעבר האחרון בכל שורה משתמש בזה ש-<bdi dir="ltr">A</bdi> סמנטית: <bdi dir="ltr">q</bdi> כתובה אחרת מ-<bdi dir="ltr">good</bdi> ומ-<bdi dir="ltr">bad</bdi>, ורק הפונקציה שלהן זהה. המרצה הדגיש שבלי ההנחה הזו המעבר לא היה אפשרי.</p>
+<p>המעבר האחרון בכל שורה משתמש בזה ש-<bdi dir="ltr">A</bdi> סמנטית: <bdi dir="ltr">q</bdi> כתובה אחרת מ-<bdi dir="ltr">good</bdi> ומ-<bdi dir="ltr">bad</bdi>, ורק הפונקציה שלהן זהה. בלי ההנחה הזו המעבר לא אפשרי.</p>
 <p>לכן <span class="ltr nw">HALTnil ≤rec A</span>. ידוע <span class="ltr nw">HALTnil ∉ R</span>, ולכן <span class="ltr nw">A ∉ R</span>.</p>
 </details>
 <details class="sol"><summary>שלב ב: למה <bdi dir="ltr">A</bdi> מקיימת את שלושת התנאים של שלב א?</summary>
@@ -541,7 +543,7 @@ p ∉ HALTnil  ⟹  q never gets past Cp         ⟹  ⟦q⟧ = ⟦bad⟧   ⟹ 
 <div class="box theory"><div class="box-h"><span class="tag">משפט</span> <span class="ht">רייס 2</span></div><div class="box-body">
 <p>תהי <bdi dir="ltr">A</bdi> תת-קבוצה <strong>לא ריקה</strong> של <bdi dir="ltr">HALTall</bdi>, שהיא תכונה סמנטית (בשפה מ"ס). אז <span class="ltr"><span class="ltr nw">A ∉ RE</span></span> וגם <span class="ltr"><span class="ltr nw">A ∉ coRE</span></span>.</p>
 <p><strong>רעיון:</strong> משפט רייס הרגיל נותן רק <span class="ltr nw">A ∉ R</span>. כאן מקבלים הרבה יותר, אבל רק לתת-קבוצות של <bdi dir="ltr">HALTall</bdi>.</p>
-<details class="sol"><summary>הוכחה (שיעור 19)</summary>
+<details class="sol"><summary>הוכחה</summary>
 <p>מספיק להראות <span class="ltr nw">HALTall ≤rec A</span>. ידוע ש-<bdi dir="ltr">HALTall</bdi> מחוץ ל-<bdi dir="ltr">RE</bdi> ומחוץ ל-<bdi dir="ltr">coRE</bdi>, ולפי שני הסעיפים של משפט הרדוקציה גם <bdi dir="ltr">A</bdi> מחוץ לשתיהן. רדוקציה אחת סוגרת את שני הכיוונים.</p>
 <p><bdi dir="ltr">A</bdi> לא ריקה, אז יש <span class="ltr nw">good ∈ A</span>, ושוב אפשר להניח שיש בה משתנה אחד. הרדוקציה מקבלת <bdi dir="ltr">p</bdi> ומחזירה את <bdi dir="ltr">q</bdi> (המשתנים של <bdi dir="ltr">p</bdi> שונים מ-<span class="ltr nw">X<sub>good</sub></span>):</p>
 <pre class="wh">q:  read Xgood;
@@ -550,7 +552,7 @@ p ∉ HALTnil  ⟹  q never gets past Cp         ⟹  ⟦q⟧ = ⟦bad⟧   ⟹ 
     write Xgood</pre>
 <p><strong>ההבדל היחיד</strong> מההוכחה של משפט רייס: <span class="ltr nw">Xp := Xgood</span> במקום <span class="ltr nw">Xp := nil</span>, כי הפעם מצמצמים מ-<bdi dir="ltr">HALTall</bdi> ולא מ-<bdi dir="ltr">HALTnil</bdi>.</p>
 <p><strong>עצירה:</strong> שוב רק הרכבה של קוד.</p>
-<p><strong>נכונות</strong> (המרצה השאיר את הפרטים כתרגיל):</p>
+<p><strong>נכונות:</strong></p>
 <ul>
 <li>אם <span class="ltr nw">p ∈ HALTall</span>: <span class="ltr nw">C<sub>p</sub></span> מסתיים על כל קלט, ואז <bdi dir="ltr">q</bdi> ממשיכה כמו <bdi dir="ltr">good</bdi>. לכן <span class="ltr nw">⟦q⟧ = ⟦good⟧</span>, ו-<bdi dir="ltr">A</bdi> סמנטית, ולכן <span class="ltr nw">q ∈ A</span>.</li>
 <li>אם <span class="ltr nw">p ∉ HALTall</span>: יש קלט <bdi dir="ltr">d</bdi> ש-<bdi dir="ltr">p</bdi> לא עוצרת עליו. גם <bdi dir="ltr">q</bdi> לא עוצרת על <bdi dir="ltr">d</bdi>, ולכן <span class="ltr nw">q ∉ HALTall</span>. <span class="ltr nw">A ⊆ HALTall</span>, ולכן <span class="ltr nw">q ∉ A</span>.</li>
@@ -571,8 +573,8 @@ p ∉ HALTnil  ⟹  q never gets past Cp         ⟹  ⟦q⟧ = ⟦bad⟧   ⟹ 
 </details>
 </div></div>
 
-<div class="box exercise"><div class="box-h"><span class="tag">✍ שאלה ממבחן</span> <span class="ht">שתי תכונות שנראות כמעט אותו דבר (שיעור 19)</span></div><div class="box-body">
-<p>המרצה סיים את השיעור בשאלה סגורה, ואמר שלמיטב זיכרונו היא הייתה בבחינה. <span class="ltr nw">time<sub>p</sub>(nil)</span> הוא מספר הצעדים בריצה של <bdi dir="ltr">p</bdi> על <bdi dir="ltr">nil</bdi>.</p>
+<div class="box exercise"><div class="box-h"><span class="tag">✍ שאלה בסגנון מבחן</span> <span class="ht">שתי תכונות שנראות כמעט אותו דבר</span></div><div class="box-body">
+<p><span class="ltr nw">time<sub>p</sub>(nil)</span> הוא מספר הצעדים בריצה של <bdi dir="ltr">p</bdi> על <bdi dir="ltr">nil</bdi>.</p>
 <div class="f ltr fl">A1 = { p ∈ WHILE-prog | time_p(nil) ≤ 2009 }
 A2 = { p ∈ WHILE-prog | ∃ p1 ∈ A1 :  ⟦p1⟧ = ⟦p⟧ }</div>
 <p>מה נכון?</p>
@@ -582,7 +584,6 @@ A2 = { p ∈ WHILE-prog | ∃ p1 ∈ A1 :  ⟦p1⟧ = ⟦p⟧ }</div>
 <li><span class="ltr nw">A1 ∉ R</span> וגם <span class="ltr nw">A2 ∈ R</span></li>
 <li><span class="ltr nw">A1 ∉ R</span> וגם <span class="ltr nw">A2 ∉ R</span></li>
 </ol>
-<p>(בשיעור השאלה נוסחה לשפה מ"ס כלשהי. כאן היא כתובה ל-<bdi dir="ltr">WHILE</bdi>, כדי שיהיה אפשר להראות תוכניות קונקרטיות.)</p>
 <details class="sol"><summary>רמז</summary><p>על כל אחת מהקבוצות שאלו: האם שתי תוכניות שקולות חייבות להיות בה יחד? זמן ריצה הוא לא חלק מהפונקציה שהתוכנית מחשבת.</p></details>
 <details class="sol"><summary>פתרון</summary>
 <p><strong>התשובה: <span class="ltr nw">A1 ∈ R</span> וגם <span class="ltr nw">A2 ∉ R</span>.</strong></p>
@@ -595,6 +596,9 @@ A2 = { p ∈ WHILE-prog | ∃ p1 ∈ A1 :  ⟦p1⟧ = ⟦p⟧ }</div>
 <li>סמנטית: אם <span class="ltr nw">⟦p⟧ = ⟦q⟧</span>, אז <span class="ltr nw">∃ p1 ∈ A1 : ⟦p1⟧ = ⟦p⟧</span> אם ורק אם <span class="ltr nw">∃ p1 ∈ A1 : ⟦p1⟧ = ⟦q⟧</span>.</li>
 </ol>
 <p><strong>הטריק:</strong> <bdi dir="ltr">A2</bdi> מוגדרת בעזרת קבוצה לא סמנטית, אבל הדרישה "קיימת תוכנית שקולה" הופכת אותה לסמנטית. זו אותה בנייה כמו הקבוצה <bdi dir="ltr">A</bdi> בשלב ב של הוכחת רייס.</p>
+</details>
+<details class="ctx"><summary>🎓 מההרצאה: על השאלה הזו</summary>
+<p>לפי המרצה, נדמה לו ששאלה כזו הייתה בבחינה, כשאלה סגורה. שם היא נוסחה לשפה מ"ס כלשהי, ולא דווקא ל-<bdi dir="ltr">WHILE</bdi>. הפתרון זהה.</p>
 </details>
 </div></div>
 <h2 id="chRed-practice">תרגול סיווג</h2>

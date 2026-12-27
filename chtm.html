@@ -348,14 +348,13 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </svg>
 <figcaption>תחילת ריצה: הקלט α1…α<bdi dir="ltr">n</bdi> על הסרט, שאר התאים ריקים (<bdi dir="ltr">B</bdi>), והראש על התו השמאלי של הקלט.</figcaption>
 </figure>
-<div class="box summary"><div class="box-h"><span class="tag">מהשיעור</span> <span class="ht">למה לומדים עוד מודל?</span></div><div class="box-body">
-<p>בפתיחת שיעור 20 (24/12) המרצה נתן שלוש סיבות:</p>
+<div class="box summary"><div class="box-h"><span class="tag">רעיון</span> <span class="ht">למה לומדים עוד מודל?</span></div><div class="box-body">
+<p>שלוש סיבות:</p>
 <ul>
 <li>זו מסגרת אחרת לחישוב, פשוטה ובסיסית יותר משפת תכנות: "סוג של אסמבלי".</li>
 <li>זה המודל המקובל בספרות, והמודל שבו עובד קורס ההמשך, <strong>סיבוכיות</strong>.</li>
 <li>בסוף נראה שהוא <strong>שקול</strong> לשפות שלמדנו. לכן כל מה שהוכחנו נשאר נכון.</li>
 </ul>
-<p>התרגיל האחרון בקורס (תרגיל 6) יהיה על מכונות טיורינג.</p>
 </div></div>
 <div class="box theory"><div class="box-h"><span class="tag">טיפוס הנתונים</span> <span class="ht">מחרוזות סופיות <span class="ltr nw">Σ*</span></span></div><div class="box-body">
 <p>המעבר מ-<bdi dir="ltr">D</bdi> ל-<span class="ltr nw">Σ*</span> הוא טכני בלבד, כי <bdi dir="ltr">D, N</bdi> ו-<span class="ltr nw">Σ*</span> שקולות:</p>
@@ -390,14 +389,14 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <p>אז המכונה כותבת β במקום α1, הראש זז תא אחד ימינה, והמצב הופך ל-<bdi dir="ltr">q</bdi>.</p>
 <p><strong>סיום:</strong> כשהמכונה מגיעה למצב סופי. הפלט הוא תוכן הסרט בסיום.</p>
 </div></div>
-<div class="box warn"><div class="box-h"><span class="tag">שימו לב</span> <span class="ht">דיוקים בהגדרה שעלו בשיעור 20</span></div><div class="box-body">
+<div class="box warn"><div class="box-h"><span class="tag">שימו לב</span> <span class="ht">דיוקים בהגדרה</span></div><div class="box-body">
 <ul>
 <li><strong>ממצב סופי אין מעברים.</strong> כשמגיעים למצב סופי המכונה עוצרת, ולכן בפועל <span class="ltr nw">δ</span> מוגדרת רק על <span class="ltr nw">(Q \ F) × Γ</span>. בטבלת המעברים אין שורה למצב סופי.</li>
 <li><strong>מספר מצבים סופי לא מבטיח עצירה.</strong> המכונה יכולה לעבור הלוך ושוב בין מצבים, או להישאר באותו מצב, ולא להגיע אף פעם למצב סופי. לכן <span class="ltr nw">⟦M⟧</span> חלקית.</li>
 <li><strong>מותר להישאר באותו מצב.</strong> המצב הבא לא חייב להיות שונה מהנוכחי. כך נראית "לולאה" במכונה.</li>
 <li><strong><span class="ltr nw">Γ</span> מכילה ממש את <span class="ltr nw">Σ</span>:</strong> יש בה לפחות גם את <bdi dir="ltr">B</bdi>. מותר להוסיף ל-<span class="ltr nw">Γ</span> סימני עזר, שהמכונה כותבת לעצמה בזמן החישוב.</li>
 <li><strong>מצב התחלתי יש רק אחד. מצבים סופיים יכולים להיות כמה.</strong></li>
-<li><strong>מצב הוא לא תוכן הסרט.</strong> סטודנט שאל אם המצב ההתחלתי משתנה לפי הקלט. לא: תוכן הסרט משתנה, והמצב ההתחלתי תמיד <bdi dir="ltr">qstart</bdi>.</li>
+<li><strong>מצב הוא לא תוכן הסרט.</strong> תוכן הסרט משתנה מקלט לקלט, אבל המצב ההתחלתי תמיד <bdi dir="ltr">qstart</bdi>.</li>
 </ul>
 </div></div>
 <div class="box theory"><div class="box-h"><span class="tag">סמנטיקה</span> <span class="ht"></span></div><div class="box-body">
@@ -434,7 +433,7 @@ write x</pre>
 <p><strong>דרך 2: תיאור גרפי (אוטומט).</strong> חץ מ-<bdi dir="ltr">q</bdi> ל-<bdi dir="ltr">p</bdi> עם התווית <span class="ltr nw">a/b,D</span> פירושו <span class="ltr nw">δ(q,a) = (p,b,D)</span>: "קוראים <bdi dir="ltr">a</bdi>, כותבים <bdi dir="ltr">b</bdi>, זזים לכיוון <bdi dir="ltr">D</bdi>". (הסימן "−" בשקפים, ו-<bdi dir="ltr">S</bdi> בסימולטור, פירושו "לא זזים". לפי הווריאציה שבהמשך, זה לא משנה את כוח המודל.)</p>
 <figure><svg viewBox="0 0 440 290" width="440" role="img" aria-label="אוטומט של מכונת ההכפלה ב-2"><defs><marker id="ahTM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="accf"/></marker></defs><circle cx="110" cy="110" r="26" class="pap"/><text x="110" y="115" text-anchor="middle" class="mtxt" font-size="12">qstart</text><line x1="50" y1="110" x2="82" y2="110" class="acc" stroke-width="1.6" marker-end="url(#ahTM)"/><circle cx="330" cy="110" r="26" class="pap"/><text x="330" y="115" text-anchor="middle" class="mtxt" font-size="12">q</text><circle cx="220" cy="240" r="26" class="pap"/><circle cx="220" cy="240" r="21" class="ink"/><text x="220" y="245" text-anchor="middle" class="mtxt" font-size="12">qend</text><path d="M137 110 Q219 110 301 110" class="acc" stroke-width="1.6" marker-end="url(#ahTM)"/><text x="219" y="88" text-anchor="middle" class="mtxt" font-size="12">0/0,R</text><text x="219" y="103" text-anchor="middle" class="mtxt" font-size="12">1/1,R</text><path d="M318 87 C300 40, 360 40, 342 86" class="acc" stroke-width="1.6" marker-end="url(#ahTM)"/><text x="330" y="25" text-anchor="middle" class="mtxt" font-size="12">0/0,R</text><text x="330" y="40" text-anchor="middle" class="mtxt" font-size="12">1/1,R</text><path d="M127 131 Q164 174 201 218" class="acc" stroke-width="1.6" marker-end="url(#ahTM)"/><text x="126" y="174" text-anchor="middle" class="mtxt" font-size="12">B/B,S</text><path d="M313 131 Q276 174 239 218" class="acc" stroke-width="1.6" marker-end="url(#ahTM)"/><text x="314" y="174" text-anchor="middle" class="mtxt" font-size="12">B/0,S</text></svg><figcaption>המכונה של דוגמה 1. עיגול כפול הוא מצב סופי.</figcaption></figure>
 <p><strong>למה צריך לבדוק קלט ריק?</strong> בלי הבדיקה, על <span class="ltr nw">ε</span> המכונה הייתה פוגשת מיד <bdi dir="ltr">B</bdi>, כותבת 0, ומחזירה 0 במקום <span class="ltr nw">ε</span>.</p>
-<p><strong>מה פירוש "−"?</strong> המרצה הסביר אותו כ-<bdi dir="ltr">don't care</bdi>: החישוב נגמר, ולכן לא משנה לאן הראש זז. ברגע שמחברים שתי מכונות זה כן משנה (ראו <a href="#chTM-comp">הרכבה</a>).</p>
+<p><strong>מה פירוש "−"?</strong> לא משנה לאן זזים (<bdi dir="ltr">don't care</bdi>). החישוב נגמר, ולכן מיקום הראש לא חשוב. ברגע שמחברים שתי מכונות זה כן משנה (ראו <a href="#chTM-comp">הרכבה</a>).</p>
 </div></div>
 <div class="box example"><div class="box-h"><span class="tag">דוגמה 2</span> <span class="ht">עוקב של מספר בינארי</span></div><div class="box-body">
 <div class="f ltr">⟦Succ⟧(x) = x+1   if x ≠ ε
@@ -456,9 +455,9 @@ write x</pre>
 <tr><td class="mono" style="white-space:nowrap">q1</td><td class="mono" style="white-space:nowrap">(q1, 0, R)</td><td class="mono" style="white-space:nowrap">(q1, 1, R)</td><td class="mono" style="white-space:nowrap">(q2, B, L)</td><td>זזים ימינה עד סוף הקלט, ואז תא אחד שמאלה</td></tr>
 <tr><td class="mono" style="white-space:nowrap">q2</td><td class="mono" style="white-space:nowrap">(qend, 1, −)</td><td class="mono" style="white-space:nowrap">(q2, 0, L)</td><td class="mono" style="white-space:nowrap">(qend, 1, −)</td><td>מוסיפים 1, עם נשא</td></tr>
 </table></div>
-<p><strong>שלוש נקודות מהשיעור:</strong></p>
+<p><strong>שלוש נקודות חשובות:</strong></p>
 <ul>
-<li><strong>איפה נשמר הנשא?</strong> סטודנט שאל איך המכונה "סוחבת" את ה-1, בלי משתנה ובלי מצב נוסף. התשובה: עצם זה שאנחנו עדיין ב-<bdi dir="ltr">q2</bdi> אומר שיש נשא. אילו לא היה, כבר היינו ב-<bdi dir="ltr">qend</bdi>.</li>
+<li><strong>איפה נשמר הנשא?</strong> אין כאן משתנה, וגם לא צריך מצב נוסף. עצם זה שאנחנו עדיין ב-<bdi dir="ltr">q2</bdi> אומר שיש נשא. אילו לא היה, כבר היינו ב-<bdi dir="ltr">qend</bdi>.</li>
 <li><strong>ב-<bdi dir="ltr">q1</bdi> על <bdi dir="ltr">B</bdi> חייבים לזוז שמאלה.</strong> הראש עבר תא אחד אחרי הסוף, וצריך לחזור לספרה הימנית. ה-<bdi dir="ltr">B</bdi> עצמו נשאר <bdi dir="ltr">B</bdi>.</li>
 <li><strong>ב-<bdi dir="ltr">q2</bdi> על <bdi dir="ltr">B</bdi> כותבים 1.</strong> זה המקרה שבו כל הספרות היו 1. כולן הפכו ל-0, והנשא צריך תא חדש משמאל.</li>
 </ul>
@@ -524,7 +523,7 @@ q2      [B] 0  0  0     B → 1, −, qend</div>
 <li>מוסיפים מצב <bdi dir="ltr">qleft</bdi> שמזיז את הראש שמאלה עד ה-<bdi dir="ltr">B</bdi> שלפני הפלט, ואז צעד אחד ימינה.</li>
 <li>מאחדים את שני האוטומטים (בהנחה שסעיף 1 מתקיים). המצבים הסופיים של <bdi dir="ltr">f</bdi> מבוטלים, והמעברים אליהם מופנים למצב ההתחלתי של <bdi dir="ltr">g</bdi>.</li>
 </ol>
-<p><strong>סעיף 1 על דוגמה 1, בפירוט (שיעור 20).</strong> במכונת ההכפלה הראש נשאר בסוף המספר. משנים מעבר אחד ומוסיפים מצב:</p>
+<p><strong>סעיף 1 על דוגמה 1, בפירוט.</strong> במכונת ההכפלה הראש נשאר בסוף המספר. משנים מעבר אחד ומוסיפים מצב:</p>
 <div class="tbl"><table>
 <tr><th><span class="ltr nw">δ</span></th><th><span class="ltr nw">0</span></th><th><span class="ltr nw">1</span></th><th><span class="ltr nw">B</span></th><th>תפקיד</th></tr>
 <tr><td class="mono" style="white-space:nowrap">qstart</td><td class="mono" style="white-space:nowrap">(q, 0, R)</td><td class="mono" style="white-space:nowrap">(q, 1, R)</td><td class="mono" style="white-space:nowrap">(qend, B, −)</td><td>כמו קודם</td></tr>
@@ -544,7 +543,6 @@ qleft   [B] 1  0  1  0     B → B, R, qend</div>
 </details>
 <p>אותו שינוי עובד לכל מכונה שמחשבת פונקציה מלאה: כל מעבר שהוביל למצב סופי מופנה ל-<bdi dir="ltr">qleft</bdi>, גם אם היו כמה כאלה.</p>
 <p><strong>למה סעיף 2 צריך את סעיף 1?</strong> המכונה של <bdi dir="ltr">g</bdi> מניחה שבתחילת הריצה הראש על התו השמאלי של הקלט שלה. הקלט שלה הוא הפלט של <bdi dir="ltr">f</bdi>, ולכן המכונה של <bdi dir="ltr">f</bdi> חייבת להחזיר את הראש לשם לפני שהיא "מעבירה את השרביט". התוכן על הסרט יכול להיות כל דבר. המצב שאליו עוברים הוא תמיד אותו מצב: ההתחלתי של <bdi dir="ltr">g</bdi>.</p>
-<p>המרצה הציג את סעיף 2 רק ברמת הרעיון, ואמר שבשיעור הבא ידגים ויוכיח אותו.</p>
 <p><strong>הדגמה:</strong> סעיף 2 על דוגמה 1 עם עצמה נותן הכפלה ב-4. זו המכונה "הרכבה: הכפלה ב-4" בסימולטור. המצבים <bdi dir="ltr">pstart, p, pleft, pend</bdi> הם עותק של המכונה הראשונה עם שמות חדשים, והמעבר <span class="ltr nw">qleft B -> pstart B R</span> מחליף את המעבר למצב הסופי של המכונה הראשונה.</p>
 </div></div>
 
