@@ -1,4 +1,5 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="comp" data-fam="rail" data-footer="body"></script><!-- /mta-theme -->
+<!DOCTYPE html>
+<html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="comp" data-fam="rail" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory);--surface:var(--paper)}
 .box.summary li{margin:.3em 0}
 dl.defs{font-size:16px}
@@ -22,10 +23,10 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </style>
 </head><body>
 <title>פונקציות חשיבות: מבחני עבר · חישוביות</title>
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<meta content="cover" name="claude:viewport-fit-sides"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&amp;family=Assistant:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
 <style>
 :root{
   /* palette shared with the other summary sites (algosum / statsum / mlsum / comsum) */
@@ -295,26 +296,23 @@ table.ref td:last-child{min-width:160px}
 table.ref code{white-space:nowrap}
 table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </style>
-
-<button class="menu-btn" id="menu-btn" aria-label="תפריט">☰ פרקים</button>
-<button id="nil-btn" class="nil-float" type="button" title="לא ללחוץ">אל תלחצו</button>
+<button aria-label="תפריט" class="menu-btn" id="menu-btn">☰ פרקים</button>
+<button class="nil-float" id="nil-btn" title="לא ללחוץ" type="button">אל תלחצו</button>
 <div class="wrap" dir="rtl" lang="he">
-<aside class="rail" aria-label="ניווט">
-  <a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
-  <div class="brand-meta">MTA · סמסטר א׳ 2026</div>
-  <a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
-  <nav id="rail-nav"></nav>
-  <div class="tools">
-    <button id="open-all" type="button">פתח/סגור פתרונות</button>
-    
-  </div>
+<aside aria-label="ניווט" class="rail">
+<a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
+<div class="brand-meta">MTA · סמסטר א׳ 2026</div>
+<a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
+<nav id="rail-nav"></nav>
+<div class="tools">
+<button id="open-all" type="button">פתח/סגור פתרונות</button>
+</div>
 </aside>
 <main><div class="col">
 <section class="chapter" data-title="פונקציות חשיבות: מבחני עבר" id="chComp">
 <div class="chaprow"><div class="eyebrow">פרק 8 · פונקציות חשיבות ולא חשיבות · חלק 4 מתוך 4</div><p class="src">מצגת 8 + <bdi dir="ltr">comp-7</bdi> · בספר פרק 8</p></div>
 <h1>פונקציות חשיבות: מבחני עבר</h1>
 <p class="hook">נותנים פונקציה, ושואלים אם היא חשיבה. איך בוחרים שיטה ואיך מנמקים.</p><p class="klead">יש שלוש דרכים להראות שפונקציה אינה חשיבה: <strong>לכסון</strong>, זיהוי של <strong>השלמה של <bdi dir="ltr">U</bdi></strong>, או <strong>דרך השלילה</strong>. כדי להראות שהיא כן חשיבה, כותבים תוכנית.</p>
-
 <h2 id="chComp-exams">מבחני עבר</h2>
 <p>שאלות ממבחנים קודמים של הקורס על החומר של הפרק. כל הנתונים מופיעים בשאלה. נסו לפתור לפני שפותחים את הפתרון.</p>
 <div class="kbox exercise"><div class="kbox-h"><span>מבחן 2019/20 מועד ב · שאלה 1:  <span class="ht">השלמות של <bdi dir="ltr">U</bdi> (20 נק')</span></span></div><div class="kbox-b">
@@ -326,12 +324,14 @@ g is a completion of U  :  g is total, and g(p . d) = U(p . d) wherever U(p . d)
 <p>הניחו בשלילה ש-<bdi dir="ltr">g</bdi> חשיבה. בנו בעזרתה תוכנית <bdi dir="ltr">q</bdi> שעוצרת תמיד ומחזירה על <bdi dir="ltr">p</bdi> משהו ששונה בוודאות מ-<span class="ltr nw">g(p . p)</span>. מה קורה כשמריצים את <bdi dir="ltr">q</bdi> על עצמה?</p>
 </div></details>
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st"><div class="st-l">הפונקציה <bdi dir="ltr">h</bdi></div>
 <p>נניח בשלילה ש-<bdi dir="ltr">g</bdi> השלמה של <bdi dir="ltr">U</bdi>, ושיש תוכנית ב-<bdi dir="ltr">L</bdi> שמחשבת אותה. <bdi dir="ltr">g</bdi> מלאה, ולכן גם הפונקציה הבאה מלאה וחשיבה (<bdi dir="ltr">L</bdi> מלאה-סבירה, אז אפשר לשלב קריאה לתוכנית של <bdi dir="ltr">g</bdi>):</p>
-<div class="f ltr">h(p) = ( nil . g(p . p) )</div>
+<div class="f ltr">h(p) = ( nil . g(p . p) )</div></div>
+<div class="st"><div class="st-l">מפעילים על <bdi dir="ltr">q</bdi></div>
 <p>תהי <bdi dir="ltr">q</bdi> תוכנית <bdi dir="ltr">L</bdi> שמחשבת את <bdi dir="ltr">h</bdi>. <bdi dir="ltr">q</bdi> עוצרת על כל קלט, ובפרט <span class="ltr nw">⟦q⟧q</span> מוגדר. לכן <span class="ltr nw">U(q . q)</span> מוגדר, ו-<bdi dir="ltr">g</bdi> מסכימה איתו:</p>
-<div class="f ltr">g(q . q) = U(q . q) = ⟦q⟧q = h(q) = ( nil . g(q . q) )</div>
-<p>אבל אף עץ אינו שווה לזוג שהוא תת-העץ הימני שלו (הגודל של הזוג גדול יותר). סתירה. ∎</p>
-</div></details>
+<div class="f ltr">g(q . q) = U(q . q) = ⟦q⟧q = h(q) = ( nil . g(q . q) )</div></div>
+<div class="st"><div class="st-l">הסתירה</div>
+<p>אבל אף עץ אינו שווה לזוג שהוא תת-העץ הימני שלו (הגודל של הזוג גדול יותר). סתירה. ∎</p></div></div></details>
 </div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>מבחן 2019/20 מועד א · שאלה 2:  <span class="ht">ארבע פונקציות, <bdi dir="ltr">WHILE</bdi> מול <bdi dir="ltr">FOR</bdi> (36 נק')</span></span></div><div class="kbox-b">
 <p><strong>תזכורת:</strong> #<bdi dir="ltr">p</bdi> הוא אורך הרשימה שמייצגת את התוכנית <bdi dir="ltr">p</bdi> בתחביר הקונקרטי של השפה הרלוונטית. הייצוגים:</p>
@@ -358,36 +358,39 @@ g is a completion of U  :  g is total, and g(p . d) = U(p . d) wherever U(p . d)
 <p>שני דברים לבדוק לפני כל חישוב: (1) מה #<bdi dir="ltr">p</bdi> לכל תוכנית בשפה, לפי טבלת התחביר הקונקרטי? אחרי שמציבים, חלק מהפונקציות מתפשטות מאוד. (2) האם תוכנית <bdi dir="ltr">FOR</bdi> יכולה לא לעצור?</p>
 </div></details>
 <details class="sol"><summary>פתרון</summary><div class="ans">
-<p><strong>שתי אבחנות:</strong></p>
+<div class="st"><div class="st-l">שתי אבחנות</div>
 <ul>
 <li>כל תוכנית <bdi dir="ltr">WHILE</bdi> (וכל תוכנית <bdi dir="ltr">FOR</bdi>) היא רשימה של 3 איברים, אז <span class="ltr"><span class="ltr nw">#p = 3</span></span>. כל תוכנית <bdi dir="ltr">F</bdi> היא רשימה של 2 איברים, אז <span class="ltr"><span class="ltr nw">#p = 2</span></span>.</li>
 <li>תוכנית <bdi dir="ltr">FOR</bdi> עוצרת תמיד: כל לולאה רצה מספר פעמים שנקבע מראש. לכן <bdi dir="ltr">FOR</bdi> מחשבת רק פונקציות מלאות, ו-<span class="ltr"><span class="ltr nw">⟦p⟧p↑</span></span> לא קורה אף פעם עבור <span class="ltr"><span class="ltr nw">p ∈ FOR-prog</span></span>.</li>
-</ul>
+</ul></div>
+<div class="st"><div class="st-l">התשובות</div>
 <div class="tbl"><table>
 <tr><th>פונקציה</th><th>אחרי ההצבה</th><th>WHILE</th><th>FOR</th></tr>
 <tr><td class="mono">f1</td><td>3 תמיד</td><td>כן</td><td>כן</td></tr>
 <tr><td class="mono">f2</td><td>2 אם <bdi dir="ltr">p</bdi> לא עוצרת על עצמה, אחרת 3</td><td>לא</td><td>לא</td></tr>
 <tr><td class="mono">f3</td><td>3 אם <bdi dir="ltr">p</bdi> לא עוצרת על עצמה, אחרת ⊥</td><td>לא</td><td>לא</td></tr>
 <tr><td class="mono">f4</td><td>⊥ תמיד</td><td>כן</td><td>לא</td></tr>
-</table></div>
+</table></div></div>
+<div class="st"><div class="st-l">הנימוקים</div>
 <ul>
 <li><strong>f1:</strong> פונקציה קבועה. תוכנית שמחזירה 3 קיימת בשתי השפות.</li>
 <li><strong>f2:</strong> מכריעה אם תוכנית <bdi dir="ltr">F</bdi> עוצרת על עצמה. <span class="ltr"><span class="ltr nw">F ≡ WHILE</span></span>, ולכן זו בעיית העצירה האלכסונית, שאינה כריעה. <bdi dir="ltr">FOR</bdi> חלשה מ-<bdi dir="ltr">WHILE</bdi>, אז גם בה לא.</li>
 <li><strong>f3:</strong> אם הייתה חשיבה, היינו מקבלים הכרעה חלקית לקבוצה <span class="ltr">{ <span class="ltr nw">p | ⟦p⟧p↑</span> }</span> (מריצים, ועוצרים עם <bdi dir="ltr">true</bdi> כשהחישוב מסתיים). אבל המשלים שלה, <span class="ltr">{ <span class="ltr nw">p | ⟦p⟧p↓</span> }</span>, ב-<bdi dir="ltr">RE</bdi> ולא ב-<bdi dir="ltr">R</bdi>, ולכן היא לא ב-<bdi dir="ltr">RE</bdi>.</li>
 <li><strong>f4:</strong> ראו סעיף ב.</li>
-</ul>
-</div></details>
+</ul></div></div></details>
 </div>
 <div class="part"><p class="ph">סעיף ב: הוכיחו בקצרה את התשובות לגבי <bdi dir="ltr">f4</bdi> (12 נק', 6 לכל הוכחה)</p>
 <p>הוכיחו את התשובה לשאלה האם <bdi dir="ltr">f4</bdi> ניתנת לחישוב ב-<bdi dir="ltr">WHILE</bdi>, ואת התשובה לשאלה האם <bdi dir="ltr">f4</bdi> ניתנת לחישוב ב-<bdi dir="ltr">FOR</bdi>.</p>
 <details class="sol"><summary>רמז</summary><div class="ans"><p>תוכניות <bdi dir="ltr">FOR</bdi> עוצרות תמיד. מה זה אומר על <span class="ltr nw">⟦p⟧p</span> כש-<bdi dir="ltr">p</bdi> תוכנית <bdi dir="ltr">FOR</bdi>, ולכן על <bdi dir="ltr">f4</bdi>?</p></div></details>
 <details class="sol"><summary>פתרון</summary><div class="ans">
-<p>כל תוכנית <bdi dir="ltr">FOR</bdi> עוצרת על כל קלט, ולכן <span class="ltr"><span class="ltr nw">⟦p⟧p↑</span></span> לא מתקיים לאף <span class="ltr"><span class="ltr nw">p ∈ FOR-prog</span></span>. כלומר <bdi dir="ltr">f4</bdi> היא הפונקציה שלא מוגדרת בשום מקום.</p>
+<div class="st"><div class="st-l">מה <bdi dir="ltr">f4</bdi> מחשבת</div>
+<p>כל תוכנית <bdi dir="ltr">FOR</bdi> עוצרת על כל קלט, ולכן <span class="ltr"><span class="ltr nw">⟦p⟧p↑</span></span> לא מתקיים לאף <span class="ltr"><span class="ltr nw">p ∈ FOR-prog</span></span>. כלומר <bdi dir="ltr">f4</bdi> היא הפונקציה שלא מוגדרת בשום מקום.</p></div>
+<div class="st"><div class="st-l">שתי השפות</div>
 <ul>
 <li><strong>ב-<bdi dir="ltr">WHILE</bdi>: כן.</strong> התוכנית <span class="ltr">read X; while true do X := X; write X</span> לא עוצרת על אף קלט, ולכן מחשבת את <bdi dir="ltr">f4</bdi>.</li>
 <li><strong>ב-<bdi dir="ltr">FOR</bdi>: לא.</strong> כל תוכנית <bdi dir="ltr">FOR</bdi> עוצרת על כל קלט, ולכן לא יכולה לחשב פונקציה שלא מוגדרת בשום מקום.</li>
-</ul>
-</div></details>
+</ul></div>
+<div class="fin">ב-<bdi dir="ltr">WHILE</bdi> כן, ב-<bdi dir="ltr">FOR</bdi> לא.</div></div></details>
 </div>
 </div></div>
 <div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
@@ -397,7 +400,6 @@ g is a completion of U  :  g is total, and g(p . d) = U(p . d) wherever U(p . d)
 </ul></div></div>
 <div class="pager" data-static=""><a class="prev" href="chcomp-ex.html">הקודם: 8.3 · עשר דוגמאות</a><a class="next" href="chdec.html">הבא: 9.1 · בעיות הכרעה והמחלקה R</a></div>
 </section>
-
 </div></main>
 </div>
 <script>
@@ -2062,5 +2064,4 @@ write X`]
 })();
 
 </script>
-
 </body></html>

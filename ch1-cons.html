@@ -1,4 +1,5 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="comp" data-fam="rail" data-footer="body"></script><!-- /mta-theme -->
+<!DOCTYPE html>
+<html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="comp" data-fam="rail" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory);--surface:var(--paper)}
 .box.summary li{margin:.3em 0}
 dl.defs{font-size:16px}
@@ -22,10 +23,10 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </style>
 </head><body>
 <title>קריאת רשימה מהציור, cons וקידודים · חישוביות</title>
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<meta content="cover" name="claude:viewport-fit-sides"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&amp;family=Assistant:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
 <style>
 :root{
   /* palette shared with the other summary sites (algosum / statsum / mlsum / comsum) */
@@ -295,26 +296,23 @@ table.ref td:last-child{min-width:160px}
 table.ref code{white-space:nowrap}
 table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </style>
-
-<button class="menu-btn" id="menu-btn" aria-label="תפריט">☰ פרקים</button>
-<button id="nil-btn" class="nil-float" type="button" title="לא ללחוץ">אל תלחצו</button>
+<button aria-label="תפריט" class="menu-btn" id="menu-btn">☰ פרקים</button>
+<button class="nil-float" id="nil-btn" title="לא ללחוץ" type="button">אל תלחצו</button>
 <div class="wrap" dir="rtl" lang="he">
-<aside class="rail" aria-label="ניווט">
-  <a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
-  <div class="brand-meta">MTA · סמסטר א׳ 2026</div>
-  <a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
-  <nav id="rail-nav"></nav>
-  <div class="tools">
-    <button id="open-all" type="button">פתח/סגור פתרונות</button>
-    
-  </div>
+<aside aria-label="ניווט" class="rail">
+<a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
+<div class="brand-meta">MTA · סמסטר א׳ 2026</div>
+<a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
+<nav id="rail-nav"></nav>
+<div class="tools">
+<button id="open-all" type="button">פתח/סגור פתרונות</button>
+</div>
 </aside>
 <main><div class="col">
 <section class="chapter" data-title="קריאת רשימה מהציור, cons וקידודים" id="ch1">
 <div class="chaprow"><div class="eyebrow">פרק 1 · מבוא, פונקציות חלקיות ועצים · חלק 3 מתוך 3</div><p class="src">מצגת 1 · בספר פרקים 1–3</p></div>
 <h1>קריאת רשימה מהציור, <bdi dir="ltr">cons</bdi> וקידודים</h1>
 <p class="hook">איך קוראים רשימה ישר מהציור, ואיך מכניסים לעץ גם מחרוזות ומספרים.</p><p class="klead">איברי הרשימה יושבים לאורך <strong>השדרה הימנית</strong> של העץ, כילדים שמאליים. שלוש פעולות עובדות על עצים: <strong><bdi dir="ltr">hd</bdi></strong> לוקחת את הראש, <strong><bdi dir="ltr">tl</bdi></strong> לוקחת את הזנב, ו-<strong><bdi dir="ltr">cons</bdi></strong> בונה זוג. <strong>קידוד</strong> הוא דרך הפיכה לייצג נתונים אחרים כעצים.</p>
-
 <h3>דרך שנייה: לקרוא את הרשימה מהציור</h3>
 <p>כשהעץ נתון כציור, אפשר לקרוא את הרשימה ישירות. מתחילים מהשורש והולכים כל פעם <strong>ימינה</strong> עד <bdi dir="ltr">nil</bdi>. המסלול הזה נקרא <strong>השדרה</strong>. הילדים השמאליים של צמתי השדרה, מלמעלה למטה, הם איברי הרשימה. כל איבר קוראים באותה שיטה.</p>
 <figure>
@@ -370,8 +368,8 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">חלקי העץ</span></span></div><div class="kbox-b">
 <p>עבור הרשימה <code>(d1 d2 … dn)</code>: מה הראש ומה הזנב?</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
-<p>הראש הוא <code>d1</code>, והזנב הוא הרשימה <code>(d2 … dn)</code>. באופן כללי, בעץ <code>(h . t)</code> הראש <bdi dir="ltr">(head)</bdi> הוא <bdi dir="ltr">h</bdi> והזנב <bdi dir="ltr">(tail)</bdi> הוא <bdi dir="ltr">t</bdi>.</p>
-</div></details>
+<div class="st">
+<p>הראש הוא <code>d1</code>, והזנב הוא הרשימה <code>(d2 … dn)</code>. באופן כללי, בעץ <code>(h . t)</code> הראש <bdi dir="ltr">(head)</bdi> הוא <bdi dir="ltr">h</bdi> והזנב <bdi dir="ltr">(tail)</bdi> הוא <bdi dir="ltr">t</bdi>.</p></div></div></details>
 </div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">המרה הלוך וחזור</span></span></div><div class="kbox-b">
 <ol>
@@ -380,6 +378,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <li>כתבו את תוצאת סעיף 2 בכתיב רשימות טהור.</li>
 </ol>
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st"><div class="st-l">סעיף 1</div>
 <p>1. קודם () הופך ל-<bdi dir="ltr">nil</bdi>. אחר כך כלל 1 פעמיים וכלל 2 פעם אחת על הרשימה החיצונית, ואז כלל 1 וכלל 2 על האיבר <code>(nil nil)</code>:</p>
 <div class="f ltr">(nil nil (nil nil))
 (nil . (nil (nil nil)))
@@ -387,17 +386,19 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 (nil . (nil . ((nil nil) . nil)))
 (nil . (nil . ((nil . (nil)) . nil)))
 (nil . (nil . ((nil . (nil . nil)) . nil)))</div>
-<div class="f ltr">(nil.(nil.((nil.(nil.nil)).nil)))</div>
+<div class="f ltr">(nil.(nil.((nil.(nil.nil)).nil)))</div></div>
+<div class="st"><div class="st-l">סעיף 2</div>
 <p>2. מקפלים מהזוג העמוק ביותר בצד ימין: כלל 2 הפוך על <code>(nil.nil)</code> שבימין, ואז כלל 1 הפוך על השורש. אחר כך מקפלים את האיבר הראשון באותה דרך:</p>
 <div class="f ltr">((nil . (nil . nil)) . (nil . nil))
 ((nil . (nil . nil)) . (nil))
 ((nil . (nil . nil)) nil)
 ((nil . (nil)) nil)
 ((nil nil) nil)</div>
-<div class="f ltr">((nil nil) nil)</div>
+<div class="f ltr">((nil nil) nil)</div></div>
+<div class="st"><div class="st-l">סעיף 3</div>
 <p>3. מחליפים כל <bdi dir="ltr">nil</bdi> ב-():</p>
-<div class="f ltr">((() ()) ())</div>
-</div></details>
+<div class="f ltr">((() ()) ())</div></div>
+<div class="fin">(1) <bdi dir="ltr">(nil.(nil.((nil.(nil.nil)).nil)))</bdi>. (2) <bdi dir="ltr">((nil nil) nil)</bdi>. (3) <bdi dir="ltr">((() ()) ())</bdi>.</div></div></details>
 </div></div>
 <div class="widget" id="drill">
 <h4>מאמן המרות: עצים אקראיים, אתם עונים</h4>
@@ -472,6 +473,7 @@ C((h . t))  = 1 · C(h) · C(t)        (· is concatenation)</div>
 <div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">מספרים אונריים</span></span></div><div class="kbox-b">
 <p>כתבו את <span class="ltr nw">nil<sup>0</sup></span>, <span class="ltr nw">nil<sup>1</sup></span>, <span class="ltr nw">nil<sup>2</sup></span>, וחשבו את <span class="ltr nw">|nil<sup>n</sup>|</span>.</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
 <div class="tbl"><table>
 <tr><th>מספר</th><th>כתיב רשימות</th><th>כתיב עצים</th><th>גודל</th></tr>
 <tr><td class="c">0</td><td class="mono">()</td><td class="mono">nil</td><td class="c">1</td></tr>
@@ -479,8 +481,8 @@ C((h . t))  = 1 · C(h) · C(t)        (· is concatenation)</div>
 <tr><td class="c">2</td><td class="mono">(nil nil)</td><td class="mono">(nil.(nil.nil))</td><td class="c">5</td></tr>
 </table></div>
 <p>יש <span class="ltr nw">n+1</span> אטומים (<bdi dir="ltr">n</bdi> איברים ועוד ה-<bdi dir="ltr">nil</bdi> שבסוף השדרה), ולפי הנוסחה:</p>
-<div class="f ltr">|nil^n| = 2(n+1) − 1 = 2n + 1</div>
-</div></details>
+<div class="f ltr">|nil^n| = 2(n+1) − 1 = 2n + 1</div></div>
+<div class="fin"><bdi dir="ltr">|nilⁿ| = 2n + 1</bdi></div></div></details>
 </div></div>
 <div class="kbox formula"><div class="kbox-h"><span>סימון:  <span class="ht">אורך רשימה #<bdi dir="ltr">d</bdi></span></span></div><div class="kbox-b">
 <div class="f ltr">#((nil nil) (nil) ()) = 3          #nil^n = n</div>
@@ -488,9 +490,10 @@ C((h . t))  = 1 · C(h) · C(t)        (· is concatenation)</div>
 <div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">אורך מול גודל</span></span></div><div class="kbox-b">
 <p>נתון ש-<span class="ltr nw">#d = n</span>. מה אפשר לומר על |<bdi dir="ltr">d</bdi>|?</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
 <div class="f ltr">|d| ≥ 2n + 1</div>
-<p>לשדרה יש <bdi dir="ltr">n</bdi> צמתי זיווג ו-<bdi dir="ltr">nil</bdi> בסוף, וכל אחד מ-<bdi dir="ltr">n</bdi> האיברים הוא עץ בגודל 1 לפחות. סה"כ לפחות <span class="ltr nw">n + 1 + n</span>. השוויון מתקיים בדיוק כשכל האיברים הם <bdi dir="ltr">nil</bdi>, כלומר כש-<span class="ltr">d = <span class="ltr nw">nil<sup>n</sup></span></span>. מלמעלה אין חסם: האיברים יכולים להיות גדולים כרצוננו.</p>
-</div></details>
+<p>לשדרה יש <bdi dir="ltr">n</bdi> צמתי זיווג ו-<bdi dir="ltr">nil</bdi> בסוף, וכל אחד מ-<bdi dir="ltr">n</bdi> האיברים הוא עץ בגודל 1 לפחות. סה"כ לפחות <span class="ltr nw">n + 1 + n</span>. השוויון מתקיים בדיוק כשכל האיברים הם <bdi dir="ltr">nil</bdi>, כלומר כש-<span class="ltr">d = <span class="ltr nw">nil<sup>n</sup></span></span>. מלמעלה אין חסם: האיברים יכולים להיות גדולים כרצוננו.</p></div>
+<div class="fin"><bdi dir="ltr">|d| ≥ 2n + 1</bdi>, ומלמעלה אין חסם.</div></div></details>
 </div></div>
 <p>היתרון של עצים הוא היכולת לייצג נתונים מורכבים: רשימה של מספרים, מטריצה (רשימה של שורות), ועוד. ובכיוון ההפוך, כל עץ אפשר לכתוב כמחרוזת, בכתיב עצים או בכתיב רשימות.</p>
 <div class="widget" id="tree-widget">
@@ -529,7 +532,6 @@ C((h . t))  = 1 · C(h) · C(t)        (· is concatenation)</div>
 </div></div>
 <div class="pager" data-static=""><a class="prev" href="ch1-trees.html">הקודם: 1.2 · עצים בינאריים וכתיב רשימות</a><a class="next" href="ch2.html">הבא: 2.1 · תחביר וסמנטיקה</a></div>
 </section>
-
 </div></main>
 </div>
 <script>
@@ -2194,5 +2196,4 @@ write X`]
 })();
 
 </script>
-
 </body></html>

@@ -1,4 +1,5 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="comp" data-fam="rail" data-footer="body"></script><!-- /mta-theme -->
+<!DOCTYPE html>
+<html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="comp" data-fam="rail" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory);--surface:var(--paper)}
 .box.summary li{margin:.3em 0}
 dl.defs{font-size:16px}
@@ -22,10 +23,10 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </style>
 </head><body>
 <title>דוגמאות סיווג במודל טיורינג, ומבחני עבר · חישוביות</title>
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<meta content="cover" name="claude:viewport-fit-sides"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&amp;family=Assistant:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
 <style>
 :root{
   /* palette shared with the other summary sites (algosum / statsum / mlsum / comsum) */
@@ -295,26 +296,23 @@ table.ref td:last-child{min-width:160px}
 table.ref code{white-space:nowrap}
 table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </style>
-
-<button class="menu-btn" id="menu-btn" aria-label="תפריט">☰ פרקים</button>
-<button id="nil-btn" class="nil-float" type="button" title="לא ללחוץ">אל תלחצו</button>
+<button aria-label="תפריט" class="menu-btn" id="menu-btn">☰ פרקים</button>
+<button class="nil-float" id="nil-btn" title="לא ללחוץ" type="button">אל תלחצו</button>
 <div class="wrap" dir="rtl" lang="he">
-<aside class="rail" aria-label="ניווט">
-  <a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
-  <div class="brand-meta">MTA · סמסטר א׳ 2026</div>
-  <a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
-  <nav id="rail-nav"></nav>
-  <div class="tools">
-    <button id="open-all" type="button">פתח/סגור פתרונות</button>
-    
-  </div>
+<aside aria-label="ניווט" class="rail">
+<a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
+<div class="brand-meta">MTA · סמסטר א׳ 2026</div>
+<a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
+<nav id="rail-nav"></nav>
+<div class="tools">
+<button id="open-all" type="button">פתח/סגור פתרונות</button>
+</div>
 </aside>
 <main><div class="col">
 <section class="chapter" data-title="דוגמאות סיווג במודל טיורינג, ומבחני עבר" id="chTM">
 <div class="eyebrow">פרק 11 · מכונות טיורינג · חלק 3 מתוך 3</div>
 <h1>דוגמאות סיווג במודל טיורינג, ומבחני עבר</h1>
 <p class="hook">אותם סיווגים שראינו בשפות, בניסוח של מכונות.</p><p class="klead">אפשר לפתור שאלות על מכונות בשתי דרכים: לעבור לשפה מלאה-סבירה, או לכתוב <strong>הוכחה ישירה</strong> במודל המכונות. גם כאן הכלי המרכזי הוא רדוקציה, שנקראת במודל הזה <strong>רדוקציית מיפוי</strong>.</p>
-
 <h2 id="chTM-exs">דוגמאות סיווג במודל טיורינג</h2>
 <p>אלו וריאציות של טענות שכבר הוכחנו במודל השפות.</p>
 <div class="kbox example"><div class="kbox-h"><span>טענות</span></div><div class="kbox-b">
@@ -346,37 +344,44 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 4.  LΣ*   = { &lt;M&gt; | L(M) = Σ* }
 5.  LINF  = { &lt;M&gt; | L(M) is infinite }</div>
 <details class="sol"><summary>פתרון 1–2</summary><div class="ans">
-<p><strong>1.</strong> יש רק מספר סופי של מחרוזות באורך קטן מ-<bdi dir="ltr">k</bdi>, ולכן <span class="ltr nw">A|k|</span> סופית, ולכן <span class="ltr nw">∈ R</span>(לא צריך לדעת <em>איזו</em> קבוצה סופית זו: מספיק שקיימת מכונה שמכריעה אותה.)</p>
-<p><strong>2.</strong> לכל מחרוזת יש אורך סופי, ולכן התנאי "<span class="ltr nw">∃k</span>" תמיד מתקיים. כלומר <span class="ltr"><span class="ltr nw">A = HALT</span></span>, ולכן <span class="ltr nw">A ∈ RE \ R</span>.</p>
-</div></details>
+<div class="st"><div class="st-l">1. קבוצה סופית</div>
+<p>יש רק מספר סופי של מחרוזות באורך קטן מ-<bdi dir="ltr">k</bdi>, ולכן <span class="ltr nw">A|k|</span> סופית, ולכן <span class="ltr nw">∈ R</span>(לא צריך לדעת <em>איזו</em> קבוצה סופית זו: מספיק שקיימת מכונה שמכריעה אותה.)</p></div>
+<div class="st"><div class="st-l">2. תנאי שתמיד מתקיים</div>
+<p>לכל מחרוזת יש אורך סופי, ולכן התנאי "<span class="ltr nw">∃k</span>" תמיד מתקיים. כלומר <span class="ltr"><span class="ltr nw">A = HALT</span></span>, ולכן <span class="ltr nw">A ∈ RE \ R</span>.</p></div></div></details>
 <details class="sol"><summary>פתרון 3: <span class="ltr nw">L≠∅ ∈ RE \ R</span></summary><div class="ans">
-<p><strong>ב-<bdi dir="ltr">RE</bdi>:</strong> משתמשים ב-<strong>stepper</strong>: מכונה שמקבלת שלשה <span class="ltr nw">(M, x, n)</span> ועוצרת במצב מקבל ⟺ <bdi dir="ltr">M</bdi> עוצרת על <bdi dir="ltr">x</bdi> במצב מקבל אחרי <bdi dir="ltr">n</bdi> צעדים לכל היותר. מכונת ההכרעה החלקית מריצה את <bdi dir="ltr">M</bdi> על כל הקלטים <strong>בדירוג ולסירוגין</strong> (פרק 9), ומקבלת ברגע שאחת הריצות מקבלת.</p>
-<p><strong>לא ב-<bdi dir="ltr">R</bdi>:</strong> לפי משפט רייס. <strong>הגדרה במודל טיורינג:</strong> קבוצה <bdi dir="ltr">A</bdi> של קידודי מכונות היא תכונה סמנטית אם לכל שתי מכונות <bdi dir="ltr">N, M</bdi> מעל <span class="ltr nw">Σ*</span>:</p>
-<div class="f ltr">⟦M⟧ = ⟦N⟧   ⟹   ( &lt;M&gt; ∈ A  ⟺  &lt;N&gt; ∈ A )</div>
-<p><strong>משפט רייס:</strong> כל בעיית הכרעה סמנטית לא טריוויאלית אינה כריעה. <span class="ltr"><span class="ltr nw">L≠∅</span></span> סמנטית ולא טריוויאלית.</p>
-</div></details>
+<div class="st"><div class="st-l">ב-<bdi dir="ltr">RE</bdi></div>
+<p>משתמשים ב-<strong>stepper</strong>: מכונה שמקבלת שלשה <span class="ltr nw">(M, x, n)</span> ועוצרת במצב מקבל ⟺ <bdi dir="ltr">M</bdi> עוצרת על <bdi dir="ltr">x</bdi> במצב מקבל אחרי <bdi dir="ltr">n</bdi> צעדים לכל היותר. מכונת ההכרעה החלקית מריצה את <bdi dir="ltr">M</bdi> על כל הקלטים <strong>בדירוג ולסירוגין</strong> (פרק 9), ומקבלת ברגע שאחת הריצות מקבלת.</p></div>
+<div class="st"><div class="st-l">לא ב-<bdi dir="ltr">R</bdi></div>
+<p>לפי משפט רייס. <strong>הגדרה במודל טיורינג:</strong> קבוצה <bdi dir="ltr">A</bdi> של קידודי מכונות היא תכונה סמנטית אם לכל שתי מכונות <bdi dir="ltr">N, M</bdi> מעל <span class="ltr nw">Σ*</span>:</p>
+<div class="f ltr">⟦M⟧ = ⟦N⟧   ⟹   ( &lt;M&gt; ∈ A  ⟺  &lt;N&gt; ∈ A )</div></div>
+<div class="st"><div class="st-l">משפט רייס</div>
+<p>כל בעיית הכרעה סמנטית לא טריוויאלית אינה כריעה. <span class="ltr"><span class="ltr nw">L≠∅</span></span> סמנטית ולא טריוויאלית.</p></div></div></details>
 <details class="sol"><summary>פתרון 4: <span class="ltr nw">LΣ* ∉ RE ∪ coRE</span></summary><div class="ans">
-<p>נשכתב: <span class="ltr">LΣ* = { <span class="ltr nw">&lt;M&gt; | ∀ x</span> ∈ {0,1}* : <span class="ltr nw">x ∈ L(M)</span> }</span>, מכונות שעוצרות במצב מקבל על כל קלט. זו הקבוצה האנלוגית ל-<bdi dir="ltr">HALTall</bdi>.</p>
-<p><strong>לא ב-<bdi dir="ltr">coRE</bdi>:</strong> אותה רדוקציה מ-<bdi dir="ltr">HALT</bdi> כמו קודם (המקבע: <bdi dir="ltr">M</bdi>' מתעלמת מהקלט, מריצה את <bdi dir="ltr">M</bdi> על <bdi dir="ltr">x</bdi> ומקבלת).</p>
-<p><strong>לא ב-<bdi dir="ltr">RE</bdi>:</strong> רדוקציה מ-<span class="ltr nw">co-HALT</span><bdi dir="ltr">f</bdi> חשיבה ומלאה עם <span class="ltr"><span class="ltr">f(&lt;M,x&gt;) = &lt;M'&gt;</span></span>, כאשר <bdi dir="ltr">M</bdi>' על קלט <bdi dir="ltr">y</bdi> מריצה <bdi dir="ltr">stepper</bdi> על <span class="ltr nw">(M, x, |y|)</span>אם ה-<bdi dir="ltr">stepper</bdi> קיבל, <bdi dir="ltr">M</bdi>' נכנסת ללולאה. אחרת <bdi dir="ltr">M</bdi>' מקבלת.</p>
+<div class="st"><div class="st-l">ניסוח מחדש</div>
+<p>נשכתב: <span class="ltr">LΣ* = { <span class="ltr nw">&lt;M&gt; | ∀ x</span> ∈ {0,1}* : <span class="ltr nw">x ∈ L(M)</span> }</span>, מכונות שעוצרות במצב מקבל על כל קלט. זו הקבוצה האנלוגית ל-<bdi dir="ltr">HALTall</bdi>.</p></div>
+<div class="st"><div class="st-l">לא ב-<bdi dir="ltr">coRE</bdi></div>
+<p>אותה רדוקציה מ-<bdi dir="ltr">HALT</bdi> כמו קודם (המקבע: <bdi dir="ltr">M</bdi>' מתעלמת מהקלט, מריצה את <bdi dir="ltr">M</bdi> על <bdi dir="ltr">x</bdi> ומקבלת).</p></div>
+<div class="st"><div class="st-l">לא ב-<bdi dir="ltr">RE</bdi></div>
+<p>רדוקציה מ-<span class="ltr nw">co-HALT</span><bdi dir="ltr">f</bdi> חשיבה ומלאה עם <span class="ltr"><span class="ltr">f(&lt;M,x&gt;) = &lt;M'&gt;</span></span>, כאשר <bdi dir="ltr">M</bdi>' על קלט <bdi dir="ltr">y</bdi> מריצה <bdi dir="ltr">stepper</bdi> על <span class="ltr nw">(M, x, |y|)</span>אם ה-<bdi dir="ltr">stepper</bdi> קיבל, <bdi dir="ltr">M</bdi>' נכנסת ללולאה. אחרת <bdi dir="ltr">M</bdi>' מקבלת.</p>
 <ul>
 <li><span class="ltr"><span class="ltr nw">&lt;M,x&gt; ∉ HALT</span> ⟸ <span class="ltr nw">⟦M⟧x↑</span> ⟸</span> לכל <bdi dir="ltr">t</bdi>, <span class="ltr nw">stepper(M,x,t)</span> דוחה ⟸ לכל <bdi dir="ltr">y, M</bdi>' מקבלת את <bdi dir="ltr">y</bdi>.</li>
 <li><span class="ltr"><span class="ltr nw">&lt;M,x&gt; ∈ HALT</span> ⟸ <span class="ltr nw">⟦M⟧x↓</span> ⟸</span> יש <bdi dir="ltr">t</bdi>' שעבורו <span class="ltr nw">stepper(M,x,t')</span> מקבל ⟸ על <bdi dir="ltr">y</bdi> עם <span class="ltr"><span class="ltr nw">|y| = t'</span>, M'</span> לא עוצרת.</li>
-</ul>
-</div></details>
+</ul></div></div></details>
 <details class="sol"><summary>פתרון 5: <span class="ltr"><span class="ltr nw">LINF ∉ RE ∪ coRE</span></span></summary><div class="ans">
+<div class="st"><div class="st-l">הרדוקציה</div>
 <p>נשכתב: <span class="ltr">LINF = { <span class="ltr">&lt;M&gt; | ⟦M⟧x = true for infinitely many x</span> }</span>רדוקציה מ-<span class="ltr nw">LΣ*</span>: <bdi dir="ltr">f</bdi> חשיבה ומלאה עם <span class="ltr"><span class="ltr nw">f(&lt;M&gt;) = &lt;M'&gt;</span></span>, כך ש:</p>
 <ol>
 <li>אם <bdi dir="ltr">M</bdi> מקבלת כל מחרוזת, <span class="ltr nw">L(M')</span> אינסופית.</li>
 <li>אם יש מחרוזת ש-<bdi dir="ltr">M</bdi> לא מקבלת, <span class="ltr nw">L(M')</span> סופית.</li>
-</ol>
+</ol></div>
+<div class="st"><div class="st-l">המכונה החדשה</div>
 <p>מסדרים את <span class="ltr nw">Σ*</span> בסדר כלשהו (ראינו שאפשר). <bdi dir="ltr">M</bdi>' על קלט <bdi dir="ltr">x</bdi>, שנמצא במקום ה-<bdi dir="ltr">i</bdi> בסידור, מריצה ברצף את <bdi dir="ltr">M</bdi> על <bdi dir="ltr">i</bdi> הקלטים הראשונים (כולל <bdi dir="ltr">x</bdi>). אם <bdi dir="ltr">M</bdi> דחתה אחד מהם, <bdi dir="ltr">M</bdi>' דוחה. אחרת <bdi dir="ltr">M</bdi>' מקבלת.</p>
 <ul>
 <li>אם <bdi dir="ltr">M</bdi> מקבלת הכל: <bdi dir="ltr">M</bdi>' מקבלת הכל, ולכן <span class="ltr nw">L(M')</span> אינסופית.</li>
 <li>אם <bdi dir="ltr">M</bdi> לא מקבלת את הקלט ה-<bdi dir="ltr">j</bdi> (דוחה, או לא עוצרת): כל <bdi dir="ltr">x</bdi> במקום <span class="ltr"><span class="ltr nw">i ≥ j</span></span> לא מתקבל ב-<bdi dir="ltr">M</bdi>' (נדחה, או ש-<bdi dir="ltr">M</bdi>' נתקעת עליו). רק קלטים לפני <bdi dir="ltr">j</bdi> יכולים להתקבל, ולכן <span class="ltr nw">L(M')</span> סופית.</li>
-</ul>
-<p>לפי <span class="ltr nw">LΣ* ∉ RE ∪ coRE</span>, גם <span class="ltr nw">LINF ∉ RE ∪ coRE</span>(תרגיל: לוודא ש-<bdi dir="ltr">f</bdi> חשיבה ומלאה ושמתקיים תנאי הרדוקציה.)</p>
-</div></details>
+</ul></div>
+<div class="st"><div class="st-l">מסקנה</div>
+<p>לפי <span class="ltr nw">LΣ* ∉ RE ∪ coRE</span>, גם <span class="ltr nw">LINF ∉ RE ∪ coRE</span>(תרגיל: לוודא ש-<bdi dir="ltr">f</bdi> חשיבה ומלאה ושמתקיים תנאי הרדוקציה.)</p></div></div></details>
 </div></div>
 <figure>
 <svg aria-label="מפת המחלקות במודל טיורינג" role="img" viewbox="0 0 640 300" width="640">
@@ -418,34 +423,37 @@ iii. M(0000) = 0000</div>
 <p>אילו נכונות? (בטופס המקורי אותיות התשובות כפולות, וכאן הן סודרו מחדש.)</p><ol style="list-style-type:hebrew"><li>רק טענה <bdi dir="ltr">i</bdi> נכונה.</li><li>רק טענה <bdi dir="ltr">ii</bdi> נכונה.</li><li>רק טענה <bdi dir="ltr">iii</bdi> נכונה.</li><li>טענות <bdi dir="ltr">i</bdi> ו-<bdi dir="ltr">ii</bdi> נכונות.</li><li>טענות <bdi dir="ltr">ii</bdi> ו-<bdi dir="ltr">iii</bdi> נכונות.</li><li>טענות <bdi dir="ltr">i</bdi> ו-<bdi dir="ltr">iii</bdi> נכונות.</li></ol>
 <details class="sol"><summary>רמז</summary><div class="ans"><p>עקבו אחרי סיבוב אחד מ-<bdi dir="ltr">qstart</bdi> בחזרה ל-<bdi dir="ltr">qstart</bdi>: מה קרה לתו הראשון, ומה נכתב בסוף? אפשר גם להעתיק את המעברים <a href="chtm.html#tmlab">לסימולטור</a> בפורמט <span class="ltr"><span class="ltr nw">q a -&gt; p b D</span></span>.</p></div></details>
 <details class="sol"><summary>פתרון</summary><div class="ans">
-<p><strong>תשובה ד (<bdi dir="ltr">i</bdi> ו-<bdi dir="ltr">ii</bdi>).</strong> בכל סיבוב המכונה מוחקת 0 אחד משמאל (<bdi dir="ltr">qstart</bdi>), רצה ימינה עד אחרי התו הריק המפריד (<bdi dir="ltr">q1, q2</bdi>), כותבת שני אפסים בסוף (<bdi dir="ltr">q2, q3</bdi>), וחוזרת שמאלה עד תחילת הקלט שנשאר (<bdi dir="ltr">q4, q5</bdi>). כשהקלט נגמר, <bdi dir="ltr">qstart</bdi> רואה <bdi dir="ltr">B</bdi> ועוצרת. לכן <span class="ltr"><span class="ltr nw">M(0<sup>n</sup>) = 0<sup>2n</sup></span></span>:</p>
+<div class="st">
+<p>בכל סיבוב המכונה מוחקת 0 אחד משמאל (<bdi dir="ltr">qstart</bdi>), רצה ימינה עד אחרי התו הריק המפריד (<bdi dir="ltr">q1, q2</bdi>), כותבת שני אפסים בסוף (<bdi dir="ltr">q2, q3</bdi>), וחוזרת שמאלה עד תחילת הקלט שנשאר (<bdi dir="ltr">q4, q5</bdi>). כשהקלט נגמר, <bdi dir="ltr">qstart</bdi> רואה <bdi dir="ltr">B</bdi> ועוצרת. לכן <span class="ltr"><span class="ltr nw">M(0<sup>n</sup>) = 0<sup>2n</sup></span></span>:</p>
 <div class="f ltr">M(ε) = ε        M(000) = 000000        M(0000) = 00000000 ≠ 0000</div>
-<p>(נבדק בסימולטור של האתר: על 000 המכונה עוצרת אחרי 40 צעדים עם 000000.)</p>
-</div></details>
+<p>(נבדק בסימולטור של האתר: על 000 המכונה עוצרת אחרי 40 צעדים עם 000000.)</p></div>
+<div class="fin">תשובה ד (<bdi dir="ltr">i</bdi> ו-<bdi dir="ltr">ii</bdi>).</div></div></details>
 </div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>מבחן 2025/26 מועד א · שאלה 3:  <span class="ht">(15 נק')</span></span></div><div class="kbox-b">
 <p>(יש לפתור במסגרת מודל מכונות טיורינג.) לאיזו מחלקת חישוביות שייכת:</p>
 <div class="f ltr">A = { &lt;M&gt; | there exists an input x on which M does not halt }</div>
 <details class="sol"><summary>רמז</summary><div class="ans"><p>מה המשלים של <bdi dir="ltr">A</bdi>? הוא מופיע בפרק.</p></div></details>
 <details class="sol"><summary>פתרון</summary><div class="ans">
-<p><strong><bdi dir="ltr">A</bdi> מחוץ ל-<span class="ltr"><span class="ltr nw">RE ∪ coRE</span></span>.</strong> המשלים של <bdi dir="ltr">A</bdi> (בתוך קבוצת קידודי המכונות) הוא קבוצת המכונות שעוצרות על <strong>כל</strong> קלט, האנלוגית ל-<bdi dir="ltr">HALTall</bdi>, ואותה הראינו מחוץ ל-<span class="ltr nw">RE ∪ coRE</span> (באותה שיטה כמו <span class="ltr nw">L<sub>Σ*</sub></span>: רדוקציה מ-<bdi dir="ltr">HALT</bdi> עם מקבע, ומ-<bdi dir="ltr">co-HALT</bdi> עם <bdi dir="ltr">stepper</bdi>). אם <bdi dir="ltr">A</bdi> הייתה ב-<bdi dir="ltr">RE</bdi>, המשלים היה ב-<bdi dir="ltr">coRE</bdi>, ואם <bdi dir="ltr">A</bdi> הייתה ב-<bdi dir="ltr">coRE</bdi>, המשלים היה ב-<bdi dir="ltr">RE</bdi>שתי האפשרויות נפסלות.</p>
-</div></details>
+<div class="st">
+<p>המשלים של <bdi dir="ltr">A</bdi> (בתוך קבוצת קידודי המכונות) הוא קבוצת המכונות שעוצרות על <strong>כל</strong> קלט, האנלוגית ל-<bdi dir="ltr">HALTall</bdi>, ואותה הראינו מחוץ ל-<span class="ltr nw">RE ∪ coRE</span> (באותה שיטה כמו <span class="ltr nw">L<sub>Σ*</sub></span>: רדוקציה מ-<bdi dir="ltr">HALT</bdi> עם מקבע, ומ-<bdi dir="ltr">co-HALT</bdi> עם <bdi dir="ltr">stepper</bdi>). אם <bdi dir="ltr">A</bdi> הייתה ב-<bdi dir="ltr">RE</bdi>, המשלים היה ב-<bdi dir="ltr">coRE</bdi>, ואם <bdi dir="ltr">A</bdi> הייתה ב-<bdi dir="ltr">coRE</bdi>, המשלים היה ב-<bdi dir="ltr">RE</bdi>שתי האפשרויות נפסלות.</p></div>
+<div class="fin"><bdi dir="ltr">A</bdi> מחוץ ל-<span class="ltr"><span class="ltr nw">RE ∪ coRE</span></span>.</div></div></details>
 </div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>מבחן 2024/25 מועד א · שאלה 3:  <span class="ht">(15 נק')</span></span></div><div class="kbox-b">
 <p>(יש לפתור במסגרת מודל מכונות טיורינג.) לאיזו מחלקת חישוביות שייכת:</p>
 <div class="f ltr">L = { &lt;M&gt;x | ( |x| &gt; 2 |&lt;M&gt;| )  and  ( M halts on x ) }</div>
 <details class="sol"><summary>רמז</summary><div class="ans"><p>ב-<bdi dir="ltr">RE</bdi> זה קל. ל"לא ב-<bdi dir="ltr">R</bdi>": ברדוקציה מ-<bdi dir="ltr">HALT</bdi> מותר לבחור את הקלט החדש. איך מבטיחים שהוא ארוך מספיק?</p></div></details>
 <details class="sol"><summary>פתרון</summary><div class="ans">
-<p><strong><span class="ltr nw">L ∈ RE \ R</span>.</strong></p>
-<p><strong>ב-<bdi dir="ltr">RE</bdi>:</strong> בודקים את תנאי האורך (תמיד עוצר). אם מתקיים, מריצים את <bdi dir="ltr">M</bdi> על <bdi dir="ltr">x</bdi> במכונה אוניברסלית, ומקבלים אם עצרה.</p>
-<p><strong>לא ב-<bdi dir="ltr">R</bdi>:</strong> <span class="ltr"><span class="ltr nw">HALT ≤rec L</span></span>בהינתן <span class="ltr"><span class="ltr nw">&lt;M, x&gt;</span></span>:</p>
+<div class="st"><div class="st-l">ב-<bdi dir="ltr">RE</bdi></div>
+<p>בודקים את תנאי האורך (תמיד עוצר). אם מתקיים, מריצים את <bdi dir="ltr">M</bdi> על <bdi dir="ltr">x</bdi> במכונה אוניברסלית, ומקבלים אם עצרה.</p></div>
+<div class="st"><div class="st-l">לא ב-<bdi dir="ltr">R</bdi></div>
+<p><span class="ltr"><span class="ltr nw">HALT ≤rec L</span></span>בהינתן <span class="ltr"><span class="ltr nw">&lt;M, x&gt;</span></span>:</p>
 <ol>
 <li>בונים מכונה <bdi dir="ltr">M</bdi>' שמתעלמת מהקלט שלה ומריצה את <bdi dir="ltr">M</bdi> על <bdi dir="ltr">x</bdi> (<bdi dir="ltr">x</bdi> כתוב בתוכה).</li>
 <li>מחשבים את <span class="ltr"><span class="ltr nw">|&lt;M'&gt;|</span></span> ובוחרים קלט <bdi dir="ltr">x</bdi>' כלשהו באורך <span class="ltr"><span class="ltr nw">2|&lt;M'&gt;| + 1</span></span>.</li>
 <li>מחזירים <span class="ltr"><span class="ltr nw">&lt;M'&gt;x'</span></span>.</li>
 </ol>
-<p>תנאי האורך מתקיים תמיד, ו-<bdi dir="ltr">M</bdi>' עוצרת על <bdi dir="ltr">x</bdi>' ⟺ <bdi dir="ltr">M</bdi> עוצרת על <bdi dir="ltr">x</bdi>הבנייה חשיבה ועוצרת תמיד.</p>
-</div></details>
+<p>תנאי האורך מתקיים תמיד, ו-<bdi dir="ltr">M</bdi>' עוצרת על <bdi dir="ltr">x</bdi>' ⟺ <bdi dir="ltr">M</bdi> עוצרת על <bdi dir="ltr">x</bdi>הבנייה חשיבה ועוצרת תמיד.</p></div>
+<div class="fin"><span class="ltr nw">L ∈ RE \ R</span>.</div></div></details>
 </div></div>
 <div class="kbox summary"><div class="kbox-h"><span>סיכום:  <span class="ht">מה לקחת מהפרק כולו</span></span></div><div class="kbox-b">
 <ul>
@@ -459,7 +467,6 @@ iii. M(0000) = 0000</div>
 </div></div>
 <div class="pager" data-static=""><a class="prev" href="chtm-var.html">הקודם: 11.2 · וריאציות, קידוד ושקילות</a><a class="next" href="chfam.html">הבא: 12 · בעיות הכרעה מפורסמות</a></div>
 </section>
-
 </div></main>
 </div>
 <script>
@@ -2124,5 +2131,4 @@ write X`]
 })();
 
 </script>
-
 </body></html>

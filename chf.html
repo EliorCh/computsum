@@ -1,4 +1,5 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="comp" data-fam="rail" data-footer="body"></script><!-- /mta-theme -->
+<!DOCTYPE html>
+<html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="comp" data-fam="rail" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory);--surface:var(--paper)}
 .box.summary li{margin:.3em 0}
 dl.defs{font-size:16px}
@@ -22,10 +23,10 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </style>
 </head><body>
 <title>שפת F: תחביר וזמן ריצה · חישוביות</title>
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<meta content="cover" name="claude:viewport-fit-sides"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&amp;family=Assistant:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
 <style>
 :root{
   /* palette shared with the other summary sites (algosum / statsum / mlsum / comsum) */
@@ -295,19 +296,17 @@ table.ref td:last-child{min-width:160px}
 table.ref code{white-space:nowrap}
 table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </style>
-
-<button class="menu-btn" id="menu-btn" aria-label="תפריט">☰ פרקים</button>
-<button id="nil-btn" class="nil-float" type="button" title="לא ללחוץ">אל תלחצו</button>
+<button aria-label="תפריט" class="menu-btn" id="menu-btn">☰ פרקים</button>
+<button class="nil-float" id="nil-btn" title="לא ללחוץ" type="button">אל תלחצו</button>
 <div class="wrap" dir="rtl" lang="he">
-<aside class="rail" aria-label="ניווט">
-  <a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
-  <div class="brand-meta">MTA · סמסטר א׳ 2026</div>
-  <a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
-  <nav id="rail-nav"></nav>
-  <div class="tools">
-    <button id="open-all" type="button">פתח/סגור פתרונות</button>
-    
-  </div>
+<aside aria-label="ניווט" class="rail">
+<a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
+<div class="brand-meta">MTA · סמסטר א׳ 2026</div>
+<a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
+<nav id="rail-nav"></nav>
+<div class="tools">
+<button id="open-all" type="button">פתח/סגור פתרונות</button>
+</div>
 </aside>
 <script>(function(){var M={"chF-examples": "chf-examples", "chF-variants": "chf-examples", "chF-compile": "chf-compile", "chF-int": "chf-int", "chF-lab": "chf-int", "flab": "chf-int", "fl-preset": "chf-int", "fl-src": "chf-int", "fl-in": "chf-int", "fl-run": "chf-int", "fl-comp": "chf-int", "fl-save": "chf-int", "fl-stats": "chf-int", "fl-out": "chf-int", "fl-code": "chf-int", "chF-exams": "chf-int"};var h=decodeURIComponent(location.hash.slice(1));if(M[h])location.replace(M[h]+".html#"+h);})();</script>
 <main><div class="col">
@@ -315,8 +314,6 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <div class="chaprow"><div class="eyebrow">פרק 6 · שפת <bdi dir="ltr">F</bdi> · חלק 1 מתוך 4</div><p class="src">מצגת 6 + <bdi dir="ltr">comp-6a</bdi> · בספר פרקים 5, 7</p></div>
 <h1>שפת <bdi dir="ltr">F</bdi>: תחביר וזמן ריצה</h1>
 <p class="hook">שפה בלי פקודות ובלי השמות: רק ביטויים ורקורסיה.</p><p class="klead"><strong><bdi dir="ltr">F</bdi></strong> היא <strong>שפה פונקציונלית</strong>. ערך של <strong>פרמטר</strong> לא משתנה אף פעם, כי אין השמות. במקום לולאה יש <strong>פונקציית עזר</strong> אחת שיכולה לקרוא לעצמה, ו<strong>ביטוי מותנה</strong> שבוחר איזה ערך להחזיר.</p>
-
-
 <h2 id="chF-what">מה זו שפה פונקציונלית</h2>
 <div class="tbl"><table>
 <tr><th>שפה</th><th>ממה בנויה תוכנית</th></tr>
@@ -338,10 +335,10 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 write cons (tl X) (hd X)</pre>
 <p>השלימו: <span class="ltr"><span class="ltr nw">f(x) = ______</span></span></p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
 <div class="f ltr">f(x) = (t . h)        if x = (h . t)
 f(x) = (nil . nil)    if x = nil</div>
-<p>הביטוי מחליף בין הראש לזנב. כש-<span class="ltr" style="white-space:nowrap">x = nil</span>, גם <bdi dir="ltr">hd</bdi> וגם <bdi dir="ltr">tl</bdi> נותנים <bdi dir="ltr">nil</bdi>.</p>
-</div></details>
+<p>הביטוי מחליף בין הראש לזנב. כש-<span class="ltr" style="white-space:nowrap">x = nil</span>, גם <bdi dir="ltr">hd</bdi> וגם <bdi dir="ltr">tl</bdi> נותנים <bdi dir="ltr">nil</bdi>.</p></div></div></details>
 </div></div>
 <h2 id="chF-if">ביטוי מותנה</h2>
 <p>אין פקודות, ולכן מבנה התנאי הוא <strong>ביטוי</strong> מותנה:</p>
@@ -362,10 +359,10 @@ write if X then cons (tl X) (hd X)
       else nil</pre>
 <p>השלימו: <span class="ltr"><span class="ltr nw">g(x) = ______</span></span></p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
 <div class="f ltr">g(x) = (t . h)    if x = (h . t)
 g(x) = nil        if x = nil</div>
-<p>ההבדל מדוגמה 1 הוא רק במקרה <span class="ltr nw">x = nil</span>: כאן מוחזר <bdi dir="ltr">nil</bdi> ולא <span class="ltr nw">(nil . nil)</span>.</p>
-</div></details>
+<p>ההבדל מדוגמה 1 הוא רק במקרה <span class="ltr nw">x = nil</span>: כאן מוחזר <bdi dir="ltr">nil</bdi> ולא <span class="ltr nw">(nil . nil)</span>.</p></div></div></details>
 </div></div>
 <div class="kbox warn"><div class="kbox-h"><span>שימו לב:  <span class="ht">האם <bdi dir="ltr">where</bdi> הוא חובה?</span></span></div><div class="kbox-b">
 <p>לפי התחביר המופשט, כל תוכנית כוללת הגדרה של פונקציית עזר אחת: <code>where f(…) = B</code>. כשהביטוי הראשי לא קורא לפונקציה, כתיבה בלי <bdi dir="ltr">where</bdi> היא קיצור מקובל. בתחביר הקונקרטי כותבים אז <bdi dir="ltr">nil</bdi> במקום <bdi dir="ltr">B</bdi>, והתוכנית היא <span class="ltr nw">(E nil)</span>.</p>
@@ -389,9 +386,10 @@ write f(X)
                else nil</pre>
 <p>רשמו את האפיון הסמנטי: <span class="ltr nw">∀d ∈ D : ⟦p⟧d = ______</span></p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
 <div class="f ltr">∀ d ∈ D :   ⟦p⟧ d = nil^(#d)</div>
-<p>זו התוכנית <strong>len</strong>. כל קריאה מורידה איבר אחד (<code>tl Y</code>) ומוסיפה <bdi dir="ltr">nil</bdi> אחד למונה (<code>cons nil …</code>). כש-<bdi dir="ltr">Y</bdi> מגיע ל-<bdi dir="ltr">nil</bdi>, הרקורסיה נעצרת ומחזירה <bdi dir="ltr">nil</bdi>. על <code>(1 2 3)</code> הפלט הוא <code>(nil nil nil)</code>.</p>
-</div></details>
+<p>זו התוכנית <strong>len</strong>. כל קריאה מורידה איבר אחד (<code>tl Y</code>) ומוסיפה <bdi dir="ltr">nil</bdi> אחד למונה (<code>cons nil …</code>). כש-<bdi dir="ltr">Y</bdi> מגיע ל-<bdi dir="ltr">nil</bdi>, הרקורסיה נעצרת ומחזירה <bdi dir="ltr">nil</bdi>. על <code>(1 2 3)</code> הפלט הוא <code>(nil nil nil)</code>.</p></div>
+<div class="fin">זו התוכנית <bdi dir="ltr">len</bdi>: <bdi dir="ltr">⟦p⟧ d = nil^(#d)</bdi>.</div></div></details>
 </div></div>
 <div class="kbox example"><div class="kbox-h"><span>דוגמה:  <span class="ht">הרצה יבשה של <bdi dir="ltr">len</bdi> על <span class="ltr nw">((nil))</span> ועל <span class="ltr nw">(nil nil)</span></span></span></div><div class="kbox-b">
 <p>קל להסתבך כאן, בגלל המעבר בין כתיב רשימות לכתיב עצים. <span class="ltr nw">((nil))</span> היא רשימה עם <strong>איבר אחד</strong>, והאיבר הוא בעצמו הרשימה <span class="ltr nw">(nil)</span>. בכתיב עצים זה <span class="ltr nw">((nil.nil).nil)</span>. לכן יש קריאה רקורסיבית אחת בלבד לפני שמגיעים ל-<bdi dir="ltr">nil</bdi>:</p>
@@ -455,7 +453,6 @@ X, X1,…,Xk ∈ Parameter        d ∈ D</pre>
 </ul></div></div>
 <div class="pager" data-static=""><a class="prev" href="ch5-1var.html">הקודם: 5.4 · משתנה אחד, לולאה אחת ו-stop</a><a class="next" href="chf-examples.html">הבא: 6.2 · תוכניות לדוגמה וגרסאות של F</a></div>
 </section>
-
 </div></main>
 </div>
 <script>
@@ -2120,5 +2117,4 @@ write X`]
 })();
 
 </script>
-
 </body></html>

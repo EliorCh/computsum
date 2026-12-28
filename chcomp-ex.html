@@ -1,4 +1,5 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="comp" data-fam="rail" data-footer="body"></script><!-- /mta-theme -->
+<!DOCTYPE html>
+<html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="comp" data-fam="rail" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory);--surface:var(--paper)}
 .box.summary li{margin:.3em 0}
 dl.defs{font-size:16px}
@@ -22,10 +23,10 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </style>
 </head><body>
 <title>בדיקת חישוביות: עשר דוגמאות · חישוביות</title>
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<meta content="cover" name="claude:viewport-fit-sides"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&amp;family=Assistant:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
 <style>
 :root{
   /* palette shared with the other summary sites (algosum / statsum / mlsum / comsum) */
@@ -295,26 +296,23 @@ table.ref td:last-child{min-width:160px}
 table.ref code{white-space:nowrap}
 table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </style>
-
-<button class="menu-btn" id="menu-btn" aria-label="תפריט">☰ פרקים</button>
-<button id="nil-btn" class="nil-float" type="button" title="לא ללחוץ">אל תלחצו</button>
+<button aria-label="תפריט" class="menu-btn" id="menu-btn">☰ פרקים</button>
+<button class="nil-float" id="nil-btn" title="לא ללחוץ" type="button">אל תלחצו</button>
 <div class="wrap" dir="rtl" lang="he">
-<aside class="rail" aria-label="ניווט">
-  <a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
-  <div class="brand-meta">MTA · סמסטר א׳ 2026</div>
-  <a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
-  <nav id="rail-nav"></nav>
-  <div class="tools">
-    <button id="open-all" type="button">פתח/סגור פתרונות</button>
-    
-  </div>
+<aside aria-label="ניווט" class="rail">
+<a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
+<div class="brand-meta">MTA · סמסטר א׳ 2026</div>
+<a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
+<nav id="rail-nav"></nav>
+<div class="tools">
+<button id="open-all" type="button">פתח/סגור פתרונות</button>
+</div>
 </aside>
 <main><div class="col">
 <section class="chapter" data-title="בדיקת חישוביות: עשר דוגמאות" id="chComp">
 <div class="chaprow"><div class="eyebrow">פרק 8 · פונקציות חשיבות ולא חשיבות · חלק 3 מתוך 4</div><p class="src">מצגת 8 + <bdi dir="ltr">comp-7</bdi> · בספר פרק 8</p></div>
 <h1>בדיקת חישוביות: עשר דוגמאות</h1>
 <p class="hook">עשר פונקציות פשוטות. הקושי הוא להחליט אם הן חשיבות.</p><p class="klead">בכל דוגמה מפרידים בין שני מקרים: הקלטים שעליהם התוכנית <strong>עוצרת</strong>, והקלטים שעליהם היא <strong>לא עוצרת</strong>. אם הפונקציה צריכה להחזיר ערך גם כשהתוכנית לא עוצרת, צריך לזהות את המקרה הזה, ושם מתחילה הבעיה.</p>
-
 <h2 id="chComp-ex">בדיקת חישוביות: עשר דוגמאות (<bdi dir="ltr">comp-7</bdi>)</h2>
 <p>בכל הדוגמאות <span class="ltr nw">p ∈ WHILE-prog</span> ו-<span class="ltr nw">d ∈ D</span>. לכל אחת: האם היא חשיבה, ובאיזו שיטה?</p>
 <div class="kbox warn"><div class="kbox-h"><span>המסר המרכזי:  <span class="ht">הקושי הוא לזהות באיזה מקרה אנחנו</span></span></div><div class="kbox-b">
@@ -327,74 +325,89 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <div class="kbox exercise"><div class="kbox-h"><span>f1</span></div><div class="kbox-b">
 <div class="f ltr">f1(p, d) = ⟦p⟧d    if ⟦p⟧d↓
 f1(p, d) = nil     if ⟦p⟧d↑</div>
-<details class="sol"><summary>פתרון</summary><div class="ans"><p><strong>לא חשיבה.</strong> <bdi dir="ltr">f1</bdi> מלאה ומסכימה עם <bdi dir="ltr">U</bdi> איפה ש-<bdi dir="ltr">U</bdi> מוגדרת, כלומר היא השלמה של <bdi dir="ltr">U</bdi>.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
+<p><bdi dir="ltr">f1</bdi> מלאה ומסכימה עם <bdi dir="ltr">U</bdi> איפה ש-<bdi dir="ltr">U</bdi> מוגדרת, כלומר היא השלמה של <bdi dir="ltr">U</bdi>.</p></div>
+<div class="fin">לא חשיבה.</div></div></details>
 </div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>f2</span></div><div class="kbox-b">
 <div class="f ltr">f2(p, d) = (⟦p⟧d . nil)    if ⟦p⟧d↓
 f2(p, d) = nil             if ⟦p⟧d↑</div>
 <details class="sol"><summary>פתרון</summary><div class="ans">
-<p><strong>לא חשיבה</strong>, בדרך השלילה. אם תוכנית <span class="ltr nw">p<sub>2</sub></span> מחשבת את <bdi dir="ltr">f2</bdi>, אז התוכנית הבאה מחשבת את <bdi dir="ltr">f1</bdi>:</p>
+<div class="st">
+<p>בדרך השלילה. אם תוכנית <span class="ltr nw">p<sub>2</sub></span> מחשבת את <bdi dir="ltr">f2</bdi>, אז התוכנית הבאה מחשבת את <bdi dir="ltr">f1</bdi>:</p>
 <pre class="wh">read X; Y := p2(X); Y := hd Y; write Y</pre>
-<p>כשהתוכנית עוצרת: <span class="ltr"><span class="ltr nw">hd (⟦p⟧d . nil) = ⟦p⟧d</span></span>. כשלא: <span class="ltr"><span class="ltr nw">hd nil = nil</span></span>. וזו <bdi dir="ltr">f1</bdi>, שאינה חשיבה. סתירה.</p>
-</div></details>
+<p>כשהתוכנית עוצרת: <span class="ltr"><span class="ltr nw">hd (⟦p⟧d . nil) = ⟦p⟧d</span></span>. כשלא: <span class="ltr"><span class="ltr nw">hd nil = nil</span></span>. וזו <bdi dir="ltr">f1</bdi>, שאינה חשיבה. סתירה.</p></div>
+<div class="fin">לא חשיבה</div></div></details>
 </div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>f3</span></div><div class="kbox-b">
 <div class="f ltr">f3(p) = (⟦p⟧p . nil)    if ⟦p⟧p↓
 f3(p) = nil             if ⟦p⟧p↑</div>
-<details class="sol"><summary>פתרון</summary><div class="ans"><p><strong>לא חשיבה</strong>, כי היא מקיימת את תנאי הלכסון: כשעוצרת, <span class="ltr"><span class="ltr nw">(v . nil) ≠ v</span></span>; כשלא עוצרת, <span class="ltr"><span class="ltr nw">nil ≠ ⊥</span></span>.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
+<p><strong>לא חשיבה</strong>, כי היא מקיימת את תנאי הלכסון: כשעוצרת, <span class="ltr"><span class="ltr nw">(v . nil) ≠ v</span></span>; כשלא עוצרת, <span class="ltr"><span class="ltr nw">nil ≠ ⊥</span></span>.</p></div>
+<div class="fin"><bdi dir="ltr">f3</bdi> לא חשיבה.</div></div></details>
 </div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>f4</span></div><div class="kbox-b">
 <div class="f ltr">f4(p, d) = (⟦p⟧d . nil)    if ⟦p⟧d↓
 f4(p, d) = ⊥               if ⟦p⟧d↑</div>
 <details class="sol"><summary>פתרון</summary><div class="ans">
-<p><strong>חשיבה.</strong> (שימו לב ש-<bdi dir="ltr">f2</bdi> היא השלמה של <bdi dir="ltr">f4</bdi>. ההבדל: כאן לא צריך לזהות אי-עצירה.)</p>
+<div class="st">
+<p>(שימו לב ש-<bdi dir="ltr">f2</bdi> היא השלמה של <bdi dir="ltr">f4</bdi>. ההבדל: כאן לא צריך לזהות אי-עצירה.)</p>
 <pre class="wh">read (P . D); X := int(P . D); Y := cons X nil; write Y</pre>
-<p>אם <bdi dir="ltr">p</bdi> לא עוצרת על <bdi dir="ltr">d</bdi>, גם המפרש לא עוצר, וזה בדיוק ⊥.</p>
-</div></details>
+<p>אם <bdi dir="ltr">p</bdi> לא עוצרת על <bdi dir="ltr">d</bdi>, גם המפרש לא עוצר, וזה בדיוק ⊥.</p></div>
+<div class="fin">חשיבה.</div></div></details>
 </div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>f5</span></div><div class="kbox-b">
 <div class="f ltr">f5(p, d) = ⟦p⟧nil    if ⟦p⟧d↓
 f5(p, d) = ⊥         if ⟦p⟧d↑</div>
 <details class="sol"><summary>פתרון</summary><div class="ans">
-<p><strong>חשיבה:</strong></p>
+<div class="st"><div class="st-l">התוכנית</div>
 <pre class="wh">read (P . D); X := int(P . D); Y := int(P . nil); write Y</pre>
-<p>אם <bdi dir="ltr">p</bdi> לא עוצרת על <bdi dir="ltr">d</bdi>, השורה הראשונה לא מסתיימת (⊥, כנדרש). אחרת מריצים את <bdi dir="ltr">p</bdi> על <bdi dir="ltr">nil</bdi>, ומחזירים את התוצאה. אם גם הריצה הזו לא עוצרת, אז <span class="ltr"><span class="ltr nw">⟦p⟧nil = ⊥</span></span>, וזה עדיין מה ש-<bdi dir="ltr">f5</bdi> מגדירה.</p>
-<p><strong>טעות נפוצה:</strong> לנסות "להחליף" את <bdi dir="ltr">d</bdi> ב-<bdi dir="ltr">nil</bdi>, או לחשוב שצריך לבדוק עצירה על <bdi dir="ltr">nil</bdi>. <bdi dir="ltr">d</bdi> קבוע, הערך מוגדר בנקודה <span class="ltr nw">(p . d)</span>, ואין בעיה להריץ את המפרש פעמיים.</p>
-</div></details>
+<p>אם <bdi dir="ltr">p</bdi> לא עוצרת על <bdi dir="ltr">d</bdi>, השורה הראשונה לא מסתיימת (⊥, כנדרש). אחרת מריצים את <bdi dir="ltr">p</bdi> על <bdi dir="ltr">nil</bdi>, ומחזירים את התוצאה. אם גם הריצה הזו לא עוצרת, אז <span class="ltr"><span class="ltr nw">⟦p⟧nil = ⊥</span></span>, וזה עדיין מה ש-<bdi dir="ltr">f5</bdi> מגדירה.</p></div>
+<div class="st"><div class="st-l">טעות נפוצה</div>
+<p>לנסות "להחליף" את <bdi dir="ltr">d</bdi> ב-<bdi dir="ltr">nil</bdi>, או לחשוב שצריך לבדוק עצירה על <bdi dir="ltr">nil</bdi>. <bdi dir="ltr">d</bdi> קבוע, הערך מוגדר בנקודה <span class="ltr nw">(p . d)</span>, ואין בעיה להריץ את המפרש פעמיים.</p></div>
+<div class="fin">חשיבה</div></div></details>
 </div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>f6:  <span class="ht">בעיית העצירה</span></span></div><div class="kbox-b">
 <div class="f ltr fl">f6(p, d) = true     if ⟦p⟧d↓
 f6(p, d) = false    if ⟦p⟧d↑</div>
 <details class="sol"><summary>פתרון</summary><div class="ans">
-<p><strong>לא חשיבה</strong>, ברדוקציה מ-<bdi dir="ltr">f1</bdi>. נניח בשלילה שיש תוכנית <span class="ltr nw">p<sub>6</sub></span> שמחשבת את <bdi dir="ltr">f6</bdi>. התוכנית הבאה מחשבת את <bdi dir="ltr">f1</bdi>:</p>
+<div class="st">
+<p>ברדוקציה מ-<bdi dir="ltr">f1</bdi>. נניח בשלילה שיש תוכנית <span class="ltr nw">p<sub>6</sub></span> שמחשבת את <bdi dir="ltr">f6</bdi>. התוכנית הבאה מחשבת את <bdi dir="ltr">f1</bdi>:</p>
 <pre class="wh">read (P . D);
 if p6(P . D) then Y := int(P . D)    // safe: P halts on D
 else Y := nil;
 write Y</pre>
-<p>אם <bdi dir="ltr">p</bdi> עוצרת על <bdi dir="ltr">d</bdi>, הפלט הוא <span class="ltr nw">⟦p⟧d</span>. אם לא, הפלט הוא <bdi dir="ltr">nil</bdi>. זו <bdi dir="ltr">f1</bdi>, שאינה חשיבה. סתירה. (זו אותה תוכנית כמו ב-<a href="chcomp-halt.html#chComp-halt">בעיית העצירה</a>.)</p>
-</div></details>
+<p>אם <bdi dir="ltr">p</bdi> עוצרת על <bdi dir="ltr">d</bdi>, הפלט הוא <span class="ltr nw">⟦p⟧d</span>. אם לא, הפלט הוא <bdi dir="ltr">nil</bdi>. זו <bdi dir="ltr">f1</bdi>, שאינה חשיבה. סתירה. (זו אותה תוכנית כמו ב-<a href="chcomp-halt.html#chComp-halt">בעיית העצירה</a>.)</p></div>
+<div class="fin">לא חשיבה</div></div></details>
 </div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>f7:  <span class="ht">צריך מקבע</span></span></div><div class="kbox-b">
 <div class="f ltr fl">f7(p, d) = ⟦p⟧nil    if ⟦p⟧d↓
 f7(p, d) = nil       if ⟦p⟧d↑</div>
 <details class="sol"><summary>רמז</summary><div class="ans"><p><span class="ltr nw">p<sub>7</sub></span> מחזירה את הערך על <bdi dir="ltr">nil</bdi>, ואנחנו רוצים את הערך על <bdi dir="ltr">d</bdi>. איזו מטה-תוכנית יודעת להפוך את <span class="ltr nw">(p, d)</span> לתוכנית שמחזירה <span class="ltr nw">⟦p⟧d</span> על <strong>כל</strong> קלט? (<a href="ch3-int.html#ch3-fix">פרק 3: מקבע</a>)</p></div></details>
 <details class="sol"><summary>פתרון</summary><div class="ans">
-<p><strong>לא חשיבה</strong>, ברדוקציה מ-<bdi dir="ltr">f1</bdi> בעזרת מקבע. נניח בשלילה שיש תוכנית <span class="ltr nw">p<sub>7</sub></span> שמחשבת את <bdi dir="ltr">f7</bdi>. נבנה <bdi dir="ltr">Q</bdi>:</p>
+<div class="st"><div class="st-l">הבנייה</div>
+<p>ברדוקציה מ-<bdi dir="ltr">f1</bdi> בעזרת מקבע. נניח בשלילה שיש תוכנית <span class="ltr nw">p<sub>7</sub></span> שמחשבת את <bdi dir="ltr">f7</bdi>. נבנה <bdi dir="ltr">Q</bdi>:</p>
 <pre class="wh">read (P . D);
 QP := fix(P . D);        // QP satisfies ⟦QP⟧x = ⟦P⟧D for every x
 Y  := p7(QP . D);
-write Y</pre>
-<p><strong>הרעיון:</strong> המקבע בונה תוכנית <bdi dir="ltr">QP</bdi> שמתעלמת מהקלט שלה ומחזירה תמיד את <span class="ltr nw">⟦p⟧d</span>. לכן "הערך על <bdi dir="ltr">nil</bdi>" שלה הוא בדיוק הערך שאנחנו רוצים.</p>
-<p><strong>מקרה 1:</strong> <bdi dir="ltr">p</bdi> עוצרת על <bdi dir="ltr">d</bdi>.</p>
+write Y</pre></div>
+<div class="st"><div class="st-l">הרעיון</div>
+<p>המקבע בונה תוכנית <bdi dir="ltr">QP</bdi> שמתעלמת מהקלט שלה ומחזירה תמיד את <span class="ltr nw">⟦p⟧d</span>. לכן "הערך על <bdi dir="ltr">nil</bdi>" שלה הוא בדיוק הערך שאנחנו רוצים.</p></div>
+<div class="st"><div class="st-l">מקרה 1</div>
+<p><bdi dir="ltr">p</bdi> עוצרת על <bdi dir="ltr">d</bdi>.</p>
 <div class="f ltr fl">⟦QP⟧x = ⟦p⟧d ≠ ⊥    for every x
 in particular ⟦QP⟧d↓
-⟦Q⟧(p . d) = f7(QP, d) = ⟦QP⟧nil = ⟦p⟧d</div>
-<p><strong>מקרה 2:</strong> <bdi dir="ltr">p</bdi> לא עוצרת על <bdi dir="ltr">d</bdi>.</p>
+⟦Q⟧(p . d) = f7(QP, d) = ⟦QP⟧nil = ⟦p⟧d</div></div>
+<div class="st"><div class="st-l">מקרה 2</div>
+<p><bdi dir="ltr">p</bdi> לא עוצרת על <bdi dir="ltr">d</bdi>.</p>
 <div class="f ltr fl">⟦QP⟧x = ⊥    for every x
 in particular ⟦QP⟧d↑
-⟦Q⟧(p . d) = f7(QP, d) = nil</div>
-<p>בשני המקרים <bdi dir="ltr">Q</bdi> מחשבת את <bdi dir="ltr">f1</bdi>, שהיא השלמה של <bdi dir="ltr">U</bdi> ולכן אינה חשיבה. סתירה. (<bdi dir="ltr">Q</bdi> עוצרת תמיד: המקבע עוצר, ו-<span class="ltr nw">p<sub>7</sub></span> מחשבת פונקציה מלאה.)</p>
-</div></details>
+⟦Q⟧(p . d) = f7(QP, d) = nil</div></div>
+<div class="st"><div class="st-l">מסקנה</div>
+<p>בשני המקרים <bdi dir="ltr">Q</bdi> מחשבת את <bdi dir="ltr">f1</bdi>, שהיא השלמה של <bdi dir="ltr">U</bdi> ולכן אינה חשיבה. סתירה. (<bdi dir="ltr">Q</bdi> עוצרת תמיד: המקבע עוצר, ו-<span class="ltr nw">p<sub>7</sub></span> מחשבת פונקציה מלאה.)</p></div>
+<div class="fin">לא חשיבה</div></div></details>
 </div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>f8 ו-f9:  <span class="ht">זמן ריצה</span></span></div><div class="kbox-b">
 <p>כאן <span class="ltr nw">p ∈ GOTO-prog</span>, ו-<span class="ltr nw">time<sub>p</sub>(d)</span> הוא מספר ההוראות ש-<bdi dir="ltr">p</bdi> מבצעת על <bdi dir="ltr">d</bdi>, כמספר <span class="ltr nw">nil<sup>n</sup></span>.</p>
@@ -405,20 +418,23 @@ f9(p, d) = time_p(d)    if ⟦p⟧d↓
 f9(p, d) = nil          if ⟦p⟧d↑</div>
 <div class="part"><p class="ph">f8</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
-<p><strong>חשיבה.</strong> מריצים את המפרש ל-<bdi dir="ltr">GOTO</bdi> מפרק 5 עם <strong>מונה</strong>: מאפסים אותו בהתחלה, ומגדילים ב-1 בכל איטרציה של הלולאה הראשית (כל איטרציה מבצעת הוראה אחת). בסוף מחזירים את המונה במקום את הפלט. אם <bdi dir="ltr">p</bdi> לא עוצרת, גם המפרש לא עוצר, וזה ⊥ כנדרש. זה עוד מקרה של "החלקיות מאפשרת".</p>
-</div></details>
+<div class="st">
+<p>מריצים את המפרש ל-<bdi dir="ltr">GOTO</bdi> מפרק 5 עם <strong>מונה</strong>: מאפסים אותו בהתחלה, ומגדילים ב-1 בכל איטרציה של הלולאה הראשית (כל איטרציה מבצעת הוראה אחת). בסוף מחזירים את המונה במקום את הפלט. אם <bdi dir="ltr">p</bdi> לא עוצרת, גם המפרש לא עוצר, וזה ⊥ כנדרש. זה עוד מקרה של "החלקיות מאפשרת".</p></div>
+<div class="fin">חשיבה.</div></div></details>
 </div>
 <div class="part"><p class="ph">f9</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
-<p><strong>לא חשיבה</strong>, ברדוקציה מ-<bdi dir="ltr">f6</bdi>. נניח שיש <span class="ltr nw">p<sub>9</sub></span>. התוכנית הבאה מחשבת את <bdi dir="ltr">f6</bdi>:</p>
+<div class="st"><div class="st-l">הרדוקציה</div>
+<p>ברדוקציה מ-<bdi dir="ltr">f6</bdi>. נניח שיש <span class="ltr nw">p<sub>9</sub></span>. התוכנית הבאה מחשבת את <bdi dir="ltr">f6</bdi>:</p>
 <pre class="wh">read (P . D);
 P1 := add-skip(P);        // P with one extra instruction at the start
 C  := p9(P1 . D);
 if C then Y := true else Y := false;
 write Y</pre>
-<p>אם <bdi dir="ltr">p</bdi> עוצרת, <bdi dir="ltr">C</bdi> הוא מספר הצעדים, שונה מ-<bdi dir="ltr">nil</bdi>, ו-<bdi dir="ltr">Q</bdi> מחזירה <bdi dir="ltr">true</bdi>. אם לא, <span class="ltr nw">C = nil</span>, ו-<bdi dir="ltr">Q</bdi> מחזירה <bdi dir="ltr">false</bdi>. סתירה.</p>
-<p><strong>למה <code>add-skip</code>? נקודה עדינה.</strong> תוכנית <bdi dir="ltr">GOTO</bdi> בלי הוראות עוצרת אחרי 0 צעדים, ו-0 מקודד כ-<bdi dir="ltr">nil</bdi>. בלי התיקון, <bdi dir="ltr">Q</bdi> הייתה מחזירה <bdi dir="ltr">false</bdi> על תוכנית שעוצרת. מוסיפים ל-<bdi dir="ltr">p</bdi> הוראה ריקה בהתחלה (כמו בדוגמה 3 של <a href="chdec-dovetail.html#chDec-examples">דוגמאות לסיווג</a>), וכך כל ריצה שעוצרת לוקחת לפחות צעד אחד. ההוראה הנוספת לא משנה אם <bdi dir="ltr">p</bdi> עוצרת.</p>
-</div></details>
+<p>אם <bdi dir="ltr">p</bdi> עוצרת, <bdi dir="ltr">C</bdi> הוא מספר הצעדים, שונה מ-<bdi dir="ltr">nil</bdi>, ו-<bdi dir="ltr">Q</bdi> מחזירה <bdi dir="ltr">true</bdi>. אם לא, <span class="ltr nw">C = nil</span>, ו-<bdi dir="ltr">Q</bdi> מחזירה <bdi dir="ltr">false</bdi>. סתירה.</p></div>
+<div class="st"><div class="st-l">למה <code>add-skip</code>? נקודה עדינה</div>
+<p>תוכנית <bdi dir="ltr">GOTO</bdi> בלי הוראות עוצרת אחרי 0 צעדים, ו-0 מקודד כ-<bdi dir="ltr">nil</bdi>. בלי התיקון, <bdi dir="ltr">Q</bdi> הייתה מחזירה <bdi dir="ltr">false</bdi> על תוכנית שעוצרת. מוסיפים ל-<bdi dir="ltr">p</bdi> הוראה ריקה בהתחלה (כמו בדוגמה 3 של <a href="chdec-dovetail.html#chDec-examples">דוגמאות לסיווג</a>), וכך כל ריצה שעוצרת לוקחת לפחות צעד אחד. ההוראה הנוספת לא משנה אם <bdi dir="ltr">p</bdi> עוצרת.</p></div>
+<div class="fin">לא חשיבה</div></div></details>
 </div>
 </div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>f10:  <span class="ht">מלכודת</span></span></div><div class="kbox-b">
@@ -426,11 +442,12 @@ write Y</pre>
 f10(p) = 3     if ⟦p⟧p↑</div>
 <details class="sol"><summary>רמז</summary><div class="ans"><p>מה האורך של תוכנית בתחביר קונקרטי, כרשימה?</p></div></details>
 <details class="sol"><summary>פתרון</summary><div class="ans">
-<p><strong>חשיבה!</strong> כל תוכנית <bdi dir="ltr">WHILE</bdi> או <bdi dir="ltr">GOTO</bdi> בתחביר קונקרטי היא רשימה של 3 איברים: משתנה קלט, גוף, משתנה פלט.</p>
+<div class="st">
+<p>כל תוכנית <bdi dir="ltr">WHILE</bdi> או <bdi dir="ltr">GOTO</bdi> בתחביר קונקרטי היא רשימה של 3 איברים: משתנה קלט, גוף, משתנה פלט.</p>
 <div class="f ltr fl">#p = 3          for every p
 f10(p) = 3      in both cases</div>
-<p>לכן <bdi dir="ltr">f10</bdi> היא הפונקציה הקבועה 3, ותוכנית שמחשבת אותה: <code>read X; X := 3; write X</code>.</p>
-</div></details>
+<p>לכן <bdi dir="ltr">f10</bdi> היא הפונקציה הקבועה 3, ותוכנית שמחשבת אותה: <code>read X; X := 3; write X</code>.</p></div>
+<div class="fin">חשיבה!</div></div></details>
 </div></div>
 <div class="kbox warn"><div class="kbox-h"><span>אזהרה:  <span class="ht">"מוגדרת לפי עצירה" זו אינטואיציה, לא הוכחה</span></span></div><div class="kbox-b">
 <p>ההגדרה של <bdi dir="ltr">f10</bdi> "נראית" תלויה בעצירה, אבל יש לה ייצוג אחר שלא תלוי בעצירה. כאן האינטואיציה מטעה.</p>
@@ -466,7 +483,6 @@ f10(p) = 3      in both cases</div>
 </ul></div></div>
 <div class="pager" data-static=""><a class="prev" href="chcomp-halt.html">הקודם: 8.2 · דרך השלילה ובעיית העצירה</a><a class="next" href="chcomp-exams.html">הבא: 8.4 · מבחני עבר</a></div>
 </section>
-
 </div></main>
 </div>
 <script>
@@ -2131,5 +2147,4 @@ write X`]
 })();
 
 </script>
-
 </body></html>

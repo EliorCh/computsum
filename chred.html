@@ -1,4 +1,5 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="comp" data-fam="rail" data-footer="body"></script><!-- /mta-theme -->
+<!DOCTYPE html>
+<html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="comp" data-fam="rail" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory);--surface:var(--paper)}
 .box.summary li{margin:.3em 0}
 dl.defs{font-size:16px}
@@ -22,10 +23,10 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </style>
 </head><body>
 <title>רדוקציית התאמה ומשפט הרדוקציה · חישוביות</title>
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<meta content="cover" name="claude:viewport-fit-sides"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&amp;family=Assistant:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
 <style>
 :root{
   /* palette shared with the other summary sites (algosum / statsum / mlsum / comsum) */
@@ -295,19 +296,17 @@ table.ref td:last-child{min-width:160px}
 table.ref code{white-space:nowrap}
 table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </style>
-
-<button class="menu-btn" id="menu-btn" aria-label="תפריט">☰ פרקים</button>
-<button id="nil-btn" class="nil-float" type="button" title="לא ללחוץ">אל תלחצו</button>
+<button aria-label="תפריט" class="menu-btn" id="menu-btn">☰ פרקים</button>
+<button class="nil-float" id="nil-btn" title="לא ללחוץ" type="button">אל תלחצו</button>
 <div class="wrap" dir="rtl" lang="he">
-<aside class="rail" aria-label="ניווט">
-  <a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
-  <div class="brand-meta">MTA · סמסטר א׳ 2026</div>
-  <a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
-  <nav id="rail-nav"></nav>
-  <div class="tools">
-    <button id="open-all" type="button">פתח/סגור פתרונות</button>
-    
-  </div>
+<aside aria-label="ניווט" class="rail">
+<a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
+<div class="brand-meta">MTA · סמסטר א׳ 2026</div>
+<a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
+<nav id="rail-nav"></nav>
+<div class="tools">
+<button id="open-all" type="button">פתח/סגור פתרונות</button>
+</div>
 </aside>
 <script>(function(){var M={"chRed-rank": "chred-rice", "chRed-rice": "chred-rice", "chRed-practice": "chred-rice", "chRed-exams": "chred-exams"};var h=decodeURIComponent(location.hash.slice(1));if(M[h])location.replace(M[h]+".html#"+h);})();</script>
 <main><div class="col">
@@ -315,8 +314,6 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <div class="chaprow"><div class="eyebrow">פרק 10 · רדוקציות ומשפט רייס · חלק 1 מתוך 3</div><p class="src">מצגת 10 + <bdi dir="ltr">comp-9a, comp-9b</bdi> · בספר פרק 11</p></div>
 <h1>רדוקציית התאמה ומשפט הרדוקציה</h1>
 <p class="hook">אם בעיה חדשה היא בעיה ישנה בתחפושת, כבר יודעים עליה הכול.</p><p class="klead"><strong>רדוקציה</strong> מ-<bdi dir="ltr">A</bdi> ל-<bdi dir="ltr">B</bdi> היא תוכנית שהופכת כל שאלה על <bdi dir="ltr">A</bdi> לשאלה על <bdi dir="ltr">B</bdi> עם אותה תשובה. לפי <strong>משפט הרדוקציה</strong>, אם <bdi dir="ltr">B</bdi> קלה אז גם <bdi dir="ltr">A</bdi> קלה. ולהפך: אם <bdi dir="ltr">A</bdi> קשה, גם <bdi dir="ltr">B</bdi> קשה.</p>
-
-
 <h2 id="chRed-what">מהי רדוקציה</h2>
 <p>רדוקציה היא <strong>תרגום של בעיה אחת לבעיה אחרת</strong>.</p>
 <ul>
@@ -369,13 +366,16 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 (3)  B ∈ coRE  ⟹  A ∈ coRE</div>
 <p><strong>הוכחה בקצרה:</strong> אם <span class="ltr nw">p<sub>B</sub></span> מכריעה את <bdi dir="ltr">B</bdi>, אז "הרץ את <bdi dir="ltr">r</bdi>, ועל התוצאה הרץ את <span class="ltr nw">p<sub>B</sub></span>" מכריעה את <bdi dir="ltr">A</bdi>. סעיף (2) זהה עם הכרעה חלקית, וסעיף (3) נובע מסעיף (2) ומטענה 1.</p>
 <details class="sol"><summary>ההוכחה המלאה</summary><div class="ans">
-<p><strong>סעיף (1).</strong> נתון: <span class="ltr nw">B ∈ R</span>, כלומר יש תוכנית הכרעה <span class="ltr nw">p<sub>B</sub></span>. ונתונה רדוקציה <bdi dir="ltr">r</bdi> מ-<bdi dir="ltr">A</bdi> ל-<bdi dir="ltr">B</bdi>. נגדיר את <span class="ltr nw">p<sub>A</sub></span>:</p>
+<div class="st"><div class="st-l">סעיף (1)</div>
+<p>נתון: <span class="ltr nw">B ∈ R</span>, כלומר יש תוכנית הכרעה <span class="ltr nw">p<sub>B</sub></span>. ונתונה רדוקציה <bdi dir="ltr">r</bdi> מ-<bdi dir="ltr">A</bdi> ל-<bdi dir="ltr">B</bdi>. נגדיר את <span class="ltr nw">p<sub>A</sub></span>:</p>
 <pre class="wh">read X;
 Z := r(X);       // translate the input
 Y := pB(Z);      // the answer of pB is the answer
-write Y</pre>
-<p><strong>עצירה:</strong> <span class="ltr nw">p<sub>A</sub></span> מריצה שתי תוכניות, וכל אחת עוצרת תמיד, מסיבה אחרת. <bdi dir="ltr">r</bdi> עוצרת כי היא רדוקציה (תוכנית המרה חייבת תמיד להצליח). <span class="ltr nw">p<sub>B</sub></span> עוצרת כי היא תוכנית הכרעה.</p>
-<p><strong>נכונות</strong>, בשני מקרים:</p>
+write Y</pre></div>
+<div class="st"><div class="st-l">עצירה</div>
+<p><span class="ltr nw">p<sub>A</sub></span> מריצה שתי תוכניות, וכל אחת עוצרת תמיד, מסיבה אחרת. <bdi dir="ltr">r</bdi> עוצרת כי היא רדוקציה (תוכנית המרה חייבת תמיד להצליח). <span class="ltr nw">p<sub>B</sub></span> עוצרת כי היא תוכנית הכרעה.</p></div>
+<div class="st"><div class="st-l">נכונות</div>
+<p>בשני מקרים:</p>
 <div class="f ltr fl">d ∈ A
   ⟹  r(d) ∈ B             (r is a reduction)
   ⟹  pB(r(d)) = true      (pB decides B)
@@ -384,12 +384,13 @@ write Y</pre>
 d ∉ A
   ⟹  r(d) ∉ B             (r is a reduction)
   ⟹  pB(r(d)) = false     (pB decides B)
-  ⟹  pA(d) = false</div>
-<p><strong>סעיף (2).</strong> אותה תוכנית בדיוק, רק ש-<span class="ltr nw">p<sub>B</sub></span> מכריעה <em>חלקית</em>. אין צורך להראות עצירה. הנכונות:</p>
+  ⟹  pA(d) = false</div></div>
+<div class="st"><div class="st-l">סעיף (2)</div>
+<p>אותה תוכנית בדיוק, רק ש-<span class="ltr nw">p<sub>B</sub></span> מכריעה <em>חלקית</em>. אין צורך להראות עצירה. הנכונות:</p>
 <div class="f ltr fl">d ∈ A  ⟹  r(d) ∈ B  ⟹  pB(r(d)) = true  ⟹  pA(d) = true
-d ∉ A  ⟹  r(d) ∉ B  ⟹  pB(r(d)) = ⊥     ⟹  pA(d) = ⊥</div>
-<p><strong>סעיף (3).</strong> נובע מסעיף (2). <span class="ltr nw">B ∈ coRE</span> פירושו <span class="ltr nw">B̄ ∈ RE</span>. לפי טענה 1, אותה <bdi dir="ltr">r</bdi> היא גם רדוקציה מ-<span class="ltr nw">Ā</span> ל-<span class="ltr nw">B̄</span>. לכן לפי סעיף (2) <span class="ltr nw">Ā ∈ RE</span>, כלומר <span class="ltr nw">A ∈ coRE</span>. ∎</p>
-</div></details>
+d ∉ A  ⟹  r(d) ∉ B  ⟹  pB(r(d)) = ⊥     ⟹  pA(d) = ⊥</div></div>
+<div class="st"><div class="st-l">סעיף (3)</div>
+<p>נובע מסעיף (2). <span class="ltr nw">B ∈ coRE</span> פירושו <span class="ltr nw">B̄ ∈ RE</span>. לפי טענה 1, אותה <bdi dir="ltr">r</bdi> היא גם רדוקציה מ-<span class="ltr nw">Ā</span> ל-<span class="ltr nw">B̄</span>. לכן לפי סעיף (2) <span class="ltr nw">Ā ∈ RE</span>, כלומר <span class="ltr nw">A ∈ coRE</span>. ∎</p></div></div></details>
 <p><strong>המשמעות של <span class="ltr nw">≤</span>:</strong> זה אי-שוויון של <strong>קושי חישובי</strong>, לא של גודל הקבוצות. רדוקציה מ-<bdi dir="ltr">A</bdi> ל-<bdi dir="ltr">B</bdi> נותנת דרך עוקפת לפתור את <bdi dir="ltr">A</bdi> בעזרת <bdi dir="ltr">B</bdi>. לכן <bdi dir="ltr">A</bdi> לא יכולה להיות קשה יותר מ-<bdi dir="ltr">B</bdi>, אבל היא יכולה להיות קלה יותר: אם <span class="ltr nw">B ∈ RE</span>, אז <bdi dir="ltr">A</bdi> יכולה להיות ב-<span class="ltr nw">RE \ R</span> או כבר ב-<bdi dir="ltr">R</bdi>, אבל לא מחוץ ל-<bdi dir="ltr">RE</bdi>.</p>
 <p><strong>מסקנות</strong> (אותו משפט, בניסוח השלילה). אם <span class="ltr"><span class="ltr nw">A ≤rec B</span></span>, אז:</p>
 <div class="f ltr">(1)  A ∉ R     ⟹  B ∉ R
@@ -422,64 +423,72 @@ d ∉ A  ⟹  r(d) ∉ B  ⟹  pB(r(d)) = ⊥     ⟹  pA(d) = ⊥</div>
 B = {(nil . nil)}</div>
 <p>הראו <span class="ltr nw">A ≤rec B</span>. (המטרה: לראות שהרדוקציה לא מכריעה את הבעיות, רק מתווכת ביניהן.)</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
-<pre class="wh">read X; Y := cons X nil; write Y</pre>
-<p>אם <span class="ltr nw">X = nil</span>, הפלט הוא <span class="ltr"><span class="ltr nw">(nil . nil) ∈ B</span></span>. אחרת הפלט הוא <span class="ltr nw">(X . nil)</span> עם <span class="ltr nw">X ≠ nil</span>, ולכן הוא לא <span class="ltr nw">(nil . nil)</span>. התוכנית עוצרת תמיד.</p>
-</div></details>
+<div class="st"><div class="st-l">הרדוקציה</div>
+<pre class="wh">read X; Y := cons X nil; write Y</pre></div>
+<div class="st"><div class="st-l">נכונות</div>
+<p>אם <span class="ltr nw">X = nil</span>, הפלט הוא <span class="ltr"><span class="ltr nw">(nil . nil) ∈ B</span></span>. אחרת הפלט הוא <span class="ltr nw">(X . nil)</span> עם <span class="ltr nw">X ≠ nil</span>, ולכן הוא לא <span class="ltr nw">(nil . nil)</span>. התוכנית עוצרת תמיד.</p></div></div></details>
 </div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>2:  <span class="ht">מבעיה קלה לבעיה קשה</span></span></div><div class="kbox-b">
 <div class="f ltr">A = {nil}
 B = HALT = { (p . d) | ⟦p⟧d↓ }</div>
 <p>הראו <span class="ltr"><span class="ltr nw">A ≤rec HALT</span></span>.</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st"><div class="st-l">הרדוקציה</div>
 <p>נקבע שתי תוכניות: <bdi dir="ltr">good</bdi> שעוצרת תמיד (<code>read X; write X</code>), ו-<bdi dir="ltr">bad</bdi> שלא עוצרת אף פעם (<code>read X; while true do X := X; write X</code>).</p>
 <pre class="wh">read X;
 if X then Y := (bad . nil) else Y := (good . nil);
 write Y</pre>
-<p>(<bdi dir="ltr">good</bdi> ו-<bdi dir="ltr">bad</bdi> מופיעות כקבועים, בתחביר קונקרטי.) <bdi dir="ltr">X = nil</bdi> נשלח ל-<span class="ltr"><span class="ltr nw">(good . nil) ∈ HALT</span></span>, וכל השאר ל-<span class="ltr"><span class="ltr nw">(bad . nil) ∉ HALT</span></span>. זו דוגמה לרדוקציה בין בעיות מרמות קושי שונות: מותר לצמצם בעיה קלה לקשה. זה פשוט לא מלמד שום דבר.</p>
-<p><strong>גרסה בלי <bdi dir="ltr">if</bdi>.</strong> קובעים תוכנית אחת <bdi dir="ltr">p</bdi> שעוצרת <strong>רק</strong> על <bdi dir="ltr">nil</bdi>, ואינה צריכה לבדוק כלום:</p>
+<p>(<bdi dir="ltr">good</bdi> ו-<bdi dir="ltr">bad</bdi> מופיעות כקבועים, בתחביר קונקרטי.) <bdi dir="ltr">X = nil</bdi> נשלח ל-<span class="ltr"><span class="ltr nw">(good . nil) ∈ HALT</span></span>, וכל השאר ל-<span class="ltr"><span class="ltr nw">(bad . nil) ∉ HALT</span></span>. זו דוגמה לרדוקציה בין בעיות מרמות קושי שונות: מותר לצמצם בעיה קלה לקשה. זה פשוט לא מלמד שום דבר.</p></div>
+<div class="st"><div class="st-l">גרסה בלי <bdi dir="ltr">if</bdi></div>
+<p>קובעים תוכנית אחת <bdi dir="ltr">p</bdi> שעוצרת <strong>רק</strong> על <bdi dir="ltr">nil</bdi>, ואינה צריכה לבדוק כלום:</p>
 <pre class="wh">p:  read X;
     while X do X := X;     // loops forever unless X = nil
     write X</pre>
 <p>הרדוקציה לוקחת את <bdi dir="ltr">x</bdi> ומחזירה את הזוג <span class="ltr nw">(p . x)</span>, כשהקוד של <bdi dir="ltr">p</bdi> הוא עץ קבוע:</p>
 <div class="f ltr fl">r(x) = (p . x)
 
-x ∈ A  ⟺  x = nil  ⟺  ⟦p⟧x↓  ⟺  (p . x) ∈ HALT</div>
-<p><strong>עצירה:</strong> <bdi dir="ltr">r</bdi> לא מריצה את <bdi dir="ltr">p</bdi>, היא רק עושה <bdi dir="ltr">cons</bdi> של עץ קבוע עם הקלט. אילו <bdi dir="ltr">r</bdi> הייתה מריצה את <bdi dir="ltr">p</bdi>, היא לא הייתה עוצרת תמיד.</p>
-<p><strong>אין רדוקציה בכיוון ההפוך:</strong> אילו <span class="ltr nw">HALT ≤rec A</span>, אז כי <span class="ltr nw">A ∈ R</span> היה יוצא <span class="ltr nw">HALT ∈ R</span>. רדוקציה מבעיה קלה לקשה אפשרית, אבל לא להפך.</p>
-</div></details>
+x ∈ A  ⟺  x = nil  ⟺  ⟦p⟧x↓  ⟺  (p . x) ∈ HALT</div></div>
+<div class="st"><div class="st-l">עצירה</div>
+<p><bdi dir="ltr">r</bdi> לא מריצה את <bdi dir="ltr">p</bdi>, היא רק עושה <bdi dir="ltr">cons</bdi> של עץ קבוע עם הקלט. אילו <bdi dir="ltr">r</bdi> הייתה מריצה את <bdi dir="ltr">p</bdi>, היא לא הייתה עוצרת תמיד.</p></div>
+<div class="st"><div class="st-l">אין רדוקציה בכיוון ההפוך</div>
+<p>אילו <span class="ltr nw">HALT ≤rec A</span>, אז כי <span class="ltr nw">A ∈ R</span> היה יוצא <span class="ltr nw">HALT ∈ R</span>. רדוקציה מבעיה קלה לקשה אפשרית, אבל לא להפך.</p></div></div></details>
 </div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>3:  <span class="ht"><bdi dir="ltr">HALT∧</bdi></span></span></div><div class="kbox-b">
 <div class="f ltr">HALT∧ = { (p q d) | ⟦p⟧d↓ and ⟦q⟧d↓ }</div>
 <p>הוכיחו <span class="ltr"><span class="ltr nw">HALT∧ ∉ R</span></span>.</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
 <p>רדוקציה <span class="ltr"><span class="ltr nw">HALT ≤rec HALT∧</span></span>:</p>
 <div class="f ltr">(p . d)  ↦  (p p d)</div>
-<p>מתקיים <span class="ltr">(p . d) ∈ HALT ⟺ (p p d) ∈ HALT∧</span>, והתרגום עוצר תמיד (רק בונה רשימה). <span class="ltr nw">HALT ∉ R</span>, ולכן לפי המסקנה <span class="ltr"><span class="ltr nw">HALT∧ ∉ R</span></span>.</p>
-</div></details>
+<p>מתקיים <span class="ltr">(p . d) ∈ HALT ⟺ (p p d) ∈ HALT∧</span>, והתרגום עוצר תמיד (רק בונה רשימה). <span class="ltr nw">HALT ∉ R</span>, ולכן לפי המסקנה <span class="ltr"><span class="ltr nw">HALT∧ ∉ R</span></span>.</p></div>
+<div class="fin"><bdi dir="ltr">HALT∧ ∉ R</bdi></div></div></details>
 </div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>4:  <span class="ht">HALTnil</span></span></div><div class="kbox-b">
 <div class="f ltr">HALTnil = { p | ⟦p⟧nil↓ }</div>
 <p>הוכיחו: <span class="ltr"><span class="ltr nw">HALTnil ∈ RE</span></span> ו-<span class="ltr"><span class="ltr nw">HALTnil ∉ R</span></span>.</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
-<p><strong><span class="ltr"><span class="ltr nw">HALTnil ∈ RE</span></span></strong>, ע"י <span class="ltr"><span class="ltr nw">HALTnil ≤rec HALT</span></span>: <span class="ltr nw">p ↦ (p . nil)</span>. (אינטואיטיבית: לבדוק עצירה על <bdi dir="ltr">nil</bdi> לא קשה יותר מלבדוק עצירה בכלל.)</p>
-<p><strong><span class="ltr"><span class="ltr nw">HALTnil ∉ R</span></span></strong>, ע"י <span class="ltr"><span class="ltr nw">HALT ≤rec HALTnil</span></span>, וזה פחות אינטואיטיבי. בהינתן <span class="ltr nw">(p . d)</span>, בונים תוכנית <bdi dir="ltr">q</bdi> שמתעלמת מהקלט שלה ומריצה את <bdi dir="ltr">p</bdi> על <bdi dir="ltr">d</bdi>. זה בדיוק <strong>המקבע</strong> מפרק 3:</p>
+<div class="st"><div class="st-l"><span class="ltr"><span class="ltr nw">HALTnil ∈ RE</span></span></div>
+<p>ע"י <span class="ltr"><span class="ltr nw">HALTnil ≤rec HALT</span></span>: <span class="ltr nw">p ↦ (p . nil)</span>. (אינטואיטיבית: לבדוק עצירה על <bdi dir="ltr">nil</bdi> לא קשה יותר מלבדוק עצירה בכלל.)</p></div>
+<div class="st"><div class="st-l"><span class="ltr"><span class="ltr nw">HALTnil ∉ R</span></span></div>
+<p>ע"י <span class="ltr"><span class="ltr nw">HALT ≤rec HALTnil</span></span>, וזה פחות אינטואיטיבי. בהינתן <span class="ltr nw">(p . d)</span>, בונים תוכנית <bdi dir="ltr">q</bdi> שמתעלמת מהקלט שלה ומריצה את <bdi dir="ltr">p</bdi> על <bdi dir="ltr">d</bdi>. זה בדיוק <strong>המקבע</strong> מפרק 3:</p>
 <div class="f ltr">(p . d)  ↦  q = ⟦fix⟧(p . d)</div>
-<p><span class="ltr nw">⟦q⟧x = ⟦p⟧d</span> לכל <bdi dir="ltr">x</bdi>, ובפרט: <bdi dir="ltr">q</bdi> עוצרת על <bdi dir="ltr">nil</bdi> ⟺ <bdi dir="ltr">p</bdi> עוצרת על <bdi dir="ltr">d</bdi>. המקבע עוצר תמיד (הוא רק מניפולציה תחבירית).</p>
-<p><strong>מה לומדים מהדוגמה:</strong></p>
+<p><span class="ltr nw">⟦q⟧x = ⟦p⟧d</span> לכל <bdi dir="ltr">x</bdi>, ובפרט: <bdi dir="ltr">q</bdi> עוצרת על <bdi dir="ltr">nil</bdi> ⟺ <bdi dir="ltr">p</bdi> עוצרת על <bdi dir="ltr">d</bdi>. המקבע עוצר תמיד (הוא רק מניפולציה תחבירית).</p></div>
+<div class="st"><div class="st-l">מה לומדים מהדוגמה</div>
 <ul>
 <li>את <span class="ltr nw">HALTnil ∈ RE</span> אפשר להוכיח גם ישירות: תוכנית הכרעה חלקית מקבלת <bdi dir="ltr">p</bdi>, מריצה אותה על <bdi dir="ltr">nil</bdi> במפרש, ומחזירה <bdi dir="ltr">true</bdi> אם המפרש עצר. את <span class="ltr nw">HALTnil ∉ R</span> אי אפשר להוכיח ישירות, כי צריך להראות שאין תוכנית. לכן כאן חייבים רדוקציה, או משפטי סגירות.</li>
 <li>הכיוון השני "פחות טריוויאלי": הוא אומר שלבדוק עצירה על קלט מסוים אחד קשה לא פחות מלבדוק עצירה על קלט כלשהו. לכן הבנייה כאן מורכבת יותר.</li>
 <li>זו דוגמה ל<strong>רדוקציה על ידי מטה-תכנות</strong>: המקבע מפרק 3 "צץ" כאן בתור הרדוקציה עצמה.</li>
 <li><strong>מסקנה:</strong> <span class="ltr nw">HALTnil ∈ RE \ R</span>, ולכן המשלים שלה, התוכניות שלא עוצרות על <bdi dir="ltr">nil</bdi>, נמצא ב-<bdi dir="ltr">coRE</bdi> ולא ב-<bdi dir="ltr">RE</bdi>. אילו גם המשלים היה ב-<bdi dir="ltr">RE</bdi>, לפי משפט המשלים <span class="ltr nw">HALTnil ∈ R</span>.</li>
-</ul>
-</div></details>
+</ul></div></div></details>
 </div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>5:  <span class="ht">HALTall</span></span></div><div class="kbox-b">
 <div class="f ltr">HALTall = { p | ∀ d ∈ D :  ⟦p⟧d↓ }</div>
 <p>הוכיחו: <span class="ltr"><span class="ltr nw">HALTall ∉ RE</span></span> ו-<span class="ltr"><span class="ltr nw">HALTall ∉ coRE</span></span>.</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
-<p><strong><span class="ltr"><span class="ltr nw">HALTall ∉ coRE</span></span></strong>, ע"י <span class="ltr"><span class="ltr nw">HALT ≤rec HALTall</span></span> עם אותו מקבע: <span class="ltr nw">(p . d) ↦ ⟦fix⟧(p . d)</span>. <bdi dir="ltr">q</bdi> עוצרת על <strong>כל</strong> קלט ⟺ <bdi dir="ltr">p</bdi> עוצרת על <bdi dir="ltr">d</bdi>. <span class="ltr nw">HALT ∉ coRE</span> (אחרת, יחד עם <span class="ltr"><span class="ltr nw">HALT ∈ RE</span></span>, היה <span class="ltr nw">HALT ∈ R</span>), ולכן <span class="ltr"><span class="ltr nw">HALTall ∉ coRE</span></span>.</p>
-<p><strong><span class="ltr"><span class="ltr nw">HALTall ∉ RE</span></span></strong>, ע"י <span class="ltr"><span class="ltr nw">co-HALT ≤rec HALTall</span></span>. בהינתן <span class="ltr nw">(p . d)</span> בונים תוכנית <bdi dir="ltr">q</bdi>:</p>
+<div class="st"><div class="st-l"><span class="ltr"><span class="ltr nw">HALTall ∉ coRE</span></span></div>
+<p>ע"י <span class="ltr"><span class="ltr nw">HALT ≤rec HALTall</span></span> עם אותו מקבע: <span class="ltr nw">(p . d) ↦ ⟦fix⟧(p . d)</span>. <bdi dir="ltr">q</bdi> עוצרת על <strong>כל</strong> קלט ⟺ <bdi dir="ltr">p</bdi> עוצרת על <bdi dir="ltr">d</bdi>. <span class="ltr nw">HALT ∉ coRE</span> (אחרת, יחד עם <span class="ltr"><span class="ltr nw">HALT ∈ RE</span></span>, היה <span class="ltr nw">HALT ∈ R</span>), ולכן <span class="ltr"><span class="ltr nw">HALTall ∉ coRE</span></span>.</p></div>
+<div class="st"><div class="st-l"><span class="ltr"><span class="ltr nw">HALTall ∉ RE</span></span></div>
+<p>ע"י <span class="ltr"><span class="ltr nw">co-HALT ≤rec HALTall</span></span>. בהינתן <span class="ltr nw">(p . d)</span> בונים תוכנית <bdi dir="ltr">q</bdi>:</p>
 <pre class="wh">q:  read Y;
     run p on d for |Y| steps (interpreter with a step counter);
     if p finished within |Y| steps then loopforever;
@@ -488,8 +497,7 @@ x ∈ A  ⟺  x = nil  ⟺  ⟦p⟧x↓  ⟺  (p . x) ∈ HALT</div>
 <li>אם <bdi dir="ltr">p</bdi> <strong>לא</strong> עוצרת על <bdi dir="ltr">d</bdi>: לכל <bdi dir="ltr">Y</bdi>, ההרצה המוגבלת לא מסתיימת, ו-<bdi dir="ltr">q</bdi> עוצרת. כלומר <span class="ltr"><span class="ltr nw">q ∈ HALTall</span></span>.</li>
 <li>אם <bdi dir="ltr">p</bdi> עוצרת על <bdi dir="ltr">d</bdi> אחרי <bdi dir="ltr">t</bdi> צעדים: על כל קלט <bdi dir="ltr">Y</bdi> שגודלו לפחות <bdi dir="ltr">t, q</bdi> נכנסת ללולאה. כלומר <span class="ltr"><span class="ltr nw">q ∉ HALTall</span></span>.</li>
 </ul>
-<p>בניית <bdi dir="ltr">q</bdi> מ-<span class="ltr nw">(p . d)</span> היא מניפולציה תחבירית שעוצרת תמיד. <span class="ltr"><span class="ltr nw">co-HALT ∉ RE</span></span>, ולכן <span class="ltr"><span class="ltr nw">HALTall ∉ RE</span></span>.</p>
-</div></details>
+<p>בניית <bdi dir="ltr">q</bdi> מ-<span class="ltr nw">(p . d)</span> היא מניפולציה תחבירית שעוצרת תמיד. <span class="ltr"><span class="ltr nw">co-HALT ∉ RE</span></span>, ולכן <span class="ltr"><span class="ltr nw">HALTall ∉ RE</span></span>.</p></div></div></details>
 </div></div>
 <figure>
 <svg aria-label="מפת המחלקות עם הבעיות שסיווגנו" role="img" viewbox="0 0 680 270" width="680">
@@ -519,7 +527,6 @@ x ∈ A  ⟺  x = nil  ⟺  ⟦p⟧x↓  ⟺  (p . x) ∈ HALT</div>
 </ul></div></div>
 <div class="pager" data-static=""><a class="prev" href="chdec-dovetail.html">הקודם: 9.3 · הרצה לסירוגין, משלים ו-coRE</a><a class="next" href="chred-rice.html">הבא: 10.2 · דירוג בעיות ומשפט רייס</a></div>
 </section>
-
 </div></main>
 </div>
 <script>
@@ -2184,5 +2191,4 @@ write X`]
 })();
 
 </script>
-
 </body></html>

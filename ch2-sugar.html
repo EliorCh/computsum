@@ -1,4 +1,5 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="comp" data-fam="rail" data-footer="body"></script><!-- /mta-theme -->
+<!DOCTYPE html>
+<html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="comp" data-fam="rail" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory);--surface:var(--paper)}
 .box.summary li{margin:.3em 0}
 dl.defs{font-size:16px}
@@ -22,11 +23,11 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </style>
 </head><body>
 <title>תוכניות לדוגמה, מודל הזמן וממתיקים · חישוביות</title>
-<link rel="stylesheet" href="../main/katex/katex.min.css">
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link href="../main/katex/katex.min.css" rel="stylesheet"/>
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<meta content="cover" name="claude:viewport-fit-sides"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&amp;family=Assistant:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
 <style>
 :root{
   /* palette shared with the other summary sites (algosum / statsum / mlsum / comsum) */
@@ -296,26 +297,23 @@ table.ref td:last-child{min-width:160px}
 table.ref code{white-space:nowrap}
 table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </style>
-
-<button class="menu-btn" id="menu-btn" aria-label="תפריט">☰ פרקים</button>
-<button id="nil-btn" class="nil-float" type="button" title="לא ללחוץ">אל תלחצו</button>
+<button aria-label="תפריט" class="menu-btn" id="menu-btn">☰ פרקים</button>
+<button class="nil-float" id="nil-btn" title="לא ללחוץ" type="button">אל תלחצו</button>
 <div class="wrap" dir="rtl" lang="he">
-<aside class="rail" aria-label="ניווט">
-  <a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
-  <div class="brand-meta">MTA · סמסטר א׳ 2026</div>
-  <a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
-  <nav id="rail-nav"></nav>
-  <div class="tools">
-    <button id="open-all" type="button">פתח/סגור פתרונות</button>
-    
-  </div>
+<aside aria-label="ניווט" class="rail">
+<a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
+<div class="brand-meta">MTA · סמסטר א׳ 2026</div>
+<a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
+<nav id="rail-nav"></nav>
+<div class="tools">
+<button id="open-all" type="button">פתח/סגור פתרונות</button>
+</div>
 </aside>
 <main><div class="col">
 <section class="chapter" data-title="תוכניות לדוגמה, מודל הזמן וממתיקים" id="ch2">
 <div class="chaprow"><div class="eyebrow">פרק 2 · שפת <bdi dir="ltr">WHILE</bdi> · חלק 2 מתוך 5</div><p class="src">מצגת 2 · בספר פרקים 2–3</p></div>
 <h1>תוכניות לדוגמה, מודל הזמן וממתיקים</h1>
 <p class="hook">תוכניות בסיסיות ב-<bdi dir="ltr">WHILE</bdi>, כמה זמן הן רצות, ואיך כותבים אותן קצר יותר.</p><p class="klead">זמן ריצה סופרים במודל <strong><bdi dir="ltr">unit cost</bdi></strong>: כל פעולה בסיסית עולה יחידה אחת. <strong>ממתיק תחבירי</strong> הוא קיצור כתיבה שאפשר לתרגם ל-<bdi dir="ltr">WHILE</bdi> רגיל, ולכן הוא לא מוסיף כוח לשפה. אחד מהם הוא <strong>ציטוט</strong>: שימוש בתוכנית אחרת כאילו הייתה פונקציה.</p>
-
 <h2 id="ch2-ast">עץ התחביר המופשט ותוכנית <bdi dir="ltr">reverse</bdi></h2>
 <p>עץ התחביר המופשט מתאר את מבנה התוכנית בלי להתעסק בכתיב ובסוגריים. יש בו צומת לכל יחידה תחבירית. הנה התוכנית <code>reverse</code> והעץ שלה:</p>
 <pre class="wh">read X;
@@ -361,15 +359,16 @@ write Y</pre>
 </div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">כתבו את <bdi dir="ltr">len</bdi></span></span></div><div class="kbox-b">
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st"><div class="st-l">התוכנית</div>
 <pre class="wh">read X;
 Y := nil;
 while X do {
   Y := cons nil Y;     // unary counter: add one nil
   X := tl X
 };
-write Y</pre>
-<p>השורה <code>Y := nil</code> מיותרת (<bdi dir="ltr">Y</bdi> כבר מאותחל ל-<bdi dir="ltr">nil</bdi>), אבל מבהירה את הכוונה.</p>
-</div></details>
+write Y</pre></div>
+<div class="st"><div class="st-l">הערה</div>
+<p>השורה <code>Y := nil</code> מיותרת (<bdi dir="ltr">Y</bdi> כבר מאותחל ל-<bdi dir="ltr">nil</bdi>), אבל מבהירה את הכוונה.</p></div></div></details>
 </div></div>
 <div class="tbl"><table>
 <tr><th>תוכנית</th><th>קוד</th><th>אפיון</th></tr>
@@ -399,10 +398,11 @@ write N</pre>
 <div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">קלט כרשימה</span></span></div><div class="kbox-b">
 <p>איך תשתנה התוכנית אם שני המספרים נתונים כרשימה <span class="ltr nw">(n m)</span> ולא כזוג <span class="ltr nw">(n . m)</span>?</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
 <p>ברשימה <span class="ltr"><span class="ltr nw">(n m) = (n . (m . nil))</span></span>, ה-<bdi dir="ltr">m</bdi> הוא האיבר השני, כלומר <code>hd (tl X)</code> ולא <code>tl X</code>. רק השורה הזו משתנה:</p>
 <pre class="wh">M := hd (tl X);</pre>
-<p>על <code>(3 4)</code> הפלט הוא <span class="ltr nw">nil<sup>7</sup></span>.</p>
-</div></details>
+<p>על <code>(3 4)</code> הפלט הוא <span class="ltr nw">nil<sup>7</sup></span>.</p></div>
+<div class="fin">רק שורה אחת משתנה: <bdi dir="ltr">M := hd (tl X)</bdi>.</div></div></details>
 </div></div>
 <h2 id="ch2-time">מודל הזמן</h2>
 <p><bdi dir="ltr">WHILE</bdi> משתמשת במודל <bdi dir="ltr">unit cost</bdi>: כל פעולה בסיסית עולה יחידת זמן אחת. פעולה בסיסית היא:</p>
@@ -417,6 +417,7 @@ write N</pre>
 </div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">מה זמן הריצה של <bdi dir="ltr">len</bdi>?</span></span></div><div class="kbox-b">
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
 <p>נספור לקלט באורך <bdi dir="ltr">n</bdi>, עם הגרסה שלמעלה:</p>
 <div class="tbl"><table>
 <tr><th>חלק</th><th>עלות</th><th>כמה פעמים</th></tr>
@@ -426,8 +427,8 @@ write N</pre>
 <tr><td class="mono">X := tl X</td><td>3 (משתנה, <bdi dir="ltr">tl</bdi>, השמה)</td><td>n</td></tr>
 </table></div>
 <div class="f ltr">time_len(d) = 2 + 2(n+1) + 4n + 3n = 9n + 4        ∈ Θ(n)</div>
-<p>מספיק לדעת שזה ב-Θ(<bdi dir="ltr">n</bdi>). המעבדה למטה סופרת את הזמן בדיוק לפי המודל הזה: הריצו את <bdi dir="ltr">len</bdi> על רשימה באורך 5 וקבלו 49.</p>
-</div></details>
+<p>מספיק לדעת שזה ב-Θ(<bdi dir="ltr">n</bdi>). המעבדה למטה סופרת את הזמן בדיוק לפי המודל הזה: הריצו את <bdi dir="ltr">len</bdi> על רשימה באורך 5 וקבלו 49.</p></div>
+<div class="fin"><bdi dir="ltr">time_len(d) = 9n + 4</bdi>, כלומר <bdi dir="ltr">Θ(n)</bdi>.</div></div></details>
 </div></div>
 <div class="kbox example"><div class="kbox-h"><span>דוגמה:  <span class="ht">זמן הריצה של <bdi dir="ltr">reverse</bdi></span></span></div><div class="kbox-b">
 <p>בכל איטרציה: בדיקת התנאי (2), <code>Y := cons (hd X) Y</code> (<bdi dir="ltr">5: X, hd, Y, cons</bdi>, השמה), ו-<code>X := tl X</code> (3). בסוף עוד בדיקה אחת שנכשלת (2). לרשימה באורך <bdi dir="ltr">n</bdi>:</p>
@@ -484,7 +485,6 @@ RevA := Yrev</pre>
 </ul></div></div>
 <div class="pager" data-static=""><a class="prev" href="ch2.html">הקודם: 2.1 · תחביר וסמנטיקה</a><a class="next" href="ch2-case.html">הבא: 2.3 · הממתיק case</a></div>
 </section>
-
 </div></main>
 </div>
 <script>
@@ -2149,5 +2149,4 @@ write X`]
 })();
 
 </script>
-
 </body></html>

@@ -1,4 +1,5 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="comp" data-fam="rail" data-footer="body"></script><!-- /mta-theme -->
+<!DOCTYPE html>
+<html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="comp" data-fam="rail" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory);--surface:var(--paper)}
 .box.summary li{margin:.3em 0}
 dl.defs{font-size:16px}
@@ -22,10 +23,10 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </style>
 </head><body>
 <title>מפרש ל-GOTO שכתוב ב-WHILE · חישוביות</title>
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<meta content="cover" name="claude:viewport-fit-sides"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&amp;family=Assistant:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
 <style>
 :root{
   /* palette shared with the other summary sites (algosum / statsum / mlsum / comsum) */
@@ -295,26 +296,23 @@ table.ref td:last-child{min-width:160px}
 table.ref code{white-space:nowrap}
 table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </style>
-
-<button class="menu-btn" id="menu-btn" aria-label="תפריט">☰ פרקים</button>
-<button id="nil-btn" class="nil-float" type="button" title="לא ללחוץ">אל תלחצו</button>
+<button aria-label="תפריט" class="menu-btn" id="menu-btn">☰ פרקים</button>
+<button class="nil-float" id="nil-btn" title="לא ללחוץ" type="button">אל תלחצו</button>
 <div class="wrap" dir="rtl" lang="he">
-<aside class="rail" aria-label="ניווט">
-  <a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
-  <div class="brand-meta">MTA · סמסטר א׳ 2026</div>
-  <a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
-  <nav id="rail-nav"></nav>
-  <div class="tools">
-    <button id="open-all" type="button">פתח/סגור פתרונות</button>
-    
-  </div>
+<aside aria-label="ניווט" class="rail">
+<a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
+<div class="brand-meta">MTA · סמסטר א׳ 2026</div>
+<a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
+<nav id="rail-nav"></nav>
+<div class="tools">
+<button id="open-all" type="button">פתח/סגור פתרונות</button>
+</div>
 </aside>
 <main><div class="col">
 <section class="chapter" data-title="מפרש ל-GOTO שכתוב ב-WHILE" id="ch5">
 <div class="chaprow"><div class="eyebrow">פרק 5 · אלגוריתמי קומפילציה · חלק 3 מתוך 4</div><p class="src">מצגת 5 · בספר פרקים 4–5</p></div>
 <h1>מפרש ל-<bdi dir="ltr">GOTO</bdi> שכתוב ב-<bdi dir="ltr">WHILE</bdi></h1>
 <p class="hook">איך כל מפרש בנוי, ולמה מפרש אחד מספיק כדי להוכיח כוח.</p><p class="klead">מפרש שומר את <strong>מצב התוכנית</strong>: ערכי המשתנים ומספר ההוראה הבאה. את המשתנים שומרים ב<strong>מאגר</strong>, רשימה שבה האיבר ה-<bdi dir="ltr">i</bdi> הוא הערך של המשתנה ה-<bdi dir="ltr">i</bdi>. מספרים נשמרים ב<strong>ייצוג אונרי</strong>: רשימה באורך המספר.</p>
-
 <h2 id="ch5-int">מפרש ל-<bdi dir="ltr">GOTO</bdi> שכתוב ב-<bdi dir="ltr">WHILE</bdi></h2>
 <p>קל יותר לפרש שפה פשוטה בשפה מבנית מאשר להפך. תיאור עילי של כל מפרש, שמתאים לשפות רבות:</p>
 <ol>
@@ -362,16 +360,16 @@ while Inst do {                       // main loop
 write ???</pre>
 <div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">מה חסר?</span></span></div><div class="kbox-b">
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st"><div class="st-l">השלמת התוכנית</div>
 <p>אחרי הלולאה צריך לשלוף את ערכו של משתנה הפלט מתוך ה-<bdi dir="ltr">store</bdi> ולהחזיר אותו:</p>
 <pre class="wh">Res := lookup list Out S;
-write Res</pre>
-<p><strong>למה הלולאה עוצרת אם ורק אם התוכנית עוצרת:</strong></p>
+write Res</pre></div>
+<div class="st"><div class="st-l">למה הלולאה עוצרת אם ורק אם התוכנית עוצרת</div>
 <ul>
 <li>אם <bdi dir="ltr">p</bdi> עוצרת, זה קורה כשמונה התוכנית מגיע ל-<span class="ltr nw">m+1</span>, אם בהתקדמות רגילה ואם בקפיצה. אז <bdi dir="ltr">lookup</bdi> מחזירה <bdi dir="ltr">nil</bdi>, ו-<span class="ltr nw">Inst = nil</span>.</li>
 <li>אם <bdi dir="ltr">p</bdi> לא עוצרת, המונה נשאר תמיד בטווח <span class="ltr nw">1…m</span>, ולכן <bdi dir="ltr">Inst</bdi> אף פעם לא <bdi dir="ltr">nil</bdi> (כל הוראה היא רשימה לא ריקה), והמפרש לא עוצר.</li>
 </ul>
-<p>הלולאה נגמרת בעצמה: כש-<span class="ltr nw">N = m+1</span>, <code>lookup</code> מחזירה <bdi dir="ltr">nil</bdi> (אין הוראה כזו), ו-<span class="ltr nw">Inst = nil</span>. שימו לב גם ש-<bdi dir="ltr">N := succ N</bdi> מתבצע לפני ה-<bdi dir="ltr">case</bdi>, כך שהוראת <bdi dir="ltr">if</bdi> דורסת אותו כשצריך.</p>
-</div></details>
+<p>הלולאה נגמרת בעצמה: כש-<span class="ltr nw">N = m+1</span>, <code>lookup</code> מחזירה <bdi dir="ltr">nil</bdi> (אין הוראה כזו), ו-<span class="ltr nw">Inst = nil</span>. שימו לב גם ש-<bdi dir="ltr">N := succ N</bdi> מתבצע לפני ה-<bdi dir="ltr">case</bdi>, כך שהוראת <bdi dir="ltr">if</bdi> דורסת אותו כשצריך.</p></div></div></details>
 </div></div>
 <div class="kbox warn"><div class="kbox-h"><span>טעות נפוצה:  <span class="ht"><bdi dir="ltr">N</bdi> מול <bdi dir="ltr">Inst</bdi>, ומצב התוכנית</span></span></div><div class="kbox-b">
 <ul>
@@ -387,14 +385,15 @@ write Res</pre>
 <div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">יעילות המפרש</span></span></div><div class="kbox-b">
 <p>מה זמן הריצה של המפרש על קלט (<bdi dir="ltr">p . d</bdi>)?</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
 <ol>
 <li><strong>איטרציה אחת של הלולאה הראשית:</strong> כמה קריאות ל-<bdi dir="ltr">lookup</bdi> ול-<bdi dir="ltr">update</bdi>. כל אחת עוברת על רשימה: ה-<bdi dir="ltr">store</bdi> (באורך מספר המשתנים) או רשימת ההוראות (באורך <bdi dir="ltr">m</bdi>). שתיהן חסומות בגודל התוכנית, ולכן איטרציה עולה <bdi dir="ltr">O</bdi>(|<bdi dir="ltr">p</bdi>|).</li>
 <li><strong>מספר האיטרציות:</strong> בדיוק מספר ההוראות ש-<bdi dir="ltr">p</bdi> מבצעת על <bdi dir="ltr">d</bdi>, כלומר <span class="ltr nw">time<sub>p</sub>(d)</span>.</li>
 <li><strong>סה"כ:</strong> בתוספת האתחול:</li>
 </ol>
 <div class="f ltr">time_int(p . d)  ≤  a · |p| · time_p(d)  +  b · |p|</div>
-<p>זו יעילות אופיינית למפרש: <strong>מספר הצעדים כפול תקורת הפירוש</strong> <bdi dir="ltr">(interpretation overhead)</bdi>. בניגוד לקומפילציה, הקבוע כאן תלוי בתוכנית.</p>
-</div></details>
+<p>זו יעילות אופיינית למפרש: <strong>מספר הצעדים כפול תקורת הפירוש</strong> <bdi dir="ltr">(interpretation overhead)</bdi>. בניגוד לקומפילציה, הקבוע כאן תלוי בתוכנית.</p></div>
+<div class="fin">זמן הריצה הוא <bdi dir="ltr">O(|p| · time_p(d))</bdi>.</div></div></details>
 </div></div>
 <div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
 <li>כל מפרש: בונים מצב התחלתי, ועד שהתוכנית מסתיימת קובעים את הצעד הבא, מבצעים ומעדכנים את המצב.</li>
@@ -403,7 +402,6 @@ write Res</pre>
 </ul></div></div>
 <div class="pager" data-static=""><a class="prev" href="ch5-goto.html">הקודם: 5.2 · GOTO: קומפילציה בשני הכיוונים</a><a class="next" href="ch5-1var.html">הבא: 5.4 · משתנה אחד, לולאה אחת ו-stop</a></div>
 </section>
-
 </div></main>
 </div>
 <script>
@@ -2068,5 +2066,4 @@ write X`]
 })();
 
 </script>
-
 </body></html>

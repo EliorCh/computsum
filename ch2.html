@@ -1,4 +1,5 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="comp" data-fam="rail" data-footer="body"></script><!-- /mta-theme -->
+<!DOCTYPE html>
+<html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="comp" data-fam="rail" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory);--surface:var(--paper)}
 .box.summary li{margin:.3em 0}
 dl.defs{font-size:16px}
@@ -22,10 +23,10 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </style>
 </head><body>
 <title>שפת WHILE: תחביר וסמנטיקה · חישוביות</title>
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<meta content="cover" name="claude:viewport-fit-sides"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&amp;family=Assistant:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
 <style>
 :root{
   /* palette shared with the other summary sites (algosum / statsum / mlsum / comsum) */
@@ -295,19 +296,17 @@ table.ref td:last-child{min-width:160px}
 table.ref code{white-space:nowrap}
 table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </style>
-
-<button class="menu-btn" id="menu-btn" aria-label="תפריט">☰ פרקים</button>
-<button id="nil-btn" class="nil-float" type="button" title="לא ללחוץ">אל תלחצו</button>
+<button aria-label="תפריט" class="menu-btn" id="menu-btn">☰ פרקים</button>
+<button class="nil-float" id="nil-btn" title="לא ללחוץ" type="button">אל תלחצו</button>
 <div class="wrap" dir="rtl" lang="he">
-<aside class="rail" aria-label="ניווט">
-  <a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
-  <div class="brand-meta">MTA · סמסטר א׳ 2026</div>
-  <a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
-  <nav id="rail-nav"></nav>
-  <div class="tools">
-    <button id="open-all" type="button">פתח/סגור פתרונות</button>
-    
-  </div>
+<aside aria-label="ניווט" class="rail">
+<a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
+<div class="brand-meta">MTA · סמסטר א׳ 2026</div>
+<a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
+<nav id="rail-nav"></nav>
+<div class="tools">
+<button id="open-all" type="button">פתח/סגור פתרונות</button>
+</div>
 </aside>
 <script>(function(){var M={"ch2-ast": "ch2-sugar", "ch2-basic": "ch2-sugar", "ch2-time": "ch2-sugar", "ch2-sugar": "ch2-sugar", "ch2-case": "ch2-case", "ch2-pattern": "ch2-case", "ch2-firstwins": "ch2-case", "matcher": "ch2-case", "pm-pre": "ch2-case", "pm-pats": "ch2-case", "pm-tree": "ch2-case", "pm-check": "ch2-case", "pm-res": "ch2-case", "ch2-desugar": "ch2-desugar", "size-trace": "ch2-desugar", "sz-prev": "ch2-desugar", "sz-next": "ch2-desugar", "sz-count": "ch2-desugar", "sz-view": "ch2-desugar", "ch2-concrete": "ch2-concrete", "ch2-decode": "ch2-concrete", "ch2-lab": "ch2-concrete", "lab": "ch2-concrete", "lab-preset": "ch2-concrete", "lab-src": "ch2-concrete", "lab-in": "ch2-concrete", "lab-run": "ch2-concrete", "lab-conc": "ch2-concrete", "lab-stats": "ch2-concrete", "lab-out": "ch2-concrete", "lab-trace": "ch2-concrete", "lab-spec": "ch2-concrete", "lab-test": "ch2-concrete", "lab-tests": "ch2-concrete"};var h=decodeURIComponent(location.hash.slice(1));if(M[h])location.replace(M[h]+".html#"+h);})();</script>
 <main><div class="col">
@@ -315,8 +314,6 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <div class="chaprow"><div class="eyebrow">פרק 2 · שפת <bdi dir="ltr">WHILE</bdi> · חלק 1 מתוך 5</div><p class="src">מצגת 2 · בספר פרקים 2–3</p></div>
 <h1>שפת <bdi dir="ltr">WHILE</bdi>: תחביר וסמנטיקה</h1>
 <p class="hook">שפה קטנה עם חמש פקודות, שמספיקה כדי לחשב כל מה שמחשב יכול.</p><p class="klead">שפת <strong><bdi dir="ltr">WHILE</bdi></strong> עובדת על עצים, עם השמה, תנאי ולולאה. <strong>התחביר המופשט</strong> אומר מאילו חלקים תוכנית בנויה, ומגדירים אותו ב-<strong><bdi dir="ltr">BNF</bdi></strong>. <strong>הסמנטיקה</strong> אומרת מה התוכנית עושה. בתנאי, <bdi dir="ltr">nil</bdi> הוא שקר וכל עץ אחר הוא אמת.</p>
-
-
 <h2 id="ch2-why">למה שפה חדשה, ואיזה סוג שפה</h2>
 <p>בקורס "אלגוריתם = תוכנית", ולכן צריך שפת תכנות. שפות מעשיות מלאות במנגנונים שנועדו לנוחות ולצרכים טכניים. לשאלות מהותיות חשובים רק ההבדלים העקרוניים בין סגנונות תכנות:</p>
 <div class="tbl"><table>
@@ -347,6 +344,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <li>בפונקציה ייתכן רשימת פרמטרים ריקה</li>
 </ol>
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
 <div class="tbl"><table>
 <tr><th>עובדה</th><th>סיווג</th><th>למה</th></tr>
 <tr><td>את התו <bdi dir="ltr">newline</bdi> כותבים <code>\n</code></td><td>תחביר קונקרטי</td><td>עניין של כתיב בלבד</td></tr>
@@ -355,8 +353,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <tr><td><code>break</code> יכולה להופיע רק בתוך לולאה</td><td>תחביר מופשט</td><td>אילוץ על המבנה וההכלה של יחידות</td></tr>
 <tr><td>כל פקודה מסתיימת ב-<code>;</code> חוץ מבלוק</td><td>תחביר קונקרטי</td><td>סימן פיסוק, לא מבנה</td></tr>
 <tr><td>בפונקציה ייתכן רשימת פרמטרים ריקה</td><td>תחביר מופשט</td><td>מאילו חלקים מורכבת הגדרת פונקציה</td></tr>
-</table></div>
-</div></details>
+</table></div></div></div></details>
 </div></div>
 <h2 id="ch2-syntax">התחביר המופשט: <bdi dir="ltr">BNF</bdi></h2>
 <p>לשפה חמש <strong>מחלקות תחביריות</strong>: קבועים, משתנים, ביטויים, פקודות ותוכניות. כל רכיב בתוכנית שייך לאחת מהן.</p>
@@ -399,13 +396,14 @@ X, Y ∈ Variable        d ∈ D</pre>
 <div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">מה משמעות הביטוי?</span></span></div><div class="kbox-b">
 <div class="f ltr">cons (tl X) (hd X)</div>
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
 <p>הביטוי <strong>מחליף בין הראש לזנב</strong>. אם הערך של <bdi dir="ltr">X</bdi> הוא הזוג <span class="ltr nw">(h . t)</span>, הערך של הביטוי הוא <span class="ltr nw">(t . h)</span>.</p>
 <div class="f ltr">X = (h . t)   →   cons (tl X) (hd X) = (t . h)</div>
 <p>כשחושבים על <bdi dir="ltr">X</bdi> כרשימה <span class="ltr nw">(a1 a2 … an)</span>: הראש הוא <bdi dir="ltr">a1</bdi> והזנב הוא הרשימה <span class="ltr nw">(a2 … an)</span>. התוצאה היא זוג שמשמאלו <strong>כל שאר הרשימה</strong> ומימינו האיבר הראשון. זו כבר לא אותה רשימה. למשל:</p>
 <div class="f ltr">X = (nil nil)  =  (nil . (nil . nil))
 cons (tl X) (hd X)  =  ((nil . nil) . nil)  =  ((nil))</div>
-<p>ואם <span class="ltr nw">X = nil</span>, אז גם <bdi dir="ltr">hd</bdi> וגם <bdi dir="ltr">tl</bdi> מחזירים <bdi dir="ltr">nil</bdi>, והתוצאה היא <span class="ltr nw">(nil . nil)</span>. אפשר לנסות במעבדה למטה (דוגמה "החלפת ראש וזנב").</p>
-</div></details>
+<p>ואם <span class="ltr nw">X = nil</span>, אז גם <bdi dir="ltr">hd</bdi> וגם <bdi dir="ltr">tl</bdi> מחזירים <bdi dir="ltr">nil</bdi>, והתוצאה היא <span class="ltr nw">(nil . nil)</span>. אפשר לנסות במעבדה למטה (דוגמה "החלפת ראש וזנב").</p></div>
+<div class="fin">הביטוי מחליף בין הראש לזנב.</div></div></details>
 </div></div>
 <h3>פקודות</h3>
 <div class="tbl"><table>
@@ -420,11 +418,11 @@ cons (tl X) (hd X)  =  ((nil . nil) . nil)  =  ((nil))</div>
 <pre class="wh">X := cons Y X
 while X do X := tl X</pre>
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
 <ul>
 <li><code>X := cons Y X</code>: מוסיפה את <bdi dir="ltr">Y</bdi> כאיבר ראשון בתחילת הרשימה <bdi dir="ltr">X</bdi>.</li>
 <li><code>while X do X := tl X</code>: מורידה איבר אחר איבר עד שהרשימה ריקה. בסוף <span class="ltr nw">X = nil</span>, והלולאה תמיד עוצרת (כי העץ קטן בכל צעד).</li>
-</ul>
-</div></details>
+</ul></div></div></details>
 </div></div>
 <h3>תוכניות</h3>
 <pre class="wh">read X ; C ; write Y</pre>
@@ -447,6 +445,7 @@ while X do X := tl X</pre>
 <li><code>while X do cons X nil</code></li>
 </ol>
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
 <div class="tbl"><table>
 <tr><th>קטע</th><th>מחלקה</th><th>הסבר</th></tr>
 <tr><td class="mono">cons X X</td><td>ביטוי</td><td><bdi dir="ltr">cons</bdi> עם שני ביטויים</td></tr>
@@ -455,8 +454,7 @@ while X do X := tl X</pre>
 <tr><td class="mono">hd (nil)</td><td>ביטוי</td><td><bdi dir="ltr">hd</bdi> של קבוע; הסוגריים רק עוטפים. הערך <bdi dir="ltr">nil</bdi></td></tr>
 <tr><td class="mono">while X do read X</td><td>לפח</td><td><code>read</code> אינה פקודה; היא חלק מהגדרת תוכנית בלבד</td></tr>
 <tr><td class="mono">while X do cons X nil</td><td>לפח</td><td>גוף הלולאה חייב להיות פקודה, ו-<code>cons X nil</code> הוא ביטוי</td></tr>
-</table></div>
-</div></details>
+</table></div></div></div></details>
 </div></div>
 <div class="kbox example"><div class="kbox-h"><span>שיטה:  <span class="ht">איך בודקים שתוכנית חוקית: מלמעלה למטה</span></span></div><div class="kbox-b">
 <p>כמו שקומפיילר עושה: מתחילים מהמחלקה הכי גדולה (תוכנית), ובכל צעד בודקים איזו שורה של ה-<bdi dir="ltr">BNF</bdi> מתאימה, ויורדים לחלקים שלה. על התוכנית <bdi dir="ltr">reverse</bdi>:</p>
@@ -493,7 +491,6 @@ write Y</pre>
 </ul></div></div>
 <div class="pager" data-static=""><a class="prev" href="ch1-cons.html">הקודם: 1.3 · רשימות, cons וקידודים</a><a class="next" href="ch2-sugar.html">הבא: 2.2 · דוגמאות, זמן ריצה וממתיקים</a></div>
 </section>
-
 </div></main>
 </div>
 <script>
@@ -2158,5 +2155,4 @@ write X`]
 })();
 
 </script>
-
 </body></html>

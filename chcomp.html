@@ -1,4 +1,5 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="comp" data-fam="rail" data-footer="body"></script><!-- /mta-theme -->
+<!DOCTYPE html>
+<html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="comp" data-fam="rail" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory);--surface:var(--paper)}
 .box.summary li{margin:.3em 0}
 dl.defs{font-size:16px}
@@ -22,10 +23,10 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </style>
 </head><body>
 <title>הפונקציה האוניברסלית ושיטת הלכסון · חישוביות</title>
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<meta content="cover" name="claude:viewport-fit-sides"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&amp;family=Assistant:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
 <style>
 :root{
   /* palette shared with the other summary sites (algosum / statsum / mlsum / comsum) */
@@ -295,19 +296,17 @@ table.ref td:last-child{min-width:160px}
 table.ref code{white-space:nowrap}
 table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </style>
-
-<button class="menu-btn" id="menu-btn" aria-label="תפריט">☰ פרקים</button>
-<button id="nil-btn" class="nil-float" type="button" title="לא ללחוץ">אל תלחצו</button>
+<button aria-label="תפריט" class="menu-btn" id="menu-btn">☰ פרקים</button>
+<button class="nil-float" id="nil-btn" title="לא ללחוץ" type="button">אל תלחצו</button>
 <div class="wrap" dir="rtl" lang="he">
-<aside class="rail" aria-label="ניווט">
-  <a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
-  <div class="brand-meta">MTA · סמסטר א׳ 2026</div>
-  <a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
-  <nav id="rail-nav"></nav>
-  <div class="tools">
-    <button id="open-all" type="button">פתח/סגור פתרונות</button>
-    
-  </div>
+<aside aria-label="ניווט" class="rail">
+<a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
+<div class="brand-meta">MTA · סמסטר א׳ 2026</div>
+<a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
+<nav id="rail-nav"></nav>
+<div class="tools">
+<button id="open-all" type="button">פתח/סגור פתרונות</button>
+</div>
 </aside>
 <script>(function(){var M={"chComp-indirect": "chcomp-halt", "chComp-completion": "chcomp-halt", "chComp-halt": "chcomp-halt", "chComp-ex": "chcomp-ex", "chComp-exams": "chcomp-exams"};var h=decodeURIComponent(location.hash.slice(1));if(M[h])location.replace(M[h]+".html#"+h);})();</script>
 <main><div class="col">
@@ -315,8 +314,6 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <div class="chaprow"><div class="eyebrow">פרק 8 · פונקציות חשיבות ולא חשיבות · חלק 1 מתוך 4</div><p class="src">מצגת 8 + <bdi dir="ltr">comp-7</bdi> · בספר פרק 8</p></div>
 <h1>הפונקציה האוניברסלית ושיטת הלכסון</h1>
 <p class="hook">כאן מוכיחים לראשונה שיש פונקציות שאף תוכנית לא מחשבת.</p><p class="klead">פונקציה <strong>חשיבה</strong> אם יש תוכנית שמחשבת אותה. <strong>הפונקציה האוניברסלית</strong> <bdi dir="ltr">U</bdi> מקבלת תוכנית וקלט, ומחזירה את מה שהתוכנית מחזירה, והיא חשיבה בזכות המפרש. ב<strong>לכסון</strong> בונים פונקציה ששונה מכל תוכנית בנקודה אחת לפחות, ולכן אף תוכנית לא מחשבת אותה.</p>
-
-
 <h2 id="chComp-def">חשיבות, ותזכורת</h2>
 <ul>
 <li>פונקציה חלקית <bdi dir="ltr">f</bdi> נקראת <strong>חשיבה בשפה <bdi dir="ltr">L</bdi></strong> אם יש תוכנית <bdi dir="ltr">p</bdi> ב-<bdi dir="ltr">L</bdi> כך ש-<span class="ltr"><span class="ltr nw">⟦p⟧<sup>L</sup> = f</span></span>.</li>
@@ -341,14 +338,16 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <div class="kbox exercise"><div class="kbox-h"><span>שאלה:  <span class="ht">תכונות של <bdi dir="ltr">U</bdi> בשפה מ"ס</span></span></div><div class="kbox-b">
 <p>האם <bdi dir="ltr">U</bdi> פונקציה מלאה? האם <bdi dir="ltr">U</bdi> חשיבה?</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st"><div class="st-l">התשובות</div>
 <ul>
 <li><strong><bdi dir="ltr">U</bdi> אינה מלאה.</strong> יש תוכניות שלא עוצרות על קלטים מסוימים (למשל <code>while true do X := X</code>), ועליהם <span class="ltr"><span class="ltr nw">U(p, d) = ⊥</span></span>.</li>
 <li><strong><bdi dir="ltr">U</bdi> חשיבה.</strong> המפרש העצמי של השפה מחשב אותה בדיוק (פרק 7: לכל שפה מ"ס יש מפרש עצמי).</li>
-</ul>
-<p><strong>ולמה חשוב שהשפה מ"ס?</strong> בשפות כמו <bdi dir="ltr">NOLOOP</bdi> כל התוכניות עוצרות תמיד. שם:</p>
+</ul></div>
+<div class="st"><div class="st-l">ולמה חשוב שהשפה מ"ס?</div>
+<p>בשפות כמו <bdi dir="ltr">NOLOOP</bdi> כל התוכניות עוצרות תמיד. שם:</p>
 <div class="f ltr">U_NOLOOP(p, d) ≠ ⊥     for every p, d</div>
-<p>כלומר ב-<bdi dir="ltr">NOLOOP</bdi> הפונקציה <bdi dir="ltr">U</bdi> <strong>מלאה</strong>, וההשלמה היחידה שלה היא היא עצמה. המשפט "שום השלמה של <bdi dir="ltr">U</bdi> אינה חשיבה" (בהמשך הפרק) לא חל עליה, כי <bdi dir="ltr">NOLOOP</bdi> אינה מ"ס.</p>
-</div></details>
+<p>כלומר ב-<bdi dir="ltr">NOLOOP</bdi> הפונקציה <bdi dir="ltr">U</bdi> <strong>מלאה</strong>, וההשלמה היחידה שלה היא היא עצמה. המשפט "שום השלמה של <bdi dir="ltr">U</bdi> אינה חשיבה" (בהמשך הפרק) לא חל עליה, כי <bdi dir="ltr">NOLOOP</bdi> אינה מ"ס.</p></div>
+<div class="fin"><bdi dir="ltr">U</bdi> אינה מלאה, אבל היא חשיבה.</div></div></details>
 </div></div>
 <div class="kbox warn"><div class="kbox-h"><span>טעות נפוצה:  <span class="ht"><bdi dir="ltr">U</bdi> היא פונקציה, המפרש הוא תוכנית</span></span></div><div class="kbox-b">
 <p>קל לערבב בין השניים. מגדירים <strong>פונקציות</strong> ומריצים <strong>תוכניות</strong>. המפרש הוא תוכנית, ולכן אפשר להריץ אותו.</p>
@@ -418,18 +417,22 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <div class="f ltr">f(p) = (nil . ⟦p⟧p)</div>
 <p>האם זו פונקציה שמקיימת את תנאי הלכסון?</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
-<p><strong>היא אפילו לא מוגדרת היטב.</strong> כש-<span class="ltr"><span class="ltr nw">⟦p⟧p = ⊥</span></span>, הביטוי <span class="ltr nw">(nil . ⊥)</span> אינו עץ. ⊥ הוא לא איבר של <bdi dir="ltr">D</bdi>, ואי אפשר "לזווג" אותו.</p>
-</div></details>
+<div class="st">
+<p>כש-<span class="ltr"><span class="ltr nw">⟦p⟧p = ⊥</span></span>, הביטוי <span class="ltr nw">(nil . ⊥)</span> אינו עץ. ⊥ הוא לא איבר של <bdi dir="ltr">D</bdi>, ואי אפשר "לזווג" אותו.</p></div>
+<div class="fin">היא אפילו לא מוגדרת היטב.</div></div></details>
 </div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>ניסיון 2</span></div><div class="kbox-b">
 <div class="f ltr">f(p) = (nil . ⟦p⟧p)    if ⟦p⟧p ≠ ⊥
 f(p) = ⊥               if ⟦p⟧p = ⊥</div>
 <p>האם עכשיו הפונקציה מוגדרת היטב? האם היא מקיימת את תנאי הלכסון?</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
-<p><strong>מוגדרת היטב:</strong> כן, כל מקרה נותן עץ או ⊥.</p>
-<p><strong>לכסון:</strong> לא. ניקח תוכנית <bdi dir="ltr">p</bdi> שלא עוצרת על עצמה. אז <span class="ltr"><span class="ltr nw">f(p) = ⊥ = ⟦p⟧p</span></span>, והתנאי נכשל.</p>
-<p>ולמעשה <bdi dir="ltr">f</bdi> <strong>חשיבה</strong>: מריצים את <bdi dir="ltr">p</bdi> על <bdi dir="ltr">p</bdi> במפרש, ומחזירים <span class="ltr nw">(nil . תוצאה)</span>. אם <bdi dir="ltr">p</bdi> לא עוצרת, גם המפרש לא עוצר, וזה בדיוק ⊥.</p>
-</div></details>
+<div class="st"><div class="st-l">מוגדרת היטב</div>
+<p>כן, כל מקרה נותן עץ או ⊥.</p></div>
+<div class="st"><div class="st-l">לכסון</div>
+<p>לא. ניקח תוכנית <bdi dir="ltr">p</bdi> שלא עוצרת על עצמה. אז <span class="ltr"><span class="ltr nw">f(p) = ⊥ = ⟦p⟧p</span></span>, והתנאי נכשל.</p></div>
+<div class="st"><div class="st-l">האם <bdi dir="ltr">f</bdi> חשיבה</div>
+<p>ולמעשה <bdi dir="ltr">f</bdi> <strong>חשיבה</strong>: מריצים את <bdi dir="ltr">p</bdi> על <bdi dir="ltr">p</bdi> במפרש, ומחזירים <span class="ltr nw">(nil . תוצאה)</span>. אם <bdi dir="ltr">p</bdi> לא עוצרת, גם המפרש לא עוצר, וזה בדיוק ⊥.</p></div>
+<div class="fin"><bdi dir="ltr">f</bdi> מוגדרת היטב, לא מקיימת את תנאי הלכסון, והיא חשיבה.</div></div></details>
 </div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>ניסיון 3</span></div><div class="kbox-b">
 <p>נבחר עץ קבוע כלשהו <bdi dir="ltr">x</bdi> ונגדיר:</p>
@@ -437,13 +440,14 @@ f(p) = ⊥               if ⟦p⟧p = ⊥</div>
 f(p) = x               if ⟦p⟧p = ⊥</div>
 <p>האם עכשיו הפונקציה מקיימת לכסון?</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
 <p><strong>כן.</strong> שני מקרים:</p>
 <ul>
 <li>אם <bdi dir="ltr">p</bdi> עוצרת על <bdi dir="ltr">p</bdi> עם ערך <bdi dir="ltr">v</bdi>: <span class="ltr"><span class="ltr nw">f(p) = (nil . v) ≠ v</span></span>, כי לעץ <span class="ltr nw">(nil . v)</span> יש גודל גדול מזה של <bdi dir="ltr">v</bdi>.</li>
 <li>אם <bdi dir="ltr">p</bdi> לא עוצרת על <bdi dir="ltr">p</bdi>: <span class="ltr"><span class="ltr nw">f(p) = x ≠ ⊥ = ⟦p⟧p</span></span>, כי <bdi dir="ltr">x</bdi> מוגדר.</li>
 </ul>
-<p>לכן <bdi dir="ltr">f</bdi> מקיימת את תנאי הלכסון ו<strong>אינה חשיבה</strong>. (ב-<bdi dir="ltr">comp-7</bdi> אותה פונקציה מופיעה עם הזיווג בכיוון ההפוך, <span class="ltr nw">(⟦p⟧p . nil)</span>, והטיעון זהה.)</p>
-</div></details>
+<p>לכן <bdi dir="ltr">f</bdi> מקיימת את תנאי הלכסון ו<strong>אינה חשיבה</strong>. (ב-<bdi dir="ltr">comp-7</bdi> אותה פונקציה מופיעה עם הזיווג בכיוון ההפוך, <span class="ltr nw">(⟦p⟧p . nil)</span>, והטיעון זהה.)</p></div>
+<div class="fin">כן, ולכן <bdi dir="ltr">f</bdi> אינה חשיבה.</div></div></details>
 </div></div>
 <div class="kbox example"><div class="kbox-h"><span>הכללה:  <span class="ht">משפחה אינסופית: <span class="ltr nw">G(p)</span> במקום קבוע</span></span></div><div class="kbox-b">
 <p>אפשר להכליל את ניסיון 3: במקום העץ הקבוע <bdi dir="ltr">x</bdi> שמים <span class="ltr nw">G(p)</span>, כש-<bdi dir="ltr">G</bdi> היא פונקציה מלאה כלשהי. למשל הגודל של <bdi dir="ltr">p</bdi>:</p>
@@ -470,7 +474,6 @@ f(p) ≠ ⟦p⟧p</div>
 </ul></div></div>
 <div class="pager" data-static=""><a class="prev" href="sum-langs.html">הקודם: 📌 סיכום: שפות ותכנות</a><a class="next" href="chcomp-halt.html">הבא: 8.2 · דרך השלילה ובעיית העצירה</a></div>
 </section>
-
 </div></main>
 </div>
 <script>
@@ -2135,5 +2138,4 @@ write X`]
 })();
 
 </script>
-
 </body></html>

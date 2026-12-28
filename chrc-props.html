@@ -1,4 +1,5 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="comp" data-fam="rail" data-footer="body"></script><!-- /mta-theme -->
+<!DOCTYPE html>
+<html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="comp" data-fam="rail" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory);--surface:var(--paper)}
 .box.summary li{margin:.3em 0}
 dl.defs{font-size:16px}
@@ -22,10 +23,10 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </style>
 </head><body>
 <title>תכונות של שפות מלאות-סבירות · חישוביות</title>
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<meta content="cover" name="claude:viewport-fit-sides"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&amp;family=Assistant:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
 <style>
 :root{
   /* palette shared with the other summary sites (algosum / statsum / mlsum / comsum) */
@@ -295,26 +296,23 @@ table.ref td:last-child{min-width:160px}
 table.ref code{white-space:nowrap}
 table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </style>
-
-<button class="menu-btn" id="menu-btn" aria-label="תפריט">☰ פרקים</button>
-<button id="nil-btn" class="nil-float" type="button" title="לא ללחוץ">אל תלחצו</button>
+<button aria-label="תפריט" class="menu-btn" id="menu-btn">☰ פרקים</button>
+<button class="nil-float" id="nil-btn" title="לא ללחוץ" type="button">אל תלחצו</button>
 <div class="wrap" dir="rtl" lang="he">
-<aside class="rail" aria-label="ניווט">
-  <a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
-  <div class="brand-meta">MTA · סמסטר א׳ 2026</div>
-  <a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
-  <nav id="rail-nav"></nav>
-  <div class="tools">
-    <button id="open-all" type="button">פתח/סגור פתרונות</button>
-    
-  </div>
+<aside aria-label="ניווט" class="rail">
+<a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
+<div class="brand-meta">MTA · סמסטר א׳ 2026</div>
+<a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
+<nav id="rail-nav"></nav>
+<div class="tools">
+<button id="open-all" type="button">פתח/סגור פתרונות</button>
+</div>
 </aside>
 <main><div class="col">
 <section class="chapter" data-title="תכונות של שפות מלאות-סבירות" id="chRC">
 <div class="chaprow"><div class="eyebrow">פרק 7 · שפות מלאות-סבירות · חלק 2 מתוך 2</div><p class="src">מצגת 7 + <bdi dir="ltr">comp-6b</bdi> · בספר פרקים 5, 7</p></div>
 <h1>תכונות של שפות מלאות-סבירות</h1>
 <p class="hook">שלוש תכונות שיש לכל שפה מלאה-סבירה, בלי תלות בתחביר שלה.</p><p class="klead">לכל שפה מלאה-סבירה יש <strong>מפרש עצמי</strong>, כלומר מפרש שכתוב באותה שפה. בין כל שתי שפות כאלה יש קומפיילר, שמקבלים ב<strong>שרשור</strong> של שני קומפיילרים. ולכל אחת יש גם מקבע ומצמצם.</p>
-
 <h2 id="chRC-props">תכונות של שפות מ"ס</h2>
 <p>אפשר להוכיח טענות רבות על <strong>כל</strong> שפה מ"ס, וזה נותן להן תוקף כללי: הן נכונות לכל שפת תכנות סבירה. נראה שלוש.</p>
 <h3>המפרש העצמי</h3>
@@ -324,10 +322,11 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">הראו שלא לכל שפה יש מפרש עצמי</span></span></div><div class="kbox-b">
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
 <p>ניקח את השפה <bdi dir="ltr">L1</bdi> מפרק 4: יש בה תוכנית אחת בלבד, <span class="ltr nw">p<sub>1</sub></span>, והיא מחשבת את הזהות. אם הייתה ל-<bdi dir="ltr">L1</bdi> מפרש עצמי, הוא היה חייב להיות <span class="ltr nw">p<sub>1</sub></span> (אין אחרת), ולכן היה צריך להתקיים:</p>
 <div class="f ltr">⟦p1⟧ (p1 . d) = ⟦p1⟧ d     for every d</div>
-<p>צד שמאל הוא <span class="ltr nw">(p1 . d)</span> וצד ימין הוא <bdi dir="ltr">d</bdi>, ואלה עצים שונים (לעץ <span class="ltr nw">(p1 . d)</span> יש גודל גדול מזה של <bdi dir="ltr">d</bdi>). סתירה, ולכן ל-<bdi dir="ltr">L1</bdi> אין מפרש עצמי.</p>
-</div></details>
+<p>צד שמאל הוא <span class="ltr nw">(p1 . d)</span> וצד ימין הוא <bdi dir="ltr">d</bdi>, ואלה עצים שונים (לעץ <span class="ltr nw">(p1 . d)</span> יש גודל גדול מזה של <bdi dir="ltr">d</bdi>). סתירה, ולכן ל-<bdi dir="ltr">L1</bdi> אין מפרש עצמי.</p></div>
+<div class="fin">לא לכל שפה יש מפרש עצמי: ל-<bdi dir="ltr">L1</bdi> אין.</div></div></details>
 </div></div>
 <div class="kbox theory"><div class="kbox-h"><span>משפט:  <span class="ht">לכל שתי שפות מ"ס, יש מפרש לאחת שכתוב בשנייה</span></span></div><div class="kbox-b">
 <p>אם <bdi dir="ltr">L</bdi> ו-<bdi dir="ltr">M</bdi> הן שתי שפות מ"ס, אז קיים מפרש ל-<bdi dir="ltr">M</bdi> שממומש ב-<bdi dir="ltr">L</bdi>.</p>
@@ -415,9 +414,9 @@ write Q</pre>
 <div class="kbox exercise"><div class="kbox-h"><span>שאלה:  <span class="ht">"דוגמה פשוטה (?)"</span></span></div><div class="kbox-b">
 <p>טענה: אם בשפה מ"ס כלשהי יש תוכנית <bdi dir="ltr">p</bdi>, אז יש בה גם תוכנית אחרת <bdi dir="ltr">q</bdi>, שקולה סמנטית ל-<bdi dir="ltr">p</bdi> (כלומר <span class="ltr"><span class="ltr nw">q ≠ p</span></span> אבל <span class="ltr nw">⟦q⟧ = ⟦p⟧</span>). האם זו באמת טענה פשוטה?</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
 <p>ב-<bdi dir="ltr">WHILE</bdi> זה באמת קל: מוסיפים לתחילת התוכנית פקודה שלא משפיעה, למשל <code>Z := Z</code> עם משתנה חדש <bdi dir="ltr">Z</bdi>. אבל בשפה מ"ס <strong>כלשהי</strong> אנחנו לא יודעים איך התוכניות נראות. אפשר לנסות: לתרגם את <bdi dir="ltr">p</bdi> ל-<bdi dir="ltr">GOTO</bdi>, להוסיף שם הוראה מיותרת, ולתרגם בחזרה ל-<bdi dir="ltr">L</bdi>. אבל אין שום הבטחה שהקומפיילר בחזרה לא יחזיר בדיוק את <bdi dir="ltr">p</bdi> עצמה.</p>
-<p>ההוכחה הכללית מגיעה רק בפרק על משפט רייס: קבוצת התוכניות השקולות ל-<bdi dir="ltr">p</bdi> היא תכונה סמנטית לא טריוויאלית, ולכן היא לא כריעה. כל קבוצה סופית כריעה, ולכן הקבוצה הזו <strong>אינסופית</strong>. כלומר יש אפילו אינסוף תוכניות שקולות ל-<bdi dir="ltr">p</bdi>.</p>
-</div></details>
+<p>ההוכחה הכללית מגיעה רק בפרק על משפט רייס: קבוצת התוכניות השקולות ל-<bdi dir="ltr">p</bdi> היא תכונה סמנטית לא טריוויאלית, ולכן היא לא כריעה. כל קבוצה סופית כריעה, ולכן הקבוצה הזו <strong>אינסופית</strong>. כלומר יש אפילו אינסוף תוכניות שקולות ל-<bdi dir="ltr">p</bdi>.</p></div></div></details>
 </div></div>
 <h2 id="chRC-exams">מבחני עבר</h2>
 <p>כל הנתונים מופיעים בשאלה. לכל סעיף יש רמז ופתרון משלו.</p>
@@ -430,25 +429,37 @@ write Q</pre>
 <p>מה קורה בהרצה של תוכנית בלי <bdi dir="ltr">if</bdi>, אם הגוף <bdi dir="ltr">B</bdi> קורא ל-<bdi dir="ltr">f</bdi>? האם ההרצה יכולה לעצור על קלט אחד ולא לעצור על אחר? מה זה אומר על הפונקציות ש-<span class="ltr nw">F<sup>no-if</sup></span> יכולה לחשב?</p>
 </div></details>
 <details class="sol"><summary>האבחנה המרכזית (משמשת בכל הסעיפים)</summary><div class="ans">
-<p>בלי <bdi dir="ltr">if</bdi> אין הסתעפות. אם בחישוב של <bdi dir="ltr">E</bdi> מגיעים לקריאה ל-<bdi dir="ltr">f</bdi>, וב-<bdi dir="ltr">B</bdi> יש קריאה ל-<bdi dir="ltr">f</bdi>, החישוב קורא ל-<bdi dir="ltr">f</bdi> שוב ושוב בלי סוף, <strong>על כל קלט</strong>. אחרת, החישוב הוא הרכבה קבועה של <bdi dir="ltr">hd, tl, cons</bdi> וקבועים, והוא עוצר על כל קלט. לכן כל תוכנית <span class="ltr nw">F<sup>no-if</sup></span> מחשבת פונקציה שהיא <strong>מלאה</strong> או <strong>לא מוגדרת בשום מקום</strong>.</p>
-</div></details>
+<div class="st">
+<p>בלי <bdi dir="ltr">if</bdi> אין הסתעפות. אם בחישוב של <bdi dir="ltr">E</bdi> מגיעים לקריאה ל-<bdi dir="ltr">f</bdi>, וב-<bdi dir="ltr">B</bdi> יש קריאה ל-<bdi dir="ltr">f</bdi>, החישוב קורא ל-<bdi dir="ltr">f</bdi> שוב ושוב בלי סוף, <strong>על כל קלט</strong>. אחרת, החישוב הוא הרכבה קבועה של <bdi dir="ltr">hd, tl, cons</bdi> וקבועים, והוא עוצר על כל קלט. לכן כל תוכנית <span class="ltr nw">F<sup>no-if</sup></span> מחשבת פונקציה שהיא <strong>מלאה</strong> או <strong>לא מוגדרת בשום מקום</strong>.</p></div></div></details>
 <div class="part"><p class="ph">סעיף א: שפת <bdi dir="ltr">WHILE</bdi> חזקה לפחות כמו <span class="ltr nw">F<sup>no-if</sup></span></p>
 <details class="sol"><summary>רמז</summary><div class="ans"><p>מה הקשר בין <span class="ltr nw">F<sup>no-if</sup></span> לבין <bdi dir="ltr">F</bdi>, ובין <bdi dir="ltr">F</bdi> ל-<bdi dir="ltr">WHILE</bdi>?</p></div></details>
-<details class="sol"><summary>פתרון</summary><div class="ans"><p><strong>נכונה.</strong> כל תוכנית <span class="ltr nw">F<sup>no-if</sup></span> היא תוכנית <bdi dir="ltr">F</bdi>, ו-<span class="ltr"><span class="ltr nw">WHILE ≡ F</span></span>. לכן יש לה תוכנית <bdi dir="ltr">WHILE</bdi> שקולה.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
+<p>כל תוכנית <span class="ltr nw">F<sup>no-if</sup></span> היא תוכנית <bdi dir="ltr">F</bdi>, ו-<span class="ltr"><span class="ltr nw">WHILE ≡ F</span></span>. לכן יש לה תוכנית <bdi dir="ltr">WHILE</bdi> שקולה.</p></div>
+<div class="fin">נכונה.</div></div></details>
 </div>
 <div class="part"><p class="ph">סעיף ב: שפת <span class="ltr nw">F<sup>no-if</sup></span> חזקה לפחות כמו <bdi dir="ltr">WHILE</bdi></p>
 <details class="sol"><summary>רמז</summary><div class="ans"><p>חפשו תוכנית <bdi dir="ltr">WHILE</bdi> שמחשבת פונקציה שהיא לא מלאה, אבל גם לא ⊥ בכל מקום.</p></div></details>
-<details class="sol"><summary>פתרון</summary><div class="ans"><p><strong>לא נכונה.</strong> ב-<bdi dir="ltr">WHILE</bdi> יש פונקציה שמוגדרת רק על חלק מהקלטים, למשל:</p>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
+<p>ב-<bdi dir="ltr">WHILE</bdi> יש פונקציה שמוגדרת רק על חלק מהקלטים, למשל:</p>
 <pre class="wh">read X; while X do X := X; write X</pre>
-<p>היא מוגדרת על <bdi dir="ltr">nil</bdi>, ו-⊥ על כל השאר. לפי האבחנה, אין לה תוכנית שקולה ב-<span class="ltr nw">F<sup>no-if</sup></span>.</p></div></details>
+<p>היא מוגדרת על <bdi dir="ltr">nil</bdi>, ו-⊥ על כל השאר. לפי האבחנה, אין לה תוכנית שקולה ב-<span class="ltr nw">F<sup>no-if</sup></span>.</p></div>
+<div class="fin">לא נכונה.</div></div></details>
 </div>
 <div class="part"><p class="ph">סעיף ג: שפת <span class="ltr nw">F<sup>no-if</sup></span> מלאה-סבירה</p>
 <details class="sol"><summary>רמז</summary><div class="ans"><p>מה צריך להתקיים בין שפה מלאה-סבירה לבין <bdi dir="ltr">WHILE</bdi>?</p></div></details>
-<details class="sol"><summary>פתרון</summary><div class="ans"><p><strong>לא נכונה.</strong> שפה מלאה-סבירה שקולה ל-<bdi dir="ltr">WHILE</bdi>, וזה סותר את סעיף ב.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
+<p>שפה מלאה-סבירה שקולה ל-<bdi dir="ltr">WHILE</bdi>, וזה סותר את סעיף ב.</p></div>
+<div class="fin">לא נכונה.</div></div></details>
 </div>
 <div class="part"><p class="ph">סעיף ד: לשפת <span class="ltr nw">F<sup>no-if</sup></span> יש מפרש עצמי</p>
 <details class="sol"><summary>רמז</summary><div class="ans"><p>מפרש עצמי הוא בעצמו תוכנית <span class="ltr nw">F<sup>no-if</sup></span>. מה האבחנה אומרת עליו? ומה הוא צריך להחזיר על תוכנית שלא עוצרת, ועל תוכנית שמחשבת את הזהות?</p></div></details>
-<details class="sol"><summary>פתרון</summary><div class="ans"><p><strong>לא נכונה.</strong> מפרש עצמי <bdi dir="ltr">int</bdi> היה תוכנית <span class="ltr nw">F<sup>no-if</sup></span>, ולכן מלא או ⊥ בכל מקום. אבל <span class="ltr nw">⟦int⟧(p . d)</span> חייב להיות ⊥ עבור <bdi dir="ltr">p</bdi> שלא עוצרת (למשל <span class="ltr nw">f(X) = f(X)</span>) ומוגדר עבור <bdi dir="ltr">p</bdi> שמחשבת את הזהות. סתירה.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
+<p>מפרש עצמי <bdi dir="ltr">int</bdi> היה תוכנית <span class="ltr nw">F<sup>no-if</sup></span>, ולכן מלא או ⊥ בכל מקום. אבל <span class="ltr nw">⟦int⟧(p . d)</span> חייב להיות ⊥ עבור <bdi dir="ltr">p</bdi> שלא עוצרת (למשל <span class="ltr nw">f(X) = f(X)</span>) ומוגדר עבור <bdi dir="ltr">p</bdi> שמחשבת את הזהות. סתירה.</p></div>
+<div class="fin">לא נכונה.</div></div></details>
 </div>
 </div></div>
 <div class="kbox summary"><div class="kbox-h"><span>סיכום:  <span class="ht">מה לקחת מהפרק כולו</span></span></div><div class="kbox-b">
@@ -462,7 +473,6 @@ write Q</pre>
 </div></div>
 <div class="pager" data-static=""><a class="prev" href="chrc.html">הקודם: 7.1 · התזה ושתי הגדרות</a><a class="next" href="sum-langs.html">הבא: 📌 סיכום: שפות ותכנות</a></div>
 </section>
-
 </div></main>
 </div>
 <script>
@@ -2127,5 +2137,4 @@ write X`]
 })();
 
 </script>
-
 </body></html>

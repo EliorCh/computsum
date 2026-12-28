@@ -1,4 +1,5 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="comp" data-fam="rail" data-footer="body"></script><!-- /mta-theme -->
+<!DOCTYPE html>
+<html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="comp" data-fam="rail" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory);--surface:var(--paper)}
 .box.summary li{margin:.3em 0}
 dl.defs{font-size:16px}
@@ -22,10 +23,10 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </style>
 </head><body>
 <title>שפת GOTO, וקומפילציה בינה לבין WHILE · חישוביות</title>
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<meta content="cover" name="claude:viewport-fit-sides"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&amp;family=Assistant:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
 <style>
 :root{
   /* palette shared with the other summary sites (algosum / statsum / mlsum / comsum) */
@@ -295,26 +296,23 @@ table.ref td:last-child{min-width:160px}
 table.ref code{white-space:nowrap}
 table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </style>
-
-<button class="menu-btn" id="menu-btn" aria-label="תפריט">☰ פרקים</button>
-<button id="nil-btn" class="nil-float" type="button" title="לא ללחוץ">אל תלחצו</button>
+<button aria-label="תפריט" class="menu-btn" id="menu-btn">☰ פרקים</button>
+<button class="nil-float" id="nil-btn" title="לא ללחוץ" type="button">אל תלחצו</button>
 <div class="wrap" dir="rtl" lang="he">
-<aside class="rail" aria-label="ניווט">
-  <a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
-  <div class="brand-meta">MTA · סמסטר א׳ 2026</div>
-  <a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
-  <nav id="rail-nav"></nav>
-  <div class="tools">
-    <button id="open-all" type="button">פתח/סגור פתרונות</button>
-    
-  </div>
+<aside aria-label="ניווט" class="rail">
+<a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
+<div class="brand-meta">MTA · סמסטר א׳ 2026</div>
+<a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
+<nav id="rail-nav"></nav>
+<div class="tools">
+<button id="open-all" type="button">פתח/סגור פתרונות</button>
+</div>
 </aside>
 <main><div class="col">
 <section class="chapter" data-title="שפת GOTO, וקומפילציה בינה לבין WHILE" id="ch5">
 <div class="chaprow"><div class="eyebrow">פרק 5 · אלגוריתמי קומפילציה · חלק 2 מתוך 4</div><p class="src">מצגת 5 · בספר פרקים 4–5</p></div>
 <h1>שפת <bdi dir="ltr">GOTO</bdi>, וקומפילציה בינה לבין <bdi dir="ltr">WHILE</bdi></h1>
 <p class="hook">האם קפיצות מוסיפות כוח לשפה? לא, ואפשר להוכיח.</p><p class="klead">ב-<strong><bdi dir="ltr">GOTO</bdi></strong> תוכנית היא רשימה של <strong>הוראות ממוספרות</strong>. כל הוראה עושה פעולה אחת, או <strong>קופצת</strong> להוראה אחרת לפי משתנה. כדי לחקות קפיצות ב-<bdi dir="ltr">WHILE</bdi> שומרים את מספר ההוראה הבאה במשתנה, שנקרא <strong>מונה תוכנית</strong>.</p>
-
 <h2 id="ch5-goto">דוגמה 3: שפת <bdi dir="ltr">GOTO</bdi></h2>
 <p><bdi dir="ltr">WHILE</bdi> מבנית. <bdi dir="ltr">GOTO</bdi> לא מבנית: תוכנית היא רשימת <strong>הוראות</strong> ממוספרות, כל הוראה מבצעת פעולה פשוטה אחת, והביצוע ממשיך להוראה הבאה או קופץ לפי הוראת הסתעפות. בשתי השפות טיפוס הנתונים הוא <bdi dir="ltr">D</bdi>.</p>
 <pre class="wh">Program ::= read X ; I1 ; I2 ; … ; Im ; write Y
@@ -346,10 +344,11 @@ L1, L2 ∈ {1, …, m+1}</pre>
 </div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">זמן הריצה על קלט <bdi dir="ltr">d</bdi></span></span></div><div class="kbox-b">
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
 <p>נסמן <span class="ltr nw">n = #d</span>. כל איטרציה מבצעת את ההוראות 1–5, כלומר 5 צעדים, ובסוף מתבצעת עוד הוראה 1 שקופצת ל-6 (שהיא <bdi dir="ltr">write</bdi> ולא הוראה).</p>
 <div class="f ltr">time(d) = 5n + 1</div>
-<p>הווידג'ט בסוף הפרק מריץ <bdi dir="ltr">GOTO</bdi> וסופר צעדים, ואפשר לבדוק: על <code>(1 2 3)</code> יוצא 16.</p>
-</div></details>
+<p>הווידג'ט בסוף הפרק מריץ <bdi dir="ltr">GOTO</bdi> וסופר צעדים, ואפשר לבדוק: על <code>(1 2 3)</code> יוצא 16.</p></div>
+<div class="fin"><bdi dir="ltr">time(d) = 5n + 1</bdi></div></div></details>
 </div></div>
 <h3>ממתיקים ב-<bdi dir="ltr">GOTO</bdi></h3>
 <ul>
@@ -391,8 +390,8 @@ i+1+|C|:    goto i</td></tr>
 <div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">השלימו את ההוכחה</span></span></div><div class="kbox-b">
 <p><strong>משפט:</strong> <span class="ltr nw">GOTO ⪰ WHILE</span>. הוכחה: הראינו כעת כי ____, ומוקדם יותר הראינו כי ____, ולכן <span class="ltr nw">GOTO ⪰ WHILE</span>.</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
-<p>הראינו כעת קומפיילר מ-<span class="ltr nw">WHILE<sup>OP1</sup></span> ל-<bdi dir="ltr">GOTO</bdi>, ולכן <span class="ltr">GOTO ⪰ <span class="ltr nw">WHILE<sup>OP1</sup></span></span>. מוקדם יותר הראינו קומפיילר מ-<bdi dir="ltr">WHILE</bdi> ל-<span class="ltr nw">WHILE<sup>OP1</sup></span>, ולכן <span class="ltr"><span class="ltr nw">WHILE<sup>OP1</sup></span> ⪰ WHILE</span>. לפי טרנזיטיביות <span class="ltr nw">GOTO ⪰ WHILE</span>.</p>
-</div></details>
+<div class="st">
+<p>הראינו כעת קומפיילר מ-<span class="ltr nw">WHILE<sup>OP1</sup></span> ל-<bdi dir="ltr">GOTO</bdi>, ולכן <span class="ltr">GOTO ⪰ <span class="ltr nw">WHILE<sup>OP1</sup></span></span>. מוקדם יותר הראינו קומפיילר מ-<bdi dir="ltr">WHILE</bdi> ל-<span class="ltr nw">WHILE<sup>OP1</sup></span>, ולכן <span class="ltr"><span class="ltr nw">WHILE<sup>OP1</sup></span> ⪰ WHILE</span>. לפי טרנזיטיביות <span class="ltr nw">GOTO ⪰ WHILE</span>.</p></div></div></details>
 </div></div>
 <h2 id="ch5-g2w">קומפילציה מ-<bdi dir="ltr">GOTO</bdi> ל-<bdi dir="ltr">WHILE</bdi></h2>
 <p>האם אפשר לחקות קפיצות בין הוראות בשפה מבנית טהורה? כן: מחזיקים משתנה <bdi dir="ltr">PC</bdi> (מונה תוכנית) עם מספר ההוראה התורנית, ולולאה אחת שבכל סיבוב מבצעת את ההוראה ש-<bdi dir="ltr">PC</bdi> מצביע עליה.</p>
@@ -441,7 +440,6 @@ write Y</td></tr>
 </ul></div></div>
 <div class="pager" data-static=""><a class="prev" href="ch5.html">הקודם: 5.1 · טבלאות המרה: DOWHILE ו-OP1</a><a class="next" href="ch5-int.html">הבא: 5.3 · מפרש ל-GOTO ב-WHILE</a></div>
 </section>
-
 </div></main>
 </div>
 <script>
@@ -2106,5 +2104,4 @@ write X`]
 })();
 
 </script>
-
 </body></html>

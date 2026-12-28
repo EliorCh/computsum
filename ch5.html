@@ -1,4 +1,5 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="comp" data-fam="rail" data-footer="body"></script><!-- /mta-theme -->
+<!DOCTYPE html>
+<html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="comp" data-fam="rail" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory);--surface:var(--paper)}
 .box.summary li{margin:.3em 0}
 dl.defs{font-size:16px}
@@ -22,10 +23,10 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </style>
 </head><body>
 <title>טבלאות המרה: DOWHILE ו-WHILE OP1 · חישוביות</title>
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<meta content="cover" name="claude:viewport-fit-sides"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&amp;family=Assistant:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
 <style>
 :root{
   /* palette shared with the other summary sites (algosum / statsum / mlsum / comsum) */
@@ -295,19 +296,17 @@ table.ref td:last-child{min-width:160px}
 table.ref code{white-space:nowrap}
 table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </style>
-
-<button class="menu-btn" id="menu-btn" aria-label="תפריט">☰ פרקים</button>
-<button id="nil-btn" class="nil-float" type="button" title="לא ללחוץ">אל תלחצו</button>
+<button aria-label="תפריט" class="menu-btn" id="menu-btn">☰ פרקים</button>
+<button class="nil-float" id="nil-btn" title="לא ללחוץ" type="button">אל תלחצו</button>
 <div class="wrap" dir="rtl" lang="he">
-<aside class="rail" aria-label="ניווט">
-  <a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
-  <div class="brand-meta">MTA · סמסטר א׳ 2026</div>
-  <a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
-  <nav id="rail-nav"></nav>
-  <div class="tools">
-    <button id="open-all" type="button">פתח/סגור פתרונות</button>
-    
-  </div>
+<aside aria-label="ניווט" class="rail">
+<a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
+<div class="brand-meta">MTA · סמסטר א׳ 2026</div>
+<a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
+<nav id="rail-nav"></nav>
+<div class="tools">
+<button id="open-all" type="button">פתח/סגור פתרונות</button>
+</div>
 </aside>
 <script>(function(){var M={"ch5-goto": "ch5-goto", "ch5-w2g": "ch5-goto", "ch5-g2w": "ch5-goto", "ch5-int": "ch5-int", "ch5-1var": "ch5-1var", "ch5-more": "ch5-1var", "goto-lab": "ch5-1var", "gl-src": "ch5-1var", "gl-in": "ch5-1var", "gl-run": "ch5-1var", "gl-comp": "ch5-1var", "gl-out": "ch5-1var", "gl-while": "ch5-1var"};var h=decodeURIComponent(location.hash.slice(1));if(M[h])location.replace(M[h]+".html#"+h);})();</script>
 <main><div class="col">
@@ -315,8 +314,6 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <div class="chaprow"><div class="eyebrow">פרק 5 · אלגוריתמי קומפילציה · חלק 1 מתוך 4</div><p class="src">מצגת 5 · בספר פרקים 4–5</p></div>
 <h1>טבלאות המרה: <bdi dir="ltr">DOWHILE</bdi> ו-<bdi dir="ltr">WHILE OP1</bdi></h1>
 <p class="hook">איך כותבים קומפיילר בפועל: טבלה אחת, שורה לכל סוג של פקודה.</p><p class="klead"><strong>טבלת המרה</strong> אומרת מה כותבים בשפת היעד במקום כל חלק של המקור. לפעמים צריך <strong>משתנה חדש</strong> שמחזיק תוצאת ביניים. שתי הדוגמאות הן <strong><bdi dir="ltr">DOWHILE</bdi></strong>, שבה הלולאה בודקת את התנאי בסוף, ו-<strong><bdi dir="ltr">WHILE OP1</bdi></strong>, שבה מותר רק אופרטור אחד בביטוי.</p>
-
-
 <h2 id="ch5-rules">חשוב לזכור</h2>
 <ul>
 <li>אלגוריתם קומפילציה מטפל בתוכנית <strong>ברמה התחבירית</strong>. הוא לא אמור לבצע אותה, אף שהשיקולים בתכנונו סמנטיים.</li>
@@ -394,11 +391,12 @@ write y</td></tr>
 <div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">יעילות תוכנית היעד</span></span></div><div class="kbox-b">
 <p>נתחו את זמן הריצה של תוכנית היעד כפונקציה של זמן הריצה של המקור.</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
 <p>כל ביטוי מקונן במקור מחושב פעם אחת בכל פעם שהוא מחושב במקור, רק בפירוק לשלבים. בכל צומת של הביטוי (אופרטור) המקור משלם 1. ביעד משלמים על אותו צומת: האופרטור (1), השמה של התוצאה למשתנה טרי (1), וגישה למשתנה הזה כשמשתמשים בו (1). כלומר לכל היותר פי 3 בערך. גם בבדיקות של <bdi dir="ltr">if</bdi> ו-<bdi dir="ltr">while</bdi> נוספות השמה וגישה בכל בדיקה.</p>
 <div class="f ltr">time_q(d) ≤ c · time_p(d)</div>
 <p>כאן <bdi dir="ltr">c</bdi> קבוע שלא תלוי ב-<bdi dir="ltr">p</bdi> או ב-<bdi dir="ltr">d</bdi>.</p>
-<p>כלומר <strong>האטה לינארית בלבד</strong>, עם קבוע קטן (בערך 3). זה מה שמבדיל קומפילציה טובה מפירוש (שם התקורה תלויה בגודל התוכנית, כפי שנראה בהמשך).</p>
-</div></details>
+<p>כלומר <strong>האטה לינארית בלבד</strong>, עם קבוע קטן (בערך 3). זה מה שמבדיל קומפילציה טובה מפירוש (שם התקורה תלויה בגודל התוכנית, כפי שנראה בהמשך).</p></div>
+<div class="fin">ההאטה לינארית בלבד: <bdi dir="ltr">time_q(d) ≤ c · time_p(d)</bdi>.</div></div></details>
 </div></div>
 <div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
 <li>קומפילציה פועלת על התחביר: היא לא מריצה את התוכנית.</li>
@@ -408,7 +406,6 @@ write y</td></tr>
 </ul></div></div>
 <div class="pager" data-static=""><a class="prev" href="ch4-int.html">הקודם: 4.2 · מפרש ב-WHILE והטלות פוטמורה</a><a class="next" href="ch5-goto.html">הבא: 5.2 · GOTO: קומפילציה בשני הכיוונים</a></div>
 </section>
-
 </div></main>
 </div>
 <script>
@@ -2073,5 +2070,4 @@ write X`]
 })();
 
 </script>
-
 </body></html>

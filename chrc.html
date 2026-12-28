@@ -1,4 +1,5 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="comp" data-fam="rail" data-footer="body"></script><!-- /mta-theme -->
+<!DOCTYPE html>
+<html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="comp" data-fam="rail" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory);--surface:var(--paper)}
 .box.summary li{margin:.3em 0}
 dl.defs{font-size:16px}
@@ -22,10 +23,10 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </style>
 </head><body>
 <title>התזה של צ׳רץ׳ וטיורינג, ושפה מלאה-סבירה · חישוביות</title>
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<meta content="cover" name="claude:viewport-fit-sides"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&amp;family=Assistant:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
 <style>
 :root{
   /* palette shared with the other summary sites (algosum / statsum / mlsum / comsum) */
@@ -295,19 +296,17 @@ table.ref td:last-child{min-width:160px}
 table.ref code{white-space:nowrap}
 table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </style>
-
-<button class="menu-btn" id="menu-btn" aria-label="תפריט">☰ פרקים</button>
-<button id="nil-btn" class="nil-float" type="button" title="לא ללחוץ">אל תלחצו</button>
+<button aria-label="תפריט" class="menu-btn" id="menu-btn">☰ פרקים</button>
+<button class="nil-float" id="nil-btn" title="לא ללחוץ" type="button">אל תלחצו</button>
 <div class="wrap" dir="rtl" lang="he">
-<aside class="rail" aria-label="ניווט">
-  <a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
-  <div class="brand-meta">MTA · סמסטר א׳ 2026</div>
-  <a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
-  <nav id="rail-nav"></nav>
-  <div class="tools">
-    <button id="open-all" type="button">פתח/סגור פתרונות</button>
-    
-  </div>
+<aside aria-label="ניווט" class="rail">
+<a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
+<div class="brand-meta">MTA · סמסטר א׳ 2026</div>
+<a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
+<nav id="rail-nav"></nav>
+<div class="tools">
+<button id="open-all" type="button">פתח/סגור פתרונות</button>
+</div>
 </aside>
 <script>(function(){var M={"chRC-props": "chrc-props", "ahRC": "chrc-props", "chRC-exams": "chrc-props"};var h=decodeURIComponent(location.hash.slice(1));if(M[h])location.replace(M[h]+".html#"+h);})();</script>
 <main><div class="col">
@@ -315,8 +314,6 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <div class="chaprow"><div class="eyebrow">פרק 7 · שפות מלאות-סבירות · חלק 1 מתוך 2</div><p class="src">מצגת 7 + <bdi dir="ltr">comp-6b</bdi> · בספר פרקים 5, 7</p></div>
 <h1>התזה של צ׳רץ׳ וטיורינג, ושפה מלאה-סבירה</h1>
 <p class="hook">שלוש שפות שונות התבררו כשקולות. האם זה מקרי?</p><p class="klead">לפי <strong>התזה של צ׳רץ׳ וטיורינג</strong>, <bdi dir="ltr">WHILE</bdi> תופסת בדיוק את מה שאנחנו קוראים לו אלגוריתם. שפה נקראת <strong>מלאה-סבירה</strong> אם אפשר לתרגם אליה מ-<bdi dir="ltr">GOTO</bdi> וגם ממנה ל-<bdi dir="ltr">GOTO</bdi>. מכאן והלאה כל משפט נכון לכל שפה כזו.</p>
-
-
 <h2 id="chRC-thesis">התזה של צ'רץ' וטיורינג</h2>
 <p><strong>סיכום ביניים:</strong></p>
 <ul>
@@ -367,14 +364,15 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>שאלה:  <span class="ht">למה דרשנו שהקומפיילרים ימומשו ב-<bdi dir="ltr">GOTO</bdi>?</span></span></div><div class="kbox-b">
 <details class="sol"><summary>פתרון</summary><div class="ans">
-<p>כדי שהקומפיילרים יהיו <strong>תוכניות שאפשר להריץ ולשלב בתוך תוכניות אחרות</strong>, ולא רק פונקציות מתמטיות שקיימות. כל ההוכחות בפרק הזה בונות תוכנית <bdi dir="ltr">GOTO</bdi> שמפעילה קומפיילר על הקלט שלה (למשל: מתרגמים את התוכנית שהתקבלה ואז מריצים אותה במפרש). אם הקומפיילר היה רק "קיים", בלי מימוש בשפה שקולה ל-<bdi dir="ltr">GOTO</bdi>, לא היינו יכולים לכתוב תוכנית כזו.</p>
-</div></details>
+<div class="st">
+<p>כדי שהקומפיילרים יהיו <strong>תוכניות שאפשר להריץ ולשלב בתוך תוכניות אחרות</strong>, ולא רק פונקציות מתמטיות שקיימות. כל ההוכחות בפרק הזה בונות תוכנית <bdi dir="ltr">GOTO</bdi> שמפעילה קומפיילר על הקלט שלה (למשל: מתרגמים את התוכנית שהתקבלה ואז מריצים אותה במפרש). אם הקומפיילר היה רק "קיים", בלי מימוש בשפה שקולה ל-<bdi dir="ltr">GOTO</bdi>, לא היינו יכולים לכתוב תוכנית כזו.</p></div></div></details>
 </div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">קומפיילרים שכתובים ב-<bdi dir="ltr">L</bdi> עצמה</span></span></div><div class="kbox-b">
 <p>תהי <bdi dir="ltr">L</bdi> שפה שבה קיימים קומפיילר מ-<bdi dir="ltr">L</bdi> ל-<bdi dir="ltr">GOTO</bdi> וקומפיילר מ-<bdi dir="ltr">GOTO</bdi> ל-<bdi dir="ltr">L</bdi> (שניהם כתובים ב-<bdi dir="ltr">L</bdi>). האם <bdi dir="ltr">L</bdi> מלאה-סבירה?</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
-<p><strong>כן.</strong> קומפיילר מ-<bdi dir="ltr">L</bdi> ל-<bdi dir="ltr">GOTO</bdi> מוכיח <span class="ltr"><span class="ltr nw">GOTO ⪰ L</span></span>, וקומפיילר מ-<bdi dir="ltr">GOTO</bdi> ל-<bdi dir="ltr">L</bdi> מוכיח <span class="ltr"><span class="ltr nw">L ⪰ GOTO</span></span>. לכן <span class="ltr"><span class="ltr nw">L ≡ GOTO</span></span>. ההגדרה מתירה שהקומפיילרים יהיו כתובים "ב-<bdi dir="ltr">GOTO</bdi> או בשפה שקולה לה", ו-<bdi dir="ltr">L</bdi> היא שפה כזו. שני התנאים מתקיימים.</p>
-</div></details>
+<div class="st">
+<p>קומפיילר מ-<bdi dir="ltr">L</bdi> ל-<bdi dir="ltr">GOTO</bdi> מוכיח <span class="ltr"><span class="ltr nw">GOTO ⪰ L</span></span>, וקומפיילר מ-<bdi dir="ltr">GOTO</bdi> ל-<bdi dir="ltr">L</bdi> מוכיח <span class="ltr"><span class="ltr nw">L ⪰ GOTO</span></span>. לכן <span class="ltr"><span class="ltr nw">L ≡ GOTO</span></span>. ההגדרה מתירה שהקומפיילרים יהיו כתובים "ב-<bdi dir="ltr">GOTO</bdi> או בשפה שקולה לה", ו-<bdi dir="ltr">L</bdi> היא שפה כזו. שני התנאים מתקיימים.</p></div>
+<div class="fin">כן.</div></div></details>
 </div></div>
 <div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
 <li>התזה היא טענה על מושג לא פורמלי, אלגוריתם, ולכן היא לא משפט שמוכיחים.</li>
@@ -383,7 +381,6 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </ul></div></div>
 <div class="pager" data-static=""><a class="prev" href="chf-int.html">הקודם: 6.4 · מפרש ב-F, מעבדה ומבחנים</a><a class="next" href="chrc-props.html">הבא: 7.2 · תכונות של שפות מ"ס</a></div>
 </section>
-
 </div></main>
 </div>
 <script>
@@ -2048,5 +2045,4 @@ write X`]
 })();
 
 </script>
-
 </body></html>

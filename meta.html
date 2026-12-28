@@ -1,10 +1,11 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="comp" data-fam="rail" data-footer="body"></script><!-- /mta-theme -->
+<!DOCTYPE html>
+<html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="comp" data-fam="rail" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 </head><body>
 <title>חישוביות — משוואות מטה-תוכניות</title>
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<meta content="cover" name="claude:viewport-fit-sides"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&amp;family=Assistant:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
 <style>
 :root{
   /* palette shared with the other summary sites (algosum / statsum / mlsum / comsum) */
@@ -274,8 +275,7 @@ table.ref td:last-child{min-width:160px}
 table.ref code{white-space:nowrap}
 table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </style>
-
-<button class="menu-btn" id="menu-btn" aria-label="תפריט">☰ פרקים</button>
+<button aria-label="תפריט" class="menu-btn" id="menu-btn">☰ פרקים</button>
 <style>
 .f.fl{white-space:pre-wrap;overflow-wrap:anywhere}
 .mh{margin:6px 0 18px}.mh-k{font-weight:700;color:var(--formula,#b45309);font-size:13px;letter-spacing:.02em}
@@ -301,7 +301,7 @@ table.m-cmp td:first-child{font-weight:700;white-space:nowrap}
 #bld-out .lang{font-family:var(--f-mono);font-weight:700}
 </style>
 <div class="wrap" dir="rtl" lang="he">
-<aside class="rail" aria-label="ניווט"><a class="brand" href="index.html">חישוביות<small>פרופ׳ עופר אריאלי</small></a></aside>
+<aside aria-label="ניווט" class="rail"><a class="brand" href="index.html">חישוביות<small>פרופ׳ עופר אריאלי</small></a></aside>
 <main><div class="col">
 <section class="chapter show" id="meta">
 <div class="mh">
@@ -344,35 +344,41 @@ table.m-cmp td:first-child{font-weight:700;white-space:nowrap}
 <div class="kbox exercise"><div class="kbox-h"><span>חישוב 1:  <span class="ht">מצמצם</span></span></div><div class="kbox-b">
 <div class="f ltr">⟦ ⟦spec⟧ (add . 3) ⟧ 4 = ?</div>
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
 <div class="f ltr fl">⟦ ⟦spec⟧ (add . 3) ⟧ 4 = ⟦add⟧ (3 . 4)     (spec, with p = add, s = 3, d = 4)
                        = 3 + 4 = 7</div>
-<p>לא צריך לדעת <strong>איך</strong> נראית התוכנית ש-<bdi dir="ltr">spec</bdi> מחזירה. המשוואה אומרת מה היא עושה, וזה מספיק.</p>
-</div></details></div></div>
+<p>לא צריך לדעת <strong>איך</strong> נראית התוכנית ש-<bdi dir="ltr">spec</bdi> מחזירה. המשוואה אומרת מה היא עושה, וזה מספיק.</p></div>
+<div class="fin">התוצאה היא 7.</div></div></details></div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>חישוב 2:  <span class="ht">מקבע</span></span></div><div class="kbox-b">
 <div class="f ltr">⟦ ⟦fix⟧ (rev . (1 2 3)) ⟧ (7 7) = ?</div>
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
 <div class="f ltr fl">⟦ ⟦fix⟧ (rev . (1 2 3)) ⟧ (7 7) = ⟦rev⟧ (1 2 3)     (fix, with p = rev, d = (1 2 3), x = (7 7))
                               = (3 2 1)</div>
-<p>הקלט <span class="ltr" dir="ltr">(7 7)</span> לא משחק שום תפקיד: התוכנית שהמקבע מחזיר מתעלמת מהקלט שלה.</p>
-</div></details></div></div>
+<p>הקלט <span class="ltr" dir="ltr">(7 7)</span> לא משחק שום תפקיד: התוכנית שהמקבע מחזיר מתעלמת מהקלט שלה.</p></div>
+<div class="fin">התוצאה היא <bdi dir="ltr">(3 2 1)</bdi>.</div></div></details></div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>חישוב 3:  <span class="ht">מפרש בתוך מצמצם</span></span></div><div class="kbox-b">
 <p><bdi dir="ltr">int</bdi> הוא מפרש ל-<bdi dir="ltr">GOTO</bdi> שכתוב ב-<bdi dir="ltr">WHILE</bdi>, ו-<bdi dir="ltr">g</bdi> תוכנית <bdi dir="ltr">GOTO</bdi> שמחשבת אורך רשימה. <bdi dir="ltr">spec</bdi> הוא מצמצם ל-<bdi dir="ltr">WHILE</bdi>.</p>
 <div class="f ltr">⟦ ⟦spec⟧<sup>WHILE</sup> (int . g) ⟧<sup>WHILE</sup> (5 6) = ?</div>
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
 <div class="f ltr fl">⟦ ⟦spec⟧ (int . g) ⟧<sup>WHILE</sup> (5 6) = ⟦int⟧<sup>WHILE</sup> (g . (5 6))     (spec: p = int, s = g, d = (5 6))
                                  = ⟦g⟧<sup>GOTO</sup> (5 6)              (int)
                                  = 2</div>
-<p>שימו לב מה קיבלנו בדרך: <span class="ltr" dir="ltr">⟦spec⟧(int . g)</span> היא תוכנית <bdi dir="ltr">WHILE</bdi> שמחשבת בדיוק מה ש-<bdi dir="ltr">g</bdi> מחשבת – תרגום של <bdi dir="ltr">g</bdi> ל-<bdi dir="ltr">WHILE</bdi>, בלי שאיש כתב קומפיילר. זו הטלת פוטמורה הראשונה (<a href="#m-proof">למטה</a>).</p>
-</div></details></div></div>
+<p>שימו לב מה קיבלנו בדרך: <span class="ltr" dir="ltr">⟦spec⟧(int . g)</span> היא תוכנית <bdi dir="ltr">WHILE</bdi> שמחשבת בדיוק מה ש-<bdi dir="ltr">g</bdi> מחשבת – תרגום של <bdi dir="ltr">g</bdi> ל-<bdi dir="ltr">WHILE</bdi>, בלי שאיש כתב קומפיילר. זו הטלת פוטמורה הראשונה (<a href="#m-proof">למטה</a>).</p></div>
+<div class="fin">התוצאה היא 2.</div></div></details></div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>חישוב 4:  <span class="ht">מצמצם שמצומצם</span></span></div><div class="kbox-b">
 <div class="f ltr">r = ⟦spec⟧ (spec . add)          ⟦ ⟦r⟧ 10 ⟧ 5 = ?</div>
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st"><div class="st-l">השכבה הראשונה</div>
 <p>שתי שכבות. קודם <span class="ltr" dir="ltr">⟦r⟧ 10</span>: מפעילים את האפיון של <bdi dir="ltr">spec</bdi>, כשהתוכנית המצומצמת היא <bdi dir="ltr">spec</bdi> עצמה והקלט הסטטי הוא <bdi dir="ltr">add</bdi>:</p>
-<div class="f ltr fl">⟦r⟧ 10 = ⟦ ⟦spec⟧ (spec . add) ⟧ 10 = ⟦spec⟧ (add . 10)     (spec: p = spec, s = add, d = 10)</div>
+<div class="f ltr fl">⟦r⟧ 10 = ⟦ ⟦spec⟧ (spec . add) ⟧ 10 = ⟦spec⟧ (add . 10)     (spec: p = spec, s = add, d = 10)</div></div>
+<div class="st"><div class="st-l">השכבה השנייה</div>
 <p>כלומר <bdi dir="ltr">r</bdi> היא תוכנית שמקבלת מספר <bdi dir="ltr">s</bdi> ומחזירה את "<bdi dir="ltr">add</bdi> מצומצמת ב-<bdi dir="ltr">s</bdi>". עכשיו מריצים את התוכנית הזו על 5:</p>
-<div class="f ltr fl">⟦ ⟦spec⟧ (add . 10) ⟧ 5 = ⟦add⟧ (10 . 5) = 15     (spec again)</div>
-<p>זה בדיוק המבנה של הטלה <bdi dir="ltr">II</bdi>: כשמחליפים את <bdi dir="ltr">add</bdi> במפרש, <bdi dir="ltr">r</bdi> הופך לקומפיילר.</p>
-</div></details></div></div>
+<div class="f ltr fl">⟦ ⟦spec⟧ (add . 10) ⟧ 5 = ⟦add⟧ (10 . 5) = 15     (spec again)</div></div>
+<div class="st">
+<p>זה בדיוק המבנה של הטלה <bdi dir="ltr">II</bdi>: כשמחליפים את <bdi dir="ltr">add</bdi> במפרש, <bdi dir="ltr">r</bdi> הופך לקומפיילר.</p></div>
+<div class="fin">התוצאה היא 15.</div></div></details></div></div>
 <h2 id="m-write">לכתוב משוואה בעצמכם</h2>
 <p>לפעמים מבקשים "כתבו משוואה סמנטית המתארת קומפיילר מ-<bdi dir="ltr">X</bdi> ל-<bdi dir="ltr">Y</bdi> הממומש ב-<bdi dir="ltr">Z</bdi>". זה נראה כמו שאלת זיכרון, אבל רוב הנקודות הולכות על הפרטים: איפה כל שפה, ואיזה כמת. השיטה:</p>
 <ol>
@@ -400,17 +406,18 @@ table.m-cmp td:first-child{font-weight:700;white-space:nowrap}
 <li>מפרש עצמי <bdi dir="ltr">sint</bdi> ל-<bdi dir="ltr">WHILE</bdi>.</li>
 </ol>
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st"><div class="st-l">האפיונים</div>
 <div class="f ltr fl">1.  ∀ p ∈ FOR-prog  ∀ d ∈ D :  ⟦ ⟦c⟧<sup>WHILE</sup> p ⟧<sup>GOTO</sup> d = ⟦p⟧<sup>FOR</sup> d
 2.  ∀ p ∈ TM-prog   ∀ d ∈ TM-data :  ⟦u⟧<sup>GOTO</sup> (p . d) = ⟦p⟧<sup>TM</sup> d
 3.  ∀ p ∈ F-prog  ∀ s, d ∈ D :  ⟦ ⟦m⟧<sup>WHILE</sup> (p . s) ⟧<sup>F</sup> d = ⟦p⟧<sup>F</sup> (s . d)
-4.  ∀ p ∈ WHILE-prog  ∀ d ∈ D :  ⟦sint⟧<sup>WHILE</sup> (p . d) = ⟦p⟧<sup>WHILE</sup> d</div>
+4.  ∀ p ∈ WHILE-prog  ∀ d ∈ D :  ⟦sint⟧<sup>WHILE</sup> (p . d) = ⟦p⟧<sup>WHILE</sup> d</div></div>
+<div class="st"><div class="st-l">שימו לב</div>
 <ul>
 <li>ב-1, הפלט של <bdi dir="ltr">c</bdi> מורץ ב-<bdi dir="ltr">GOTO</bdi> – לא ב-<bdi dir="ltr">WHILE</bdi>, שבה <bdi dir="ltr">c</bdi> עצמו כתוב.</li>
 <li>ב-2, לפני שמכונה וקלט נכנסים לזוג, צריך לקודד אותם כעצים. בשאלות של הקורס מניחים קידוד קבוע כזה, ולכן כותבים את הזוג כמו בכל מפרש.</li>
 <li>ב-3, הפלט של <bdi dir="ltr">m</bdi> הוא תוכנית <bdi dir="ltr">F</bdi>, ולכן מריצים אותו ב-<bdi dir="ltr">F</bdi>.</li>
 <li>ב-4, "עצמי" = שפת המימוש היא אותה שפה שמפרשים.</li>
-</ul>
-</div></details></div></div>
+</ul></div></div></details></div></div>
 <h2 id="m-errors">טעויות נפוצות</h2>
 <div class="tbl"><table>
 <tr><th>כתבו</th><th>מה לא בסדר</th><th>נכון</th></tr>
@@ -439,11 +446,11 @@ table.m-cmp td:first-child{font-weight:700;white-space:nowrap}
 <div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">קומפיילר מוכיח כוח</span></span></div><div class="kbox-b">
 <p>הוכיחו בשרשרת: אם קיים קומפיילר מ-<bdi dir="ltr">S</bdi> ל-<bdi dir="ltr">T</bdi> (בשפה כלשהי <bdi dir="ltr">I</bdi>), אז <span class="ltr" dir="ltr">T ⪰ S</span>.</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
 <p>תהי <bdi dir="ltr">p ∈ S-prog</bdi>. נגדיר <span class="ltr" dir="ltr">q = ⟦comp⟧<sup>I</sup> p</span>. לפי האפיון של קומפיילר, <bdi dir="ltr">q ∈ T-prog</bdi>, ולכל <bdi dir="ltr">d</bdi>:</p>
 <div class="f ltr fl">⟦q⟧<sup>T</sup> d = ⟦ ⟦comp⟧<sup>I</sup> p ⟧<sup>T</sup> d     (definition of q)
        = ⟦p⟧<sup>S</sup> d                 (comp)</div>
-<p>לכל תוכנית ב-<bdi dir="ltr">S</bdi> מצאנו תוכנית שקולה ב-<bdi dir="ltr">T</bdi>, ולכן <span class="ltr" dir="ltr">T ⪰ S</span>. ∎ שימו לב ש-<bdi dir="ltr">I</bdi> לא הופיעה במסקנה: שפת המימוש של הקומפיילר לא משנה.</p>
-</div></details></div></div>
+<p>לכל תוכנית ב-<bdi dir="ltr">S</bdi> מצאנו תוכנית שקולה ב-<bdi dir="ltr">T</bdi>, ולכן <span class="ltr" dir="ltr">T ⪰ S</span>. ∎ שימו לב ש-<bdi dir="ltr">I</bdi> לא הופיעה במסקנה: שפת המימוש של הקומפיילר לא משנה.</p></div></div></details></div></div>
 <h2 id="m-tiny">שפות זעירות: האם קיימת מטה-תוכנית?</h2>
 <p>סוג שאלה שחוזר: שפות שיש בהן תוכנית אחת או שתיים, ושואלים אם קיים, למשל, מקבע ל-<bdi dir="ltr">La</bdi> שכתוב ב-<bdi dir="ltr">Lb</bdi>. השיטה:</p>
 <ol>
@@ -467,13 +474,13 @@ table.m-cmp td:first-child{font-weight:700;white-space:nowrap}
 <li>קיים מצמצם ל-<bdi dir="ltr">La</bdi> הממומש ב-<bdi dir="ltr">La</bdi>.</li>
 </ol>
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
 <ol>
 <li><strong>נכון.</strong> הקלט היחיד האפשרי: <span class="ltr" dir="ltr">(ploop . d)</span>. הפלט הנדרש: תוכנית ב-<bdi dir="ltr">Lc</bdi> שעל כל <bdi dir="ltr">x</bdi> מחזירה <span class="ltr" dir="ltr">⟦ploop⟧ d = ⊥</span> – וזו <bdi dir="ltr">ploop</bdi> עצמה. <bdi dir="ltr">phd</bdi> מחזירה בדיוק אותה: <span class="ltr" dir="ltr">hd (ploop . d) = ploop</span>.</li>
 <li><strong>נכון.</strong> הקלט: <span class="ltr" dir="ltr">(pid . d)</span>. הפלט הנדרש: <span class="ltr" dir="ltr">⟦pid⟧ d = d</span>. <bdi dir="ltr">ptl</bdi> מחזירה <span class="ltr" dir="ltr">tl (pid . d) = d</span>.</li>
 <li><strong>נכון.</strong> הקלט היחיד: <bdi dir="ltr">ploop</bdi>. הפלט הנדרש: תוכנית ב-<bdi dir="ltr">Ld</bdi> שקולה לה. <bdi dir="ltr">ploop</bdi> עצמה שייכת גם ל-<bdi dir="ltr">Ld</bdi>, ולכן הזהות – <bdi dir="ltr">pid</bdi> – היא קומפיילר.</li>
 <li><strong>לא נכון.</strong> הקלט: <span class="ltr" dir="ltr">(pid . s)</span>. הפלט הנדרש: תוכנית ב-<bdi dir="ltr">La</bdi> שעל כל <bdi dir="ltr">d</bdi> מחזירה <span class="ltr" dir="ltr">⟦pid⟧(s . d) = (s . d)</span>. התוכנית היחידה ב-<bdi dir="ltr">La</bdi> היא <bdi dir="ltr">pid</bdi>, והיא מחזירה <bdi dir="ltr">d</bdi> ולא <span class="ltr" dir="ltr">(s . d)</span>. אין פלט נכון, אז אין מצמצם, וזה לא תלוי בשפת המימוש.</li>
-</ol>
-</div></details></div></div>
+</ol></div></div></details></div></div>
 <div class="pager"><a href="ch4.html">הקודם: פרק 4 · השוואה בין שפות</a><a href="ch5.html">הבא: פרק 5 · אלגוריתמי קומפילציה</a></div>
 </section>
 </div></main>

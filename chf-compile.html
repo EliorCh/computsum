@@ -1,4 +1,5 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="comp" data-fam="rail" data-footer="body"></script><!-- /mta-theme -->
+<!DOCTYPE html>
+<html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="comp" data-fam="rail" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory);--surface:var(--paper)}
 .box.summary li{margin:.3em 0}
 dl.defs{font-size:16px}
@@ -22,10 +23,10 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </style>
 </head><body>
 <title>קומפילציה מ-F ל-GOTO · חישוביות</title>
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<meta content="cover" name="claude:viewport-fit-sides"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&amp;family=Assistant:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
 <style>
 :root{
   /* palette shared with the other summary sites (algosum / statsum / mlsum / comsum) */
@@ -295,26 +296,23 @@ table.ref td:last-child{min-width:160px}
 table.ref code{white-space:nowrap}
 table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </style>
-
-<button class="menu-btn" id="menu-btn" aria-label="תפריט">☰ פרקים</button>
-<button id="nil-btn" class="nil-float" type="button" title="לא ללחוץ">אל תלחצו</button>
+<button aria-label="תפריט" class="menu-btn" id="menu-btn">☰ פרקים</button>
+<button class="nil-float" id="nil-btn" title="לא ללחוץ" type="button">אל תלחצו</button>
 <div class="wrap" dir="rtl" lang="he">
-<aside class="rail" aria-label="ניווט">
-  <a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
-  <div class="brand-meta">MTA · סמסטר א׳ 2026</div>
-  <a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
-  <nav id="rail-nav"></nav>
-  <div class="tools">
-    <button id="open-all" type="button">פתח/סגור פתרונות</button>
-    
-  </div>
+<aside aria-label="ניווט" class="rail">
+<a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
+<div class="brand-meta">MTA · סמסטר א׳ 2026</div>
+<a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
+<nav id="rail-nav"></nav>
+<div class="tools">
+<button id="open-all" type="button">פתח/סגור פתרונות</button>
+</div>
 </aside>
 <main><div class="col">
 <section class="chapter" data-title="קומפילציה מ-F ל-GOTO" id="chF">
 <div class="chaprow"><div class="eyebrow">פרק 6 · שפת <bdi dir="ltr">F</bdi> · חלק 3 מתוך 4</div><p class="src">מצגת 6 + <bdi dir="ltr">comp-6a</bdi> · בספר פרקים 5, 7</p></div>
 <h1>קומפילציה מ-<bdi dir="ltr">F</bdi> ל-<bdi dir="ltr">GOTO</bdi></h1>
 <p class="hook">ב-<bdi dir="ltr">GOTO</bdi> אין רקורסיה. איך בכל זאת מתרגמים אליה פונקציה שקוראת לעצמה?</p><p class="klead"><strong>מחסנית</strong> היא מבנה שבו מוציאים קודם את מה שנכנס אחרון. התרגום משתמש בשתיים: <strong>מחסנית ערכים</strong> שומרת תוצאות ביניים, ו<strong>מחסנית כתובות חזרה</strong> זוכרת לאן לחזור בסוף כל קריאה.</p>
-
 <h2 id="chF-compile">קומפילציה מ-<bdi dir="ltr">F</bdi> ל-<bdi dir="ltr">GOTO</bdi></h2>
 <p><strong>הרעיון:</strong> ב-<bdi dir="ltr">GOTO</bdi> אין רקורסיה ואין ביטויים מקוננים. לכן התוכנית המתורגמת משתמשת בשתי <strong>מחסניות</strong>:</p>
 <div class="kbox theory"><div class="kbox-h"><span>רעיון:  <span class="ht">מה האתגר האמיתי כאן</span></span></div><div class="kbox-b">
@@ -458,9 +456,9 @@ END:
 <div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">השלימו את ההוכחה</span></span></div><div class="kbox-b">
 <p><strong>משפט:</strong> <span class="ltr"><span class="ltr nw">WHILE ⪰ F</span></span>. הוכחה: הראינו כעת כי ______, ומוקדם יותר הראינו כי ______, ולכן <span class="ltr"><span class="ltr nw">WHILE ⪰ F</span></span>. ושאלה: האם <span class="ltr"><span class="ltr nw">F ⪰ WHILE</span></span>?</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
 <p>הראינו כעת קומפיילר מ-<bdi dir="ltr">F</bdi> ל-<bdi dir="ltr">GOTO</bdi>, ולכן <span class="ltr"><span class="ltr nw">GOTO ⪰ F</span></span>. מוקדם יותר הראינו ש-<span class="ltr nw">WHILE ⪰ GOTO</span> (בפרק 5: <span class="ltr nw">WHILE ≡ GOTO</span>). לפי טרנזיטיביות <span class="ltr"><span class="ltr nw">WHILE ⪰ F</span></span>.</p>
-<p>והתשובה לשאלה היא כן, <span class="ltr"><span class="ltr nw">F ⪰ WHILE</span></span>. ההוכחה בחלק הבא, בעזרת מפרש.</p>
-</div></details>
+<p>והתשובה לשאלה היא כן, <span class="ltr"><span class="ltr nw">F ⪰ WHILE</span></span>. ההוכחה בחלק הבא, בעזרת מפרש.</p></div></div></details>
 </div></div>
 <div class="kbox summary"><div class="kbox-h"><span>המסקנה החשובה:  <span class="ht"><span class="ltr nw">WHILE ≡ GOTO ≡ F</span></span></span></div><div class="kbox-b">
 <p>העיקר כאן הוא המסקנה. מבנה ההוכחה:</p>
@@ -478,7 +476,6 @@ END:
 </ul></div></div>
 <div class="pager" data-static=""><a class="prev" href="chf-examples.html">הקודם: 6.2 · תוכניות לדוגמה וגרסאות של F</a><a class="next" href="chf-int.html">הבא: 6.4 · מפרש ב-F, מעבדה ומבחנים</a></div>
 </section>
-
 </div></main>
 </div>
 <script>
@@ -2143,5 +2140,4 @@ write X`]
 })();
 
 </script>
-
 </body></html>

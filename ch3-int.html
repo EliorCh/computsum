@@ -1,4 +1,5 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="comp" data-fam="rail" data-footer="body"></script><!-- /mta-theme -->
+<!DOCTYPE html>
+<html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="comp" data-fam="rail" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory);--surface:var(--paper)}
 .box.summary li{margin:.3em 0}
 dl.defs{font-size:16px}
@@ -22,10 +23,10 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </style>
 </head><body>
 <title>מפרש, מקבע ומצמצם · חישוביות</title>
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<meta content="cover" name="claude:viewport-fit-sides"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&amp;family=Assistant:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
 <style>
 :root{
   /* palette shared with the other summary sites (algosum / statsum / mlsum / comsum) */
@@ -295,26 +296,23 @@ table.ref td:last-child{min-width:160px}
 table.ref code{white-space:nowrap}
 table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </style>
-
-<button class="menu-btn" id="menu-btn" aria-label="תפריט">☰ פרקים</button>
-<button id="nil-btn" class="nil-float" type="button" title="לא ללחוץ">אל תלחצו</button>
+<button aria-label="תפריט" class="menu-btn" id="menu-btn">☰ פרקים</button>
+<button class="nil-float" id="nil-btn" title="לא ללחוץ" type="button">אל תלחצו</button>
 <div class="wrap" dir="rtl" lang="he">
-<aside class="rail" aria-label="ניווט">
-  <a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
-  <div class="brand-meta">MTA · סמסטר א׳ 2026</div>
-  <a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
-  <nav id="rail-nav"></nav>
-  <div class="tools">
-    <button id="open-all" type="button">פתח/סגור פתרונות</button>
-    
-  </div>
+<aside aria-label="ניווט" class="rail">
+<a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
+<div class="brand-meta">MTA · סמסטר א׳ 2026</div>
+<a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
+<nav id="rail-nav"></nav>
+<div class="tools">
+<button id="open-all" type="button">פתח/סגור פתרונות</button>
+</div>
 </aside>
 <main><div class="col">
 <section class="chapter" data-title="מפרש, מקבע ומצמצם" id="ch3">
 <div class="chaprow"><div class="eyebrow">פרק 3 · מטה-תכנות · חלק 2 מתוך 2</div><p class="src">מצגת 3 · בספר פרק 4</p></div>
 <h1>מפרש, מקבע ומצמצם</h1>
 <p class="hook">שלוש מטה-תוכניות, וכל אחת מוגדרת בשורה אחת.</p><p class="klead"><strong>מפרש</strong> מקבל תוכנית וקלט, ומחזיר את מה שהתוכנית מחזירה. <strong>מקבע</strong> מחזיר תוכנית חדשה שתמיד מחזירה את התוצאה הזו. <strong>מצמצם</strong> מקבל תוכנית ורק חלק מהקלט, ומחזיר תוכנית שמחכה לחלק השני. ההגדרות האלה הן הכלי להוכחות בפרק 4.</p>
-
 <h2 id="ch3-int">מפרש</h2>
 <p>מפרש מקבל תוכנית וקלט, ומספק את תוצאת ההרצה של התוכנית על הקלט.</p>
 <div class="kbox formula"><div class="kbox-h"><span>אפיון סמנטי:  <span class="ht"><bdi dir="ltr">int</bdi> היא מפרש ל-<bdi dir="ltr">S</bdi> (כתוב ב-<bdi dir="ltr">I</bdi>) אם</span></span></div><div class="kbox-b">
@@ -344,10 +342,12 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <p>נסמן <span class="ltr">q = <span class="ltr nw">⟦fix⟧(p . d)</span></span>. א. מה הדרישה מ-<bdi dir="ltr">q</bdi>? ב. חשבו:</p>
 <div class="f ltr">⟦ ⟦fix⟧ (len . nil³) ⟧ nil¹⁷ = ?</div>
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st"><div class="st-l">הדרישה מ-<bdi dir="ltr">q</bdi></div>
 <p>א. <bdi dir="ltr">q</bdi> היא תוכנית ב-<bdi dir="ltr">L</bdi> שמתעלמת מהקלט שלה ותמיד מתנהגת כמו <bdi dir="ltr">p</bdi> על <bdi dir="ltr">d</bdi>:</p>
-<div class="f ltr">∀ x :   ⟦q⟧ x = ⟦p⟧ d</div>
-<p>ב. הקלט <span class="ltr nw">nil<sup>17</sup></span> לא משנה. התוצאה היא <span class="ltr nw">⟦len⟧nil<sup>3</sup></span>. האורך של <span class="ltr nw">nil<sup>3</sup></span> הוא 3, ולכן התשובה <strong><span class="ltr nw">nil<sup>3</sup></span></strong>.</p>
-</div></details>
+<div class="f ltr">∀ x :   ⟦q⟧ x = ⟦p⟧ d</div></div>
+<div class="st"><div class="st-l">החישוב</div>
+<p>ב. הקלט <span class="ltr nw">nil<sup>17</sup></span> לא משנה. התוצאה היא <span class="ltr nw">⟦len⟧nil<sup>3</sup></span>. האורך של <span class="ltr nw">nil<sup>3</sup></span> הוא 3, ולכן התשובה <strong><span class="ltr nw">nil<sup>3</sup></span></strong>.</p></div>
+<div class="fin">התוצאה היא <bdi dir="ltr">nil³</bdi>.</div></div></details>
 </div></div>
 <h3>דרך א': לחשב מראש (לא נכון!)</h3>
 <p><bdi dir="ltr">fix</bdi> מחשבת <span class="ltr">e = <span class="ltr nw">⟦p⟧d</span></span> בעצמה, ומחזירה תוכנית שמתעלמת מהקלט ומחזירה את <bdi dir="ltr">e</bdi>:</p>
@@ -356,9 +356,10 @@ Y := "e";
 write Y</pre>
 <div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">מתי דרך א' אינה פתרון נכון?</span></span></div><div class="kbox-b">
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
 <p>כש-<bdi dir="ltr">p</bdi> <strong>לא עוצרת</strong> על <bdi dir="ltr">d</bdi>, כלומר <span class="ltr"><span class="ltr nw">⟦p⟧d = ⊥</span></span>. אז <bdi dir="ltr">fix</bdi> עצמה נתקעת בניסיון לחשב את <bdi dir="ltr">e</bdi>, ולא מחזירה שום תוכנית. האפיון דורש ש-<span class="ltr nw">⟦fix⟧(p . d)</span> תהיה מוגדרת תמיד (תוכנית <bdi dir="ltr">q</bdi> שלא עוצרת על אף קלט), אבל כאן צד שמאל אינו מוגדר כלל.</p>
-<p>לקח כללי: מטה-תוכנית שאמורה להחזיר תוכנית <strong>לא מריצה</strong> את התוכנית שקיבלה. היא עובדת על התחביר בלבד.</p>
-</div></details>
+<p>לקח כללי: מטה-תוכנית שאמורה להחזיר תוכנית <strong>לא מריצה</strong> את התוכנית שקיבלה. היא עובדת על התחביר בלבד.</p></div>
+<div class="fin">כש-<bdi dir="ltr">p</bdi> לא עוצרת על <bdi dir="ltr">d</bdi>.</div></div></details>
 </div></div>
 <h3>דרך ב': מניפולציה תחבירית (נכון)</h3>
 <p><bdi dir="ltr">fix</bdi> מייצרת תוכנית זהה ל-<bdi dir="ltr">p</bdi>, חוץ מזה שהיא תמיד רצה על <bdi dir="ltr">d</bdi> ולא על הקלט שקיבלה. אם <bdi dir="ltr">p</bdi> היא <code>read X; Cp; write Y</code>, הפלט הוא:</p>
@@ -390,11 +391,12 @@ write Q</pre>
 <div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht"><bdi dir="ltr">add</bdi> מצומצמת</span></span></div><div class="kbox-b">
 <p>תהי <bdi dir="ltr">add</bdi> התוכנית לחיבור מספרים, ו-<span class="ltr">q = <span class="ltr nw">⟦spec⟧(add . 3)</span></span>. מה האפיון של <bdi dir="ltr">q</bdi>?</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
 <div class="f ltr">⟦q⟧ d = ⟦add⟧ (3 . d)
 ⟦q⟧ n = n + 3</div>
 <p>השורה השנייה מתקיימת לכל טבעי <bdi dir="ltr">n</bdi>.</p>
-<p><bdi dir="ltr">q</bdi> היא "התוכנית שמוסיפה 3". למשל <span class="ltr"><span class="ltr nw">⟦q⟧5 = 8</span></span>.</p>
-</div></details>
+<p><bdi dir="ltr">q</bdi> היא "התוכנית שמוסיפה 3". למשל <span class="ltr"><span class="ltr nw">⟦q⟧5 = 8</span></span>.</p></div>
+<div class="fin"><bdi dir="ltr">⟦q⟧ n = n + 3</bdi></div></div></details>
 </div></div>
 <div class="kbox theory"><div class="kbox-h"><span>שימושים:  <span class="ht">קלט סטטי וקלט דינמי</span></span></div><div class="kbox-b">
 <p>ההנחה: לתוכנית יש שני סוגי קלט. את הסוג הראשון, <bdi dir="ltr">s</bdi> <bdi dir="ltr">(static)</bdi>, לא משנים לעיתים קרובות. השני הוא <bdi dir="ltr">d</bdi> <bdi dir="ltr">(dynamic)</bdi>.</p>
@@ -410,10 +412,10 @@ write Q</pre>
 q = read X; X := cons "s" X; Cp; write Y</pre>
 <p>רשמו את הטרנספורמציה בתחביר קונקרטי.</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
 <div class="f ltr">p = ((var i) Cp (var j))
 q = ((var i) (; (:= (var i) (cons (quote s) (var i))) Cp) (var j))</div>
-<p>ההבדל היחיד מהמקבע: במקום <code>(quote d)</code> מופיע <code>(cons (quote s) (var i))</code>, כך ש-<bdi dir="ltr">X</bdi> מקבל את (<bdi dir="ltr">s . d</bdi>).</p>
-</div></details>
+<p>ההבדל היחיד מהמקבע: במקום <code>(quote d)</code> מופיע <code>(cons (quote s) (var i))</code>, כך ש-<bdi dir="ltr">X</bdi> מקבל את (<bdi dir="ltr">s . d</bdi>).</p></div></div></details>
 </div></div>
 <div class="widget" id="meta">
 <h4>נסו בעצמכם: מקבע ומצמצם על תוכנית מהמעבדה</h4>
@@ -465,14 +467,14 @@ comp from S to T in M:   ⟦ ⟦comp⟧M p ⟧T  = ⟦p⟧S</div>
 <p>קודם כתבו לכל תוכנית איזו פונקציה היא מחשבת. כל ה"כוח" של כל שפה הוא רשימה קצרה של פונקציות. מטה-תוכנית עבור <bdi dir="ltr">L</bdi> הממומשת ב-<bdi dir="ltr">M</bdi> מקבלת רק את התוכניות של <bdi dir="ltr">L</bdi> (יש מעט מאוד), וצריכה להחזיר תשובה שאחת התוכניות של <bdi dir="ltr">M</bdi> יודעת לחשב.</p>
 </div></details>
 <details class="sol"><summary>שלב מקדים: מה כל תוכנית מחשבת</summary><div class="ans">
+<div class="st">
 <div class="tbl"><table>
 <tr><th>תוכנית</th><th>הפונקציה</th><th>למה</th></tr>
 <tr><td class="mono">p1</td><td>⊥ לכל קלט</td><td><bdi dir="ltr">f</bdi> קוראת לעצמה בלי תנאי עצירה: רקורסיה אינסופית</td></tr>
 <tr><td class="mono">p2</td><td>הזהות: <span class="ltr nw">x ↦ x</span></td><td><bdi dir="ltr">f</bdi> מחזירה את הקלט</td></tr>
 <tr><td class="mono">p3</td><td><span class="ltr nw">x ↦ hd x</span></td><td></td></tr>
 <tr><td class="mono">p4</td><td><span class="ltr nw">x ↦ tl x</span></td><td></td></tr>
-</table></div>
-</div></details>
+</table></div></div></div></details>
 <div class="part"><p class="ph">סעיף א: השלימו את המשפטים (20 נק', 5 לכל משפט)</p>
 <p>בכל משבצת אחת מהשפות <span class="ltr nw">L1 / L2 / L3 / L4</span>.</p>
 <ol>
@@ -483,6 +485,7 @@ comp from S to T in M:   ⟦ ⟦comp⟧M p ⟧T  = ⟦p⟧S</div>
 </ol>
 <details class="sol"><summary>רמז</summary><div class="ans"><p>התחילו מ-<bdi dir="ltr">L1</bdi>: יש בה רק תוכנית אחת, והיא מחשבת ⊥. איזו תוכנית מחזירה את <bdi dir="ltr">p1</bdi> כשהיא מקבלת את הזוג <span class="ltr nw">(p1 . d)</span>?</p></div></details>
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
 <p>תשובה אפשרית (יש עוד תשובות נכונות):</p>
 <div class="tbl"><table>
 <tr><th>#</th><th>המשפט</th><th>נימוק קצר</th></tr>
@@ -490,24 +493,24 @@ comp from S to T in M:   ⟦ ⟦comp⟧M p ⟧T  = ⟦p⟧S</div>
 <tr><td class="c">2</td><td>מצמצם עבור <bdi dir="ltr">L1</bdi> הממומש ב-<bdi dir="ltr">L3</bdi></td><td>אותו נימוק: <span class="ltr"><span class="ltr nw">⟦p1⟧(s . x) = ⊥ = ⟦p1⟧x</span></span>.</td></tr>
 <tr><td class="c">3</td><td>מפרש עבור <bdi dir="ltr">L2</bdi> הממומש ב-<bdi dir="ltr">L4</bdi></td><td>הקלט <span class="ltr nw">(p2 . d)</span>, והתשובה <span class="ltr"><span class="ltr nw">⟦p2⟧d = d</span></span>, וזה בדיוק <bdi dir="ltr">tl</bdi>. (גם "מפרש עבור <bdi dir="ltr">L1</bdi> הממומש ב-<bdi dir="ltr">L1</bdi>" נכון: <bdi dir="ltr">p1</bdi> מחזירה ⊥, כמו שצריך.)</td></tr>
 <tr><td class="c">4</td><td>קומפיילר מ-<bdi dir="ltr">L1</bdi> ל-<bdi dir="ltr">L4</bdi> הממומש ב-<bdi dir="ltr">L2</bdi></td><td><bdi dir="ltr">p1</bdi> שייכת גם ל-<bdi dir="ltr">L4</bdi>, אז הקומפיילר מחזיר את הקלט כמו שהוא, וזו הזהות.</td></tr>
-</table></div>
-</div></details>
+</table></div></div></div></details>
 </div>
 <div class="part"><p class="ph">סעיף ב: הוכיחו בקצרה את משפט 1 (5 נק')</p>
 <details class="sol"><summary>רמז</summary><div class="ans"><p>כתבו מה הקלט היחיד האפשרי של המקבע, מה <bdi dir="ltr">p3</bdi> מחזירה עליו, ובדקו שהתוצאה מקיימת את הגדרת המקבע לכל <bdi dir="ltr">x</bdi>.</p></div></details>
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st"><div class="st-l">המקבע</div>
 <p>התוכנית היחידה ב-<bdi dir="ltr">L1</bdi> היא <bdi dir="ltr">p1</bdi>, ולכן כל קלט של המקבע הוא <span class="ltr nw">(p1 . d)</span>. נשתמש ב-<bdi dir="ltr">p3</bdi>:</p>
-<div class="f ltr">⟦p3⟧ (p1 . d) = hd (p1 . d) = p1</div>
+<div class="f ltr">⟦p3⟧ (p1 . d) = hd (p1 . d) = p1</div></div>
+<div class="st"><div class="st-l">בדיקה לפי ההגדרה</div>
 <p>והתוצאה עומדת בהגדרה של מקבע, לכל <bdi dir="ltr">x</bdi>:</p>
-<div class="f ltr">⟦p1⟧ x = ⊥ = ⟦p1⟧ d</div>
-</div></details>
+<div class="f ltr">⟦p1⟧ x = ⊥ = ⟦p1⟧ d</div></div></div></details>
 </div>
 <div class="part"><p class="ph">סעיף ג: הוכיחו בקצרה את משפט 4 (5 נק')</p>
 <details class="sol"><summary>רמז</summary><div class="ans"><p>מה הקלט היחיד האפשרי של הקומפיילר? האם הוא כבר שייך לשפת היעד?</p></div></details>
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
 <p>כל קלט של הקומפיילר הוא <bdi dir="ltr">p1</bdi>. נשתמש ב-<bdi dir="ltr">p2</bdi>:</p>
-<div class="f ltr">⟦p2⟧ p1 = p1 ∈ L4-prog        ⟦p1⟧L4 = ⟦p1⟧L1</div>
-</div></details>
+<div class="f ltr">⟦p2⟧ p1 = p1 ∈ L4-prog        ⟦p1⟧L4 = ⟦p1⟧L1</div></div></div></details>
 </div>
 </div></div>
 <a class="mta-enrich" href="meta.html"><span class="dir">העשרה · עמוד עזר</span><span class="nm">משוואות מטה-תוכניות, לאט: איך קוראים את הסוגריים הסמנטיים, פירוק צעד-צעד של כל הגדרה, ובונה משוואות</span></a>
@@ -519,7 +522,6 @@ comp from S to T in M:   ⟦ ⟦comp⟧M p ⟧T  = ⟦p⟧S</div>
 </ul></div></div>
 <div class="pager" data-static=""><a class="prev" href="ch3.html">הקודם: 3.1 · קומפיילר ותיאור רקורסיבי</a><a class="next" href="ch4.html">הבא: 4.1 · היחס ⪰ וקומפילציה</a></div>
 </section>
-
 </div></main>
 </div>
 <script>
@@ -2184,5 +2186,4 @@ write X`]
 })();
 
 </script>
-
 </body></html>

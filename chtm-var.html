@@ -1,4 +1,5 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="comp" data-fam="rail" data-footer="body"></script><!-- /mta-theme -->
+<!DOCTYPE html>
+<html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="comp" data-fam="rail" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory);--surface:var(--paper)}
 .box.summary li{margin:.3em 0}
 dl.defs{font-size:16px}
@@ -22,10 +23,10 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </style>
 </head><body>
 <title>וריאציות, קידוד ושקילות לשפות · חישוביות</title>
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<meta content="cover" name="claude:viewport-fit-sides"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&amp;family=Assistant:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
 <style>
 :root{
   /* palette shared with the other summary sites (algosum / statsum / mlsum / comsum) */
@@ -295,26 +296,23 @@ table.ref td:last-child{min-width:160px}
 table.ref code{white-space:nowrap}
 table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </style>
-
-<button class="menu-btn" id="menu-btn" aria-label="תפריט">☰ פרקים</button>
-<button id="nil-btn" class="nil-float" type="button" title="לא ללחוץ">אל תלחצו</button>
+<button aria-label="תפריט" class="menu-btn" id="menu-btn">☰ פרקים</button>
+<button class="nil-float" id="nil-btn" title="לא ללחוץ" type="button">אל תלחצו</button>
 <div class="wrap" dir="rtl" lang="he">
-<aside class="rail" aria-label="ניווט">
-  <a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
-  <div class="brand-meta">MTA · סמסטר א׳ 2026</div>
-  <a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
-  <nav id="rail-nav"></nav>
-  <div class="tools">
-    <button id="open-all" type="button">פתח/סגור פתרונות</button>
-    
-  </div>
+<aside aria-label="ניווט" class="rail">
+<a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
+<div class="brand-meta">MTA · סמסטר א׳ 2026</div>
+<a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
+<nav id="rail-nav"></nav>
+<div class="tools">
+<button id="open-all" type="button">פתח/סגור פתרונות</button>
+</div>
 </aside>
 <main><div class="col">
 <section class="chapter" data-title="וריאציות, קידוד ושקילות לשפות" id="chTM">
 <div class="eyebrow">פרק 11 · מכונות טיורינג · חלק 2 מתוך 3</div>
 <h1>וריאציות, קידוד ושקילות לשפות</h1>
 <p class="hook">עוד סרטים לא מוסיפים כוח, וגם מכונה יכולה לקבל מכונה כקלט.</p><p class="klead">מכונה עם <strong><bdi dir="ltr">k</bdi> סרטים</strong> שקולה למכונה רגילה. אפשר <strong>לקודד</strong> מכונה כמחרוזת, ולכן יש <strong>מכונה אוניברסלית</strong>, שמריצה כל מכונה אחרת, כמו מפרש. <strong>השפה של מכונה</strong> היא אוסף הקלטים שהיא מקבלת. המודל שקול ל-<bdi dir="ltr">GOTO</bdi>, וכל המושגים מהפרקים הקודמים עוברים אליו.</p>
-
 <h2 id="chTM-var">וריאציות של המודל</h2>
 <p>כמו בשפות <span class="ltr">(<span class="ltr nw">WHILE ≡ WHILE1var</span>, <span class="ltr nw">F ≡ F+</span>)</span>, גם כאן מראים שווריאציות של המודל שקולות למקורי. במקום קומפיילרים, בונים לכל מכונה מכונה שקולה בווריאנט השני, ומראים <span class="ltr"><span class="ltr nw">⟦M1⟧(x) = ⟦M2⟧(x)</span></span> לכל <bdi dir="ltr">x</bdi>.</p>
 <div class="kbox theory"><div class="kbox-h"><span>וריאנט 1:  <span class="ht">הראש יכול להישאר במקום</span></span></div><div class="kbox-b">
@@ -451,8 +449,8 @@ coRE = { A ⊆ Σ* | Ā ∈ RE }</div>
 <div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">משפט הרדוקציה במודל טיורינג</span></span></div><div class="kbox-b">
 <p>הוכיחו: אם <span class="ltr"><span class="ltr nw">A ≤rec B</span></span> ו-<span class="ltr"><span class="ltr nw">B ∈ R</span></span>, אז <span class="ltr"><span class="ltr nw">A ∈ R</span></span>, הפעם במודל מכונות טיורינג.</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
-<p><bdi dir="ltr">f</bdi> מלאה וחשיבה, ולכן יש מכונה <span class="ltr nw">M<sub>f</sub></span> שמחשבת אותה ועוצרת תמיד. לפי הטענה על ראש בתחילת הפלט, אפשר להניח שבסיום הראש בתחילת <span class="ltr nw">f(x)</span>. תהי <span class="ltr nw">M<sub>B</sub></span> מכונת הכרעה ל-<bdi dir="ltr">B</bdi>. ההרכבה (מאחדים את האוטומטים ומפנים את המצבים הסופיים של <span class="ltr nw">M<sub>f</sub></span> למצב ההתחלתי של <span class="ltr nw">M<sub>B</sub></span>) עוצרת תמיד, ומגיעה ל-<bdi dir="ltr">qaccept</bdi> ⟺ <span class="ltr"><span class="ltr nw">f(x) ∈ B</span></span> ⟺ <span class="ltr"><span class="ltr nw">x ∈ A</span></span>.</p>
-</div></details>
+<div class="st">
+<p><bdi dir="ltr">f</bdi> מלאה וחשיבה, ולכן יש מכונה <span class="ltr nw">M<sub>f</sub></span> שמחשבת אותה ועוצרת תמיד. לפי הטענה על ראש בתחילת הפלט, אפשר להניח שבסיום הראש בתחילת <span class="ltr nw">f(x)</span>. תהי <span class="ltr nw">M<sub>B</sub></span> מכונת הכרעה ל-<bdi dir="ltr">B</bdi>. ההרכבה (מאחדים את האוטומטים ומפנים את המצבים הסופיים של <span class="ltr nw">M<sub>f</sub></span> למצב ההתחלתי של <span class="ltr nw">M<sub>B</sub></span>) עוצרת תמיד, ומגיעה ל-<bdi dir="ltr">qaccept</bdi> ⟺ <span class="ltr"><span class="ltr nw">f(x) ∈ B</span></span> ⟺ <span class="ltr"><span class="ltr nw">x ∈ A</span></span>.</p></div></div></details>
 </div></div>
 <div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
 <li>ראש שיכול להישאר במקום, או כמה סרטים, לא מוסיפים כוח.</li>
@@ -462,7 +460,6 @@ coRE = { A ⊆ Σ* | Ā ∈ RE }</div>
 </ul></div></div>
 <div class="pager" data-static=""><a class="prev" href="chtm.html">הקודם: 11.1 · הגדרה, חשיבות והכרעה</a><a class="next" href="chtm-exs.html">הבא: 11.3 · דוגמאות סיווג ומבחנים</a></div>
 </section>
-
 </div></main>
 </div>
 <script>
@@ -2127,5 +2124,4 @@ write X`]
 })();
 
 </script>
-
 </body></html>

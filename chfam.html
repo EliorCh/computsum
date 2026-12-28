@@ -1,4 +1,5 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="comp" data-fam="rail" data-footer="body"></script><!-- /mta-theme -->
+<!DOCTYPE html>
+<html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="comp" data-fam="rail" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory);--surface:var(--paper)}
 .box.summary li{margin:.3em 0}
 dl.defs{font-size:16px}
@@ -22,10 +23,10 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </style>
 </head><body>
 <title>בעיות הכרעה מפורסמות · חישוביות</title>
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<meta content="cover" name="claude:viewport-fit-sides"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&amp;family=Assistant:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
 <style>
 :root{
   /* palette shared with the other summary sites (algosum / statsum / mlsum / comsum) */
@@ -295,27 +296,23 @@ table.ref td:last-child{min-width:160px}
 table.ref code{white-space:nowrap}
 table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </style>
-
-<button class="menu-btn" id="menu-btn" aria-label="תפריט">☰ פרקים</button>
-<button id="nil-btn" class="nil-float" type="button" title="לא ללחוץ">אל תלחצו</button>
+<button aria-label="תפריט" class="menu-btn" id="menu-btn">☰ פרקים</button>
+<button class="nil-float" id="nil-btn" title="לא ללחוץ" type="button">אל תלחצו</button>
 <div class="wrap" dir="rtl" lang="he">
-<aside class="rail" aria-label="ניווט">
-  <a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
-  <div class="brand-meta">MTA · סמסטר א׳ 2026</div>
-  <a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
-  <nav id="rail-nav"></nav>
-  <div class="tools">
-    <button id="open-all" type="button">פתח/סגור פתרונות</button>
-    
-  </div>
+<aside aria-label="ניווט" class="rail">
+<a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
+<div class="brand-meta">MTA · סמסטר א׳ 2026</div>
+<a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
+<nav id="rail-nav"></nav>
+<div class="tools">
+<button id="open-all" type="button">פתח/סגור פתרונות</button>
+</div>
 </aside>
 <main><div class="col">
 <section class="chapter" data-title="בעיות הכרעה מפורסמות" id="chFam">
 <div class="eyebrow">פרק 12 · בעיות הכרעה מפורסמות</div>
 <h1>בעיות הכרעה מפורסמות</h1>
 <p class="hook">אי-כריעות מופיעה גם במתמטיקה "רגילה", ולא רק בשאלות על תוכניות.</p><p class="klead"><strong>משוואה דיופנטית</strong> היא משוואה בין פולינומים שמחפשים לה פתרון במספרים טבעיים. <strong>הבעיה העשירית של הילברט</strong> שאלה אם יש אלגוריתם שבודק אם יש פתרון, והתשובה היא לא. לעומת זאת <strong>אריתמטיקת פרסבורגר</strong>, שבה יש רק חיבור, כן כריעה.</p>
-
-
 <h2 id="chFam-hilbert">הבעיה העשירית של הילברט</h2>
 <div class="kbox theory"><div class="kbox-h"><span>הגדרה:  <span class="ht">משוואה דיופנטית</span></span></div><div class="kbox-b">
 <p><strong>משוואה דיופנטית</strong> היא משוואה אלגברית (שוויון בין שני פולינומים) עם מקדמים טבעיים בלבד, שמחפשים לה פתרון בטבעיים.</p>
@@ -338,17 +335,26 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <div class="part"><p class="ph">משוואה 1</p>
 <div class="f ltr">x² + y² = z²</div>
 <details class="sol"><summary>רמז</summary><div class="ans"><p>נסו מספרים קטנים. האם 0 מותר?</p></div></details>
-<details class="sol"><summary>פתרון</summary><div class="ans"><p><strong>כן.</strong> למשל <span class="ltr nw">x = 3, y = 4, z = 5</span> (וגם <span class="ltr nw">x = y = z = 0</span>).</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
+<p>למשל <span class="ltr nw">x = 3, y = 4, z = 5</span> (וגם <span class="ltr nw">x = y = z = 0</span>).</p></div>
+<div class="fin">כן.</div></div></details>
 </div>
 <div class="part"><p class="ph">משוואה 2</p>
 <div class="f ltr">2x + 4y = 7</div>
 <details class="sol"><summary>רמז</summary><div class="ans"><p>מה הזוגיות של כל אגף?</p></div></details>
-<details class="sol"><summary>פתרון</summary><div class="ans"><p><strong>לא.</strong> אגף שמאל תמיד זוגי ו-7 אי-זוגי. שימו לב שהאלגוריתם מ-<span class="ltr"><span class="ltr nw">DA ∈ RE</span></span> לא היה מגלה את זה: הוא היה רץ לנצח. הנימוק כאן ספציפי למשוואה הזאת, ו-<bdi dir="ltr">MRDP</bdi> אומר שאין נימוק כזה שעובד לכל המשוואות.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
+<p>אגף שמאל תמיד זוגי ו-7 אי-זוגי. שימו לב שהאלגוריתם מ-<span class="ltr"><span class="ltr nw">DA ∈ RE</span></span> לא היה מגלה את זה: הוא היה רץ לנצח. הנימוק כאן ספציפי למשוואה הזאת, ו-<bdi dir="ltr">MRDP</bdi> אומר שאין נימוק כזה שעובד לכל המשוואות.</p></div>
+<div class="fin">לא.</div></div></details>
 </div>
 <div class="part"><p class="ph">משוואה 3</p>
 <div class="f ltr">x² = 2</div>
 <details class="sol"><summary>רמז</summary><div class="ans"><p>בין אילו שני ריבועים נמצא 2?</p></div></details>
-<details class="sol"><summary>פתרון</summary><div class="ans"><p><strong>לא.</strong> <span class="ltr">1² = <span class="ltr nw">1 &lt; 2 &lt; 4 = 2</span>²</span>.</p></div></details>
+<details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
+<p><span class="ltr">1² = <span class="ltr nw">1 &lt; 2 &lt; 4 = 2</span>²</span>.</p></div>
+<div class="fin">לא.</div></div></details>
 </div>
 </div></div>
 <h2 id="chFam-pres">אריתמטיקת פרסבורגר</h2>
@@ -384,12 +390,16 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">מה אפשר להוכיח?</span></span></div><div class="kbox-b">
 <p>במערכת שלמעלה: האם <bdi dir="ltr">abbabaab</bdi> ניתנת להוכחה? האם <bdi dir="ltr">abab</bdi> ניתנת להוכחה?</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st"><div class="st-l">מה אפשר להוכיח</div>
 <p>כלל ההיסק מכפיל את האורך, ולכן כל מחרוזת שניתנת להוכחה היא באורך שהוא חזקה של 2. מכל אורך יש בדיוק אחת:</p>
-<div class="f ltr">a  →  ab  →  abba  →  abbabaab  →  abbabaabbaababba  → …</div>
-<p><strong>abbabaab:</strong> כן, זה הצעד השלישי (<bdi dir="ltr">abba</bdi> ועוד המשלימה <bdi dir="ltr">baab</bdi>).</p>
-<p><strong>abab:</strong> לא. באורך 4 המחרוזת היחידה שניתנת להוכחה היא <bdi dir="ltr">abba</bdi>.</p>
-<p>(כאן <span class="ltr nw">Pr(P)</span> כריעה: בונים את המחרוזת שבאורך המתאים ומשווים. הטענה הבאה אומרת שבמערכות "עשירות" זה לא תמיד אפשרי.)</p>
-</div></details>
+<div class="f ltr">a  →  ab  →  abba  →  abbabaab  →  abbabaabbaababba  → …</div></div>
+<div class="st"><div class="st-l">abbabaab</div>
+<p>כן, זה הצעד השלישי (<bdi dir="ltr">abba</bdi> ועוד המשלימה <bdi dir="ltr">baab</bdi>).</p></div>
+<div class="st"><div class="st-l">abab</div>
+<p>לא. באורך 4 המחרוזת היחידה שניתנת להוכחה היא <bdi dir="ltr">abba</bdi>.</p></div>
+<div class="st">
+<p>(כאן <span class="ltr nw">Pr(P)</span> כריעה: בונים את המחרוזת שבאורך המתאים ומשווים. הטענה הבאה אומרת שבמערכות "עשירות" זה לא תמיד אפשרי.)</p></div>
+<div class="fin"><bdi dir="ltr">abbabaab</bdi> ניתנת להוכחה, ו-<bdi dir="ltr">abab</bdi> לא.</div></div></details>
 </div></div>
 <div class="kbox theory"><div class="kbox-h"><span>טענה:  <span class="ht">הוכחות הן כריעות-חלקית</span></span></div><div class="kbox-b">
 <p>אם <bdi dir="ltr">P</bdi> מערכת הוכחה אפקטיבית, אז</p>
@@ -413,7 +423,6 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </div></div>
 <div class="pager" data-static=""><a class="prev" href="chtm-exs.html">הקודם: 11.3 · דוגמאות סיווג ומבחנים</a><a class="next" href="sum-decide.html">הבא: 📌 סיכום: חשיבות והכרעה</a></div>
 </section>
-
 </div></main>
 </div>
 <script>
@@ -2078,5 +2087,4 @@ write X`]
 })();
 
 </script>
-
 </body></html>

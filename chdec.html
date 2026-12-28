@@ -1,4 +1,5 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="comp" data-fam="rail" data-footer="body"></script><!-- /mta-theme -->
+<!DOCTYPE html>
+<html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="comp" data-fam="rail" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory);--surface:var(--paper)}
 .box.summary li{margin:.3em 0}
 dl.defs{font-size:16px}
@@ -22,10 +23,10 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </style>
 </head><body>
 <title>בעיות הכרעה והמחלקה R · חישוביות</title>
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<meta content="cover" name="claude:viewport-fit-sides"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&amp;family=Assistant:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
 <style>
 :root{
   /* palette shared with the other summary sites (algosum / statsum / mlsum / comsum) */
@@ -295,19 +296,17 @@ table.ref td:last-child{min-width:160px}
 table.ref code{white-space:nowrap}
 table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </style>
-
-<button class="menu-btn" id="menu-btn" aria-label="תפריט">☰ פרקים</button>
-<button id="nil-btn" class="nil-float" type="button" title="לא ללחוץ">אל תלחצו</button>
+<button aria-label="תפריט" class="menu-btn" id="menu-btn">☰ פרקים</button>
+<button class="nil-float" id="nil-btn" title="לא ללחוץ" type="button">אל תלחצו</button>
 <div class="wrap" dir="rtl" lang="he">
-<aside class="rail" aria-label="ניווט">
-  <a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
-  <div class="brand-meta">MTA · סמסטר א׳ 2026</div>
-  <a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
-  <nav id="rail-nav"></nav>
-  <div class="tools">
-    <button id="open-all" type="button">פתח/סגור פתרונות</button>
-    
-  </div>
+<aside aria-label="ניווט" class="rail">
+<a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
+<div class="brand-meta">MTA · סמסטר א׳ 2026</div>
+<a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
+<nav id="rail-nav"></nav>
+<div class="tools">
+<button id="open-all" type="button">פתח/סגור פתרונות</button>
+</div>
 </aside>
 <script>(function(){var M={"chDec-RE": "chdec-re", "chDec-closure": "chdec-re", "chDec-dovetail": "chdec-dovetail", "dove": "chdec-dovetail", "dv-mode": "chdec-dovetail", "dv-reset": "chdec-dovetail", "dv-next": "chdec-dovetail", "dv-round": "chdec-dovetail", "dv-svg": "chdec-dovetail", "dv-msg": "chdec-dovetail", "chDec-coRE": "chdec-dovetail", "chDec-examples": "chdec-dovetail", "chDec-exams": "chdec-dovetail"};var h=decodeURIComponent(location.hash.slice(1));if(M[h])location.replace(M[h]+".html#"+h);})();</script>
 <main><div class="col">
@@ -315,8 +314,6 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <div class="chaprow"><div class="eyebrow">פרק 9 · בעיות הכרעה: <bdi dir="ltr">R, RE, coRE</bdi> · חלק 1 מתוך 3</div><p class="src">מצגת 9 + <bdi dir="ltr">comp-8</bdi> · בספר פרקים 9–10</p></div>
 <h1>בעיות הכרעה והמחלקה <bdi dir="ltr">R</bdi></h1>
 <p class="hook">בעיה של "כן או לא" היא פשוט קבוצה: כל הקלטים שהתשובה עליהם היא כן.</p><p class="klead"><strong>הפונקציה האופיינית</strong> של קבוצה מחזירה <bdi dir="ltr">true</bdi> על איבר שלה ו-<bdi dir="ltr">false</bdi> על כל השאר. אם יש תוכנית שמחשבת אותה, ותמיד עוצרת, הקבוצה <strong>כריעה</strong>. המחלקה <strong><bdi dir="ltr">R</bdi></strong> היא אוסף כל הקבוצות הכריעות.</p>
-
-
 <h2 id="chDec-def">בעיית הכרעה</h2>
 <p><strong>הגדרה:</strong> בעיית הכרעה היא בעיה שבה הפלט הנדרש הוא "כן" או "לא".</p>
 <div class="tbl"><table>
@@ -350,10 +347,10 @@ HALT_L = { (p . d) | ⟦p⟧L d↓ }</div>
 <div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">אפיון של תוכנית הכרעה</span></span></div><div class="kbox-b">
 <p>תוכנית <bdi dir="ltr">p</bdi> שמחשבת את פונקציית ההכרעה של <bdi dir="ltr">A</bdi> נקראת <strong>תוכנית הכרעה</strong>, ואומרים ש-<bdi dir="ltr">p</bdi> מכריעה את <bdi dir="ltr">A</bdi>. כתבו אפיון פונקציונלי עבור <bdi dir="ltr">p</bdi>.</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
 <div class="f ltr">∀ d ∈ D :   ⟦p⟧d = true     if d ∈ A
             ⟦p⟧d = false    if d ∉ A</div>
-<p>בפרט <bdi dir="ltr">p</bdi> <strong>עוצרת על כל קלט</strong>.</p>
-</div></details>
+<p>בפרט <bdi dir="ltr">p</bdi> <strong>עוצרת על כל קלט</strong>.</p></div></div></details>
 </div></div>
 <h2 id="chDec-R">המחלקה <bdi dir="ltr">R</bdi>: בעיות כריעות</h2>
 <div class="kbox theory"><div class="kbox-h"><span>הגדרה:  <span class="ht">כריעה</span></span></div><div class="kbox-b">
@@ -365,6 +362,7 @@ HALT_L = { (p . d) | ⟦p⟧L d↓ }</div>
 <div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">דוגמאות פשוטות</span></span></div><div class="kbox-b">
 <p>הוכיחו: <span class="ltr"><span class="ltr nw">D ∈ R</span>, <span class="ltr nw">∅ ∈ R</span></span>, ו-<span class="ltr nw">{nil, nil<sup>8</sup>} ∈ R</span>.</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
 <ul>
 <li><span class="ltr"><span class="ltr nw">D ∈ R</span></span>: <code>read X; Y := true; write Y</code>.</li>
 <li><span class="ltr"><span class="ltr nw">∅ ∈ R</span></span>: <code>read X; Y := false; write Y</code>.</li>
@@ -376,8 +374,7 @@ case X of
   8   =&gt; Y := true
   Z   =&gt; Y := false
 write Y</pre>
-<p><bdi dir="ltr">D</bdi> ו-∅ נקראות <strong>הבעיות הטריוויאליות</strong>.</p>
-</div></details>
+<p><bdi dir="ltr">D</bdi> ו-∅ נקראות <strong>הבעיות הטריוויאליות</strong>.</p></div></div></details>
 </div></div>
 <div class="kbox theory"><div class="kbox-h"><span>משפט:  <span class="ht">כל קבוצה סופית כריעה</span></span></div><div class="kbox-b">
 <p><strong>הוכחה:</strong> אם <bdi dir="ltr">A</bdi> סופית, אפשר לרשום אותה <span class="ltr nw">A = {d1, …, dn}</span>. תוכנית ההכרעה:</p>
@@ -415,14 +412,17 @@ write Y</pre>
 2.  TH    = { (p d n) | p ∈ GOTO-prog,  ⟦p⟧d↓,  time_p(d) ≤ n }     (timed halting)</div>
 <p>האם הן כריעות?</p>
 <details class="sol"><summary>פתרון: <span class="ltr nw">TH ∈ R</span></summary><div class="ans">
-<p><strong>תוכנית ההכרעה:</strong> מריצים את <bdi dir="ltr">p</bdi> על <bdi dir="ltr">d</bdi> במפרש <bdi dir="ltr">GOTO</bdi> מפרק 5 (<a href="ch5-int.html#ch5-int">המפרש</a>), עם מונה צעדים <bdi dir="ltr">c</bdi>:</p>
+<div class="st"><div class="st-l">תוכנית ההכרעה</div>
+<p>מריצים את <bdi dir="ltr">p</bdi> על <bdi dir="ltr">d</bdi> במפרש <bdi dir="ltr">GOTO</bdi> מפרק 5 (<a href="ch5-int.html#ch5-int">המפרש</a>), עם מונה צעדים <bdi dir="ltr">c</bdi>:</p>
 <ul>
 <li>כל הוראה שמתבצעת מגדילה את <bdi dir="ltr">c</bdi> ב-1.</li>
 <li>אם <bdi dir="ltr">p</bdi> סיימה כש-<span class="ltr nw">c ≤ n</span>, מחזירים <bdi dir="ltr">true</bdi>. מה ש-<bdi dir="ltr">p</bdi> החזירה לא משנה.</li>
 <li>אם <bdi dir="ltr">c</bdi> הגיע ל-<span class="ltr nw">n+1</span> לפני ש-<bdi dir="ltr">p</bdi> סיימה, מחזירים <bdi dir="ltr">false</bdi>. אז כבר לא משנה אם <bdi dir="ltr">p</bdi> תעצור בהמשך.</li>
-</ul>
-<p><strong>למה היא עוצרת תמיד:</strong> הסימולציה מבצעת לכל היותר <span class="ltr nw">n+1</span> צעדים. זה ההבדל מ-<bdi dir="ltr">HALT</bdi>, ואפשר לקרוא לו <strong>"נקודת החלטה":</strong> ב-<bdi dir="ltr">HALT</bdi>, כל עוד התוכנית רצה, אי אפשר לדעת אם היא לא תעצור לעולם או שעוד לא חיכינו מספיק. ב-<bdi dir="ltr">TH</bdi>, ברגע שהמונה עבר את <bdi dir="ltr">n</bdi>, ההמשך כבר לא משנה.</p>
-<p><strong>הרצה יבשה.</strong> התוכנית מוחקת את הקלט איבר אחרי איבר (<span class="ltr nw">m = 3</span>, וקפיצה ל-4 היא סיום):</p>
+</ul></div>
+<div class="st"><div class="st-l">למה היא עוצרת תמיד</div>
+<p>הסימולציה מבצעת לכל היותר <span class="ltr nw">n+1</span> צעדים. זה ההבדל מ-<bdi dir="ltr">HALT</bdi>, ואפשר לקרוא לו <strong>"נקודת החלטה":</strong> ב-<bdi dir="ltr">HALT</bdi>, כל עוד התוכנית רצה, אי אפשר לדעת אם היא לא תעצור לעולם או שעוד לא חיכינו מספיק. ב-<bdi dir="ltr">TH</bdi>, ברגע שהמונה עבר את <bdi dir="ltr">n</bdi>, ההמשך כבר לא משנה.</p></div>
+<div class="st"><div class="st-l">הרצה יבשה</div>
+<p>התוכנית מוחקת את הקלט איבר אחרי איבר (<span class="ltr nw">m = 3</span>, וקפיצה ל-4 היא סיום):</p>
 <pre class="wh">read X;
 1: if X then 2 else 4
 2: X := tl X
@@ -440,51 +440,62 @@ write X</pre>
 <tr><td>7</td><td>1</td><td class="mono">nil</td><td><span class="ltr nw">X = nil</span>, ל-4 (סיום)</td></tr>
 </table></div>
 <div class="f ltr fl">time_p((nil nil)) = 7
-in general:  time_p(d) = 3·#d + 1</div>
+in general:  time_p(d) = 3·#d + 1</div></div>
+<div class="st"><div class="st-l">שלוש שאילתות</div>
 <p>שלוש שאילתות:</p>
 <div class="f ltr fl">(p (nil nil) 7)   :  p ends with c = 7,  7 ≤ 7            ⟹  true
 (p (nil nil) 6)   :  step 7 gives c = 7 = n+1, p not done  ⟹  false
-(p (nil nil) 100) :  p ends with c = 7 ≤ 100               ⟹  true</div>
+(p (nil nil) 100) :  p ends with c = 7 ≤ 100               ⟹  true</div></div>
+<div class="st"><div class="st-l">תוכנית שלא עוצרת</div>
 <p>ועל תוכנית שלא עוצרת, <code>read X; 1: if X then 1 else 1; write X</code>, עם <span class="ltr nw">n = 3</span>:</p>
 <div class="f ltr fl">c = 1, 2, 3  :  still running
 c = 4 = n+1  :  return false      (only 4 steps were simulated)</div>
-<p>(ספירת הצעדים נבדקה בסימולציה: על קלטים באורך 0 עד 4 יוצא <span class="ltr nw">1, 4, 7, 10, 13</span>.)</p>
-</div></details>
+<p>(ספירת הצעדים נבדקה בסימולציה: על קלטים באורך 0 עד 4 יוצא <span class="ltr nw">1, 4, 7, 10, 13</span>.)</p></div>
+<div class="fin"><bdi dir="ltr">TH ∈ R</bdi></div></div></details>
 <details class="sol"><summary>פתרון: <span class="ltr nw">HALT∧ ∉ R</span>, הוכחה מלאה</summary><div class="ans">
+<div class="st"><div class="st-l">הרעיון</div>
 <p>זה אותו תהליך כמו בהוכחות על פונקציות לא חשיבות: מניחים בשלילה שיש תוכנית הכרעה, בונים ממנה תוכנית שמכריעה בעיה שכבר ידוע שאינה כריעה, ומקבלים סתירה. כאן הבעיה הידועה היא <bdi dir="ltr">HALT</bdi>, כי זו הבעיה הלא-כריעה היחידה שאנחנו מכירים בשלב הזה. (בפרק 10 זה ייקרא <a href="chred.html#chRed-what">רדוקציה</a>.)</p>
 <div class="f ltr fl">HALT∧ = { (p q d) | ⟦p⟧d↓  and  ⟦q⟧d↓ }
-HALT  = { (p . d) | ⟦p⟧d↓ }</div>
-<p><strong>שלב 1, הנחה בשלילה:</strong> נניח ש-<span class="ltr nw">HALT∧ ∈ R</span>. אז יש תוכנית <bdi dir="ltr">H</bdi> שמכריעה אותה:</p>
+HALT  = { (p . d) | ⟦p⟧d↓ }</div></div>
+<div class="st"><div class="st-l">שלב 1, הנחה בשלילה</div>
+<p>נניח ש-<span class="ltr nw">HALT∧ ∈ R</span>. אז יש תוכנית <bdi dir="ltr">H</bdi> שמכריעה אותה:</p>
 <div class="f ltr fl">⟦H⟧(p q d) = true     if ⟦p⟧d↓ and ⟦q⟧d↓
-⟦H⟧(p q d) = false    otherwise</div>
-<p><strong>שלב 2, בונים <bdi dir="ltr">H'</bdi></strong> שקוראת ל-<bdi dir="ltr">H</bdi> ומכריעה את <bdi dir="ltr">HALT</bdi>. הרעיון: שמים את אותה תוכנית <bdi dir="ltr">p</bdi> בשני המקומות הראשונים.</p>
+⟦H⟧(p q d) = false    otherwise</div></div>
+<div class="st"><div class="st-l">שלב 2, בונים <bdi dir="ltr">H'</bdi></div>
+<p>שקוראת ל-<bdi dir="ltr">H</bdi> ומכריעה את <bdi dir="ltr">HALT</bdi>. הרעיון: שמים את אותה תוכנית <bdi dir="ltr">p</bdi> בשני המקומות הראשונים.</p>
 <pre class="wh">read X;                              // X = (p . d)
 P := hd X;
 D := tl X;
 T := cons P (cons P (cons D nil));   // T = (p p d)
 Y := H(T);                           // quotation of H
-write Y</pre>
-<p><strong>שלב 3, <bdi dir="ltr">H'</bdi> עוצרת תמיד:</strong> לפני הקריאה ל-<bdi dir="ltr">H</bdi> יש מספר קבוע של פקודות, ו-<bdi dir="ltr">H</bdi> עוצרת על כל קלט, כי היא תוכנית הכרעה.</p>
-<p><strong>שלב 4, הכיוון של <bdi dir="ltr">true</bdi>:</strong></p>
+write Y</pre></div>
+<div class="st"><div class="st-l">שלב 3, <bdi dir="ltr">H'</bdi> עוצרת תמיד</div>
+<p>לפני הקריאה ל-<bdi dir="ltr">H</bdi> יש מספר קבוע של פקודות, ו-<bdi dir="ltr">H</bdi> עוצרת על כל קלט, כי היא תוכנית הכרעה.</p></div>
+<div class="st"><div class="st-l">שלב 4, הכיוון של <bdi dir="ltr">true</bdi></div>
 <div class="f ltr fl">⟦H'⟧(p . d) = true
   ⟺  ⟦H⟧(p p d) = true
   ⟺  ⟦p⟧d↓  and  ⟦p⟧d↓
   ⟺  ⟦p⟧d↓
-  ⟺  (p . d) ∈ HALT</div>
-<p><strong>שלב 5, הכיוון של <bdi dir="ltr">false</bdi>.</strong> לא מספיק להראות ש-<bdi dir="ltr">H'</bdi> מחזירה <bdi dir="ltr">true</bdi> כשצריך. צריך גם להראות שכשהיא מחזירה <bdi dir="ltr">false</bdi>, הזוג באמת לא ב-<bdi dir="ltr">HALT</bdi>:</p>
+  ⟺  (p . d) ∈ HALT</div></div>
+<div class="st"><div class="st-l">שלב 5, הכיוון של <bdi dir="ltr">false</bdi></div>
+<p>לא מספיק להראות ש-<bdi dir="ltr">H'</bdi> מחזירה <bdi dir="ltr">true</bdi> כשצריך. צריך גם להראות שכשהיא מחזירה <bdi dir="ltr">false</bdi>, הזוג באמת לא ב-<bdi dir="ltr">HALT</bdi>:</p>
 <div class="f ltr fl">⟦H'⟧(p . d) = false
   ⟺  ⟦H⟧(p p d) = false
   ⟺  not( ⟦p⟧d↓  and  ⟦p⟧d↓ )
   ⟺  ⟦p⟧d↑
-  ⟺  (p . d) ∉ HALT</div>
-<p><strong>שלב 6, סתירה:</strong> <bdi dir="ltr">H'</bdi> מכריעה את <bdi dir="ltr">HALT</bdi>, אבל <span class="ltr nw">HALT ∉ R</span>. לכן ההנחה שגויה, ו-<span class="ltr nw">HALT∧ ∉ R</span>. ∎</p>
-<p><strong>איפה הסתירה:</strong> בקיום של <bdi dir="ltr">H</bdi>. התוכנית <bdi dir="ltr">H'</bdi> עצמה חוקית, היא רק "קוראת ל-<bdi dir="ltr">H</bdi>". זו אותה נקודה כמו ב-<a href="chcomp-halt.html#chComp-indirect">הוכחה בדרך השלילה</a>.</p>
-<p>עם זאת, <span class="ltr nw">HALT∧ ∈ RE</span>, כפי שנראה בהמשך הפרק (<a href="chdec-re.html#chDec-closure">סגירות לחיתוך</a>).</p>
-</div></details>
+  ⟺  (p . d) ∉ HALT</div></div>
+<div class="st"><div class="st-l">שלב 6, סתירה</div>
+<p><bdi dir="ltr">H'</bdi> מכריעה את <bdi dir="ltr">HALT</bdi>, אבל <span class="ltr nw">HALT ∉ R</span>. לכן ההנחה שגויה, ו-<span class="ltr nw">HALT∧ ∉ R</span>. ∎</p></div>
+<div class="st"><div class="st-l">איפה הסתירה</div>
+<p>בקיום של <bdi dir="ltr">H</bdi>. התוכנית <bdi dir="ltr">H'</bdi> עצמה חוקית, היא רק "קוראת ל-<bdi dir="ltr">H</bdi>". זו אותה נקודה כמו ב-<a href="chcomp-halt.html#chComp-indirect">הוכחה בדרך השלילה</a>.</p>
+<p>עם זאת, <span class="ltr nw">HALT∧ ∈ RE</span>, כפי שנראה בהמשך הפרק (<a href="chdec-re.html#chDec-closure">סגירות לחיתוך</a>).</p></div>
+<div class="fin"><bdi dir="ltr">HALT∧ ∉ R</bdi></div></div></details>
 <details class="sol"><summary>ובשפה שאינה מ"ס?</summary><div class="ans">
-<p>שאלה מ-<bdi dir="ltr">comp-8</bdi>: האם בעיית העצירה עבור שפה שאינה בהכרח מ"ס לא כריעה? <strong>לא בהכרח.</strong> למשל ב-<bdi dir="ltr">NOLOOP</bdi> כל תוכנית עוצרת, ולכן <span class="ltr nw">HALT<sub>NOLOOP</sub></span> היא כל הזוגות, וכריעה.</p>
-<p><strong>מוסכמה:</strong> כשכותבים <bdi dir="ltr">HALT</bdi> בלי אינדקס, מתכוונים לשפה מלאה-סבירה כלשהי.</p>
-</div></details>
+<div class="st">
+<p>שאלה מ-<bdi dir="ltr">comp-8</bdi>: האם בעיית העצירה עבור שפה שאינה בהכרח מ"ס לא כריעה? <strong>לא בהכרח.</strong> למשל ב-<bdi dir="ltr">NOLOOP</bdi> כל תוכנית עוצרת, ולכן <span class="ltr nw">HALT<sub>NOLOOP</sub></span> היא כל הזוגות, וכריעה.</p></div>
+<div class="st"><div class="st-l">מוסכמה</div>
+<p>כשכותבים <bdi dir="ltr">HALT</bdi> בלי אינדקס, מתכוונים לשפה מלאה-סבירה כלשהי.</p></div>
+<div class="fin">לא בהכרח.</div></div></details>
 </div></div>
 <div class="kbox warn"><div class="kbox-h"><span>טעות נפוצה:  <span class="ht">"עצירה" בהגדרה לא אומרת "לא ב-<bdi dir="ltr">R</bdi>"</span></span></div><div class="kbox-b">
 <p>המסקנה: גם כשבהגדרה של קבוצה כתובה עצירה, היא לא בהכרח לא כריעה. ב-<bdi dir="ltr">TH</bdi> מופיעה עצירה, ובכל זאת <span class="ltr nw">TH ∈ R</span>, כי החסם <bdi dir="ltr">n</bdi> נותן נקודת החלטה.</p>
@@ -498,7 +509,6 @@ write Y</pre>
 </ul></div></div>
 <div class="pager" data-static=""><a class="prev" href="chcomp-exams.html">הקודם: 8.4 · מבחני עבר</a><a class="next" href="chdec-re.html">הבא: 9.2 · RE ותכונות סגירות</a></div>
 </section>
-
 </div></main>
 </div>
 <script>
@@ -2163,5 +2173,4 @@ write X`]
 })();
 
 </script>
-
 </body></html>

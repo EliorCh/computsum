@@ -1,4 +1,5 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="comp" data-fam="rail" data-footer="body"></script><!-- /mta-theme -->
+<!DOCTYPE html>
+<html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="comp" data-fam="rail" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory);--surface:var(--paper)}
 .box.summary li{margin:.3em 0}
 dl.defs{font-size:16px}
@@ -22,10 +23,10 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </style>
 </head><body>
 <title>מתי שפה חזקה לפחות כמו שפה אחרת · חישוביות</title>
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<meta content="cover" name="claude:viewport-fit-sides"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&amp;family=Assistant:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
 <style>
 :root{
   /* palette shared with the other summary sites (algosum / statsum / mlsum / comsum) */
@@ -295,19 +296,17 @@ table.ref td:last-child{min-width:160px}
 table.ref code{white-space:nowrap}
 table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </style>
-
-<button class="menu-btn" id="menu-btn" aria-label="תפריט">☰ פרקים</button>
-<button id="nil-btn" class="nil-float" type="button" title="לא ללחוץ">אל תלחצו</button>
+<button aria-label="תפריט" class="menu-btn" id="menu-btn">☰ פרקים</button>
+<button class="nil-float" id="nil-btn" title="לא ללחוץ" type="button">אל תלחצו</button>
 <div class="wrap" dir="rtl" lang="he">
-<aside class="rail" aria-label="ניווט">
-  <a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
-  <div class="brand-meta">MTA · סמסטר א׳ 2026</div>
-  <a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
-  <nav id="rail-nav"></nav>
-  <div class="tools">
-    <button id="open-all" type="button">פתח/סגור פתרונות</button>
-    
-  </div>
+<aside aria-label="ניווט" class="rail">
+<a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
+<div class="brand-meta">MTA · סמסטר א׳ 2026</div>
+<a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
+<nav id="rail-nav"></nav>
+<div class="tools">
+<button id="open-all" type="button">פתח/סגור פתרונות</button>
+</div>
 </aside>
 <script>(function(){var M={"ch4-int": "ch4-int", "ch4-futamura": "ch4-int", "ch4-exams": "ch4-int"};var h=decodeURIComponent(location.hash.slice(1));if(M[h])location.replace(M[h]+".html#"+h);})();</script>
 <main><div class="col">
@@ -315,8 +314,6 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <div class="chaprow"><div class="eyebrow">פרק 4 · השוואה בין שפות · חלק 1 מתוך 2</div><p class="src">מצגת 4 · בספר פרק 4</p></div>
 <h1>מתי שפה חזקה לפחות כמו שפה אחרת</h1>
 <p class="hook">מה בדיוק אומר המשפט "שפה אחת חזקה יותר משפה אחרת"?</p><p class="klead">שפה <strong>חזקה לפחות כמו</strong> שפה אחרת אם היא יכולה לחשב כל פונקציה שהשנייה יכולה. אם זה נכון בשני הכיוונים, השפות <strong>שקולות</strong>. מוכיחים את זה בעזרת <strong>קומפיילר</strong> מהשפה השנייה לראשונה. גם מפרש יכול לעזור, אבל לא תמיד.</p>
-
-
 <h2 id="ch4-def">ההגדרות</h2>
 <div class="kbox theory"><div class="kbox-h"><span>הגדרה:  <span class="ht">פונקציה ניתנת לחישוב בשפה</span></span></div><div class="kbox-b">
 <p>פונקציה חלקית <bdi dir="ltr">f</bdi> <strong>ניתנת לחישוב</strong> <bdi dir="ltr">(computable)</bdi> בשפה <bdi dir="ltr">L</bdi> אם קיימת תוכנית <bdi dir="ltr">p</bdi> ב-<bdi dir="ltr">L</bdi> כך ש:</p>
@@ -333,23 +330,24 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">ניסוח עם תוכניות</span></span></div><div class="kbox-b">
 <p>נסחו את <span class="ltr">L1 <span class="ltr nw">⪰</span> L2</span> בעזרת תוכניות במקום פונקציות.</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
 <p>לכל תוכנית <span class="ltr nw">p<sub>2</sub></span> ב-<bdi dir="ltr">L2</bdi> קיימת תוכנית <span class="ltr nw">p<sub>1</sub></span> ב-<bdi dir="ltr">L1</bdi> כך ש-</p>
 <div class="f ltr">∀ p2 ∈ L2-prog  ∃ p1 ∈ L1-prog :   ⟦p1⟧<sup>L1</sup> = ⟦p2⟧<sup>L2</sup></div>
-<p>בדרך כלל: הניסוח עם תוכניות נוח להוכחות <strong>קונסטרוקטיביות</strong> שהיחס מתקיים (בונים <span class="ltr nw">p<sub>1</sub></span>). הניסוח עם פונקציות נוח להוכחות <strong>שליליות</strong> (מראים פונקציה אחת שאין לה תוכנית).</p>
-</div></details>
+<p>בדרך כלל: הניסוח עם תוכניות נוח להוכחות <strong>קונסטרוקטיביות</strong> שהיחס מתקיים (בונים <span class="ltr nw">p<sub>1</sub></span>). הניסוח עם פונקציות נוח להוכחות <strong>שליליות</strong> (מראים פונקציה אחת שאין לה תוכנית).</p></div></div></details>
 </div></div>
 <h2 id="ch4-ex1">דוגמה 1: שפות שאינן ברות-השוואה</h2>
 <p>תהי <bdi dir="ltr">L1</bdi> שפה עם תוכנית אחת בלבד, <span class="ltr nw">p<sub>1</sub></span>, שהסמנטיקה שלה היא הזהות: <span class="ltr"><span class="ltr nw">⟦p1⟧d = d</span></span>. ותהי <bdi dir="ltr">L2</bdi> שפה עם תוכנית אחת בלבד, <span class="ltr nw">p<sub>2</sub></span>, ששקולה לתוכנית ה-<bdi dir="ltr">WHILE</bdi>:</p>
 <pre class="wh">read X; Y := tl X; write Y</pre>
 <div class="kbox exercise"><div class="kbox-h"><span>הוכחה:  <span class="ht">אף אחד מהיחסים לא מתקיים</span></span></div><div class="kbox-b">
 <details class="sol"><summary>הוכחה</summary><div class="ans">
+<div class="st">
 <p>בכל שפה יש פונקציה חשיבה אחת בלבד, ולכן מספיק להשוות שתי פונקציות.</p>
 <ul>
 <li><strong><span class="ltr">L1 <span class="ltr nw">⪰</span> L2</span> לא מתקיים:</strong> הפונקציה <bdi dir="ltr">tl</bdi> חשיבה ב-<bdi dir="ltr">L2</bdi>, אבל הפונקציה היחידה ב-<bdi dir="ltr">L1</bdi> היא הזהות, ו-<bdi dir="ltr">tl</bdi> ≠ זהות. למשל <span class="ltr nw">tl(nil.nil) = nil</span>, אבל הזהות מחזירה (<bdi dir="ltr">nil.nil</bdi>).</li>
 <li><strong><span class="ltr">L2 <span class="ltr nw">⪰</span> L1</span> לא מתקיים:</strong> הזהות חשיבה ב-<bdi dir="ltr">L1</bdi>, והפונקציה היחידה ב-<bdi dir="ltr">L2</bdi> היא <bdi dir="ltr">tl</bdi>, שונה ממנה מאותה סיבה.</li>
 </ul>
-<p>מסקנה: היחס <span class="ltr nw">⪰</span> אינו יחס סדר מלא. יש זוגות שפות שאי אפשר להשוות.</p>
-</div></details>
+<p>מסקנה: היחס <span class="ltr nw">⪰</span> אינו יחס סדר מלא. יש זוגות שפות שאי אפשר להשוות.</p></div>
+<div class="fin">אף אחד מהיחסים לא מתקיים.</div></div></details>
 </div></div>
 <h2 id="ch4-ex2">דוגמה <bdi dir="ltr">2</bdi>: <bdi dir="ltr">NOLOOP</bdi></h2>
 <p><bdi dir="ltr">NOLOOP</bdi> זהה ל-<bdi dir="ltr">WHILE</bdi> בתחביר ובסמנטיקה, רק בלי פקודת לולאה.</p>
@@ -358,11 +356,14 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">האם <span class="ltr">NOLOOP <span class="ltr nw">⪰</span> WHILE</span>?</span></span></div><div class="kbox-b">
 <details class="sol"><summary>פתרון: לא</summary><div class="ans">
-<p>הוכחה שלילית, ולכן משתמשים בניסוח עם פונקציות: מספיק למצוא פונקציה אחת שחשיבה ב-<bdi dir="ltr">WHILE</bdi> ולא ב-<bdi dir="ltr">NOLOOP</bdi>.</p>
+<div class="st"><div class="st-l">איך מוכיחים</div>
+<p>הוכחה שלילית, ולכן משתמשים בניסוח עם פונקציות: מספיק למצוא פונקציה אחת שחשיבה ב-<bdi dir="ltr">WHILE</bdi> ולא ב-<bdi dir="ltr">NOLOOP</bdi>.</p></div>
+<div class="st"><div class="st-l">הפונקציה שנבחר</div>
 <p><strong>הפונקציה הלא-מוגדרת בשום מקום</strong> (<bdi dir="ltr">f</bdi>(<bdi dir="ltr">d</bdi>) = ⊥ לכל <bdi dir="ltr">d</bdi>) חשיבה ב-<bdi dir="ltr">WHILE</bdi>:</p>
-<pre class="wh">read X; while true do X := X; write X</pre>
-<p>אבל כל תוכנית <bdi dir="ltr">NOLOOP</bdi> <strong>עוצרת</strong> תמיד: בלי לולאה, כל פקודה מתבצעת לכל היותר פעם אחת, וזמן הריצה חסום במספר הפקודות. לכן כל פונקציה שחשיבה ב-<bdi dir="ltr">NOLOOP</bdi> מלאה, ו-<bdi dir="ltr">f</bdi> אינה חשיבה בה.</p>
-</div></details>
+<pre class="wh">read X; while true do X := X; write X</pre></div>
+<div class="st"><div class="st-l"><bdi dir="ltr">NOLOOP</bdi> תמיד עוצרת</div>
+<p>אבל כל תוכנית <bdi dir="ltr">NOLOOP</bdi> <strong>עוצרת</strong> תמיד: בלי לולאה, כל פקודה מתבצעת לכל היותר פעם אחת, וזמן הריצה חסום במספר הפקודות. לכן כל פונקציה שחשיבה ב-<bdi dir="ltr">NOLOOP</bdi> מלאה, ו-<bdi dir="ltr">f</bdi> אינה חשיבה בה.</p></div>
+<div class="fin">לא. <bdi dir="ltr">WHILE</bdi> חזקה יותר מ-<bdi dir="ltr">NOLOOP</bdi>.</div></div></details>
 </div></div>
 <div class="keypoint"><strong>הטכניקה להוכחת "השפה החזקה חזקה ממש":</strong> מוצאים <strong>תכונה שמשותפת לכל התוכניות</strong> בשפה החלשה (כאן: כולן עוצרות תמיד), ואז מראים תוכנית אחת בשפה החזקה שאין לה את התכונה הזו (כאן: <code>read X; while X do X := X; write X</code>, שעוצרת רק על <bdi dir="ltr">nil</bdi>). הנימוק לעצירה ב-<bdi dir="ltr">NOLOOP</bdi>: מונה הפקודה רק עולה, ומספר הפקודות סופי, ולכן בסוף מגיעים לפקודה האחרונה.</div>
 <h2 id="ch4-comp">קומפילציה ויחסי כוחות</h2>
@@ -381,12 +382,12 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <li>אם קיים מפרש ל-<bdi dir="ltr">S</bdi> הממומש בשפה <bdi dir="ltr">I</bdi>, אזי <span class="ltr">I <span class="ltr nw">⪰</span> S</span>.</li>
 </ol>
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
 <ol>
 <li><strong>נכון.</strong> זה המשפט שלמעלה.</li>
 <li><strong>לא נכון.</strong> הקומפיילר רק מתרגם; הוא לא צריך להריץ את תוכניות <bdi dir="ltr">S</bdi>, ולכן <bdi dir="ltr">I</bdi> יכולה להיות חלשה. דוגמה: <span class="ltr nw">S = T = WHILE</span>, והקומפיילר הוא תוכנית הזהות, שכתובה בשפה <bdi dir="ltr">L1</bdi> מדוגמה 1 (שפה שכל מה שהיא יודעת זה להחזיר את הקלט). זה קומפיילר תקין, אבל <span class="ltr">L1 <span class="ltr nw">⪰</span> WHILE</span> בוודאי לא מתקיים.</li>
 <li><strong>לא נכון</strong> באופן כללי. הדוגמה הבאה מראה זאת. עם זאת, כשהשפה <bdi dir="ltr">I</bdi> שקולה ל-<bdi dir="ltr">WHILE</bdi> זה כן נכון (משפט בהמשך).</li>
-</ol>
-</div></details>
+</ol></div></div></details>
 </div></div>
 <h2 id="ch4-patho">מפרש לא תמיד מוכיח כוח: מקרה פתולוגי</h2>
 <p>נחזור לשפות <bdi dir="ltr">L1</bdi> (זהות) ו-<bdi dir="ltr">L2</bdi> (<bdi dir="ltr">tl</bdi>):</p>
@@ -404,7 +405,6 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </ul></div></div>
 <div class="pager" data-static=""><a class="prev" href="ch3-int.html">הקודם: 3.2 · מפרש, מקבע ומצמצם</a><a class="next" href="ch4-int.html">הבא: 4.2 · מפרש ב-WHILE והטלות פוטמורה</a></div>
 </section>
-
 </div></main>
 </div>
 <script>
@@ -2069,5 +2069,4 @@ write X`]
 })();
 
 </script>
-
 </body></html>

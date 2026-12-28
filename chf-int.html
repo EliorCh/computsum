@@ -1,4 +1,5 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="comp" data-fam="rail" data-footer="body"></script><!-- /mta-theme -->
+<!DOCTYPE html>
+<html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="comp" data-fam="rail" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory);--surface:var(--paper)}
 .box.summary li{margin:.3em 0}
 dl.defs{font-size:16px}
@@ -22,10 +23,10 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </style>
 </head><body>
 <title>מפרש ל-WHILE 1VAR שכתוב ב-F · חישוביות</title>
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<meta content="cover" name="claude:viewport-fit-sides"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&amp;family=Assistant:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
 <style>
 :root{
   /* palette shared with the other summary sites (algosum / statsum / mlsum / comsum) */
@@ -295,26 +296,23 @@ table.ref td:last-child{min-width:160px}
 table.ref code{white-space:nowrap}
 table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </style>
-
-<button class="menu-btn" id="menu-btn" aria-label="תפריט">☰ פרקים</button>
-<button id="nil-btn" class="nil-float" type="button" title="לא ללחוץ">אל תלחצו</button>
+<button aria-label="תפריט" class="menu-btn" id="menu-btn">☰ פרקים</button>
+<button class="nil-float" id="nil-btn" title="לא ללחוץ" type="button">אל תלחצו</button>
 <div class="wrap" dir="rtl" lang="he">
-<aside class="rail" aria-label="ניווט">
-  <a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
-  <div class="brand-meta">MTA · סמסטר א׳ 2026</div>
-  <a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
-  <nav id="rail-nav"></nav>
-  <div class="tools">
-    <button id="open-all" type="button">פתח/סגור פתרונות</button>
-    
-  </div>
+<aside aria-label="ניווט" class="rail">
+<a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
+<div class="brand-meta">MTA · סמסטר א׳ 2026</div>
+<a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
+<nav id="rail-nav"></nav>
+<div class="tools">
+<button id="open-all" type="button">פתח/סגור פתרונות</button>
+</div>
 </aside>
 <main><div class="col">
 <section class="chapter" data-title="מפרש ל-WHILE 1VAR שכתוב ב-F" id="chF">
 <div class="chaprow"><div class="eyebrow">פרק 6 · שפת <bdi dir="ltr">F</bdi> · חלק 4 מתוך 4</div><p class="src">מצגת 6 + <bdi dir="ltr">comp-6a</bdi> · בספר פרקים 5, 7</p></div>
 <h1>מפרש ל-<bdi dir="ltr">WHILE 1VAR</bdi> שכתוב ב-<bdi dir="ltr">F</bdi></h1>
 <p class="hook">הכיוון השני: מפרש ב-<bdi dir="ltr">F</bdi> מוכיח ש-<bdi dir="ltr">F</bdi> חזקה לפחות כמו <bdi dir="ltr">WHILE</bdi>.</p><p class="klead"><strong>המפרש</strong> הוא פונקציית עזר שמקבלת קוד של פקודה ואת ערך המשתנה, ומחזירה את הערך אחרי ביצוע הפקודה. התוכנית עצמה כתובה בפנים <strong>כקבוע</strong>, בתחביר קונקרטי.</p>
-
 <h2 id="chF-int">מפרש ל-<span class="ltr nw">WHILE<sup>1VAR</sup></span> שכתוב ב-<bdi dir="ltr">F</bdi></h2>
 <p><strong>הרעיון:</strong> פונקציה רקורסיבית אחת, <bdi dir="ltr">Int</bdi>, שמפרשת גם ביטויים וגם פקודות של <span class="ltr nw">WHILE<sup>1VAR</sup></span>. המשתנה היחיד בתוכנית הוא <bdi dir="ltr">X</bdi>, ולכן "מצב התוכנית" הוא פשוט הערך של <bdi dir="ltr">X</bdi>.</p>
 <ul>
@@ -450,13 +448,14 @@ write Int("Cp", X)
 <p>כתבו <strong>משוואה סמנטית</strong> המתארת קומפיילר <bdi dir="ltr">comp</bdi> משפת <bdi dir="ltr">DoWhile</bdi> לשפת <bdi dir="ltr">While</bdi> הממומש בשפת <bdi dir="ltr">F</bdi>.</p>
 <details class="sol"><summary>רמז</summary><div class="ans"><p>שלוש שפות מעורבות: באיזו שפה רץ <bdi dir="ltr">comp</bdi>, באיזו שפה הקלט שלו, ובאיזו שפה הפלט? הסוגריים הסמנטיים צריכים לציין כל אחת.</p></div></details>
 <details class="sol"><summary>פתרון</summary><div class="ans">
-<div class="f ltr">∀ p ∈ DoWhile-prog :   ⟦ ⟦comp⟧F p ⟧While = ⟦p⟧DoWhile</div>
-</div></details>
+<div class="st">
+<div class="f ltr">∀ p ∈ DoWhile-prog :   ⟦ ⟦comp⟧F p ⟧While = ⟦p⟧DoWhile</div></div></div></details>
 </div>
 <div class="part"><p class="ph">סעיף ב: טבלה תחבירית (13 נק')</p>
 <p>כתבו <strong>טבלה תחבירית</strong> לתרגום (רקורסיבי) של תוכניות ב-<bdi dir="ltr">DoWhile</bdi> לתוכניות ב-<bdi dir="ltr">While</bdi>.</p>
 <details class="sol"><summary>רמז</summary><div class="ans"><p>איך מבצעים "<bdi dir="ltr">do C while E</bdi>" בעזרת <bdi dir="ltr">while</bdi> רגיל? <bdi dir="ltr">C</bdi> תמיד רץ לפחות פעם אחת. בשאר השורות: בכל פקודה שיש בתוכה פקודות, מתרגמים את תתי-הפקודות.</p></div></details>
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
 <p><bdi dir="ltr">C</bdi>' הוא התרגום של <bdi dir="ltr">C</bdi>:</p>
 <div class="tbl"><table>
 <tr><th>DoWhile</th><th>While</th></tr>
@@ -467,8 +466,7 @@ write Int("Cp", X)
 <tr><td class="mono">if E then C else D</td><td class="mono">if E then C' else D'</td></tr>
 <tr><td class="mono">do C while E</td><td class="mono">C' ; while E do C'</td></tr>
 </table></div>
-<p>השורה האחרונה היא העיקר: <bdi dir="ltr">C</bdi> רץ פעם אחת בלי תנאי, ואחר כך כל עוד <bdi dir="ltr">E</bdi> לא <bdi dir="ltr">nil</bdi>.</p>
-</div></details>
+<p>השורה האחרונה היא העיקר: <bdi dir="ltr">C</bdi> רץ פעם אחת בלי תנאי, ואחר כך כל עוד <bdi dir="ltr">E</bdi> לא <bdi dir="ltr">nil</bdi>.</p></div></div></details>
 </div>
 <div class="part"><p class="ph">סעיף ג: השלמת המימוש ב-<bdi dir="ltr">F</bdi> (12 נק')</p>
 <p>להלן מימוש בשפת <bdi dir="ltr">F</bdi> של קומפיילר מ-<bdi dir="ltr">DoWhile</bdi> ל-<bdi dir="ltr">While</bdi>. השלימו את שלוש השורות החסרות.</p>
@@ -482,11 +480,11 @@ where comp(C) =
     C         =&gt; C</pre>
 <details class="sol"><summary>רמז</summary><div class="ans"><p>שלוש השורות מתאימות לשלוש הפקודות שעוד לא טופלו ושיש בהן תתי-פקודות. השורה הראשונה, עם <span class="ltr nw">";"</span>, היא דוגמה לצורה. ביטויים לא משתנים, והשורה האחרונה <span class="ltr"><span class="ltr nw">C =&gt; C</span></span> תופסת השמות.</p></div></details>
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
 <pre class="wh">("while" E C)  =&gt; list "while" E comp(C) ;
 ("if" E C D)   =&gt; list "if" E comp(C) comp(D) ;
 ("do" C E)     =&gt; list ";" comp(C) (list "while" E comp(C)) ;</pre>
-<p>השורה הראשונה של התוכנית מפרקת את התוכנית <span class="ltr nw">((var i) C (var j))</span>: משאירה את משתני הקלט והפלט, ומקמפלת רק את <bdi dir="ltr">C</bdi>.</p>
-</div></details>
+<p>השורה הראשונה של התוכנית מפרקת את התוכנית <span class="ltr nw">((var i) C (var j))</span>: משאירה את משתני הקלט והפלט, ומקמפלת רק את <bdi dir="ltr">C</bdi>.</p></div></div></details>
 </div>
 </div></div>
 <div class="kbox summary"><div class="kbox-h"><span>סיכום:  <span class="ht">מה לקחת מהפרק כולו</span></span></div><div class="kbox-b">
@@ -501,7 +499,6 @@ where comp(C) =
 </div></div>
 <div class="pager" data-static=""><a class="prev" href="chf-compile.html">הקודם: 6.3 · קומפילציה מ-F ל-GOTO</a><a class="next" href="chrc.html">הבא: 7.1 · התזה ושתי הגדרות</a></div>
 </section>
-
 </div></main>
 </div>
 <script>
@@ -2166,5 +2163,4 @@ write X`]
 })();
 
 </script>
-
 </body></html>

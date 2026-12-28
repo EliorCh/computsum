@@ -1,4 +1,5 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="comp" data-fam="rail" data-footer="body"></script><!-- /mta-theme -->
+<!DOCTYPE html>
+<html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="comp" data-fam="rail" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory);--surface:var(--paper)}
 .box.summary li{margin:.3em 0}
 dl.defs{font-size:16px}
@@ -22,10 +23,10 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </style>
 </head><body>
 <title>תוכניות לדוגמה, וגרסאות של F · חישוביות</title>
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<meta content="cover" name="claude:viewport-fit-sides"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&amp;family=Assistant:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
 <style>
 :root{
   /* palette shared with the other summary sites (algosum / statsum / mlsum / comsum) */
@@ -295,44 +296,43 @@ table.ref td:last-child{min-width:160px}
 table.ref code{white-space:nowrap}
 table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </style>
-
-<button class="menu-btn" id="menu-btn" aria-label="תפריט">☰ פרקים</button>
-<button id="nil-btn" class="nil-float" type="button" title="לא ללחוץ">אל תלחצו</button>
+<button aria-label="תפריט" class="menu-btn" id="menu-btn">☰ פרקים</button>
+<button class="nil-float" id="nil-btn" title="לא ללחוץ" type="button">אל תלחצו</button>
 <div class="wrap" dir="rtl" lang="he">
-<aside class="rail" aria-label="ניווט">
-  <a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
-  <div class="brand-meta">MTA · סמסטר א׳ 2026</div>
-  <a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
-  <nav id="rail-nav"></nav>
-  <div class="tools">
-    <button id="open-all" type="button">פתח/סגור פתרונות</button>
-    
-  </div>
+<aside aria-label="ניווט" class="rail">
+<a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
+<div class="brand-meta">MTA · סמסטר א׳ 2026</div>
+<a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
+<nav id="rail-nav"></nav>
+<div class="tools">
+<button id="open-all" type="button">פתח/סגור פתרונות</button>
+</div>
 </aside>
 <main><div class="col">
 <section class="chapter" data-title="תוכניות לדוגמה, וגרסאות של F" id="chF">
 <div class="chaprow"><div class="eyebrow">פרק 6 · שפת <bdi dir="ltr">F</bdi> · חלק 2 מתוך 4</div><p class="src">מצגת 6 + <bdi dir="ltr">comp-6a</bdi> · בספר פרקים 5, 7</p></div>
 <h1>תוכניות לדוגמה, וגרסאות של <bdi dir="ltr">F</bdi></h1>
 <p class="hook">אותן תוכניות כמו ב-<bdi dir="ltr">WHILE</bdi>, עם רקורסיה במקום לולאה.</p><p class="klead">אחרי כמה תוכניות לדוגמה נראה שתי גרסאות של <bdi dir="ltr">F</bdi>. ב-<strong><bdi dir="ltr">F 1prm</bdi></strong> לפונקציית העזר יש פרמטר אחד בלבד, וב-<strong><bdi dir="ltr">F+</bdi></strong> יש כמה פונקציות. שתיהן שקולות ל-<bdi dir="ltr">F</bdi>, בעזרת <strong>אריזה</strong> של כמה ערכים ברשימה אחת.</p>
-
 <h2 id="chF-examples">תוכניות לדוגמה, ותרגילים</h2>
 <div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">חיבור מספרים אונריים</span></span></div><div class="kbox-b">
 <p>כתבו תוכנית ב-<bdi dir="ltr">F</bdi> לחיבור מספרים אונריים, לפי האפיון:</p>
 <div class="f ltr">∀ n, m ∈ ℕ :   ⟦add⟧ (n . m) = n + m</div>
 <details class="sol"><summary>פתרון (<bdi dir="ltr">comp-6a</bdi>)</summary><div class="ans">
+<div class="st"><div class="st-l">התוכנית</div>
 <pre class="wh">read x
 write f(hd x, tl x)
   where f(x, y) = if x then cons nil f(tl x, y)
                   else y</pre>
-<p>הרעיון זהה ל-<bdi dir="ltr">add</bdi> ב-<bdi dir="ltr">WHILE</bdi>: מורידים 1 מ-<bdi dir="ltr">x</bdi> ומוסיפים 1 לתוצאה, עד ש-<bdi dir="ltr">x</bdi> מתאפס, ואז מחזירים את <bdi dir="ltr">y</bdi>. מספר הקריאות <span class="ltr nw">n+1</span>, כלומר <span class="ltr nw">Θ(n)</span>. על <span class="ltr nw">(3 . 4)</span> הפלט <span class="ltr nw">nil<sup>7</sup></span>.</p>
-<p><strong>הרצה יבשה</strong>, "פתיחה וקיפול", על <span class="ltr nw">(2 . 3)</span>:</p>
+<p>הרעיון זהה ל-<bdi dir="ltr">add</bdi> ב-<bdi dir="ltr">WHILE</bdi>: מורידים 1 מ-<bdi dir="ltr">x</bdi> ומוסיפים 1 לתוצאה, עד ש-<bdi dir="ltr">x</bdi> מתאפס, ואז מחזירים את <bdi dir="ltr">y</bdi>. מספר הקריאות <span class="ltr nw">n+1</span>, כלומר <span class="ltr nw">Θ(n)</span>. על <span class="ltr nw">(3 . 4)</span> הפלט <span class="ltr nw">nil<sup>7</sup></span>.</p></div>
+<div class="st"><div class="st-l">הרצה יבשה</div>
+<p>"פתיחה וקיפול", על <span class="ltr nw">(2 . 3)</span>:</p>
 <div class="f ltr fl">add(2, 3)  =  cons nil add(1, 3)
            =  cons nil cons nil add(0, 3)
            =  cons nil cons nil 3
-           =  5</div>
+           =  5</div></div>
+<div class="st"><div class="st-l">האינטואיציה</div>
 <p>האינטואיציה: זו דרך מסובכת לכתוב משהו פשוט, אבל מבחינה רקורסיבית זה חיבור של מספרים קטנים יותר:</p>
-<div class="f ltr">n + m  =  1 + ((n − 1) + m)</div>
-</div></details>
+<div class="f ltr">n + m  =  1 + ((n − 1) + m)</div></div></div></details>
 </div></div>
 <div class="kbox example"><div class="kbox-h"><span>דוגמה:  <span class="ht">גודל של עץ, בפונקציה אחת (<bdi dir="ltr">comp-6a</bdi>)</span></span></div><div class="kbox-b">
 <pre class="wh">read x
@@ -379,20 +379,22 @@ f(x, 0)     =  cons nil 4  =  5</div>
 <div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">האיבר האחרון ברשימה</span></span></div><div class="kbox-b">
 <p>כתבו תוכנית ב-<bdi dir="ltr">F</bdi> שמחזירה את האיבר האחרון ברשימה. אם הרשימה ריקה, התוכנית לא תחזיר פלט בכלל.</p>
 <details class="sol"><summary>פתרון (<bdi dir="ltr">comp-6a</bdi>)</summary><div class="ans">
+<div class="st"><div class="st-l">התוכנית</div>
 <pre class="wh">read L
 write last(L)
   where last(L) = case L of {
     (x)     =&gt; x;
     (h . t) =&gt; last(t);
     ()      =&gt; last(L)
-  }</pre>
+  }</pre></div>
+<div class="st"><div class="st-l">הסבר</div>
 <ul>
 <li>רשימה עם איבר אחד, <code>(x)</code>: הוא האחרון.</li>
 <li>אחרת, אם יש ראש וזנב: ממשיכים ברקורסיה על הזנב. הסדר חשוב: התבנית <code>(x)</code> נבדקת קודם, כי גם היא מתאימה ל-<code>(h . t)</code>.</li>
 <li>רשימה ריקה: <code>last(L)</code> קוראת לעצמה עם אותו קלט בדיוק, ולכן לא עוצרת. זו הדרך לממש "אין פלט", כלומר ⊥. זה לא "לולאה" (אין לולאות ב-<bdi dir="ltr">F</bdi>), אלא <strong>חישוב רקורסיבי אינסופי</strong>.</li>
-</ul>
-<p>על <code>(1 2 3)</code> הפלט <span class="ltr nw">nil<sup>3</sup></span>, ועל <bdi dir="ltr">nil</bdi> התוכנית לא עוצרת.</p>
-</div></details>
+</ul></div>
+<div class="st"><div class="st-l">בדיקה</div>
+<p>על <code>(1 2 3)</code> הפלט <span class="ltr nw">nil<sup>3</sup></span>, ועל <bdi dir="ltr">nil</bdi> התוכנית לא עוצרת.</p></div></div></details>
 </div></div>
 <h2 id="chF-variants">גרסאות של <bdi dir="ltr">F</bdi>: פרמטר אחד, וכמה פונקציות (<bdi dir="ltr">comp-6a</bdi>)</h2>
 <div class="kbox theory"><div class="kbox-h"><span>טענה:  <span class="ht"><span class="ltr">F ≡ <span class="ltr nw">F<sup>1prm</sup></span></span></span></span></div><div class="kbox-b">
@@ -459,7 +461,6 @@ write f(list (hd x) (tl x))
 </ul></div></div>
 <div class="pager" data-static=""><a class="prev" href="chf.html">הקודם: 6.1 · שפה פונקציונלית: תחביר וזמן</a><a class="next" href="chf-compile.html">הבא: 6.3 · קומפילציה מ-F ל-GOTO</a></div>
 </section>
-
 </div></main>
 </div>
 <script>
@@ -2124,5 +2125,4 @@ write X`]
 })();
 
 </script>
-
 </body></html>

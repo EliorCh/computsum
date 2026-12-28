@@ -1,4 +1,5 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="comp" data-fam="rail" data-footer="body"></script><!-- /mta-theme -->
+<!DOCTYPE html>
+<html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="comp" data-fam="rail" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory);--surface:var(--paper)}
 .box.summary li{margin:.3em 0}
 dl.defs{font-size:16px}
@@ -22,10 +23,10 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </style>
 </head><body>
 <title>מפרש ב-WHILE והטלות פוטמורה · חישוביות</title>
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<meta content="cover" name="claude:viewport-fit-sides"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&amp;family=Assistant:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
 <style>
 :root{
   /* palette shared with the other summary sites (algosum / statsum / mlsum / comsum) */
@@ -295,26 +296,23 @@ table.ref td:last-child{min-width:160px}
 table.ref code{white-space:nowrap}
 table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </style>
-
-<button class="menu-btn" id="menu-btn" aria-label="תפריט">☰ פרקים</button>
-<button id="nil-btn" class="nil-float" type="button" title="לא ללחוץ">אל תלחצו</button>
+<button aria-label="תפריט" class="menu-btn" id="menu-btn">☰ פרקים</button>
+<button class="nil-float" id="nil-btn" title="לא ללחוץ" type="button">אל תלחצו</button>
 <div class="wrap" dir="rtl" lang="he">
-<aside class="rail" aria-label="ניווט">
-  <a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
-  <div class="brand-meta">MTA · סמסטר א׳ 2026</div>
-  <a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
-  <nav id="rail-nav"></nav>
-  <div class="tools">
-    <button id="open-all" type="button">פתח/סגור פתרונות</button>
-    
-  </div>
+<aside aria-label="ניווט" class="rail">
+<a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
+<div class="brand-meta">MTA · סמסטר א׳ 2026</div>
+<a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
+<nav id="rail-nav"></nav>
+<div class="tools">
+<button id="open-all" type="button">פתח/סגור פתרונות</button>
+</div>
 </aside>
 <main><div class="col">
 <section class="chapter" data-title="מפרש ב-WHILE והטלות פוטמורה" id="ch4">
 <div class="chaprow"><div class="eyebrow">פרק 4 · השוואה בין שפות · חלק 2 מתוך 2</div><p class="src">מצגת 4 · בספר פרק 4</p></div>
 <h1>מפרש ב-<bdi dir="ltr">WHILE</bdi> והטלות פוטמורה</h1>
 <p class="hook">מפרש ומצמצם מספיקים כדי לייצר קומפיילר, בלי שאף אחד כתב אותו.</p><p class="klead"><strong>הטלות פוטמורה</strong> הן שלושה שימושים במצמצם. בהטלה הראשונה מצמצמים מפרש לתוכנית אחת, ומקבלים תוכנית מתורגמת. בשנייה מקבלים <strong>קומפיילר</strong>. בשלישית מקבלים <strong>מחולל קומפיילרים</strong>, שהופך כל מפרש לקומפיילר.</p>
-
 <h2 id="ch4-int">משפט: מפרש ב-<bdi dir="ltr">WHILE</bdi> מוכיח כוח</h2>
 <div class="kbox theory"><div class="kbox-h"><span>משפט:  <span class="ht">מפרש ב-<bdi dir="ltr">WHILE</bdi></span></span></div><div class="kbox-b">
 <p>אם קיים מפרש לשפה <bdi dir="ltr">M</bdi> שכתוב ב-<bdi dir="ltr">WHILE</bdi>, אז <span class="ltr">WHILE <span class="ltr nw">⪰</span> M</span>.</p>
@@ -353,10 +351,12 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <div class="f ltr">gen = ⟦spec⟧<sup>L</sup> (spec . spec)</div>
 <p>יהי <bdi dir="ltr">int</bdi> מפרש לשפה כלשהי <bdi dir="ltr">M</bdi>, כתוב ב-<bdi dir="ltr">L</bdi>. מה הסמנטיקה של התוכנית שמתקבלת מהפעלת <bdi dir="ltr">gen</bdi> על <bdi dir="ltr">int</bdi>? נסחו את המשפט.</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st"><div class="st-l">הפעלה של <bdi dir="ltr">gen</bdi> על מפרש</div>
 <div class="f ltr">⟦gen⟧ int  =  ⟦ ⟦spec⟧(spec . spec) ⟧ int  =  ⟦spec⟧ (spec . int)  =  comp</div>
-<p>לפי הטלה <bdi dir="ltr">II</bdi>, התוצאה היא קומפיילר מ-<bdi dir="ltr">M</bdi> ל-<bdi dir="ltr">L</bdi>.</p>
-<p><strong>משפט (הטלת פוטמורה <bdi dir="ltr">III</bdi>):</strong> תהי <bdi dir="ltr">L</bdi> שפה שקיים עבורה מצמצם הממומש ב-<bdi dir="ltr">L</bdi>. אז קיימת תוכנית <bdi dir="ltr">gen</bdi> ב-<bdi dir="ltr">L</bdi> כך שלכל שפה <bdi dir="ltr">M</bdi> ולכל מפרש <bdi dir="ltr">int</bdi> ל-<bdi dir="ltr">M</bdi> שכתוב ב-<bdi dir="ltr">L</bdi>, <span class="ltr nw">⟦gen⟧int</span> הוא קומפיילר מ-<bdi dir="ltr">M</bdi> ל-<bdi dir="ltr">L</bdi>. כלומר <bdi dir="ltr">gen</bdi> הוא <strong>מחולל קומפיילרים</strong>: נותנים לו מפרש, ומקבלים קומפיילר.</p>
-</div></details>
+<p>לפי הטלה <bdi dir="ltr">II</bdi>, התוצאה היא קומפיילר מ-<bdi dir="ltr">M</bdi> ל-<bdi dir="ltr">L</bdi>.</p></div>
+<div class="st"><div class="st-l">משפט (הטלת פוטמורה <bdi dir="ltr">III</bdi>)</div>
+<p>תהי <bdi dir="ltr">L</bdi> שפה שקיים עבורה מצמצם הממומש ב-<bdi dir="ltr">L</bdi>. אז קיימת תוכנית <bdi dir="ltr">gen</bdi> ב-<bdi dir="ltr">L</bdi> כך שלכל שפה <bdi dir="ltr">M</bdi> ולכל מפרש <bdi dir="ltr">int</bdi> ל-<bdi dir="ltr">M</bdi> שכתוב ב-<bdi dir="ltr">L</bdi>, <span class="ltr nw">⟦gen⟧int</span> הוא קומפיילר מ-<bdi dir="ltr">M</bdi> ל-<bdi dir="ltr">L</bdi>. כלומר <bdi dir="ltr">gen</bdi> הוא <strong>מחולל קומפיילרים</strong>: נותנים לו מפרש, ומקבלים קומפיילר.</p></div>
+<div class="fin"><bdi dir="ltr">⟦gen⟧ int</bdi> הוא קומפיילר מ-<bdi dir="ltr">M</bdi> ל-<bdi dir="ltr">L</bdi>.</div></div></details>
 </div></div>
 <figure>
 <svg aria-label="שלוש הטלות פוטמורה" role="img" viewbox="0 0 760 185" width="760">
@@ -390,21 +390,23 @@ L ⪰ M  :  ∀ p ∈ M-prog  ∃ q ∈ L-prog :  ⟦q⟧L = ⟦p⟧M</div>
 <p>המפרש הוא תוכנית <bdi dir="ltr">L</bdi> עם קלט שמורכב משני חלקים. מה קורה אם מצמצמים אותו לפי החלק הראשון?</p>
 </div></details>
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st"><div class="st-l">הבנייה</div>
 <p>תהי <span class="ltr"><span class="ltr nw">p ∈ M-prog</span></span>. נגדיר:</p>
-<div class="f ltr">q = ⟦spec⟧L (int . p)</div>
+<div class="f ltr">q = ⟦spec⟧L (int . p)</div></div>
+<div class="st"><div class="st-l">נכונות</div>
 <p><bdi dir="ltr">q</bdi> היא תוכנית ב-<bdi dir="ltr">L</bdi> (זה הפלט של מצמצם עבור <bdi dir="ltr">L</bdi>). לכל <span class="ltr"><span class="ltr nw">d ∈ D</span></span>:</p>
 <div class="f ltr">⟦q⟧L d = ⟦int⟧L (p . d)      (definition of spec, with s = p)
-        = ⟦p⟧M d             (definition of int)</div>
-<p>לכן לכל תוכנית <bdi dir="ltr">M</bdi> יש תוכנית <bdi dir="ltr">L</bdi> שקולה, כלומר <span class="ltr"><span class="ltr nw">L ⪰ M</span></span>. ∎</p>
-</div></details>
+        = ⟦p⟧M d             (definition of int)</div></div>
+<div class="st"><div class="st-l">מסקנה</div>
+<p>לכן לכל תוכנית <bdi dir="ltr">M</bdi> יש תוכנית <bdi dir="ltr">L</bdi> שקולה, כלומר <span class="ltr"><span class="ltr nw">L ⪰ M</span></span>. ∎</p></div></div></details>
 </div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>מבחן 2025/26 מועד א · שאלה 1:  <span class="ht">גרסאות מוגבלות של <bdi dir="ltr">WHILE</bdi> עם <bdi dir="ltr">case</bdi> (35 נק')</span></span></div><div class="kbox-b">
 <div class="part"><p class="ph">סעיף א: השלימו את ההגדרה (3 נק')</p>
 <p>שפת תכנות <bdi dir="ltr">L1</bdi> <strong>שקולה</strong> לשפת תכנות <bdi dir="ltr">L2</bdi> (סימון: <span class="ltr nw">L1 ≡ L2</span>), אם מתקיימים שני התנאים הבאים: (1) לכל תוכנית <bdi dir="ltr">p</bdi> ב-<span class="ltr nw">L1-prog</span> ___; (2) לכל תוכנית <bdi dir="ltr">q</bdi> ב-<span class="ltr nw">L2-prog</span> ___.</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
+<div class="st">
 <div class="f ltr">(1)  ∀ p ∈ L1-prog  ∃ q ∈ L2-prog :  ⟦p⟧L1 = ⟦q⟧L2
-(2)  ∀ q ∈ L2-prog  ∃ p ∈ L1-prog :  ⟦q⟧L2 = ⟦p⟧L1</div>
-</div></details>
+(2)  ∀ q ∈ L2-prog  ∃ p ∈ L1-prog :  ⟦q⟧L2 = ⟦p⟧L1</div></div></div></details>
 </div>
 <div class="part"><p class="ph">סעיפים ב–ה: ארבע שפות</p>
 <p>בסעיפים ב–ה מוגדרת בכל סעיף שפה שזהה ל-<bdi dir="ltr">WHILE</bdi>, פרט לכך ש<strong>כל</strong> התוכניות בה הן מהצורה שבסעיף. <span class="ltr nw">C1, C2, C3</span> הן פקודות כלשהן בשפת <bdi dir="ltr">WHILE</bdi>, ו-<span class="ltr nw">X, Y, Z, Z1, Z2</span> הם משתנים שונים זה מזה.</p>
@@ -422,10 +424,12 @@ case X of
 write Y</pre>
 <details class="sol"><summary>רמז</summary><div class="ans"><p>יש כאן ענף לכל סוג קלט. האם בכל ענף אפשר להריץ תוכנית <bdi dir="ltr">WHILE</bdi> שלמה בדיוק פעם אחת?</p></div></details>
 <details class="sol"><summary>פתרון</summary><div class="ans">
-<p><strong>כן, <span class="ltr"><span class="ltr nw">W ≡ WHILE</span></span>.</strong> תהי <span class="ltr nw">read X; C; write Y</span> תוכנית <bdi dir="ltr">WHILE</bdi> כלשהי (אחרי שינוי שמות, כך ש-<bdi dir="ltr">C</bdi> לא משתמשת ב-<bdi dir="ltr">Z1, Z2</bdi>). בוחרים:</p>
-<div class="f ltr">C1 = C        C2 = C3 = C ; X := nil</div>
-<p>על <bdi dir="ltr">nil</bdi> רץ <bdi dir="ltr">C</bdi>. בשני הענפים האחרים הלולאה רצה פעם אחת: <bdi dir="ltr">C</bdi> רץ, ו-<bdi dir="ltr">X</bdi> מתאפס. בענף השני מתבצע אחר כך גם <span class="ltr nw">X := tl X</span>, ו-<span class="ltr"><span class="ltr nw">tl nil = nil</span></span>, אז יוצאים מהלולאה. (הבנייה נבדקה במפרש של האתר על 2000 קלטים אקראיים.)</p>
-</div></details>
+<div class="st"><div class="st-l">הבנייה</div>
+<p>תהי <span class="ltr nw">read X; C; write Y</span> תוכנית <bdi dir="ltr">WHILE</bdi> כלשהי (אחרי שינוי שמות, כך ש-<bdi dir="ltr">C</bdi> לא משתמשת ב-<bdi dir="ltr">Z1, Z2</bdi>). בוחרים:</p>
+<div class="f ltr">C1 = C        C2 = C3 = C ; X := nil</div></div>
+<div class="st"><div class="st-l">למה זה עובד</div>
+<p>על <bdi dir="ltr">nil</bdi> רץ <bdi dir="ltr">C</bdi>. בשני הענפים האחרים הלולאה רצה פעם אחת: <bdi dir="ltr">C</bdi> רץ, ו-<bdi dir="ltr">X</bdi> מתאפס. בענף השני מתבצע אחר כך גם <span class="ltr nw">X := tl X</span>, ו-<span class="ltr"><span class="ltr nw">tl nil = nil</span></span>, אז יוצאים מהלולאה. (הבנייה נבדקה במפרש של האתר על 2000 קלטים אקראיים.)</p></div>
+<div class="fin">כן, <span class="ltr"><span class="ltr nw">W ≡ WHILE</span></span>.</div></div></details>
 </div>
 <div class="part"><p class="ph">סעיף ג: השפה <bdi dir="ltr">W1</bdi> (8 נק')</p>
 <pre class="wh">read X
@@ -436,9 +440,10 @@ write Y</pre>
 <p>(כמו <bdi dir="ltr">W</bdi>, בלי המקרה הראשון.)</p>
 <details class="sol"><summary>רמז</summary><div class="ans"><p>מה קורה על הקלט <bdi dir="ltr">nil</bdi>? איזו תבנית תופסת, והאם נכנסים ללולאה?</p></div></details>
 <details class="sol"><summary>פתרון</summary><div class="ans">
-<p><strong>לא, <bdi dir="ltr">WHILE</bdi> חזקה יותר.</strong> על הקלט <bdi dir="ltr">nil</bdi> התבנית <span class="ltr nw">(Z1)</span> לא מתאימה, <bdi dir="ltr">Z2</bdi> מתאימה, והלולאה <span class="ltr nw">while X</span> לא מתבצעת אף פעם. <bdi dir="ltr">Y</bdi> לא מקבל ערך, ולכן <strong>כל</strong> תוכנית <bdi dir="ltr">W1</bdi> מחזירה <bdi dir="ltr">nil</bdi> על <bdi dir="ltr">nil</bdi>. <bdi dir="ltr">WHILE</bdi> יכולה להחזיר על <bdi dir="ltr">nil</bdi> משהו אחר, למשל:</p>
-<pre class="wh">read X; Y := (nil.nil); write Y</pre>
-</div></details>
+<div class="st">
+<p>על הקלט <bdi dir="ltr">nil</bdi> התבנית <span class="ltr nw">(Z1)</span> לא מתאימה, <bdi dir="ltr">Z2</bdi> מתאימה, והלולאה <span class="ltr nw">while X</span> לא מתבצעת אף פעם. <bdi dir="ltr">Y</bdi> לא מקבל ערך, ולכן <strong>כל</strong> תוכנית <bdi dir="ltr">W1</bdi> מחזירה <bdi dir="ltr">nil</bdi> על <bdi dir="ltr">nil</bdi>. <bdi dir="ltr">WHILE</bdi> יכולה להחזיר על <bdi dir="ltr">nil</bdi> משהו אחר, למשל:</p>
+<pre class="wh">read X; Y := (nil.nil); write Y</pre></div>
+<div class="fin">לא, <bdi dir="ltr">WHILE</bdi> חזקה יותר.</div></div></details>
 </div>
 <div class="part"><p class="ph">סעיף ד: השפה <bdi dir="ltr">W2</bdi> (8 נק')</p>
 <pre class="wh">read X
@@ -449,10 +454,11 @@ write Y</pre>
 <p>(כמו <bdi dir="ltr">W</bdi>, בלי המקרה השני.)</p>
 <details class="sol"><summary>רמז</summary><div class="ans"><p>אותה שאלה כמו בסעיף ב, עם שני ענפים בלבד.</p></div></details>
 <details class="sol"><summary>פתרון</summary><div class="ans">
-<p><strong>כן, <span class="ltr"><span class="ltr nw">W2 ≡ WHILE</span></span>.</strong></p>
-<div class="f ltr">C1 = C        C2 = C ; X := nil</div>
-<p>על <bdi dir="ltr">nil</bdi> רץ <bdi dir="ltr">C</bdi>. על כל קלט אחר הלולאה רצה פעם אחת.</p>
-</div></details>
+<div class="st"><div class="st-l">הבנייה</div>
+<div class="f ltr">C1 = C        C2 = C ; X := nil</div></div>
+<div class="st"><div class="st-l">למה זה עובד</div>
+<p>על <bdi dir="ltr">nil</bdi> רץ <bdi dir="ltr">C</bdi>. על כל קלט אחר הלולאה רצה פעם אחת.</p></div>
+<div class="fin">כן, <span class="ltr"><span class="ltr nw">W2 ≡ WHILE</span></span>.</div></div></details>
 </div>
 <div class="part"><p class="ph">סעיף ה: השפה <bdi dir="ltr">W3</bdi> (8 נק')</p>
 <pre class="wh">read X
@@ -463,8 +469,9 @@ write Y</pre>
 <p>(כמו <bdi dir="ltr">W</bdi>, בלי המקרה השלישי.)</p>
 <details class="sol"><summary>רמז</summary><div class="ans"><p>מה קורה על רשימה עם שני איברים? האם יש תבנית שתופסת אותה?</p></div></details>
 <details class="sol"><summary>פתרון</summary><div class="ans">
-<p><strong>לא, <bdi dir="ltr">WHILE</bdi> חזקה יותר.</strong> על רשימה עם שני איברים או יותר אף תבנית לא מתאימה, ה-<bdi dir="ltr">case</bdi> לא עושה כלום, ו-<bdi dir="ltr">Y</bdi> נשאר <bdi dir="ltr">nil</bdi>. כל תוכנית <bdi dir="ltr">W3</bdi> מחזירה <bdi dir="ltr">nil</bdi> על <span class="ltr nw">(nil nil)</span>, למשל, ואילו <bdi dir="ltr">WHILE</bdi> יכולה לחשב את הזהות.</p>
-</div></details>
+<div class="st">
+<p>על רשימה עם שני איברים או יותר אף תבנית לא מתאימה, ה-<bdi dir="ltr">case</bdi> לא עושה כלום, ו-<bdi dir="ltr">Y</bdi> נשאר <bdi dir="ltr">nil</bdi>. כל תוכנית <bdi dir="ltr">W3</bdi> מחזירה <bdi dir="ltr">nil</bdi> על <span class="ltr nw">(nil nil)</span>, למשל, ואילו <bdi dir="ltr">WHILE</bdi> יכולה לחשב את הזהות.</p></div>
+<div class="fin">לא, <bdi dir="ltr">WHILE</bdi> חזקה יותר.</div></div></details>
 </div>
 </div></div>
 <a class="mta-enrich" href="meta.html#m-proof"><span class="dir">העשרה · עמוד עזר</span><span class="nm">הטלות פוטמורה כשרשרת שוויונות, הוכחות כוח בין שפות ושאלות "שפות זעירות" בסגנון המבחן</span></a>
@@ -479,7 +486,6 @@ write Y</pre>
 </div></div>
 <div class="pager" data-static=""><a class="prev" href="ch4.html">הקודם: 4.1 · היחס ⪰ וקומפילציה</a><a class="next" href="ch5.html">הבא: 5.1 · טבלאות המרה: DOWHILE ו-OP1</a></div>
 </section>
-
 </div></main>
 </div>
 <script>
@@ -2144,5 +2150,4 @@ write X`]
 })();
 
 </script>
-
 </body></html>
