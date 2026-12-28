@@ -419,7 +419,7 @@ table.m-cmp td:first-child{font-weight:700;white-space:nowrap}
 <li>ב-3, הפלט של <bdi dir="ltr">m</bdi> הוא תוכנית <bdi dir="ltr">F</bdi>, ולכן מריצים אותו ב-<bdi dir="ltr">F</bdi>.</li>
 <li>ב-4, "עצמי" = שפת המימוש היא אותה שפה שמפרשים.</li>
 </ul></div></div></details></div></div>
-<h2 id="m-errors">טעויות נפוצות</h2><div class="kbox warn"><div class="kbox-h"><span>מה קורה, ואיך מתקנים</span></div><div class="kbox-b"><div class="tbl"><table>
+<div class="kbox warn" id="m-errors"><div class="kbox-h"><span>טעויות נפוצות</span></div><div class="kbox-b"><div class="tbl"><table>
 <tr><th>כתבו</th><th>מה לא בסדר</th><th>נכון</th></tr>
 <tr><td class="ltr mono-eq">⟦comp⟧ p = ⟦p⟧</td><td>משמאל תוכנית (הפלט של <bdi dir="ltr">comp</bdi>), מימין פונקציה. משווים שני דברים מסוגים שונים. חסרה השכבה החיצונית שמריצה את התרגום.</td><td class="ltr mono-eq">⟦⟦comp⟧ p⟧ = ⟦p⟧</td></tr>
 <tr><td class="ltr mono-eq">⟦⟦comp⟧<sup>T</sup> p⟧<sup>I</sup> = ⟦p⟧<sup>S</sup></td><td>השפות הפוכות: <bdi dir="ltr">comp</bdi> רץ בשפת המימוש, והתרגום רץ בשפת היעד.</td><td class="ltr mono-eq">⟦⟦comp⟧<sup>I</sup> p⟧<sup>T</sup> = ⟦p⟧<sup>S</sup></td></tr>
@@ -429,7 +429,6 @@ table.m-cmp td:first-child{font-weight:700;white-space:nowrap}
 <tr><td>בלי כמתים</td><td>משוואה בלי "לכל <bdi dir="ltr">p</bdi>" מתארת תוכנית אחת, לא קומפיילר. זו טעות שמורידה נקודות.</td><td><span class="ltr" dir="ltr">∀ p ∈ S-prog ∀ d</span> …</td></tr>
 <tr><td>"הקומפיילר מריץ את <bdi dir="ltr">p</bdi> ובודק"</td><td>קומפיילר, מקבע ומצמצם לא מריצים את <bdi dir="ltr">p</bdi>. אם היו מריצים, הם לא היו עוצרים כש-<bdi dir="ltr">p</bdi> לא עוצרת.</td><td>מניפולציה תחבירית בלבד</td></tr>
 </table></div></div></div>
-
 <h2 id="m-proof">הוכחות בשרשרת שוויונות</h2>
 <p>כמעט כל ההוכחות בפרק 4 הן אותה תבנית: מתחילים מהצד השמאלי, ובכל שורה מפעילים <strong>הגדרה אחת</strong> – וכותבים איזו. ההגדרה מופעלת כ"חוק החלפה": מוצאים בביטוי משהו שנראה כמו הצד השמאלי שלה, ומחליפים אותו בצד הימני. לחצו <strong>הבא</strong> כדי לראות כל החלפה בנפרד:</p>
 <div class="unp" data-eq="fut1"></div>
@@ -459,7 +458,7 @@ table.m-cmp td:first-child{font-weight:700;white-space:nowrap}
 <li>המטה-תוכנית צריכה לעבוד רק על התוכניות של <bdi dir="ltr">La</bdi> – ויש מעט מאוד. כותבים <strong>מה הקלט</strong> שלה ו<strong>מה הפלט הנדרש</strong>.</li>
 <li>בודקים אם אחת מהתוכניות של <bdi dir="ltr">Lb</bdi> מחשבת בדיוק את המעבר הזה.</li>
 </ol>
-<div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">ארבע שפות זעירות</span></span></div><div class="kbox-b">
+<h2 id="exercises">תרגיל</h2><div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">ארבע שפות זעירות</span></span></div><div class="kbox-b">
 <div class="tbl"><table>
 <tr><th>שפה</th><th>התוכניות בה</th><th>מה כל אחת מחשבת</th></tr>
 <tr><td class="mono">La</td><td class="mono">pid</td><td>הזהות: <span class="ltr" dir="ltr">x ↦ x</span></td></tr>
