@@ -555,16 +555,109 @@ qleft   [B] 1  0  1  0     B → B, R, qend</div>
 <p>מחקו את התו השמאלי ו"זכרו" אותו בעזרת המצב (מצב אחד לכל תו אפשרי). רוצו ימינה עד הסוף ובדקו שהתו האחרון זהה.</p>
 </div></details>
 <details class="sol"><summary>פתרון</summary><div class="ans">
-<div class="st">
+<div class="st"><div class="st-l">הרעיון</div>
+<p>בכל סיבוב משווים את התו הראשון לתו האחרון, ומוחקים את שניהם:</p>
+<ol>
+<li>מוחקים את התו השמאלי, וזוכרים אותו בעזרת המצב: <bdi dir="ltr">r0</bdi> אם היה 0, <bdi dir="ltr">r1</bdi> אם היה 1.</li>
+<li>רצים ימינה עד סוף המילה.</li>
+<li>בודקים את התו האחרון, במצב <bdi dir="ltr">c0</bdi> או <bdi dir="ltr">c1</bdi>. אם הוא שונה מהתו שזכרנו, דוחים. אם הוא זהה, מוחקים אותו.</li>
+<li>חוזרים שמאלה עד ההתחלה, במצב <bdi dir="ltr">back</bdi>, ומתחילים סיבוב חדש.</li>
+</ol>
+<p>מקבלים כשלא נשאר עם מה להשוות:</p>
+<ul>
+<li><strong>אורך זוגי:</strong> כל התווים נמחקו בזוגות, ו-<bdi dir="ltr">q0</bdi> קורא <bdi dir="ltr">B</bdi>.</li>
+<li><strong>אורך אי-זוגי:</strong> נמחק התו האמצעי ולא נשאר לו בן זוג, ולכן <bdi dir="ltr">c0</bdi> או <bdi dir="ltr">c1</bdi> קורא <bdi dir="ltr">B</bdi>.</li>
+</ul></div>
+<div class="st"><div class="st-l">תרשים המצבים</div>
+<p>כל עיגול הוא מצב, ועיגול כפול הוא מצב סופי. התווית <span class="ltr nw">0/B,R</span> פירושה: קוראים 0, כותבים <bdi dir="ltr">B</bdi> וזזים ימינה. קו (−) במקום כיוון פירושו שהראש לא זז.</p>
+<figure><div dir="ltr" style="overflow-x:auto"><svg aria-label="אוטומט של המכונה שמכריעה פלינדרומים" role="img" viewbox="28 6 700 416" width="700" style="min-width:540px">
+<defs><marker id="ahPal" markerheight="7" markerwidth="7" orient="auto" refx="9" refy="5" viewbox="0 0 10 10"><path class="accf" d="M0,0 L10,5 L0,10 z"></path></marker></defs>
+<line class="acc" marker-end="url(#ahPal)" stroke-width="1.6" x1="36" y1="220" x2="69" y2="220"></line>
+<line class="acc" marker-end="url(#ahPal)" stroke-width="1.6" x1="122" y1="205" x2="264" y2="108"></line>
+<text class="mtxt" font-size="13" direction="ltr" text-anchor="end" x="170" y="146">0/B,R</text>
+<line class="acc" marker-end="url(#ahPal)" stroke-width="1.6" x1="122" y1="235" x2="264" y2="332"></line>
+<text class="mtxt" font-size="13" direction="ltr" text-anchor="start" x="212" y="284">1/B,R</text>
+<line class="acc" marker-end="url(#ahPal)" stroke-width="1.6" x1="317" y1="90" x2="489" y2="90"></line>
+<text class="mtxt" font-size="13" direction="ltr" text-anchor="middle" x="405" y="82">B/B,L</text>
+<line class="acc" marker-end="url(#ahPal)" stroke-width="1.6" x1="317" y1="350" x2="489" y2="350"></line>
+<text class="mtxt" font-size="13" direction="ltr" text-anchor="middle" x="405" y="342">B/B,L</text>
+<line class="acc" marker-end="url(#ahPal)" stroke-width="1.6" x1="498" y1="105" x2="356" y2="202"></line>
+<text class="mtxt" font-size="13" direction="ltr" text-anchor="start" x="442" y="166">0/B,L</text>
+<line class="acc" marker-end="url(#ahPal)" stroke-width="1.6" x1="498" y1="335" x2="356" y2="238"></line>
+<text class="mtxt" font-size="13" direction="ltr" text-anchor="start" x="442" y="284">1/B,L</text>
+<line class="acc" marker-end="url(#ahPal)" stroke-width="1.6" x1="303" y1="220" x2="131" y2="220"></line>
+<text class="mtxt" font-size="13" direction="ltr" text-anchor="middle" x="222" y="212">B/B,R</text>
+<path class="acc" marker-end="url(#ahPal)" stroke-width="1.6" d="M278 66 C256 24 324 24 303 62"></path>
+<text class="mtxt" font-size="13" direction="ltr" text-anchor="middle" x="290" y="24">0/0,R &#160; 1/1,R</text>
+<path class="acc" marker-end="url(#ahPal)" stroke-width="1.6" d="M278 374 C256 416 324 416 303 378"></path>
+<text class="mtxt" font-size="13" direction="ltr" text-anchor="middle" x="290" y="415">0/0,R &#160; 1/1,R</text>
+<path class="acc" marker-end="url(#ahPal)" stroke-width="1.6" d="M354 208 C396 188 396 252 358 233"></path>
+<text class="mtxt" font-size="13" direction="ltr" text-anchor="start" x="392" y="217">0/0,L</text>
+<text class="mtxt" font-size="13" direction="ltr" text-anchor="start" x="392" y="235">1/1,L</text>
+<line class="acc" marker-end="url(#ahPal)" stroke-width="1.6" x1="100" y1="247" x2="100" y2="341"></line>
+<text class="mtxt" font-size="13" direction="ltr" text-anchor="start" x="108" y="304">B/B,−</text>
+<line class="acc" marker-end="url(#ahPal)" stroke-width="1.6" x1="547" y1="90" x2="659" y2="90"></line>
+<text class="mtxt" font-size="13" direction="ltr" text-anchor="middle" x="605" y="82">1/1,−</text>
+<line class="acc" marker-end="url(#ahPal)" stroke-width="1.6" x1="547" y1="350" x2="659" y2="350"></line>
+<text class="mtxt" font-size="13" direction="ltr" text-anchor="middle" x="605" y="342">0/0,−</text>
+<line class="acc" marker-end="url(#ahPal)" stroke-width="1.6" x1="541" y1="106" x2="664" y2="200"></line>
+<text class="mtxt" font-size="13" direction="ltr" text-anchor="start" x="618" y="150">B/B,−</text>
+<line class="acc" marker-end="url(#ahPal)" stroke-width="1.6" x1="541" y1="334" x2="664" y2="240"></line>
+<text class="mtxt" font-size="13" direction="ltr" text-anchor="start" x="618" y="304">B/B,−</text>
+<circle class="pap" cx="100" cy="220" r="26"></circle>
+<text class="mtxt" font-size="13" direction="ltr" text-anchor="middle" x="100" y="225">q0</text>
+<circle class="pap" cx="290" cy="90" r="26"></circle>
+<text class="mtxt" font-size="13" direction="ltr" text-anchor="middle" x="290" y="95">r0</text>
+<circle class="pap" cx="520" cy="90" r="26"></circle>
+<text class="mtxt" font-size="13" direction="ltr" text-anchor="middle" x="520" y="95">c0</text>
+<circle class="pap" cx="290" cy="350" r="26"></circle>
+<text class="mtxt" font-size="13" direction="ltr" text-anchor="middle" x="290" y="355">r1</text>
+<circle class="pap" cx="520" cy="350" r="26"></circle>
+<text class="mtxt" font-size="13" direction="ltr" text-anchor="middle" x="520" y="355">c1</text>
+<circle class="pap" cx="330" cy="220" r="26"></circle>
+<text class="mtxt" font-size="13" direction="ltr" text-anchor="middle" x="330" y="225">back</text>
+<circle class="pap" cx="100" cy="372" r="30"></circle><circle class="ink" cx="100" cy="372" r="26"></circle><text class="mtxt" font-size="11" direction="ltr" text-anchor="middle" x="100" y="376">qaccept</text>
+<circle class="pap" cx="690" cy="220" r="30"></circle><circle class="ink" cx="690" cy="220" r="26"></circle><text class="mtxt" font-size="11" direction="ltr" text-anchor="middle" x="690" y="224">qaccept</text>
+<circle class="pap" cx="690" cy="90" r="30"></circle><circle class="ink" cx="690" cy="90" r="26"></circle><text class="mtxt" font-size="11" direction="ltr" text-anchor="middle" x="690" y="94">qreject</text>
+<circle class="pap" cx="690" cy="350" r="30"></circle><circle class="ink" cx="690" cy="350" r="26"></circle><text class="mtxt" font-size="11" direction="ltr" text-anchor="middle" x="690" y="354">qreject</text>
+</svg></div><figcaption>המסלול העליון זוכר 0 והתחתון זוכר 1. <bdi dir="ltr">qaccept</bdi> ו-<bdi dir="ltr">qreject</bdi> מצוירים פעמיים רק כדי שהחצים לא יצטלבו.</figcaption></figure></div>
+<div class="st"><div class="st-l">טבלת המעברים</div>
+<p>אותה מכונה בטבלה. בכל תא: המצב הבא, התו שכותבים ולאן זזים.</p>
 <div class="tbl"><table>
-<tr><th>מצב</th><th>תפקיד</th><th>מעברים</th></tr>
-<tr><td class="mono">q0</td><td>מוחקים את התו השמאלי וזוכרים אותו</td><td><span class="ltr nw">0/B,R → r0</span> · <span class="ltr nw">1/B,R → r1</span> · <span class="ltr nw">B → qaccept</span></td></tr>
-<tr><td class="mono">r0, r1</td><td>רצים ימינה עד הסוף</td><td><span class="ltr nw">0/0,R</span> · <span class="ltr nw">1/1,R</span> · <span class="ltr nw">B/B,L → c0 / c1</span></td></tr>
-<tr><td class="mono">c0</td><td>התו האחרון צריך להיות 0</td><td><span class="ltr nw">0/B,L → back</span> · <span class="ltr nw">1 → qreject</span> · <span class="ltr nw">B → qaccept</span></td></tr>
-<tr><td class="mono">c1</td><td>התו האחרון צריך להיות 1</td><td><span class="ltr nw">1/B,L → back</span> · <span class="ltr nw">0 → qreject</span> · <span class="ltr nw">B → qaccept</span></td></tr>
-<tr><td class="mono">back</td><td>חוזרים לתחילה</td><td><span class="ltr nw">0/0,L</span> · <span class="ltr nw">1/1,L</span> · <span class="ltr nw">B/B,R → q0</span></td></tr>
-</table></div>
-<p>(<bdi dir="ltr">B</bdi> ב-<bdi dir="ltr">c0</bdi> או ב-<bdi dir="ltr">c1</bdi> פירושו שהתו שנמחק היה האמצעי, כלומר אורך אי-זוגי.) זו המכונה "הכרעה: פלינדרומים" בסימולטור. היא נבדקה על כל המחרוזות עד אורך 9.</p></div></div></details>
+<tr><th>δ</th><th><span class="ltr nw">0</span></th><th><span class="ltr nw">1</span></th><th><span class="ltr nw">B</span></th></tr>
+<tr><td class="mono" style="white-space:nowrap">q0</td><td class="mono" style="white-space:nowrap">(r0, B, R)</td><td class="mono" style="white-space:nowrap">(r1, B, R)</td><td class="mono" style="white-space:nowrap">(qaccept, B, −)</td></tr>
+<tr><td class="mono" style="white-space:nowrap">r0</td><td class="mono" style="white-space:nowrap">(r0, 0, R)</td><td class="mono" style="white-space:nowrap">(r0, 1, R)</td><td class="mono" style="white-space:nowrap">(c0, B, L)</td></tr>
+<tr><td class="mono" style="white-space:nowrap">r1</td><td class="mono" style="white-space:nowrap">(r1, 0, R)</td><td class="mono" style="white-space:nowrap">(r1, 1, R)</td><td class="mono" style="white-space:nowrap">(c1, B, L)</td></tr>
+<tr><td class="mono" style="white-space:nowrap">c0</td><td class="mono" style="white-space:nowrap">(back, B, L)</td><td class="mono" style="white-space:nowrap">(qreject, 1, −)</td><td class="mono" style="white-space:nowrap">(qaccept, B, −)</td></tr>
+<tr><td class="mono" style="white-space:nowrap">c1</td><td class="mono" style="white-space:nowrap">(qreject, 0, −)</td><td class="mono" style="white-space:nowrap">(back, B, L)</td><td class="mono" style="white-space:nowrap">(qaccept, B, −)</td></tr>
+<tr><td class="mono" style="white-space:nowrap">back</td><td class="mono" style="white-space:nowrap">(back, 0, L)</td><td class="mono" style="white-space:nowrap">(back, 1, L)</td><td class="mono" style="white-space:nowrap">(q0, B, R)</td></tr>
+</table></div></div>
+<div class="st"><div class="st-l">הרצה על <bdi dir="ltr">0110</bdi></div>
+<p>הראש נמצא על התו שבסוגריים המרובעים. שורה ריקה מפרידה בין סיבובים.</p>
+<div class="f ltr fl">q0    [0] 1  1  0  B     0 → B, R, r0
+r0     B [1] 1  0  B     1 → 1, R, r0
+r0     B  1 [1] 0  B     1 → 1, R, r0
+r0     B  1  1 [0] B     0 → 0, R, r0
+r0     B  1  1  0 [B]    B → B, L, c0
+c0     B  1  1 [0] B     0 → B, L, back
+back   B  1 [1] B  B     1 → 1, L, back
+back   B [1] 1  B  B     1 → 1, L, back
+back  [B] 1  1  B  B     B → B, R, q0
+
+q0     B [1] 1  B  B     1 → B, R, r1
+r1     B  B [1] B  B     1 → 1, R, r1
+r1     B  B  1 [B] B     B → B, L, c1
+c1     B  B [1] B  B     1 → B, L, back
+back   B [B] B  B  B     B → B, R, q0
+
+q0     B  B [B] B  B     B → B, −, qaccept</div>
+<p>ועל <bdi dir="ltr">01</bdi>, שאינו פלינדרום, המכונה דוחה כבר בסיבוב הראשון:</p>
+<div class="f ltr fl">q0    [0] 1  B     0 → B, R, r0
+r0     B [1] B     1 → 1, R, r0
+r0     B  1 [B]    B → B, L, c0
+c0     B [1] B     1 → 1, −, qreject</div></div>
+<div class="fin">המכונה מכריעה את <bdi dir="ltr">A</bdi>: היא עוצרת על כל קלט, כי בכל סיבוב נמחק לפחות תו אחד. אפשר להריץ אותה בסימולטור שבעמוד, תחת "הכרעה: פלינדרומים".</div>
+</div></details>
 </div></div>
 <h2 id="chTM-time">מודל זמן ומקום</h2>
 <div class="kbox theory"><div class="kbox-h"><span>הגדרה</span></div><div class="kbox-b">
