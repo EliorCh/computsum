@@ -313,7 +313,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <section class="chapter" data-title="מפרש ל-GOTO שכתוב ב-WHILE" id="ch5">
 <div class="chaprow"><div class="eyebrow">פרק 5 · אלגוריתמי קומפילציה · חלק 3 מתוך 4</div><p class="src">מצגת 5 · בספר פרקים 4–5</p></div>
 <h1>מפרש ל-<bdi dir="ltr">GOTO</bdi> שכתוב ב-<bdi dir="ltr">WHILE</bdi></h1>
-<p class="hook">איך כל מפרש בנוי, ולמה מפרש אחד מספיק כדי להוכיח כוח.</p><p class="klead">מפרש שומר את <strong>מצב התוכנית</strong>: ערכי המשתנים ומספר ההוראה הבאה. את המשתנים שומרים ב<strong>מאגר</strong>, רשימה שבה האיבר ה-<bdi dir="ltr">i</bdi> הוא הערך של המשתנה ה-<bdi dir="ltr">i</bdi>. מספרים נשמרים ב<strong>ייצוג אונרי</strong>: רשימה באורך המספר.</p>
+<p class="hook">איך כל <span class="gt" data-tip="תוכנית שמקבלת תוכנית וקלט, ומחזירה את מה שהתוכנית מחזירה על הקלט." tabindex="0">מפרש</span> בנוי, ולמה מפרש אחד מספיק כדי להוכיח כוח.</p><p class="klead">מפרש שומר את <strong>מצב התוכנית</strong>: ערכי המשתנים ומספר ההוראה הבאה. את המשתנים שומרים ב<strong>מאגר</strong>, רשימה שבה האיבר ה-<bdi dir="ltr">i</bdi> הוא הערך של המשתנה ה-<bdi dir="ltr">i</bdi>. מספרים נשמרים ב<strong>ייצוג אונרי</strong>: רשימה באורך המספר.</p>
 <h2 id="ch5-int">מפרש ל-<bdi dir="ltr">GOTO</bdi> שכתוב ב-<bdi dir="ltr">WHILE</bdi></h2>
 <p>קל יותר לפרש שפה פשוטה בשפה מבנית מאשר להפך. תיאור עילי של כל מפרש, שמתאים לשפות רבות:</p>
 <ol>
@@ -325,12 +325,12 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <h3>יישום ל-<bdi dir="ltr">GOTO</bdi></h3>
 <ul>
 <li><strong>מצב התוכנית:</strong> ערכי כל המשתנים, ומספר ההוראה התורנית <bdi dir="ltr">(program counter)</bdi>.</li>
-<li>מספר ההוראה נשמר במשתנה <bdi dir="ltr">N</bdi>, בייצוג אונרי.</li>
+<li>מספר ההוראה נשמר במשתנה <bdi dir="ltr">N</bdi>, <span class="gt" data-tip="המספר n מיוצג כרשימה של n פעמים nil." tabindex="0">בייצוג אונרי</span>.</li>
 <li>ערכי המשתנים נשמרים כרשימה במשתנה <bdi dir="ltr">S</bdi> <bdi dir="ltr">(store)</bdi>: האיבר ה-<bdi dir="ltr">i</bdi> הוא ערכו של <span class="ltr nw">V<sub>i</sub></span>.</li>
 </ul>
 <div class="tbl"><table>
 <tr><th>תוכנית עזר</th><th>אפיון</th></tr>
-<tr><td><strong>update</strong></td><td><span class="ltr"><span class="ltr">⟦update⟧ (nil^i d (x1 … xn))</span></span> מחזירה את הרשימה שבה <span class="ltr nw">x<sub>i</sub></span> הוחלף ב-<bdi dir="ltr">d</bdi>. אם <span class="ltr nw">i&gt;n</span>, מרפדים את הרשימה ב-<bdi dir="ltr">nil</bdi>-ים.</td></tr>
+<tr><td><strong>update</strong></td><td><span class="ltr"><span class="ltr">⟦update⟧ (nil^i d (x1 … xn))</span></span> מחזירה את הרשימה שבה <span class="ltr nw">x<sub>i</sub></span> הוחלף ב-<bdi dir="ltr">d</bdi>. אם <span class="ltr nw">i&gt;n</span>, מרפדים את הרשימה ב-<bdi dir="ltr"><span class="gt" data-tip="העץ היחיד שאין לו חלקים. בתנאי הוא נחשב שקר, וכל עץ אחר נחשב אמת." tabindex="0">nil</span></bdi>-ים.</td></tr>
 <tr><td><strong>lookup</strong></td><td><span class="ltr"><span class="ltr nw">⟦lookup⟧ (nil^i (x1 … xn))</span></span> מחזירה את <span class="ltr nw">x<sub>i</sub></span>, או <bdi dir="ltr">nil</bdi> אם <span class="ltr nw">i&gt;n</span>.</td></tr>
 </table></div>
 <p>משתמשים בהן כמקרו, למשל <code>Res := lookup list I L</code>. אלה בדיוק התוכניות <strong>lookup ו-update שכתבתם במטלה 1</strong> (שאלה 3), ולכן מותר להשתמש בהן כמקרו: הקוד שלהן כבר נכתב.</p>
@@ -381,7 +381,7 @@ write Res</pre></div>
 </ul>
 </div></div>
 <div class="kbox theory"><div class="kbox-h"><span>מסקנה:  <span class="ht">המפרש מוכיח גם ש-<span class="ltr nw">WHILE ⪰ GOTO</span></span></span></div><div class="kbox-b">
-<p>המפרש הזה מוכיח בעקיפין ש-<bdi dir="ltr">WHILE</bdi> חזקה לפחות כמו <bdi dir="ltr">GOTO</bdi>, בלי קומפיילר. לפי <a href="ch4-int.html#ch4-int">המשפט "מפרש ב-<bdi dir="ltr">WHILE</bdi> מוכיח כוח"</a> מפרק 4: יש מפרש ל-<bdi dir="ltr">GOTO</bdi> שכתוב ב-<bdi dir="ltr">WHILE</bdi>, ולכן לכל תוכנית <bdi dir="ltr">GOTO</bdi> <bdi dir="ltr">p</bdi>, התוכנית <span class="ltr nw">⟦spec⟧(int . p)</span> היא תוכנית <bdi dir="ltr">WHILE</bdi> ששקולה לה.</p>
+<p>המפרש הזה מוכיח בעקיפין ש-<bdi dir="ltr">WHILE</bdi> חזקה לפחות כמו <bdi dir="ltr"><span class="gt" data-tip="שפה שבה תוכנית היא רשימה ממוספרת של הוראות, ואפשר לקפוץ ביניהן." tabindex="0">GOTO</span></bdi>, בלי <span class="gt" data-tip="תוכנית שמתרגמת תוכנית משפה אחת לשפה אחרת, כך ששתיהן מחשבות אותה פונקציה." tabindex="0">קומפיילר</span>. לפי <a href="ch4-int.html#ch4-int">המשפט "מפרש ב-<bdi dir="ltr">WHILE</bdi> מוכיח כוח"</a> מפרק 4: יש מפרש ל-<bdi dir="ltr">GOTO</bdi> שכתוב ב-<bdi dir="ltr">WHILE</bdi>, ולכן לכל תוכנית <bdi dir="ltr">GOTO</bdi> <bdi dir="ltr">p</bdi>, התוכנית <span class="ltr nw">⟦spec⟧(int . p)</span> היא תוכנית <bdi dir="ltr">WHILE</bdi> ששקולה לה.</p>
 </div></div>
 <h2 id="exercises">תרגיל</h2><div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">יעילות המפרש</span></span></div><div class="kbox-b">
 <p>מה זמן הריצה של המפרש על קלט (<bdi dir="ltr">p . d</bdi>)?</p>
@@ -2067,4 +2067,5 @@ write X`]
 })();
 
 </script>
+<script src="../main/gtips.js" defer></script>
 </body></html>

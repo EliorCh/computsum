@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="comp" data-fam="rail" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory);--surface:var(--paper)}
 .box.summary li{margin:.3em 0}
@@ -312,7 +313,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <section class="chapter" data-title="שפת GOTO, וקומפילציה בינה לבין WHILE" id="ch5">
 <div class="chaprow"><div class="eyebrow">פרק 5 · אלגוריתמי קומפילציה · חלק 2 מתוך 4</div><p class="src">מצגת 5 · בספר פרקים 4–5</p></div>
 <h1>שפת <bdi dir="ltr">GOTO</bdi>, וקומפילציה בינה לבין <bdi dir="ltr">WHILE</bdi></h1>
-<p class="hook">האם קפיצות מוסיפות כוח לשפה? לא, ואפשר להוכיח.</p><p class="klead">ב-<strong><bdi dir="ltr">GOTO</bdi></strong> תוכנית היא רשימה של <strong>הוראות ממוספרות</strong>. כל הוראה עושה פעולה אחת, או <strong>קופצת</strong> להוראה אחרת לפי משתנה. כדי לחקות קפיצות ב-<bdi dir="ltr">WHILE</bdi> שומרים את מספר ההוראה הבאה במשתנה, שנקרא <strong>מונה תוכנית</strong>.</p>
+<p class="hook">האם קפיצות מוסיפות כוח לשפה? לא, ואפשר להוכיח.</p><p class="klead">ב-<strong><bdi dir="ltr"><span class="gt" data-tip="שפה שבה תוכנית היא רשימה ממוספרת של הוראות, ואפשר לקפוץ ביניהן." tabindex="0">GOTO</span></bdi></strong> תוכנית היא רשימה של <strong>הוראות ממוספרות</strong>. כל הוראה עושה פעולה אחת, או <strong>קופצת</strong> להוראה אחרת לפי משתנה. כדי לחקות קפיצות ב-<bdi dir="ltr">WHILE</bdi> שומרים את מספר ההוראה הבאה במשתנה, שנקרא <strong><span class="gt" data-tip="משתנה שמחזיק את מספר ההוראה הבאה לביצוע." tabindex="0">מונה תוכנית</span></strong>.</p>
 <h2 id="ch5-goto">דוגמה 3: שפת <bdi dir="ltr">GOTO</bdi></h2>
 <p><bdi dir="ltr">WHILE</bdi> מבנית. <bdi dir="ltr">GOTO</bdi> לא מבנית: תוכנית היא רשימת <strong>הוראות</strong> ממוספרות, כל הוראה מבצעת פעולה פשוטה אחת, והביצוע ממשיך להוראה הבאה או קופץ לפי הוראת הסתעפות. בשתי השפות טיפוס הנתונים הוא <bdi dir="ltr">D</bdi>.</p>
 <pre class="wh">Program ::= read X ; I1 ; I2 ; … ; Im ; write Y
@@ -370,7 +371,7 @@ L1, L2 ∈ {1, …, m+1}</pre>
 </table></div>
 <p>כאן <bdi dir="ltr">i, k, l</bdi> ו-<bdi dir="ltr">L</bdi> הם מספרים (אונריים), לא <code>(var i)</code>.</p>
 <h2 id="ch5-w2g">קומפילציה מ-<bdi dir="ltr">WHILE</bdi> ל-<bdi dir="ltr">GOTO</bdi></h2>
-<p><bdi dir="ltr">WHILE</bdi> מבנית: יש בה פקודות מקוננות וביטויים מקוננים, ואת כולם צריך לפרק. את הביטויים כבר פירקנו בתרגום ל-<span class="ltr nw">WHILE<sup>OP1</sup></span>, ולכן מספיק לתרגם מ-<span class="ltr nw">WHILE<sup>OP1</sup></span> ל-<bdi dir="ltr">GOTO</bdi>. כל השמה הופכת להוראה אחת. המעניין הוא <bdi dir="ltr">if</bdi> ו-<bdi dir="ltr">while</bdi>, שם הקומפיילר מחשב את מספרי ההוראות. |<bdi dir="ltr">C</bdi>| הוא מספר ההוראות בתרגום של <bdi dir="ltr">C</bdi>, ו-<bdi dir="ltr">i</bdi> מספר ההוראה הראשונה של היחידה.</p>
+<p><bdi dir="ltr">WHILE</bdi> מבנית: יש בה פקודות מקוננות וביטויים מקוננים, ואת כולם צריך לפרק. את הביטויים כבר פירקנו בתרגום ל-<span class="ltr nw">WHILE<sup>OP1</sup></span>, ולכן מספיק לתרגם מ-<span class="ltr nw">WHILE<sup>OP1</sup></span> ל-<bdi dir="ltr">GOTO</bdi>. כל השמה הופכת להוראה אחת. המעניין הוא <bdi dir="ltr">if</bdi> ו-<bdi dir="ltr">while</bdi>, שם <span class="gt" data-tip="תוכנית שמתרגמת תוכנית משפה אחת לשפה אחרת, כך ששתיהן מחשבות אותה פונקציה." tabindex="0">הקומפיילר</span> מחשב את מספרי ההוראות. |<bdi dir="ltr">C</bdi>| הוא מספר ההוראות בתרגום של <bdi dir="ltr">C</bdi>, ו-<bdi dir="ltr">i</bdi> מספר ההוראה הראשונה של היחידה.</p>
 <div class="tbl"><table>
 <tr><th>קלט (<span class="ltr nw">WHILE<sup>OP1</sup></span>)</th><th>פלט (<bdi dir="ltr">GOTO</bdi>)</th></tr>
 <tr><td class="mono">read X; C; write Y</td><td class="mono">read X; C'; write Y</td></tr>
@@ -428,7 +429,7 @@ write Y</td></tr>
 <tr><td class="mono">X := SE</td><td class="mono">X := SE</td></tr>
 <tr><td class="mono">if X then L1 else L2</td><td class="mono">if X then PC := L1 else PC := L2</td></tr>
 </table></div>
-<p>כל הוראת השמה <code>X := SE</code> עוברת כמו שהיא. שימו לב לסדר: קודם <bdi dir="ltr">PC</bdi> := <span class="ltr nw">k+1</span>, ורק אחר כך ההוראה. כך הוראת <bdi dir="ltr">if</bdi> דורסת את ה-<bdi dir="ltr">PC</bdi> כשצריך לקפוץ. <span class="ltr nw">PC = 0</span> פירושו <bdi dir="ltr">nil</bdi>, ולכן הלולאה נגמרת.</p>
+<p>כל הוראת השמה <code>X := SE</code> עוברת כמו שהיא. שימו לב לסדר: קודם <bdi dir="ltr">PC</bdi> := <span class="ltr nw">k+1</span>, ורק אחר כך ההוראה. כך הוראת <bdi dir="ltr">if</bdi> דורסת את ה-<bdi dir="ltr">PC</bdi> כשצריך לקפוץ. <span class="ltr nw">PC = 0</span> פירושו <bdi dir="ltr"><span class="gt" data-tip="העץ היחיד שאין לו חלקים. בתנאי הוא נחשב שקר, וכל עץ אחר נחשב אמת." tabindex="0">nil</span></bdi>, ולכן הלולאה נגמרת.</p>
 <div class="kbox theory"><div class="kbox-h"><span>סיכום:  <span class="ht"><span class="ltr nw">WHILE ≡ GOTO</span></span></span></div><div class="kbox-b">
 <p>שני הכיוונים הוכחו בקומפילציה. זהו משפט ידוע ב"פולקלור" של מדעי המחשב: שפה לא מבנית אינה חזקה יותר משפה מבנית, ו-<bdi dir="ltr">goto</bdi> לא מוסיף כוח חישובי.</p>
 </div></div>
@@ -2104,4 +2105,5 @@ write X`]
 })();
 
 </script>
+<script src="../main/gtips.js" defer></script>
 </body></html>

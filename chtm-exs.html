@@ -313,7 +313,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <section class="chapter" data-title="דוגמאות סיווג במודל טיורינג, ומבחני עבר" id="chTM">
 <div class="eyebrow">פרק 11 · מכונות טיורינג · חלק 3 מתוך 3</div>
 <h1>דוגמאות סיווג במודל טיורינג, ומבחני עבר</h1>
-<p class="hook">אותם סיווגים שראינו בשפות, בניסוח של מכונות.</p><p class="klead">אפשר לפתור שאלות על מכונות בשתי דרכים: לעבור לשפה מלאה-סבירה, או לכתוב <strong>הוכחה ישירה</strong> במודל המכונות. גם כאן הכלי המרכזי הוא רדוקציה, שנקראת במודל הזה <strong>רדוקציית מיפוי</strong>.</p>
+<p class="hook">אותם סיווגים שראינו בשפות, בניסוח של מכונות.</p><p class="klead">אפשר לפתור שאלות על מכונות בשתי דרכים: לעבור לשפה מלאה-סבירה, או לכתוב <strong>הוכחה ישירה</strong> במודל המכונות. גם כאן הכלי המרכזי הוא <span class="gt" data-tip="פונקציה חשיבה ומלאה ששולחת איברי A לאיברי B, ואת מה שאינו ב-A למה שאינו ב-B." tabindex="0">רדוקציה</span>, שנקראת במודל הזה <strong>רדוקציית מיפוי</strong>.</p>
 <h2 id="chTM-exs">דוגמאות סיווג במודל טיורינג</h2>
 <p>אלו וריאציות של טענות שכבר הוכחנו במודל השפות.</p>
 <div class="kbox example"><div class="kbox-h"><span>טענות</span></div><div class="kbox-b">
@@ -325,7 +325,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </div></div>
 <div class="kbox theory"><div class="kbox-h"><span>טענה:  <span class="ht"><span class="ltr"><span class="ltr nw">HALT ∉ R</span></span>, הוכחה ישירה</span></span></div><div class="kbox-b">
 <p>(דרך א: לשחזר את ההוכחה ממודל השפות. דרך ב, ישירה:)</p>
-<p>נניח בשלילה שיש מכונה <span class="ltr nw">M<sub>HALT</sub></span> שמכריעה את <bdi dir="ltr">HALT</bdi>נבנה מכונה <bdi dir="ltr">M</bdi>:</p>
+<p>נניח בשלילה שיש מכונה <span class="ltr nw">M<sub><span class="gt" data-tip="קבוצת הזוגות של תוכנית וקלט, שבהם התוכנית עוצרת על הקלט. היא ב-RE ולא ב-R." tabindex="0">HALT</span></sub></span> שמכריעה את <bdi dir="ltr">HALT</bdi>נבנה מכונה <bdi dir="ltr">M</bdi>:</p>
 <ol>
 <li><bdi dir="ltr">M</bdi> מקבלת קלט <span class="ltr nw">x ∈ Σ*</span> ומריצה את <span class="ltr nw">M<sub>HALT</sub></span> על <span class="ltr nw">(x, x)</span>.</li>
 <li>אם <span class="ltr nw">M<sub>HALT</sub></span> עצרה במצב מקבל, <bdi dir="ltr">M</bdi> נכנסת ללולאה אינסופית. אחרת <bdi dir="ltr">M</bdi> עוצרת במצב מקבל.</li>
@@ -405,7 +405,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <figcaption><bdi dir="ltr"></bdi><span class="ltr nw">LΣ*</span> ו-<span class="ltr nw">LINF</span> נמצאות מחוץ ל-<span class="ltr"><span class="ltr nw">RE ∪ coRE</span></span>, ו-<span class="ltr"><span class="ltr nw">co-L≠∅</span></span> היא קבוצת המכונות עם <span class="ltr"><span class="ltr nw">L(M) = ∅</span></span>.</figcaption>
 </figure>
 <h2 id="chTM-exams">מבחני עבר</h2>
-<p>שאלות ממבחנים קודמים של הקורס במודל מכונות טיורינג. כל הנתונים מופיעים בשאלה. <span class="ltr"><span class="ltr nw">&lt;M&gt;</span></span> הוא הקידוד (בתחביר קונקרטי) של מכונת טיורינג <bdi dir="ltr">M</bdi>, ו-<span class="ltr nw">|x|</span> הוא אורך המחרוזת <bdi dir="ltr">x</bdi>.</p>
+<p>שאלות ממבחנים קודמים של הקורס במודל <span class="gt" data-tip="מודל חישוב עם מצבים, סרט אינסופי וראש שקורא, כותב וזז לאורך הסרט." tabindex="0">מכונות טיורינג</span>. כל הנתונים מופיעים בשאלה. <span class="ltr"><span class="ltr nw">&lt;M&gt;</span></span> הוא הקידוד (<span class="gt" data-tip="הכתיב שבו מייצגים תוכנית כעץ, כדי לתת אותה כקלט לתוכנית אחרת." tabindex="0">בתחביר קונקרטי</span>) של מכונת טיורינג <bdi dir="ltr">M</bdi>, ו-<span class="ltr nw">|x|</span> הוא אורך המחרוזת <bdi dir="ltr">x</bdi>.</p>
 <h2 id="exercises">תרגילים</h2><div class="kbox exercise"><div class="kbox-h"><span>מבחן 2024/25 מועד א · שאלה סגורה:  <span class="ht">הרצת מכונה (8 נק')</span></span></div><div class="kbox-b">
 <p>תהא <bdi dir="ltr">M</bdi> מכונת הכרעה עם קבוצת מצבים <span class="ltr">{qstart, q1, q2, q3, q4, q5, qF}</span>, קבוצת מצבים סופיים <span class="ltr nw">F = {qF}</span>, א"ב קלט <span class="ltr nw">{0}</span>, א"ב עבודה <span class="ltr nw">{0, B}</span>, ופונקציית מעברים:</p>
 <div class="tbl"><table>
@@ -2132,4 +2132,5 @@ write X`]
 })();
 
 </script>
+<script src="../main/gtips.js" defer></script>
 </body></html>

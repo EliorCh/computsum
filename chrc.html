@@ -314,7 +314,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <section class="chapter" data-title="התזה של צ׳רץ׳ וטיורינג, ושפה מלאה-סבירה" id="chRC">
 <div class="chaprow"><div class="eyebrow">פרק 7 · שפות מלאות-סבירות · חלק 1 מתוך 2</div><p class="src">מצגת 7 + <bdi dir="ltr">comp-6b</bdi> · בספר פרקים 5, 7</p></div>
 <h1>התזה של צ׳רץ׳ וטיורינג, ושפה מלאה-סבירה</h1>
-<p class="hook">שלוש שפות שונות התבררו כשקולות. האם זה מקרי?</p><p class="klead">לפי <strong>התזה של צ׳רץ׳ וטיורינג</strong>, <bdi dir="ltr">WHILE</bdi> תופסת בדיוק את מה שאנחנו קוראים לו אלגוריתם. שפה נקראת <strong>מלאה-סבירה</strong> אם אפשר לתרגם אליה מ-<bdi dir="ltr">GOTO</bdi> וגם ממנה ל-<bdi dir="ltr">GOTO</bdi>. מכאן והלאה כל משפט נכון לכל שפה כזו.</p>
+<p class="hook">שלוש שפות שונות התבררו כשקולות. האם זה מקרי?</p><p class="klead">לפי <strong><span class="gt" data-tip="הטענה שכל אלגוריתם אפשר לכתוב כתוכנית WHILE, או בכל שפה ששקולה לה." tabindex="0">התזה של צ׳רץ׳ וטיורינג</span></strong>, <bdi dir="ltr">WHILE</bdi> תופסת בדיוק את מה שאנחנו קוראים לו אלגוריתם. שפה נקראת <strong>מלאה-סבירה</strong> אם אפשר לתרגם אליה מ-<bdi dir="ltr"><span class="gt" data-tip="שפה שבה תוכנית היא רשימה ממוספרת של הוראות, ואפשר לקפוץ ביניהן." tabindex="0">GOTO</span></bdi> וגם ממנה ל-<bdi dir="ltr">GOTO</bdi>. מכאן והלאה כל משפט נכון לכל שפה כזו.</p>
 <h2 id="chRC-thesis">התזה של צ'רץ' וטיורינג</h2>
 <p><strong>סיכום ביניים:</strong></p>
 <ul>
@@ -344,11 +344,11 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <div class="kbox theory"><div class="kbox-h"><span>הגדרה 2:  <span class="ht">שפה מלאה-סבירה (מ"ס)</span></span></div><div class="kbox-b">
 <p>שפת תכנות <bdi dir="ltr">L</bdi> נקראת <strong>מלאה-סבירה</strong> אם מתקיימים שני התנאים:</p>
 <ol>
-<li><strong>תנאי המלאות</strong>: קיים קומפיילר מ-<bdi dir="ltr">GOTO</bdi> ל-<bdi dir="ltr">L</bdi>, שכתוב ב-<bdi dir="ltr">GOTO</bdi> (או בשפה שקולה לה).</li>
+<li><strong>תנאי המלאות</strong>: קיים <span class="gt" data-tip="תוכנית שמתרגמת תוכנית משפה אחת לשפה אחרת, כך ששתיהן מחשבות אותה פונקציה." tabindex="0">קומפיילר</span> מ-<bdi dir="ltr">GOTO</bdi> ל-<bdi dir="ltr">L</bdi>, שכתוב ב-<bdi dir="ltr">GOTO</bdi> (או בשפה שקולה לה).</li>
 <li><strong>תנאי הסבירות</strong>: קיים קומפיילר מ-<bdi dir="ltr">L</bdi> ל-<bdi dir="ltr">GOTO</bdi>, שכתוב ב-<bdi dir="ltr">GOTO</bdi> (או בשפה שקולה לה).</li>
 </ol>
 <ul>
-<li>תנאי 1 חזק יותר ממלאות לפי טיורינג: לא רק <span class="ltr"><span class="ltr nw">L ⪰ GOTO</span></span>, אלא שהתרגום עצמו הוא תוכנית שאפשר להריץ. כדי להראות רק כוח יש דרכים אחרות: מפרש ומצמצם, הגדרה ישירה, או קומפיילר כלשהו.</li>
+<li>תנאי 1 חזק יותר ממלאות לפי טיורינג: לא רק <span class="ltr"><span class="ltr nw">L ⪰ GOTO</span></span>, אלא שהתרגום עצמו הוא תוכנית שאפשר להריץ. כדי להראות רק כוח יש דרכים אחרות: <span class="gt" data-tip="תוכנית שמקבלת תוכנית וקלט, ומחזירה את מה שהתוכנית מחזירה על הקלט." tabindex="0">מפרש</span> <span class="gt" data-tip="מקבל תוכנית ואת החלק הראשון של הקלט, ומחזיר תוכנית שמחכה לחלק השני." tabindex="0">ומצמצם</span>, הגדרה ישירה, או קומפיילר כלשהו.</li>
 <li>תנאי 2 אומר שאפשר להציג את <bdi dir="ltr">L</bdi> במונחים של "שפת מכונה", כלומר יש לה מימוש. שפה בלי קומפיילר לא ניתנת לשימוש.</li>
 <li>דוגמאות: <bdi dir="ltr">GOTO</bdi> עצמה, <bdi dir="ltr">WHILE, F</bdi>, והווריאציות השקולות שלהן שראינו. לא מימשנו את הקומפיילרים ב-<bdi dir="ltr">GOTO</bdi>, אבל זה אפשרי: מדובר רק במניפולציות על עצים.</li>
 <li>כל שפת תכנות מעשית היא מ"ס, במגבלות הרגילות: קלט בהתחלה ופלט בסוף, חישוב דטרמיניסטי, טיפוסי נתונים בדידים.</li>
@@ -2046,4 +2046,5 @@ write X`]
 })();
 
 </script>
+<script src="../main/gtips.js" defer></script>
 </body></html>

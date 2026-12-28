@@ -313,14 +313,14 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <section class="chapter" data-title="קומפילציה מ-F ל-GOTO" id="chF">
 <div class="chaprow"><div class="eyebrow">פרק 6 · שפת <bdi dir="ltr">F</bdi> · חלק 3 מתוך 4</div><p class="src">מצגת 6 + <bdi dir="ltr">comp-6a</bdi> · בספר פרקים 5, 7</p></div>
 <h1>קומפילציה מ-<bdi dir="ltr">F</bdi> ל-<bdi dir="ltr">GOTO</bdi></h1>
-<p class="hook">ב-<bdi dir="ltr">GOTO</bdi> אין רקורסיה. איך בכל זאת מתרגמים אליה פונקציה שקוראת לעצמה?</p><p class="klead"><strong>מחסנית</strong> היא מבנה שבו מוציאים קודם את מה שנכנס אחרון. התרגום משתמש בשתיים: <strong>מחסנית ערכים</strong> שומרת תוצאות ביניים, ו<strong>מחסנית כתובות חזרה</strong> זוכרת לאן לחזור בסוף כל קריאה.</p>
+<p class="hook">ב-<bdi dir="ltr"><span class="gt" data-tip="שפה שבה תוכנית היא רשימה ממוספרת של הוראות, ואפשר לקפוץ ביניהן." tabindex="0">GOTO</span></bdi> אין רקורסיה. איך בכל זאת מתרגמים אליה פונקציה שקוראת לעצמה?</p><p class="klead"><strong><span class="gt" data-tip="מבנה שבו מוציאים ראשון את מה שהוכנס אחרון." tabindex="0">מחסנית</span></strong> היא מבנה שבו מוציאים קודם את מה שנכנס אחרון. התרגום משתמש בשתיים: <strong>מחסנית ערכים</strong> שומרת תוצאות ביניים, ו<strong>מחסנית כתובות חזרה</strong> זוכרת לאן לחזור בסוף כל קריאה.</p>
 <h2 id="chF-compile">קומפילציה מ-<bdi dir="ltr">F</bdi> ל-<bdi dir="ltr">GOTO</bdi></h2>
 <p><strong>הרעיון:</strong> ב-<bdi dir="ltr">GOTO</bdi> אין רקורסיה ואין ביטויים מקוננים. לכן התוכנית המתורגמת משתמשת בשתי <strong>מחסניות</strong>:</p>
 <div class="kbox theory"><div class="kbox-h"><span>רעיון:  <span class="ht">מה האתגר האמיתי כאן</span></span></div><div class="kbox-b">
 <ul>
 <li><strong>האתגר העיקרי הוא שבירת הרקורסיה</strong>, לא הביטויים המקוננים. ביטויים כבר יודעים לפרק בעזרת משתני עזר (כמו ב-<span class="ltr nw">WHILE<sup>OP1</sup></span>).</li>
 <li><strong>למה שתי מחסניות:</strong> מחסנית הערכים שומרת תוצאות ביניים. מחסנית כתובות החזרה אומרת לאן לחזור בסוף קריאה. יש כמה מקומות בתוכנית שקוראים לפונקציה, ובקריאות מקוננות צריך לחזור אליהם בסדר הפוך (<bdi dir="ltr">LIFO</bdi>), ולכן משתנה אחד לא מספיק. ("כמו באסמבלי": קריאה דוחפת, חזרה מוציאה.)</li>
-<li><strong>push ו-pop חוקיות ב-<bdi dir="ltr">GOTO</bdi></strong>, כי כל השמה בהן משתמשת באופרטור אחד בלבד: <bdi dir="ltr">cons</bdi> ב-push, ו-<bdi dir="ltr">hd</bdi> ואז <bdi dir="ltr">tl</bdi> ב-pop.</li>
+<li><strong>push ו-pop חוקיות ב-<bdi dir="ltr">GOTO</bdi></strong>, כי כל השמה בהן משתמשת באופרטור אחד בלבד: <bdi dir="ltr"><span class="gt" data-tip="בונה זוג חדש מעץ שמאלי ומעץ ימני." tabindex="0">cons</span></bdi> ב-push, ו-<bdi dir="ltr"><span class="gt" data-tip="מחזיר את הראש של זוג, כלומר את תת-העץ השמאלי. על nil מחזיר nil." tabindex="0">hd</span></bdi> ואז <bdi dir="ltr"><span class="gt" data-tip="מחזיר את הזנב של זוג, כלומר את תת-העץ הימני. על nil מחזיר nil." tabindex="0">tl</span></bdi> ב-pop.</li>
 <li><strong>האינווריאנטה:</strong> בסוף התרגום של כל ביטוי <bdi dir="ltr">E</bdi>, הערך של <bdi dir="ltr">E</bdi> נמצא בראש מחסנית הערכים. בדקו אותה בכל שורה בטבלה.</li>
 <li>יש בטבלה הרבה נקודות עדינות. צריך להבין את הרעיון ולדעת לקרוא את הטבלה.</li>
 </ul>
@@ -376,7 +376,7 @@ goto FUNC</td></tr>
 <ul>
 <li><strong>cons:</strong> מחשבים קודם את <bdi dir="ltr">E1</bdi> ואחר כך את <bdi dir="ltr">E2</bdi>, ולכן <bdi dir="ltr">E2</bdi> נמצא בראש המחסנית. מוציאים קודם את <bdi dir="ltr">Tmp2</bdi> ורק אז את <bdi dir="ltr">Tmp1</bdi>. ב-<bdi dir="ltr">comp-6a</bdi> הסדר הפוך: קודם מחשבים את <bdi dir="ltr">E2</bdi>, כך ש-<bdi dir="ltr">E1</bdi> נמצא בראש המחסנית ומוציאים אותו ראשון. שתי הגרסאות נכונות, כל עוד ה-pop מתאים לסדר ה-push.</li>
 <li><strong>קריאה:</strong> הארגומנטים נדחפים לפי הסדר, ולכן בכניסה לפונקציה מוציאים אותם בסדר <strong>הפוך</strong>: קודם <bdi dir="ltr">Xk</bdi> ובסוף <bdi dir="ltr">X1</bdi>.</li>
-<li><strong>Ncall</strong> הוא מספר ההוראה שאחרי ה-<bdi dir="ltr">goto FUNC</bdi>, כלומר המקום שאליו חוזרים. הקומפיילר יודע אותו כי הוא ממספר את ההוראות.</li>
+<li><strong>Ncall</strong> הוא מספר ההוראה שאחרי ה-<bdi dir="ltr">goto FUNC</bdi>, כלומר המקום שאליו חוזרים. <span class="gt" data-tip="תוכנית שמתרגמת תוכנית משפה אחת לשפה אחרת, כך ששתיהן מחשבות אותה פונקציה." tabindex="0">הקומפיילר</span> יודע אותו כי הוא ממספר את ההוראות.</li>
 <li><strong><span class="ltr nw">goto L</span></strong>, כש-<bdi dir="ltr">L</bdi> הוא משתנה ולא מספר קבוע, הוא ממתיק: ב-<bdi dir="ltr">GOTO</bdi> אפשר לקפוץ רק לתווית קבועה. מממשים אותו כשרשרת של <bdi dir="ltr">if</bdi>-ים שבודקת את <bdi dir="ltr">L</bdi> מול כל אחת מכתובות החזרה האפשריות (יש מספר סופי של קריאות בתוכנית).</li>
 </ul>
 <div class="kbox example"><div class="kbox-h"><span>הרצה:  <span class="ht"><bdi dir="ltr">len</bdi> על הקלט (<bdi dir="ltr">nil</bdi>), אחרי הקומפילציה</span></span></div><div class="kbox-b">
@@ -465,7 +465,7 @@ END:
 <p>העיקר כאן הוא המסקנה. מבנה ההוכחה:</p>
 <ol>
 <li><strong>טענת עזר 1:</strong> <span class="ltr nw">GOTO ⪰ F</span>, בקומפיילר עם שתי המחסניות. יחד עם <span class="ltr nw">WHILE ≡ GOTO</span> מקבלים <span class="ltr nw">WHILE ⪰ F</span>.</li>
-<li><strong>טענת עזר 2:</strong> <span class="ltr nw">F ⪰ WHILE</span>, בעזרת מפרש ל-<span class="ltr nw">WHILE<sup>1VAR</sup></span> שכתוב ב-<bdi dir="ltr">F</bdi> (החלק הבא).</li>
+<li><strong>טענת עזר 2:</strong> <span class="ltr nw">F ⪰ WHILE</span>, בעזרת <span class="gt" data-tip="תוכנית שמקבלת תוכנית וקלט, ומחזירה את מה שהתוכנית מחזירה על הקלט." tabindex="0">מפרש</span> ל-<span class="ltr nw">WHILE<sup>1VAR</sup></span> שכתוב ב-<bdi dir="ltr">F</bdi> (החלק הבא).</li>
 </ol>
 <p><strong>למה זה חשוב:</strong> ל-<bdi dir="ltr">WHILE</bdi> יש רק ארבע פקודות, והיא יודעת לעשות כל מה ששפת סף עם קפיצות (<bdi dir="ltr">GOTO</bdi>) ושפה רקורסיבית (<bdi dir="ltr">F</bdi>) יודעות. זה הבסיס לבחירה ב-<bdi dir="ltr">WHILE</bdi> כמודל החישובי של הקורס.</p>
 <p>לא כל שפה היא כזו: שפת <bdi dir="ltr">FOR</bdi> ממטלה 2 (לולאה שרצה מספר פעמים קבוע מראש) חלשה ממש מ-<bdi dir="ltr">WHILE</bdi>, כי תוכניות <bdi dir="ltr">FOR</bdi> תמיד עוצרות. ראו גם את שאלת המבחן עליה ב<a href="chcomp-exams.html#chComp-exams">פרק 8</a>.</p>
@@ -2141,4 +2141,5 @@ write X`]
 })();
 
 </script>
+<script src="../main/gtips.js" defer></script>
 </body></html>

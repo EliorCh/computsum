@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="comp" data-fam="rail" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory);--surface:var(--paper)}
 .box.summary li{margin:.3em 0}
@@ -313,16 +314,16 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <section class="chapter" data-title="מתי שפה חזקה לפחות כמו שפה אחרת" id="ch4">
 <div class="chaprow"><div class="eyebrow">פרק 4 · השוואה בין שפות · חלק 1 מתוך 2</div><p class="src">מצגת 4 · בספר פרק 4</p></div>
 <h1>מתי שפה חזקה לפחות כמו שפה אחרת</h1>
-<p class="hook">מה בדיוק אומר המשפט "שפה אחת חזקה יותר משפה אחרת"?</p><p class="klead">שפה <strong>חזקה לפחות כמו</strong> שפה אחרת אם היא יכולה לחשב כל פונקציה שהשנייה יכולה. אם זה נכון בשני הכיוונים, השפות <strong>שקולות</strong>. מוכיחים את זה בעזרת <strong>קומפיילר</strong> מהשפה השנייה לראשונה. גם מפרש יכול לעזור, אבל לא תמיד.</p>
+<p class="hook">מה בדיוק אומר המשפט "שפה אחת חזקה יותר משפה אחרת"?</p><p class="klead">שפה <strong>חזקה לפחות כמו</strong> שפה אחרת אם היא יכולה לחשב כל פונקציה שהשנייה יכולה. אם זה נכון בשני הכיוונים, השפות <strong>שקולות</strong>. מוכיחים את זה בעזרת <strong><span class="gt" data-tip="תוכנית שמתרגמת תוכנית משפה אחת לשפה אחרת, כך ששתיהן מחשבות אותה פונקציה." tabindex="0">קומפיילר</span></strong> מהשפה השנייה לראשונה. גם <span class="gt" data-tip="תוכנית שמקבלת תוכנית וקלט, ומחזירה את מה שהתוכנית מחזירה על הקלט." tabindex="0">מפרש</span> יכול לעזור, אבל לא תמיד.</p>
 <h2 id="ch4-def">ההגדרות</h2>
 <div class="kbox theory"><div class="kbox-h"><span>הגדרה:  <span class="ht">פונקציה ניתנת לחישוב בשפה</span></span></div><div class="kbox-b">
-<p>פונקציה חלקית <bdi dir="ltr">f</bdi> <strong>ניתנת לחישוב</strong> <bdi dir="ltr">(computable)</bdi> בשפה <bdi dir="ltr">L</bdi> אם קיימת תוכנית <bdi dir="ltr">p</bdi> ב-<bdi dir="ltr">L</bdi> כך ש:</p>
+<p><span class="gt" data-tip="פונקציה שיכולה להיות לא מוגדרת על חלק מהקלטים." tabindex="0">פונקציה חלקית</span> <bdi dir="ltr">f</bdi> <strong>ניתנת לחישוב</strong> <bdi dir="ltr">(computable)</bdi> בשפה <bdi dir="ltr">L</bdi> אם קיימת תוכנית <bdi dir="ltr">p</bdi> ב-<bdi dir="ltr">L</bdi> כך ש:</p>
 <div class="f ltr">⟦p⟧<sup>L</sup> = f</div>
 </div></div>
 <div class="kbox theory"><div class="kbox-h"><span>הגדרה:  <span class="ht">חזקה לפחות כמו</span></span></div><div class="kbox-b">
 <p>שפה <bdi dir="ltr">L1</bdi> <strong>חזקה לפחות כמו</strong> <bdi dir="ltr">L2</bdi> אם כל פונקציה חלקית שניתנת לחישוב ב-<bdi dir="ltr">L2</bdi> ניתנת לחישוב גם ב-<bdi dir="ltr">L1</bdi>. מסמנים:</p>
 <div class="f ltr">L1 <span class="ltr nw">⪰</span> L2</div>
-<p>אפשר לחשוב על <span class="ltr nw">⪰</span> כהכלה בין קבוצות: קבוצת הפונקציות החשיבות ב-<bdi dir="ltr">L1</bdi> מכילה את זו של <bdi dir="ltr">L2</bdi>.</p>
+<p>אפשר לחשוב על <span class="ltr nw">⪰</span> כהכלה בין קבוצות: קבוצת הפונקציות <span class="gt" data-tip="פונקציה היא חשיבה אם יש תוכנית שמחשבת אותה." tabindex="0">החשיבות</span> ב-<bdi dir="ltr">L1</bdi> מכילה את זו של <bdi dir="ltr">L2</bdi>.</p>
 <p><strong>טענה (טרנזיטיביות):</strong> אם <span class="ltr">L1 <span class="ltr nw">⪰</span> L2</span> וגם <span class="ltr">L2 <span class="ltr nw">⪰</span> L3</span>, אז <span class="ltr">L1 <span class="ltr nw">⪰</span> L3</span>. נובע ישירות מטרנזיטיביות ההכלה.</p>
 <p><strong>שימו לב:</strong> ההשוואה מתייחסת רק ליכולת החישוב, כלומר לאילו פונקציות אפשר לחשב. היא לא מתחשבת בנוחות השימוש בשפה או ביעילות שלה.</p>
 <p><strong>שקילות:</strong> <bdi dir="ltr">L1</bdi> ו-<bdi dir="ltr">L2</bdi> שקולות אם <span class="ltr">L1 <span class="ltr nw">⪰</span> L2</span> וגם <span class="ltr">L2 <span class="ltr nw">⪰</span> L1</span>. מסמנים <span class="ltr nw">L1 ≡ L2</span>.</p>
@@ -336,7 +337,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <p>בדרך כלל: הניסוח עם תוכניות נוח להוכחות <strong>קונסטרוקטיביות</strong> שהיחס מתקיים (בונים <span class="ltr nw">p<sub>1</sub></span>). הניסוח עם פונקציות נוח להוכחות <strong>שליליות</strong> (מראים פונקציה אחת שאין לה תוכנית).</p></div></div></details>
 </div></div>
 <h2 id="ch4-ex1">דוגמה 1: שפות שאינן ברות-השוואה</h2>
-<p>תהי <bdi dir="ltr">L1</bdi> שפה עם תוכנית אחת בלבד, <span class="ltr nw">p<sub>1</sub></span>, שהסמנטיקה שלה היא הזהות: <span class="ltr"><span class="ltr nw">⟦p1⟧d = d</span></span>. ותהי <bdi dir="ltr">L2</bdi> שפה עם תוכנית אחת בלבד, <span class="ltr nw">p<sub>2</sub></span>, ששקולה לתוכנית ה-<bdi dir="ltr">WHILE</bdi>:</p>
+<p>תהי <bdi dir="ltr">L1</bdi> שפה עם תוכנית אחת בלבד, <span class="ltr nw">p<sub>1</sub></span>, <span class="gt" data-tip="המשמעות של תוכנית: מה היא מחשבת, ולא איך היא כתובה." tabindex="0">שהסמנטיקה</span> שלה היא הזהות: <span class="ltr"><span class="ltr nw">⟦p1⟧d = d</span></span>. ותהי <bdi dir="ltr">L2</bdi> שפה עם תוכנית אחת בלבד, <span class="ltr nw">p<sub>2</sub></span>, ששקולה לתוכנית ה-<bdi dir="ltr">WHILE</bdi>:</p>
 <pre class="wh">read X; Y := tl X; write Y</pre>
 <div class="kbox exercise"><div class="kbox-h"><span>הוכחה:  <span class="ht">אף אחד מהיחסים לא מתקיים</span></span></div><div class="kbox-b">
 <details class="sol"><summary>הוכחה</summary><div class="ans">
@@ -365,7 +366,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <p>אבל כל תוכנית <bdi dir="ltr">NOLOOP</bdi> <strong>עוצרת</strong> תמיד: בלי לולאה, כל פקודה מתבצעת לכל היותר פעם אחת, וזמן הריצה חסום במספר הפקודות. לכן כל פונקציה שחשיבה ב-<bdi dir="ltr">NOLOOP</bdi> מלאה, ו-<bdi dir="ltr">f</bdi> אינה חשיבה בה.</p></div>
 <div class="fin">לא. <bdi dir="ltr">WHILE</bdi> חזקה יותר מ-<bdi dir="ltr">NOLOOP</bdi>.</div></div></details>
 </div></div>
-<div class="keypoint"><strong>הטכניקה להוכחת "השפה החזקה חזקה ממש":</strong> מוצאים <strong>תכונה שמשותפת לכל התוכניות</strong> בשפה החלשה (כאן: כולן עוצרות תמיד), ואז מראים תוכנית אחת בשפה החזקה שאין לה את התכונה הזו (כאן: <code>read X; while X do X := X; write X</code>, שעוצרת רק על <bdi dir="ltr">nil</bdi>). הנימוק לעצירה ב-<bdi dir="ltr">NOLOOP</bdi>: מונה הפקודה רק עולה, ומספר הפקודות סופי, ולכן בסוף מגיעים לפקודה האחרונה.</div>
+<div class="keypoint"><strong>הטכניקה להוכחת "השפה החזקה חזקה ממש":</strong> מוצאים <strong>תכונה שמשותפת לכל התוכניות</strong> בשפה החלשה (כאן: כולן עוצרות תמיד), ואז מראים תוכנית אחת בשפה החזקה שאין לה את התכונה הזו (כאן: <code>read X; while X do X := X; write X</code>, שעוצרת רק על <bdi dir="ltr"><span class="gt" data-tip="העץ היחיד שאין לו חלקים. בתנאי הוא נחשב שקר, וכל עץ אחר נחשב אמת." tabindex="0">nil</span></bdi>). הנימוק לעצירה ב-<bdi dir="ltr">NOLOOP</bdi>: מונה הפקודה רק עולה, ומספר הפקודות סופי, ולכן בסוף מגיעים לפקודה האחרונה.</div>
 <h2 id="ch4-comp">קומפילציה ויחסי כוחות</h2>
 <div class="kbox theory"><div class="kbox-h"><span>משפט:  <span class="ht">קומפיילר מוכיח כוח</span></span></div><div class="kbox-b">
 <p>אם קיים קומפיילר מ-<bdi dir="ltr">S</bdi> ל-<bdi dir="ltr">T</bdi>, אז <span class="ltr">T <span class="ltr nw">⪰</span> S</span>.</p>
@@ -390,7 +391,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </ol></div></div></details>
 </div></div>
 <h2 id="ch4-patho">מפרש לא תמיד מוכיח כוח: מקרה פתולוגי</h2>
-<p>נחזור לשפות <bdi dir="ltr">L1</bdi> (זהות) ו-<bdi dir="ltr">L2</bdi> (<bdi dir="ltr">tl</bdi>):</p>
+<p>נחזור לשפות <bdi dir="ltr">L1</bdi> (זהות) ו-<bdi dir="ltr">L2</bdi> (<bdi dir="ltr"><span class="gt" data-tip="מחזיר את הזנב של זוג, כלומר את תת-העץ הימני. על nil מחזיר nil." tabindex="0">tl</span></bdi>):</p>
 <div class="kbox theory"><div class="kbox-h"><span>טענה 2:  <span class="ht"><span class="ltr nw">p<sub>2</sub></span> היא מפרש ל-<bdi dir="ltr">L1</bdi></span></span></div><div class="kbox-b">
 <p>ב-<bdi dir="ltr">L1</bdi> יש תוכנית אחת, <span class="ltr nw">p<sub>1</sub></span>, ולכן כל <span class="ltr nw">p ∈ L1-prog</span> היא <span class="ltr nw">p<sub>1</sub></span>. נבדוק את האפיון של מפרש:</p>
 <div class="f ltr">∀ p ∈ L1-prog  ∀ d ∈ D :   ⟦p2⟧<sup>L2</sup> (p . d)  =  tl (p . d)  =  d  =  ⟦p⟧<sup>L1</sup> d</div>
@@ -2069,4 +2070,5 @@ write X`]
 })();
 
 </script>
+<script src="../main/gtips.js" defer></script>
 </body></html>

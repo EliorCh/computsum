@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="comp" data-fam="rail" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory);--surface:var(--paper)}
 .box.summary li{margin:.3em 0}
@@ -312,9 +313,9 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <section class="chapter" data-title="קריאת רשימה מהציור, cons וקידודים" id="ch1">
 <div class="chaprow"><div class="eyebrow">פרק 1 · מבוא, פונקציות חלקיות ועצים · חלק 3 מתוך 3</div><p class="src">מצגת 1 · בספר פרקים 1–3</p></div>
 <h1>קריאת רשימה מהציור, <bdi dir="ltr">cons</bdi> וקידודים</h1>
-<p class="hook">איך קוראים רשימה ישר מהציור, ואיך מכניסים לעץ גם מחרוזות ומספרים.</p><p class="klead">איברי הרשימה יושבים לאורך <strong>השדרה הימנית</strong> של העץ, כילדים שמאליים. שלוש פעולות עובדות על עצים: <strong><bdi dir="ltr">hd</bdi></strong> לוקחת את הראש, <strong><bdi dir="ltr">tl</bdi></strong> לוקחת את הזנב, ו-<strong><bdi dir="ltr">cons</bdi></strong> בונה זוג. <strong>קידוד</strong> הוא דרך הפיכה לייצג נתונים אחרים כעצים.</p>
+<p class="hook">איך קוראים רשימה ישר מהציור, ואיך מכניסים לעץ גם מחרוזות ומספרים.</p><p class="klead">איברי הרשימה יושבים לאורך <strong><span class="gt" data-tip="המסלול מהשורש ימינה עד הסוף. לאורכו יושבים איברי הרשימה." tabindex="0">השדרה הימנית</span></strong> של העץ, כילדים שמאליים. שלוש פעולות עובדות על עצים: <strong><bdi dir="ltr"><span class="gt" data-tip="מחזיר את הראש של זוג, כלומר את תת-העץ השמאלי. על nil מחזיר nil." tabindex="0">hd</span></bdi></strong> לוקחת את הראש, <strong><bdi dir="ltr"><span class="gt" data-tip="מחזיר את הזנב של זוג, כלומר את תת-העץ הימני. על nil מחזיר nil." tabindex="0">tl</span></bdi></strong> לוקחת את הזנב, ו-<strong><bdi dir="ltr"><span class="gt" data-tip="בונה זוג חדש מעץ שמאלי ומעץ ימני." tabindex="0">cons</span></bdi></strong> בונה זוג. <strong>קידוד</strong> הוא דרך הפיכה לייצג נתונים אחרים כעצים.</p>
 <h3>דרך שנייה: לקרוא את הרשימה מהציור</h3>
-<p>כשהעץ נתון כציור, אפשר לקרוא את הרשימה ישירות. מתחילים מהשורש והולכים כל פעם <strong>ימינה</strong> עד <bdi dir="ltr">nil</bdi>. המסלול הזה נקרא <strong>השדרה</strong>. הילדים השמאליים של צמתי השדרה, מלמעלה למטה, הם איברי הרשימה. כל איבר קוראים באותה שיטה.</p>
+<p>כשהעץ נתון כציור, אפשר לקרוא את הרשימה ישירות. מתחילים מהשורש והולכים כל פעם <strong>ימינה</strong> עד <bdi dir="ltr"><span class="gt" data-tip="העץ היחיד שאין לו חלקים. בתנאי הוא נחשב שקר, וכל עץ אחר נחשב אמת." tabindex="0">nil</span></bdi>. המסלול הזה נקרא <strong>השדרה</strong>. הילדים השמאליים של צמתי השדרה, מלמעלה למטה, הם איברי הרשימה. כל איבר קוראים באותה שיטה.</p>
 <figure>
 <svg aria-label="קריאת עץ כרשימה לאורך השדרה" role="img" viewbox="0 0 640 270" width="640">
 <g font-size="13">
@@ -525,7 +526,7 @@ C((h . t))  = 1 · C(h) · C(t)        (· is concatenation)</div>
 <div class="kbox summary"><div class="kbox-h"><span>סיכום:  <span class="ht">מה לקחת מהפרק כולו</span></span></div><div class="kbox-b">
 <ul>
 <li>אלגוריתם = תוכנית. <span class="ltr nw">⟦p⟧</span> היא הפונקציה <strong>החלקית</strong> ש-<bdi dir="ltr">p</bdi> מחשבת, ו-⊥ פירושו "<bdi dir="ltr">p</bdi> לא עוצרת".</li>
-<li><span class="ltr nw">⟦p⟧</span> מלאה אם ורק אם <bdi dir="ltr">p</bdi> עוצרת על כל קלט. לפונקציה חלקית שאינה מלאה יש אינסוף השלמות.</li>
+<li><span class="ltr nw">⟦p⟧</span> מלאה אם ורק אם <bdi dir="ltr">p</bdi> עוצרת על כל קלט. <span class="gt" data-tip="פונקציה שיכולה להיות לא מוגדרת על חלק מהקלטים." tabindex="0">לפונקציה חלקית</span> שאינה מלאה יש אינסוף השלמות.</li>
 <li><bdi dir="ltr">D: nil</bdi>, וזיווגים (<bdi dir="ltr">h . t</bdi>). כל עץ הוא גם רשימה: האיברים הם הילדים השמאליים לאורך השדרה הימנית. <span class="ltr"><span class="ltr">(a b c) = (a . (b . (c . nil)))</span></span>, ובכתיב טהור <bdi dir="ltr">nil</bdi> נכתב ().</li>
 <li><span class="ltr nw">|d| = 2n−1</span> כש-<bdi dir="ltr">n</bdi> מספר האטומים. <span class="ltr"><span class="ltr nw">|nil<sup>n</sup>|</span> = 2n+1</span>. אם <span class="ltr nw">#d=n</span> אז <span class="ltr nw">|d| ≥ 2n+1</span>.</li>
 </ul>
@@ -2196,4 +2197,5 @@ write X`]
 })();
 
 </script>
+<script src="../main/gtips.js" defer></script>
 </body></html>

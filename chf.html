@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="comp" data-fam="rail" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory);--surface:var(--paper)}
 .box.summary li{margin:.3em 0}
@@ -313,7 +314,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <section class="chapter" data-title="שפת F: תחביר וזמן ריצה" id="chF">
 <div class="chaprow"><div class="eyebrow">פרק 6 · שפת <bdi dir="ltr">F</bdi> · חלק 1 מתוך 4</div><p class="src">מצגת 6 + <bdi dir="ltr">comp-6a</bdi> · בספר פרקים 5, 7</p></div>
 <h1>שפת <bdi dir="ltr">F</bdi>: תחביר וזמן ריצה</h1>
-<p class="hook">שפה בלי פקודות ובלי השמות: רק ביטויים ורקורסיה.</p><p class="klead"><strong><bdi dir="ltr">F</bdi></strong> היא <strong>שפה פונקציונלית</strong>. ערך של <strong>פרמטר</strong> לא משתנה אף פעם, כי אין השמות. במקום לולאה יש <strong>פונקציית עזר</strong> אחת שיכולה לקרוא לעצמה, ו<strong>ביטוי מותנה</strong> שבוחר איזה ערך להחזיר.</p>
+<p class="hook">שפה בלי פקודות ובלי השמות: רק ביטויים ורקורסיה.</p><p class="klead"><strong><bdi dir="ltr">F</bdi></strong> היא <strong><span class="gt" data-tip="שפה בלי פקודות ובלי השמות. יש בה רק ביטויים ורקורסיה." tabindex="0">שפה פונקציונלית</span></strong>. ערך של <strong>פרמטר</strong> לא משתנה אף פעם, כי אין השמות. במקום לולאה יש <strong>פונקציית עזר</strong> אחת שיכולה לקרוא לעצמה, ו<strong>ביטוי מותנה</strong> שבוחר איזה ערך להחזיר.</p>
 <h2 id="chF-what">מה זו שפה פונקציונלית</h2>
 <div class="tbl"><table>
 <tr><th>שפה</th><th>ממה בנויה תוכנית</th></tr>
@@ -352,7 +353,7 @@ f(x) = (nil . nil)    if x = nil</div>
 </table></div>
 <p>המילה <bdi dir="ltr">if</bdi> זהה, אבל בכל שפה יש לה משמעות אחרת. כדאי לשים לב באיזו שפה מדובר.</p>
 </div></div>
-<p><strong>סמנטיקה:</strong> אם הערך של <bdi dir="ltr">E</bdi> שונה מ-<bdi dir="ltr">nil</bdi>, ערך הביטוי כולו הוא הערך של <bdi dir="ltr">E1</bdi>. אחרת, הערך של <bdi dir="ltr">E2</bdi>. (בדומה לביטוי <code>c ? a : b</code> בשפת <bdi dir="ltr">C</bdi>.)</p>
+<p><strong>סמנטיקה:</strong> אם הערך של <bdi dir="ltr">E</bdi> שונה מ-<bdi dir="ltr"><span class="gt" data-tip="העץ היחיד שאין לו חלקים. בתנאי הוא נחשב שקר, וכל עץ אחר נחשב אמת." tabindex="0">nil</span></bdi>, ערך הביטוי כולו הוא הערך של <bdi dir="ltr">E1</bdi>. אחרת, הערך של <bdi dir="ltr">E2</bdi>. (בדומה לביטוי <code>c ? a : b</code> בשפת <bdi dir="ltr">C</bdi>.)</p>
 <div class="kbox exercise"><div class="kbox-h"><span>דוגמה 2:  <span class="ht">מה התוכנית מחשבת?</span></span></div><div class="kbox-b">
 <pre class="wh">read X
 write if X then cons (tl X) (hd X)
@@ -365,7 +366,7 @@ g(x) = nil        if x = nil</div>
 <p>ההבדל מדוגמה 1 הוא רק במקרה <span class="ltr nw">x = nil</span>: כאן מוחזר <bdi dir="ltr">nil</bdi> ולא <span class="ltr nw">(nil . nil)</span>.</p></div></div></details>
 </div></div>
 <div class="kbox warn"><div class="kbox-h"><span>שימו לב:  <span class="ht">האם <bdi dir="ltr">where</bdi> הוא חובה?</span></span></div><div class="kbox-b">
-<p>לפי התחביר המופשט, כל תוכנית כוללת הגדרה של פונקציית עזר אחת: <code>where f(…) = B</code>. כשהביטוי הראשי לא קורא לפונקציה, כתיבה בלי <bdi dir="ltr">where</bdi> היא קיצור מקובל. בתחביר הקונקרטי כותבים אז <bdi dir="ltr">nil</bdi> במקום <bdi dir="ltr">B</bdi>, והתוכנית היא <span class="ltr nw">(E nil)</span>.</p>
+<p>לפי <span class="gt" data-tip="המבנה של תוכנית: מאילו חלקים היא מורכבת ואיך הם מקוננים." tabindex="0">התחביר המופשט</span>, כל תוכנית כוללת הגדרה של פונקציית עזר אחת: <code>where f(…) = B</code>. כשהביטוי הראשי לא קורא לפונקציה, כתיבה בלי <bdi dir="ltr">where</bdi> היא קיצור מקובל. <span class="gt" data-tip="הכתיב שבו מייצגים תוכנית כעץ, כדי לתת אותה כקלט לתוכנית אחרת." tabindex="0">בתחביר הקונקרטי</span> כותבים אז <bdi dir="ltr">nil</bdi> במקום <bdi dir="ltr">B</bdi>, והתוכנית היא <span class="ltr nw">(E nil)</span>.</p>
 <p><strong>הדרך הבטוחה:</strong> תמיד אפשר להוסיף פונקציית עזר שלא משתמשים בה.</p>
 </div></div>
 <h2 id="chF-aux">פונקציית העזר, ורקורסיה</h2>
@@ -401,10 +402,10 @@ write f(X)
                  =  cons nil cons nil len( nil )
                  =  cons nil cons nil nil
                  =  (nil nil)                  the encoding of 2</div>
-<p>הקלט <span class="ltr nw">(nil nil)</span> הוא גם המספר 2, והפלט שווה לו. זה לא מקרה: האורך של <span class="ltr nw">nil<sup>n</sup></span> הוא <bdi dir="ltr">n</bdi>. (נבדק במפרש של האתר.)</p>
+<p>הקלט <span class="ltr nw">(nil nil)</span> הוא גם המספר 2, והפלט שווה לו. זה לא מקרה: האורך של <span class="ltr nw">nil<sup>n</sup></span> הוא <bdi dir="ltr">n</bdi>. (נבדק <span class="gt" data-tip="תוכנית שמקבלת תוכנית וקלט, ומחזירה את מה שהתוכנית מחזירה על הקלט." tabindex="0">במפרש</span> של האתר.)</p>
 </div></div>
 <div class="kbox warn"><div class="kbox-h"><span>שימו לב:  <span class="ht">תנאי עצירה בכל הגדרה רקורסיבית</span></span></div><div class="kbox-b">
-<p>אם ב-<bdi dir="ltr">len</bdi> כותבים <code>f(Y)</code> במקום <code>f(tl Y)</code>, הקריאה הרקורסיבית מקבלת את אותו קלט, והחישוב לא עוצר על אף רשימה לא ריקה. כך <bdi dir="ltr">F</bdi> מחשבת גם פונקציות חלקיות. לכן בכל הגדרה רקורסיבית בודקים: יש מקרה בסיס, וכל קריאה מתקרבת אליו.</p>
+<p>אם ב-<bdi dir="ltr">len</bdi> כותבים <code>f(Y)</code> במקום <code>f(tl Y)</code>, הקריאה הרקורסיבית מקבלת את אותו קלט, והחישוב לא עוצר על אף רשימה לא ריקה. כך <bdi dir="ltr">F</bdi> מחשבת גם <span class="gt" data-tip="פונקציה שיכולה להיות לא מוגדרת על חלק מהקלטים." tabindex="0">פונקציות חלקיות</span>. לכן בכל הגדרה רקורסיבית בודקים: יש מקרה בסיס, וכל קריאה מתקרבת אליו.</p>
 </div></div>
 <h2 id="chF-syntax">תחביר מופשט ותחביר קונקרטי</h2>
 <pre class="wh">Program ::= read X ; write E  where f(X1,…,Xk) = B
@@ -446,7 +447,7 @@ X, X1,…,Xk ∈ Parameter        d ∈ D</pre>
 <p>על רשימה באורך <bdi dir="ltr">n</bdi> מתבצעות <span class="ltr nw">n+1</span> קריאות ל-<bdi dir="ltr">f</bdi>: אחת לכל איבר, ועוד אחת על <bdi dir="ltr">nil</bdi>. לכן זמן הריצה <span class="ltr nw">Θ(n)</span>. המעבדה מציגה את מספר הקריאות.</p>
 </div></div>
 <div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
-<li>המילה <bdi dir="ltr">if</bdi> מופיעה בשלוש השפות, ובכל אחת היא משהו אחר: פקודה ב-<bdi dir="ltr">WHILE</bdi>, קפיצה ב-<bdi dir="ltr">GOTO</bdi>, ביטוי ב-<bdi dir="ltr">F</bdi>.</li>
+<li>המילה <bdi dir="ltr">if</bdi> מופיעה בשלוש השפות, ובכל אחת היא משהו אחר: פקודה ב-<bdi dir="ltr">WHILE</bdi>, קפיצה ב-<bdi dir="ltr"><span class="gt" data-tip="שפה שבה תוכנית היא רשימה ממוספרת של הוראות, ואפשר לקפוץ ביניהן." tabindex="0">GOTO</span></bdi>, ביטוי ב-<bdi dir="ltr">F</bdi>.</li>
 <li>רקורסיה היא התחליף של <bdi dir="ltr">F</bdi> ללולאות.</li>
 <li>בין שתי קריאות לפונקציית העזר מתבצע רק מספר קבוע של פעולות, ולכן מספיק לספור קריאות.</li>
 <li>ב-<bdi dir="ltr">len</bdi> יש קריאה לכל איבר ועוד אחת על <bdi dir="ltr">nil</bdi>, ולכן זמן הריצה ליניארי.</li>
@@ -2117,4 +2118,5 @@ write X`]
 })();
 
 </script>
+<script src="../main/gtips.js" defer></script>
 </body></html>

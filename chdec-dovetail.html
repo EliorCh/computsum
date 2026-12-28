@@ -313,15 +313,15 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <section class="chapter" data-title="הרצה לסירוגין, משפט המשלים ו-coRE" id="chDec">
 <div class="chaprow"><div class="eyebrow">פרק 9 · בעיות הכרעה: <bdi dir="ltr">R, RE, coRE</bdi> · חלק 3 מתוך 3</div><p class="src">מצגת 9 + <bdi dir="ltr">comp-8</bdi> · בספר פרקים 9–10</p></div>
 <h1>הרצה לסירוגין, משפט המשלים ו-<bdi dir="ltr">coRE</bdi></h1>
-<p class="hook">איך מריצים כמה תוכניות בלי להיתקע על אחת שלא עוצרת.</p><p class="klead">ב<strong>הרצה לסירוגין</strong> מריצים שתי תוכניות צעד אחרי צעד, עד שאחת מסתיימת. ב<strong>הרצה בדירוג</strong> עושים את זה עם אינסוף קלטים. <strong><bdi dir="ltr">coRE</bdi></strong> היא מחלקת הקבוצות שה<strong>משלים</strong> שלהן ב-<bdi dir="ltr">RE</bdi>. לפי משפט המשלים, קבוצה כריעה בדיוק כשהיא גם ב-<bdi dir="ltr">RE</bdi> וגם ב-<bdi dir="ltr">coRE</bdi>.</p>
+<p class="hook">איך מריצים כמה תוכניות בלי להיתקע על אחת שלא עוצרת.</p><p class="klead">ב<strong><span class="gt" data-tip="מריצים שתי תוכניות צעד מול צעד, עד שאחת מהן מסתיימת." tabindex="0">הרצה לסירוגין</span></strong> מריצים שתי תוכניות צעד אחרי צעד, עד שאחת מסתיימת. ב<strong><span class="gt" data-tip="מריצים את התוכנית על הרבה קלטים במקביל: בכל סבב מוסיפים קלט ומקדמים כל ריצה בצעד." tabindex="0">הרצה בדירוג</span></strong> עושים את זה עם אינסוף קלטים. <strong><bdi dir="ltr"><span class="gt" data-tip="המחלקה של הקבוצות שהמשלים שלהן נמצא ב-RE." tabindex="0">coRE</span></bdi></strong> היא מחלקת הקבוצות שה<strong>משלים</strong> שלהן ב-<bdi dir="ltr"><span class="gt" data-tip="המחלקה של כל הקבוצות הכריעות חלקית." tabindex="0">RE</span></bdi>. לפי משפט המשלים, קבוצה <span class="gt" data-tip="יש תוכנית שעוצרת תמיד, ועונה נכון אם הקלט שייך לקבוצה." tabindex="0">כריעה</span> בדיוק כשהיא גם ב-<bdi dir="ltr">RE</bdi> וגם ב-<bdi dir="ltr">coRE</bdi>.</p>
 <h2 id="chDec-dovetail">הרצה לסירוגין, והרצה בדירוג</h2>
 <div class="kbox theory"><div class="kbox-h"><span>טכניקה:  <span class="ht">הרצה לסירוגין <bdi dir="ltr">(dovetailing)</bdi></span></span></div><div class="kbox-b">
 <ul>
-<li>בונים מפרש שמריץ את שתי התוכניות <span class="ltr nw">p<sub>A</sub></span>, <span class="ltr nw">p<sub>B</sub></span> "בו-זמנית".</li>
+<li>בונים <span class="gt" data-tip="תוכנית שמקבלת תוכנית וקלט, ומחזירה את מה שהתוכנית מחזירה על הקלט." tabindex="0">מפרש</span> שמריץ את שתי התוכניות <span class="ltr nw">p<sub>A</sub></span>, <span class="ltr nw">p<sub>B</sub></span> "בו-זמנית".</li>
 <li>הוא מבצע לסירוגין צעד בתוכנית הראשונה וצעד בשנייה.</li>
 <li>כשאחת מהן מסתיימת, הוא מחזיר פלט מתאים. במקרה של <span class="ltr"><span class="ltr nw">A ∪ B</span></span>: מחזירים <bdi dir="ltr">true</bdi>. אם <span class="ltr"><span class="ltr nw">X ∈ A ∪ B</span></span>, אחת מהן תסתיים אחרי מספר סופי של צעדים.</li>
 </ul>
-<p>אפשר לעשות את זה כי המפרש של <bdi dir="ltr">GOTO</bdi> (פרק 5) מתקדם צעד אחד בכל איטרציה, ושומר את מצב התוכנית (<bdi dir="ltr">N</bdi> ו-<bdi dir="ltr">S</bdi>) במשתנים. מחזיקים שני מצבים כאלה ומתקדמים בכל אחד בתורו.</p>
+<p>אפשר לעשות את זה כי המפרש של <bdi dir="ltr"><span class="gt" data-tip="שפה שבה תוכנית היא רשימה ממוספרת של הוראות, ואפשר לקפוץ ביניהן." tabindex="0">GOTO</span></bdi> (פרק 5) מתקדם צעד אחד בכל איטרציה, ושומר את מצב התוכנית (<bdi dir="ltr">N</bdi> ו-<bdi dir="ltr">S</bdi>) במשתנים. מחזיקים שני מצבים כאלה ומתקדמים בכל אחד בתורו.</p>
 </div></div>
 <div class="kbox theory"><div class="kbox-h"><span>טכניקה:  <span class="ht">הרצה בדירוג</span></span></div><div class="kbox-b">
 <p>מה אם רוצים להריץ תוכנית אחת על <strong>אינסוף</strong> קלטים? אי אפשר להתחיל את כולם, אבל אפשר להוסיף קלט חדש בכל סבב: בסבב <bdi dir="ltr">i</bdi> מתחילים להריץ על הקלט ה-<bdi dir="ltr">i</bdi>, ומקדמים בצעד אחד את כל הריצות שכבר התחילו. כל ריצה מקבלת אינסוף צעדים בסופו של דבר.</p>
@@ -343,7 +343,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <pre class="wh">read X; Y := p(X); Y := not Y; write Y</pre>
 </div></div>
 <div class="kbox theory"><div class="kbox-h"><span>משפט המשלים:  <span class="ht">חלק ב</span></span></div><div class="kbox-b">
-<p>אם <bdi dir="ltr">A</bdi> כריעה חלקית <strong>וגם</strong> <span class="ltr nw">Ā</span> כריעה חלקית, אז <bdi dir="ltr">A</bdi> כריעה.</p>
+<p>אם <bdi dir="ltr">A</bdi> <span class="gt" data-tip="יש תוכנית שמחזירה true על איברי הקבוצה, ולא עוצרת על השאר." tabindex="0">כריעה חלקית</span> <strong>וגם</strong> <span class="ltr nw">Ā</span> כריעה חלקית, אז <bdi dir="ltr">A</bdi> כריעה.</p>
 <p><strong>הוכחה:</strong> יש <span class="ltr nw">p<sub>A</sub></span> שמכריעה חלקית את <bdi dir="ltr">A</bdi>, ו-<span class="ltr nw">p<sub>Ā</sub></span> שמכריעה חלקית את <span class="ltr nw">Ā</span>. מריצים את שתיהן <strong>לסירוגין</strong>:</p>
 <ul>
 <li>אם <span class="ltr nw">p<sub>A</sub></span> מסתיימת, מחזירים <bdi dir="ltr">true</bdi>.</li>
@@ -409,7 +409,7 @@ B = { (p q d) | ⟦q⟧d↓ }</div>
 </div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>2:  <span class="ht"><bdi dir="ltr">HALT∧</bdi></span></span></div><div class="kbox-b">
 <div class="f ltr">HALT∧ = { (p q d) | ⟦p⟧d↓ and ⟦q⟧d↓ }</div>
-<p>הראו <span class="ltr"><span class="ltr nw">HALT∧ ∈ RE</span></span>.</p>
+<p>הראו <span class="ltr"><span class="ltr nw"><span class="gt" data-tip="קבוצת הזוגות של תוכנית וקלט, שבהם התוכנית עוצרת על הקלט. היא ב-RE ולא ב-R." tabindex="0">HALT</span>∧ ∈ RE</span></span>.</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
 <div class="st"><div class="st-l">ההוכחה</div>
 <p><span class="ltr"><span class="ltr nw">HALT∧ = A ∩ B</span></span> עם <bdi dir="ltr">A, B</bdi> מהדוגמה של <span class="ltr nw">HALT∨</span>. שתיהן ב-<bdi dir="ltr">RE</bdi>, ו-<bdi dir="ltr">RE</bdi> סגורה לחיתוך. (ראינו כבר ש-<span class="ltr nw">HALT∧ ∉ R</span>.)</p></div>
@@ -489,7 +489,7 @@ HALTany  = { p | ∃ d ∈ D :  ⟦p⟧d↓ }</div>
 </ul>
 </div></div>
 <h2 id="chDec-exams">מבחני עבר</h2>
-<p>שאלות ממבחנים קודמים של הקורס שאפשר לפתור עם הכלים של הפרק הזה: אלגוריתם הכרעה, ובעיית העצירה. (שאלות שדורשות רדוקציה נמצאות בסוף הפרק הבא.) נסו לפתור לפני שפותחים את הפתרון.</p>
+<p>שאלות ממבחנים קודמים של הקורס שאפשר לפתור עם הכלים של הפרק הזה: אלגוריתם הכרעה, <span class="gt" data-tip="לקבוע, בהינתן תוכנית וקלט, אם התוכנית עוצרת על הקלט. אין תוכנית שפותרת זאת." tabindex="0">ובעיית העצירה</span>. (שאלות שדורשות <span class="gt" data-tip="פונקציה חשיבה ומלאה ששולחת איברי A לאיברי B, ואת מה שאינו ב-A למה שאינו ב-B." tabindex="0">רדוקציה</span> נמצאות בסוף הפרק הבא.) נסו לפתור לפני שפותחים את הפתרון.</p>
 <p><strong>בכל השאלות:</strong> יש לקבוע לאיזו מחלקה הבעיה שייכת: <span class="ltr nw">R</span>, <span class="ltr nw">RE \ R</span>, <span class="ltr nw">coRE \ R</span>, או מחוץ ל-<span class="ltr"><span class="ltr nw">RE ∪ coRE</span></span>, ולהוכיח. <span class="ltr nw">time<sub>p</sub>(d)</span> הוא מספר הצעדים של <bdi dir="ltr">p</bdi> על <bdi dir="ltr">d</bdi>, ואם <bdi dir="ltr">p</bdi> לא עוצרת על <bdi dir="ltr">d</bdi> הוא לא מוגדר (אינסופי).</p>
 <h2 id="exercises">תרגילים</h2><div class="kbox exercise"><div class="kbox-h"><span>מבחן 2019/20 מועד א · שאלה 3א:  <span class="ht">(10 נק')</span></span></div><div class="kbox-b">
 <div class="f ltr">A = { (d e n) | ∃ p ∈ GOTO-prog : ( ⟦p⟧d = e  ∧  time_p(d) &gt; n ) }
@@ -2180,4 +2180,5 @@ write X`]
 })();
 
 </script>
+<script src="../main/gtips.js" defer></script>
 </body></html>

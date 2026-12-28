@@ -308,7 +308,7 @@ table.m-cmp td:first-child{font-weight:700;white-space:nowrap}
 <div class="mh">
 <div class="mh-k">עמוד עזר · פרקים 3–4</div>
 <h1>המשוואות של מטה-תוכניות, לאט</h1>
-<p class="mh-hook">קומפיילר, מפרש, מקבע ומצמצם מוגדרים כל אחד בשורה אחת – ושם בדיוק הקושי: כל שורה דחוסה. העמוד הזה מפרק את השורות האלה צעד אחר צעד, מלמד לכתוב אותן בעצמכם, ומראה איך משתמשים בהן בהוכחות של המבחן.</p>
+<p class="mh-hook"><span class="gt" data-tip="תוכנית שמתרגמת תוכנית משפה אחת לשפה אחרת, כך ששתיהן מחשבות אותה פונקציה." tabindex="0">קומפיילר</span>, <span class="gt" data-tip="תוכנית שמקבלת תוכנית וקלט, ומחזירה את מה שהתוכנית מחזירה על הקלט." tabindex="0">מפרש</span>, <span class="gt" data-tip="מקבל תוכנית וקלט, ומחזיר תוכנית שמתעלמת מהקלט שלה ומריצה תמיד על הקלט שנקבע." tabindex="0">מקבע</span> <span class="gt" data-tip="מקבל תוכנית ואת החלק הראשון של הקלט, ומחזיר תוכנית שמחכה לחלק השני." tabindex="0">ומצמצם</span> מוגדרים כל אחד בשורה אחת – ושם בדיוק הקושי: כל שורה דחוסה. העמוד הזה מפרק את השורות האלה צעד אחר צעד, מלמד לכתוב אותן בעצמכם, ומראה איך משתמשים בהן בהוכחות של המבחן.</p>
 </div>
 <h2 id="m-read">איך קוראים <span class="ltr" dir="ltr">⟦p⟧<sup>L</sup> d</span></h2>
 <div class="kbox theory"><div class="kbox-h"><span>הכלל היחיד:  <span class="ht">מה הסוגריים אומרים</span></span></div><div class="kbox-b">
@@ -338,10 +338,10 @@ table.m-cmp td:first-child{font-weight:700;white-space:nowrap}
 <tr><td>סוגריים כפולים?</td><td>כן – הפלט מורץ</td><td>לא – הפלט כבר תשובה</td><td>כן</td><td>כן</td></tr>
 </table></div>
 <div class="kbox theory"><div class="kbox-h"><span>דרך לזכור:  <span class="ht">סוגריים כפולים = הפלט הוא תוכנית</span></span></div><div class="kbox-b">
-<p>מטה-תוכנית שמחזירה <strong>תוכנית</strong> מופיעה בתוך סוגריים כפולים, כי את הפלט שלה צריך להריץ כדי לדבר על המשמעות שלו. המפרש היחיד מחזיר <strong>תשובה</strong>, ולכן אצלו יש רק שכבה אחת. אם כתבתם משוואה לקומפיילר עם שכבה אחת – משהו חסר.</p>
+<p><span class="gt" data-tip="תוכנית שהקלט או הפלט שלה הוא תוכנית." tabindex="0">מטה-תוכנית</span> שמחזירה <strong>תוכנית</strong> מופיעה בתוך סוגריים כפולים, כי את הפלט שלה צריך להריץ כדי לדבר על המשמעות שלו. המפרש היחיד מחזיר <strong>תשובה</strong>, ולכן אצלו יש רק שכבה אחת. אם כתבתם משוואה לקומפיילר עם שכבה אחת – משהו חסר.</p>
 </div></div>
 <h2 id="m-calc">מחשבים עם המשוואות</h2>
-<p>הדרך לבדוק שהבנתם משוואה: להציב בה תוכניות אמיתיות ולחשב. בדוגמאות: <bdi dir="ltr">add</bdi> מחברת זוג מספרים, <span class="ltr" dir="ltr">⟦add⟧(a . b) = a + b</span>; <bdi dir="ltr">len</bdi> מחזירה את אורך הרשימה; <bdi dir="ltr">rev</bdi> הופכת רשימה. מספר <bdi dir="ltr">n</bdi> הוא <span class="ltr" dir="ltr">nil<sup>n</sup></span>, רשימה של <bdi dir="ltr">n</bdi> פעמים <bdi dir="ltr">nil</bdi>.</p>
+<p>הדרך לבדוק שהבנתם משוואה: להציב בה תוכניות אמיתיות ולחשב. בדוגמאות: <bdi dir="ltr">add</bdi> מחברת זוג מספרים, <span class="ltr" dir="ltr">⟦add⟧(a . b) = a + b</span>; <bdi dir="ltr">len</bdi> מחזירה את אורך הרשימה; <bdi dir="ltr">rev</bdi> הופכת רשימה. מספר <bdi dir="ltr">n</bdi> הוא <span class="ltr" dir="ltr"><span class="gt" data-tip="העץ היחיד שאין לו חלקים. בתנאי הוא נחשב שקר, וכל עץ אחר נחשב אמת." tabindex="0">nil</span><sup>n</sup></span>, רשימה של <bdi dir="ltr">n</bdi> פעמים <bdi dir="ltr">nil</bdi>.</p>
 <div class="kbox exercise"><div class="kbox-h"><span>חישוב 1:  <span class="ht">מצמצם</span></span></div><div class="kbox-b">
 <div class="f ltr">⟦ ⟦spec⟧ (add . 3) ⟧ 4 = ?</div>
 <details class="sol"><summary>פתרון</summary><div class="ans">
@@ -359,7 +359,7 @@ table.m-cmp td:first-child{font-weight:700;white-space:nowrap}
 <p>הקלט <span class="ltr" dir="ltr">(7 7)</span> לא משחק שום תפקיד: התוכנית שהמקבע מחזיר מתעלמת מהקלט שלה.</p></div>
 <div class="fin">התוצאה היא <bdi dir="ltr">(3 2 1)</bdi>.</div></div></details></div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>חישוב 3:  <span class="ht">מפרש בתוך מצמצם</span></span></div><div class="kbox-b">
-<p><bdi dir="ltr">int</bdi> הוא מפרש ל-<bdi dir="ltr">GOTO</bdi> שכתוב ב-<bdi dir="ltr">WHILE</bdi>, ו-<bdi dir="ltr">g</bdi> תוכנית <bdi dir="ltr">GOTO</bdi> שמחשבת אורך רשימה. <bdi dir="ltr">spec</bdi> הוא מצמצם ל-<bdi dir="ltr">WHILE</bdi>.</p>
+<p><bdi dir="ltr">int</bdi> הוא מפרש ל-<bdi dir="ltr"><span class="gt" data-tip="שפה שבה תוכנית היא רשימה ממוספרת של הוראות, ואפשר לקפוץ ביניהן." tabindex="0">GOTO</span></bdi> שכתוב ב-<bdi dir="ltr">WHILE</bdi>, ו-<bdi dir="ltr">g</bdi> תוכנית <bdi dir="ltr">GOTO</bdi> שמחשבת אורך רשימה. <bdi dir="ltr">spec</bdi> הוא מצמצם ל-<bdi dir="ltr">WHILE</bdi>.</p>
 <div class="f ltr">⟦ ⟦spec⟧<sup>WHILE</sup> (int . g) ⟧<sup>WHILE</sup> (5 6) = ?</div>
 <details class="sol"><summary>פתרון</summary><div class="ans">
 <div class="st">
@@ -402,9 +402,9 @@ table.m-cmp td:first-child{font-weight:700;white-space:nowrap}
 <p>כתבו משוואה סמנטית, עם כמתים, לכל אחד מאלה. אחר כך בדקו בבונה.</p>
 <ol>
 <li>קומפיילר <bdi dir="ltr">c</bdi> משפת <bdi dir="ltr">FOR</bdi> לשפת <bdi dir="ltr">GOTO</bdi>, הממומש ב-<bdi dir="ltr">WHILE</bdi>.</li>
-<li>מפרש <bdi dir="ltr">u</bdi> למכונות טיורינג, הממומש ב-<bdi dir="ltr">GOTO</bdi>.</li>
+<li>מפרש <bdi dir="ltr">u</bdi> <span class="gt" data-tip="מודל חישוב עם מצבים, סרט אינסופי וראש שקורא, כותב וזז לאורך הסרט." tabindex="0">למכונות טיורינג</span>, הממומש ב-<bdi dir="ltr">GOTO</bdi>.</li>
 <li>מצמצם <bdi dir="ltr">m</bdi> לשפת <bdi dir="ltr">F</bdi>, הממומש ב-<bdi dir="ltr">WHILE</bdi>.</li>
-<li>מפרש עצמי <bdi dir="ltr">sint</bdi> ל-<bdi dir="ltr">WHILE</bdi>.</li>
+<li><span class="gt" data-tip="מפרש לשפה, שכתוב באותה שפה." tabindex="0">מפרש עצמי</span> <bdi dir="ltr">sint</bdi> ל-<bdi dir="ltr">WHILE</bdi>.</li>
 </ol>
 <details class="sol"><summary>פתרון</summary><div class="ans">
 <div class="st"><div class="st-l">האפיונים</div>
@@ -454,7 +454,7 @@ table.m-cmp td:first-child{font-weight:700;white-space:nowrap}
 <h2 id="m-tiny">שפות זעירות: האם קיימת מטה-תוכנית?</h2>
 <p>סוג שאלה שחוזר: שפות שיש בהן תוכנית אחת או שתיים, ושואלים אם קיים, למשל, מקבע ל-<bdi dir="ltr">La</bdi> שכתוב ב-<bdi dir="ltr">Lb</bdi>. השיטה:</p>
 <ol>
-<li>לכל תוכנית: <strong>איזו פונקציה</strong> היא מחשבת (זהות, <bdi dir="ltr">hd</bdi>, <bdi dir="ltr">tl</bdi>, <span class="ltr" dir="ltr">⊥</span>…).</li>
+<li>לכל תוכנית: <strong>איזו פונקציה</strong> היא מחשבת (זהות, <bdi dir="ltr"><span class="gt" data-tip="מחזיר את הראש של זוג, כלומר את תת-העץ השמאלי. על nil מחזיר nil." tabindex="0">hd</span></bdi>, <bdi dir="ltr"><span class="gt" data-tip="מחזיר את הזנב של זוג, כלומר את תת-העץ הימני. על nil מחזיר nil." tabindex="0">tl</span></bdi>, <span class="ltr" dir="ltr">⊥</span>…).</li>
 <li>המטה-תוכנית צריכה לעבוד רק על התוכניות של <bdi dir="ltr">La</bdi> – ויש מעט מאוד. כותבים <strong>מה הקלט</strong> שלה ו<strong>מה הפלט הנדרש</strong>.</li>
 <li>בודקים אם אחת מהתוכניות של <bdi dir="ltr">Lb</bdi> מחשבת בדיוק את המעבר הזה.</li>
 </ol>
@@ -575,4 +575,5 @@ function build(){
 [r,s,t,im].forEach(e=>e.onchange=build); build();
 })();
 </script>
+<script src="../main/gtips.js" defer></script>
 </body></html>

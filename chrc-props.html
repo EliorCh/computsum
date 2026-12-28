@@ -313,13 +313,13 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <section class="chapter" data-title="תכונות של שפות מלאות-סבירות" id="chRC">
 <div class="chaprow"><div class="eyebrow">פרק 7 · שפות מלאות-סבירות · חלק 2 מתוך 2</div><p class="src">מצגת 7 + <bdi dir="ltr">comp-6b</bdi> · בספר פרקים 5, 7</p></div>
 <h1>תכונות של שפות מלאות-סבירות</h1>
-<p class="hook">שלוש תכונות שיש לכל שפה מלאה-סבירה, בלי תלות בתחביר שלה.</p><p class="klead">לכל שפה מלאה-סבירה יש <strong>מפרש עצמי</strong>, כלומר מפרש שכתוב באותה שפה. בין כל שתי שפות כאלה יש קומפיילר, שמקבלים ב<strong>שרשור</strong> של שני קומפיילרים. ולכל אחת יש גם מקבע ומצמצם.</p>
+<p class="hook">שלוש תכונות שיש לכל שפה מלאה-סבירה, בלי תלות בתחביר שלה.</p><p class="klead">לכל שפה מלאה-סבירה יש <strong><span class="gt" data-tip="מפרש לשפה, שכתוב באותה שפה." tabindex="0">מפרש עצמי</span></strong>, כלומר <span class="gt" data-tip="תוכנית שמקבלת תוכנית וקלט, ומחזירה את מה שהתוכנית מחזירה על הקלט." tabindex="0">מפרש</span> שכתוב באותה שפה. בין כל שתי שפות כאלה יש <span class="gt" data-tip="תוכנית שמתרגמת תוכנית משפה אחת לשפה אחרת, כך ששתיהן מחשבות אותה פונקציה." tabindex="0">קומפיילר</span>, שמקבלים ב<strong>שרשור</strong> של שני קומפיילרים. ולכל אחת יש גם <span class="gt" data-tip="מקבל תוכנית וקלט, ומחזיר תוכנית שמתעלמת מהקלט שלה ומריצה תמיד על הקלט שנקבע." tabindex="0">מקבע</span> <span class="gt" data-tip="מקבל תוכנית ואת החלק הראשון של הקלט, ומחזיר תוכנית שמחכה לחלק השני." tabindex="0">ומצמצם</span>.</p>
 <h2 id="chRC-props">תכונות של שפות מ"ס</h2>
 <p>אפשר להוכיח טענות רבות על <strong>כל</strong> שפה מ"ס, וזה נותן להן תוקף כללי: הן נכונות לכל שפת תכנות סבירה. נראה שלוש.</p>
 <h3>המפרש העצמי</h3>
 <div class="kbox theory"><div class="kbox-h"><span>הגדרה:  <span class="ht">מפרש עצמי</span></span></div><div class="kbox-b">
 <p><strong>מפרש עצמי</strong> לשפה <bdi dir="ltr">L</bdi> הוא מפרש ל-<bdi dir="ltr">L</bdi> שכתוב ב-<bdi dir="ltr">L</bdi>. נקרא גם <strong>תוכנית אוניברסלית</strong>: תוכנית אחת שיודעת להריץ כל תוכנית בשפה.</p>
-<p><strong>דוגמה:</strong> ראינו בפרק 5 מפרש ל-<bdi dir="ltr">GOTO</bdi> שכתוב ב-<bdi dir="ltr">WHILE</bdi>. לכל תוכנית <bdi dir="ltr">WHILE</bdi> יש תוכנית שקולה ב-<bdi dir="ltr">GOTO</bdi> (כי <span class="ltr nw">WHILE ≡ GOTO</span>). לכן יש מפרש ל-<bdi dir="ltr">GOTO</bdi> שכתוב ב-<bdi dir="ltr">GOTO</bdi>.</p>
+<p><strong>דוגמה:</strong> ראינו בפרק 5 מפרש ל-<bdi dir="ltr"><span class="gt" data-tip="שפה שבה תוכנית היא רשימה ממוספרת של הוראות, ואפשר לקפוץ ביניהן." tabindex="0">GOTO</span></bdi> שכתוב ב-<bdi dir="ltr">WHILE</bdi>. לכל תוכנית <bdi dir="ltr">WHILE</bdi> יש תוכנית שקולה ב-<bdi dir="ltr">GOTO</bdi> (כי <span class="ltr nw">WHILE ≡ GOTO</span>). לכן יש מפרש ל-<bdi dir="ltr">GOTO</bdi> שכתוב ב-<bdi dir="ltr">GOTO</bdi>.</p>
 </div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">הראו שלא לכל שפה יש מפרש עצמי</span></span></div><div class="kbox-b">
 <details class="sol"><summary>פתרון</summary><div class="ans">
@@ -375,7 +375,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <tr><td>לשפה אין מפרש עצמי</td><td>היא לא מ"ס (השלילה של המסקנה גוררת את השלילה של ההנחה)</td></tr>
 <tr><td>השפה לא מ"ס</td><td><strong>כלום</strong>. צריך הוכחה נפרדת, כמו ל-<bdi dir="ltr">FOR</bdi></td></tr>
 </table></div>
-<p><strong>למה באמת אין ל-<bdi dir="ltr">FOR</bdi> מפרש עצמי:</strong> כל תוכנית <bdi dir="ltr">FOR</bdi> עוצרת תמיד, ולכן מפרש עצמי היה מחשב פונקציה מלאה שמסכימה עם הפונקציה האוניברסלית של <bdi dir="ltr">FOR</bdi>. אפשר לבנות ממנו פונקציה שמקיימת את תנאי הלכסון ביחס ל-<bdi dir="ltr">FOR</bdi> וגם חשיבה ב-<bdi dir="ltr">FOR</bdi>, וזו סתירה (פרק 8, <a href="chcomp.html#chComp-diag">שיטת הלכסון</a>).</p>
+<p><strong>למה באמת אין ל-<bdi dir="ltr">FOR</bdi> מפרש עצמי:</strong> כל תוכנית <bdi dir="ltr">FOR</bdi> עוצרת תמיד, ולכן מפרש עצמי היה מחשב <span class="gt" data-tip="פונקציה שמוגדרת על כל קלט." tabindex="0">פונקציה מלאה</span> שמסכימה עם <span class="gt" data-tip="מקבלת תוכנית וקלט, ומחזירה את מה שהתוכנית מחזירה על הקלט." tabindex="0">הפונקציה האוניברסלית</span> של <bdi dir="ltr">FOR</bdi>. אפשר לבנות ממנו פונקציה שמקיימת את תנאי <span class="gt" data-tip="שיטת הוכחה: בונים פונקציה ששונה מכל תוכנית לפחות על קלט אחד, הקוד של התוכנית עצמה." tabindex="0">הלכסון</span> ביחס ל-<bdi dir="ltr">FOR</bdi> וגם <span class="gt" data-tip="פונקציה היא חשיבה אם יש תוכנית שמחשבת אותה." tabindex="0">חשיבה</span> ב-<bdi dir="ltr">FOR</bdi>, וזו סתירה (פרק 8, <a href="chcomp.html#chComp-diag">שיטת הלכסון</a>).</p>
 </div></div>
 <h3>שרשור קומפיילרים</h3>
 <div class="kbox theory"><div class="kbox-h"><span>טענת עזר:  <span class="ht">שרשור</span></span></div><div class="kbox-b">
@@ -424,7 +424,7 @@ write Q</pre>
 <h2 id="exercises">תרגיל</h2><div class="kbox exercise"><div class="kbox-h"><span>מבחן 2020/21 מועד א, חלק שני · שאלה 1:  <span class="ht"><bdi dir="ltr">F</bdi> בלי <bdi dir="ltr">if</bdi> (36 נק')</span></span></div><div class="kbox-b">
 <p>תהי <span class="ltr nw">F<sup>no-if</sup></span> שפה זהה לשפה <bdi dir="ltr">F</bdi>, אבל בלי ביטוי <bdi dir="ltr">if</bdi>. כלומר תוכנית נראית כך:</p>
 <pre class="wh">read X; write E where f(X1,…,Xk) = B</pre>
-<p>כש-<bdi dir="ltr">E</bdi> ו-<bdi dir="ltr">B</bdi> ביטויים שבנויים רק מ: קבוע <bdi dir="ltr">d</bdi>, משתנה, <bdi dir="ltr">hd, tl, cons</bdi>, וקריאה <span class="ltr nw">f(E1,…,Ek)</span>.</p>
+<p>כש-<bdi dir="ltr">E</bdi> ו-<bdi dir="ltr">B</bdi> ביטויים שבנויים רק מ: קבוע <bdi dir="ltr">d</bdi>, משתנה, <bdi dir="ltr"><span class="gt" data-tip="מחזיר את הראש של זוג, כלומר את תת-העץ השמאלי. על nil מחזיר nil." tabindex="0">hd</span>, <span class="gt" data-tip="מחזיר את הזנב של זוג, כלומר את תת-העץ הימני. על nil מחזיר nil." tabindex="0">tl</span>, <span class="gt" data-tip="בונה זוג חדש מעץ שמאלי ומעץ ימני." tabindex="0">cons</span></bdi>, וקריאה <span class="ltr nw">f(E1,…,Ek)</span>.</p>
 <p>קבעו אילו מהטענות הבאות נכונות, ונמקו (9 נק' לכל סעיף).</p>
 <details class="sol"><summary>רמז לכל השאלה</summary><div class="ans">
 <p>מה קורה בהרצה של תוכנית בלי <bdi dir="ltr">if</bdi>, אם הגוף <bdi dir="ltr">B</bdi> קורא ל-<bdi dir="ltr">f</bdi>? האם ההרצה יכולה לעצור על קלט אחד ולא לעצור על אחר? מה זה אומר על הפונקציות ש-<span class="ltr nw">F<sup>no-if</sup></span> יכולה לחשב?</p>
@@ -2138,4 +2138,5 @@ write X`]
 })();
 
 </script>
+<script src="../main/gtips.js" defer></script>
 </body></html>

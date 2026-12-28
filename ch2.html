@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="comp" data-fam="rail" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory);--surface:var(--paper)}
 .box.summary li{margin:.3em 0}
@@ -313,7 +314,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <section class="chapter" data-title="שפת WHILE: תחביר וסמנטיקה" id="ch2">
 <div class="chaprow"><div class="eyebrow">פרק 2 · שפת <bdi dir="ltr">WHILE</bdi> · חלק 1 מתוך 5</div><p class="src">מצגת 2 · בספר פרקים 2–3</p></div>
 <h1>שפת <bdi dir="ltr">WHILE</bdi>: תחביר וסמנטיקה</h1>
-<p class="hook">שפה קטנה עם חמש פקודות, שמספיקה כדי לחשב כל מה שמחשב יכול.</p><p class="klead">שפת <strong><bdi dir="ltr">WHILE</bdi></strong> עובדת על עצים, עם השמה, תנאי ולולאה. <strong>התחביר המופשט</strong> אומר מאילו חלקים תוכנית בנויה, ומגדירים אותו ב-<strong><bdi dir="ltr">BNF</bdi></strong>. <strong>הסמנטיקה</strong> אומרת מה התוכנית עושה. בתנאי, <bdi dir="ltr">nil</bdi> הוא שקר וכל עץ אחר הוא אמת.</p>
+<p class="hook">שפה קטנה עם חמש פקודות, שמספיקה כדי לחשב כל מה שמחשב יכול.</p><p class="klead">שפת <strong><bdi dir="ltr">WHILE</bdi></strong> עובדת על עצים, עם השמה, תנאי ולולאה. <strong><span class="gt" data-tip="המבנה של תוכנית: מאילו חלקים היא מורכבת ואיך הם מקוננים." tabindex="0">התחביר המופשט</span></strong> אומר מאילו חלקים תוכנית בנויה, ומגדירים אותו ב-<strong><bdi dir="ltr">BNF</bdi></strong>. <strong><span class="gt" data-tip="המשמעות של תוכנית: מה היא מחשבת, ולא איך היא כתובה." tabindex="0">הסמנטיקה</span></strong> אומרת מה התוכנית עושה. בתנאי, <bdi dir="ltr"><span class="gt" data-tip="העץ היחיד שאין לו חלקים. בתנאי הוא נחשב שקר, וכל עץ אחר נחשב אמת." tabindex="0">nil</span></bdi> הוא שקר וכל עץ אחר הוא אמת.</p>
 <h2 id="ch2-why">למה שפה חדשה, ואיזה סוג שפה</h2>
 <p>בקורס "אלגוריתם = תוכנית", ולכן צריך שפת תכנות. שפות מעשיות מלאות במנגנונים שנועדו לנוחות ולצרכים טכניים. לשאלות מהותיות חשובים רק ההבדלים העקרוניים בין סגנונות תכנות:</p>
 <div class="tbl"><table>
@@ -322,14 +323,14 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <tr><td><strong>לא מבני</strong></td><td>רשימת פקודות בלי מבנה; הביצוע קופץ בעזרת <code>goto</code></td><td>שפות סף <bdi dir="ltr">(assembly)</bdi></td></tr>
 <tr><td><strong>פונקציונלי</strong></td><td>רקורסיה במקום לולאות, בלי <code>goto</code></td><td><bdi dir="ltr">LISP, Scheme, ML</bdi></td></tr>
 </table></div>
-<p>יש סביבת עבודה (<bdi dir="ltr">IDE</bdi>) לשפה בשם <bdi dir="ltr">WIDE</bdi>, שהייתה מאפשרת לכתוב, להריץ ולדבג תוכניות <bdi dir="ltr">WHILE</bdi>. הכתובת שלה כבר לא פעילה, ולכן אין כאן קישור. את התפקיד שלה ממלאת <a href="ch2-concrete.html#ch2-lab">המעבדה בסוף הפרק</a>: מריצים בה תוכניות <bdi dir="ltr">WHILE</bdi>, רואים זמן ריצה ומעקב משתנים, וממירים לתחביר קונקרטי.</p>
+<p>יש סביבת עבודה (<bdi dir="ltr">IDE</bdi>) לשפה בשם <bdi dir="ltr">WIDE</bdi>, שהייתה מאפשרת לכתוב, להריץ ולדבג תוכניות <bdi dir="ltr">WHILE</bdi>. הכתובת שלה כבר לא פעילה, ולכן אין כאן קישור. את התפקיד שלה ממלאת <a href="ch2-concrete.html#ch2-lab">המעבדה בסוף הפרק</a>: מריצים בה תוכניות <bdi dir="ltr">WHILE</bdi>, רואים זמן ריצה ומעקב משתנים, וממירים <span class="gt" data-tip="הכתיב שבו מייצגים תוכנית כעץ, כדי לתת אותה כקלט לתוכנית אחרת." tabindex="0">לתחביר קונקרטי</span>.</p>
 <p>שלושתם <strong>פרוצדורליים</strong>: מבטאים בהם אלגוריתמים, בניגוד לשפות דקלרטיביות. <bdi dir="ltr">WHILE</bdi> היא שפה פרוצדורלית <strong>מבנית</strong> שטיפוס הנתונים שלה הוא עצים, ובזה היא דומה דווקא ל-<bdi dir="ltr">LISP</bdi> ו-<bdi dir="ltr">Scheme</bdi>. שאלה שתיענה בפרק 5: האם שפה לא מבנית יכולה לעשות יותר משפה מבנית?</p>
 <h2 id="ch2-def">שלושת מרכיבי ההגדרה של שפה</h2>
 <div class="tbl"><table>
 <tr><th>מרכיב</th><th>מה הוא קובע</th></tr>
 <tr><td><strong>תחביר מופשט</strong></td><td>המבנה של תוכניות: מאילו חלקים הן מורכבות ואיך החלקים מקוננים</td></tr>
 <tr><td><strong>סמנטיקה</strong></td><td>המשמעות: מה התוכנית עושה</td></tr>
-<tr><td><strong>תחביר קונקרטי</strong></td><td>הכתיב: איך מייצגים תוכנית כקלט לעיבוד (למשל לקומפיילר), כך שאפשר לפענח אותה באופן חד משמעי</td></tr>
+<tr><td><strong>תחביר קונקרטי</strong></td><td>הכתיב: איך מייצגים תוכנית כקלט לעיבוד (למשל <span class="gt" data-tip="תוכנית שמתרגמת תוכנית משפה אחת לשפה אחרת, כך ששתיהן מחשבות אותה פונקציה." tabindex="0">לקומפיילר</span>), כך שאפשר לפענח אותה באופן חד משמעי</td></tr>
 <tr><td><strong>מודל זמן</strong></td><td>תוספת לסמנטיקה לצורך סיבוכיות: כמה "עולה" כל פעולה</td></tr>
 </table></div>
 <p>שיטות להגדרת תחביר מקובלות מאז שנות ה-50 (<bdi dir="ltr">BNF</bdi>). שיטות להגדרת סמנטיקה פורמלית מוכרות פחות, והרבה פעמים מסתפקים בסמנטיקה לא פורמלית: הסברים ודוגמאות. בקורס לא לומדים סמנטיקה פורמלית, ומניחים שלכל שפה יש סמנטיקה סגורה ודטרמיניסטית.</p>
@@ -375,7 +376,7 @@ X, Y ∈ Variable        d ∈ D</pre>
 <ul>
 <li><strong>מחלקות תחביריות:</strong> <bdi dir="ltr">Expression, Command, Program, Variable, D</bdi>.</li>
 <li><strong>משתנים תחביריים:</strong> האותיות שמייצגות איבר כלשהו של מחלקה: <bdi dir="ltr">E, F, C, D, X, Y, d</bdi>.</li>
-<li><strong>מילות מפתח:</strong> <bdi dir="ltr">hd, tl, cons, while, do, if, then, else, read, write</bdi>, וגם <code>:=</code> ו-<code>;</code>.</li>
+<li><strong>מילות מפתח:</strong> <bdi dir="ltr"><span class="gt" data-tip="מחזיר את הראש של זוג, כלומר את תת-העץ השמאלי. על nil מחזיר nil." tabindex="0">hd</span>, <span class="gt" data-tip="מחזיר את הזנב של זוג, כלומר את תת-העץ הימני. על nil מחזיר nil." tabindex="0">tl</span>, <span class="gt" data-tip="בונה זוג חדש מעץ שמאלי ומעץ ימני." tabindex="0">cons</span>, while, do, if, then, else, read, write</bdi>, וגם <code>:=</code> ו-<code>;</code>.</li>
 <li><strong>מחלקות אטומיות</strong> (בלי מבנה פנימי בתחביר הזה): <strong>משתנים וקבועים</strong>. את הפירוט שלהם ה-<bdi dir="ltr">BNF</bdi> לא נותן.</li>
 </ul>
 </div></div>
@@ -2155,4 +2156,5 @@ write X`]
 })();
 
 </script>
+<script src="../main/gtips.js" defer></script>
 </body></html>

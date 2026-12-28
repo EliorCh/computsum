@@ -313,7 +313,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <section class="chapter" data-title="דירוג בעיות, ומשפט רייס" id="chRed">
 <div class="chaprow"><div class="eyebrow">פרק 10 · רדוקציות ומשפט רייס · חלק 2 מתוך 3</div><p class="src">מצגת 10 + <bdi dir="ltr">comp-9a, comp-9b</bdi> · בספר פרק 11</p></div>
 <h1>דירוג בעיות, ומשפט רייס</h1>
-<p class="hook">משפט אחד שעונה בבת אחת על אינסוף שאלות של "האם אפשר לבדוק".</p><p class="klead">רדוקציות מסדרות בעיות לפי קושי. בעיה <strong>שלמה ב-<bdi dir="ltr">RE</bdi></strong> קשה לפחות כמו כל בעיה אחרת ב-<bdi dir="ltr">RE</bdi>. תכונה של תוכניות היא <strong>סמנטית</strong> אם היא תלויה רק בפונקציה שהתוכנית מחשבת. לפי <strong>משפט רייס</strong>, אף תכונה סמנטית שאינה <strong>טריוויאלית</strong> אינה כריעה.</p>
+<p class="hook">משפט אחד שעונה בבת אחת על אינסוף שאלות של "האם אפשר לבדוק".</p><p class="klead"><span class="gt" data-tip="פונקציה חשיבה ומלאה ששולחת איברי A לאיברי B, ואת מה שאינו ב-A למה שאינו ב-B." tabindex="0">רדוקציות</span> מסדרות בעיות לפי קושי. בעיה <strong>שלמה ב-<bdi dir="ltr"><span class="gt" data-tip="המחלקה של כל הקבוצות הכריעות חלקית." tabindex="0">RE</span></bdi></strong> קשה לפחות כמו כל בעיה אחרת ב-<bdi dir="ltr">RE</bdi>. תכונה של תוכניות היא <strong>סמנטית</strong> אם היא תלויה רק בפונקציה שהתוכנית מחשבת. לפי <strong>משפט רייס</strong>, אף <span class="gt" data-tip="תכונה שתלויה רק בפונקציה שהתוכנית מחשבת, ולא בקוד שלה." tabindex="0">תכונה סמנטית</span> שאינה <strong>טריוויאלית</strong> אינה <span class="gt" data-tip="יש תוכנית שעוצרת תמיד, ועונה נכון אם הקלט שייך לקבוצה." tabindex="0">כריעה</span>.</p>
 <h2 id="chRed-rank">דירוג בעיות ע"י רדוקציות</h2>
 <div class="kbox theory"><div class="kbox-h"><span>טענות:  <span class="ht">הבעיות הטריוויאליות והבעיות הכריעות</span></span></div><div class="kbox-b">
 <p><strong>טענה 1:</strong></p>
@@ -321,7 +321,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <li>הקבוצה היחידה <bdi dir="ltr">A</bdi> שמקיימת <span class="ltr"><span class="ltr nw">A ≤rec ∅</span></span> היא ∅. (כל <bdi dir="ltr">d</bdi> חייב להישלח אל מחוץ ל-∅, כלומר אף <bdi dir="ltr">d</bdi> אינו ב-<bdi dir="ltr">A</bdi>.)</li>
 <li>הקבוצה היחידה <bdi dir="ltr">A</bdi> שמקיימת <span class="ltr"><span class="ltr nw">A ≤rec D</span></span> היא <bdi dir="ltr">D</bdi>.</li>
 </ul>
-<p><strong>טענה 2:</strong> אם <bdi dir="ltr">B</bdi> לא טריוויאלית (<span class="ltr nw">B ≠ ∅</span> ו-<span class="ltr nw">B ≠ D</span>), אז <span class="ltr"><span class="ltr nw">A ≤rec B</span></span> לכל <span class="ltr"><span class="ltr nw">A ∈ R</span></span>.</p>
+<p><strong>טענה 2:</strong> אם <bdi dir="ltr">B</bdi> <span class="gt" data-tip="תכונה טריוויאלית מתקיימת בכל התוכניות, או לא מתקיימת באף אחת." tabindex="0">לא טריוויאלית</span> (<span class="ltr nw">B ≠ ∅</span> ו-<span class="ltr nw">B ≠ D</span>), אז <span class="ltr"><span class="ltr nw">A ≤rec B</span></span> לכל <span class="ltr"><span class="ltr nw">A ∈ R</span></span>.</p>
 <p><strong>הוכחה:</strong> נבחר <span class="ltr"><span class="ltr nw">b<sub>1</sub> ∈ B</span></span> ו-<span class="ltr nw">b<sub>0</sub> ∉ B</span> (קיימים, כי <bdi dir="ltr">B</bdi> לא טריוויאלית). הרדוקציה: מכריעים את <bdi dir="ltr">A</bdi> (אפשר, <bdi dir="ltr">A</bdi> כריעה), ומחזירים <span class="ltr nw">b<sub>1</sub></span> אם התשובה <bdi dir="ltr">true</bdi> ו-<span class="ltr nw">b<sub>0</sub></span> אחרת.</p>
 <p><strong>מסקנות:</strong></p>
 <ul>
@@ -332,7 +332,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <div class="kbox theory"><div class="kbox-h"><span>הגדרה:  <span class="ht">בעיות שלמות</span></span></div><div class="kbox-b">
 <p>בכל מחלקה יש "הבעיות הקשות ביותר": מכל בעיה במחלקה יש רדוקציה אליהן.</p>
 <p>בעיה <bdi dir="ltr">A</bdi> נקראת <strong>שלמה ב-<bdi dir="ltr">RE</bdi></strong> <bdi dir="ltr">(RE-complete)</bdi> אם <span class="ltr"><span class="ltr nw">A ∈ RE</span></span>, ולכל <span class="ltr"><span class="ltr nw">B ∈ RE</span></span> מתקיים <span class="ltr"><span class="ltr nw">B ≤rec A</span></span>. באופן דומה מגדירים <bdi dir="ltr">coRE-complete</bdi>.</p>
-<p>דוגמאות: <bdi dir="ltr">HALT</bdi> ו-<bdi dir="ltr">HALTnil</bdi> שלמות ב-<bdi dir="ltr">RE</bdi>. <bdi dir="ltr">co-HALT</bdi> שלמה ב-<bdi dir="ltr">coRE</bdi>.</p>
+<p>דוגמאות: <bdi dir="ltr"><span class="gt" data-tip="קבוצת הזוגות של תוכנית וקלט, שבהם התוכנית עוצרת על הקלט. היא ב-RE ולא ב-R." tabindex="0">HALT</span></bdi> ו-<bdi dir="ltr">HALTnil</bdi> שלמות ב-<bdi dir="ltr">RE</bdi>. <bdi dir="ltr">co-HALT</bdi> שלמה ב-<bdi dir="ltr"><span class="gt" data-tip="המחלקה של הקבוצות שהמשלים שלהן נמצא ב-RE." tabindex="0">coRE</span></bdi>.</p>
 <p><strong>קשה ב-<bdi dir="ltr">RE</bdi></strong> <span class="ltr nw">(RE-hard)</span>: בעיה שמקיימת רק את התנאי השני, כלומר מכל בעיה ב-<bdi dir="ltr">RE</bdi> יש רדוקציה אליה. היא עצמה לא חייבת להיות ב-<bdi dir="ltr">RE</bdi>. כך שלמה ב-<bdi dir="ltr">RE</bdi> פירושו: קשה ב-<bdi dir="ltr">RE</bdi>, ובנוסף שייכת ל-<bdi dir="ltr">RE</bdi>.</p>
 </div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>טענה:  <span class="ht"><bdi dir="ltr">HALT</bdi> שלמה ב-<bdi dir="ltr">RE</bdi></span></span></div><div class="kbox-b">
@@ -366,7 +366,7 @@ EQ      = { (p . q) | ⟦p⟧ = ⟦q⟧ }</div>
 <p><strong>למה בכלל לדרג?</strong> כדי לדעת איפה בעיה נמצאת ביחס לאחרות, ואם אפשר להיעזר בבעיות אחרות כדי לפתור אותה, באופן מלא או חלקי.</p>
 </div></div>
 <h2 id="chRed-rice">משפט רייס</h2>
-<p><strong>מוטיבציה:</strong> ראינו כמה תכונות לא כריעות של תוכניות: <bdi dir="ltr">HALTnil</bdi> (עוצרות על <bdi dir="ltr">nil</bdi>), <bdi dir="ltr">HALTany</bdi> (עוצרות על קלט כלשהו), <bdi dir="ltr">HALTall</bdi> (עוצרות על כל קלט). המשותף לכולן: הן נובעות <strong>מהסמנטיקה</strong> של התוכניות, בניגוד לתכונות תחביריות כמו מספר המשתנים או הלולאות. משפט רייס מכליל: כל תכונה סמנטית לא טריוויאלית אינה כריעה.</p>
+<p><strong>מוטיבציה:</strong> ראינו כמה תכונות לא כריעות של תוכניות: <bdi dir="ltr">HALTnil</bdi> (עוצרות על <bdi dir="ltr"><span class="gt" data-tip="העץ היחיד שאין לו חלקים. בתנאי הוא נחשב שקר, וכל עץ אחר נחשב אמת." tabindex="0">nil</span></bdi>), <bdi dir="ltr">HALTany</bdi> (עוצרות על קלט כלשהו), <bdi dir="ltr">HALTall</bdi> (עוצרות על כל קלט). המשותף לכולן: הן נובעות <strong><span class="gt" data-tip="המשמעות של תוכנית: מה היא מחשבת, ולא איך היא כתובה." tabindex="0">מהסמנטיקה</span></strong> של התוכניות, בניגוד לתכונות תחביריות כמו מספר המשתנים או הלולאות. משפט רייס מכליל: כל תכונה סמנטית לא טריוויאלית אינה כריעה.</p>
 <div class="kbox theory"><div class="kbox-h"><span>הגדרות:  <span class="ht">תכונה, טריוויאלית, סמנטית</span></span></div><div class="kbox-b">
 <p>תהי <bdi dir="ltr">L</bdi> שפת תכנות.</p>
 <ul>
@@ -436,7 +436,7 @@ p2:  read X; Y := nil; while Y do Y := nil; write X  // 1 loop:  inside</pre>
 </ul>
 </div></div>
 <div class="kbox example"><div class="kbox-h"><span>הוכחה:  <span class="ht">משפט רייס</span></span></div><div class="kbox-b">
-<p><strong>הרעיון:</strong> ידוע ש-<span class="ltr nw">HALTnil ∉ R</span>, ולכן מצמצמים אותה אל התכונה שלנו. קודם מוכיחים לשפת <bdi dir="ltr">WHILE</bdi>, ואז מעבירים לכל שפה מ"ס בעזרת קומפיילר.</p>
+<p><strong>הרעיון:</strong> ידוע ש-<span class="ltr nw">HALTnil ∉ R</span>, ולכן מצמצמים אותה אל התכונה שלנו. קודם מוכיחים לשפת <bdi dir="ltr">WHILE</bdi>, ואז מעבירים לכל שפה מ"ס בעזרת <span class="gt" data-tip="תוכנית שמתרגמת תוכנית משפה אחת לשפה אחרת, כך ששתיהן מחשבות אותה פונקציה." tabindex="0">קומפיילר</span>.</p>
 <h4>חלק 1: תוכניות <bdi dir="ltr">WHILE</bdi></h4>
 <p>תהי <bdi dir="ltr">A</bdi> תכונה סמנטית לא טריוויאלית. נראה <span class="ltr nw">HALTnil ≤rec A</span>.</p>
 <ol>
@@ -2253,4 +2253,5 @@ write X`]
 })();
 
 </script>
+<script src="../main/gtips.js" defer></script>
 </body></html>

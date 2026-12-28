@@ -314,17 +314,17 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <section class="chapter" data-title="מטה-תוכניות: קומפיילר ותיאור רקורסיבי" id="ch3">
 <div class="chaprow"><div class="eyebrow">פרק 3 · מטה-תכנות · חלק 1 מתוך 2</div><p class="src">מצגת 3 · בספר פרק 4</p></div>
 <h1>מטה-תוכניות: קומפיילר ותיאור רקורסיבי</h1>
-<p class="hook">תוכניות שהקלט או הפלט שלהן הוא תוכנית.</p><p class="klead"><strong>מטה-תוכנית</strong> היא תוכנית שעובדת על תוכניות. <strong>קומפיילר</strong> מקבל תוכנית בשפה אחת, ומחזיר תוכנית בשפה אחרת שמחשבת אותה פונקציה. מתארים אותו ב<strong>תיאור רקורסיבי</strong>: טבלה שאומרת לכל סוג של חלק בתוכנית מה כותבים במקומו.</p>
+<p class="hook">תוכניות שהקלט או הפלט שלהן הוא תוכנית.</p><p class="klead"><strong><span class="gt" data-tip="תוכנית שהקלט או הפלט שלה הוא תוכנית." tabindex="0">מטה-תוכנית</span></strong> היא תוכנית שעובדת על תוכניות. <strong><span class="gt" data-tip="תוכנית שמתרגמת תוכנית משפה אחת לשפה אחרת, כך ששתיהן מחשבות אותה פונקציה." tabindex="0">קומפיילר</span></strong> מקבל תוכנית בשפה אחת, ומחזיר תוכנית בשפה אחרת שמחשבת אותה פונקציה. מתארים אותו ב<strong>תיאור רקורסיבי</strong>: טבלה שאומרת לכל סוג של חלק בתוכנית מה כותבים במקומו.</p>
 <h2 id="ch3-idea">מהי מטה-תוכנית</h2>
 <p>מטה-תוכנית היא תוכנית שהקלט או הפלט שלה הוא תוכנית. דוגמאות מוכרות:</p>
 <div class="tbl"><table>
 <tr><th>שם</th><th>מה עושה</th></tr>
 <tr><td><strong>קומפיילר</strong> (מהדר) <bdi dir="ltr">Compiler</bdi></td><td>מתרגם תוכנית משפה אחת לשפה אחרת</td></tr>
-<tr><td><strong>מפרש</strong> <bdi dir="ltr">Interpreter</bdi></td><td>מקבל תוכנית וקלט, ומבצע אותה</td></tr>
+<tr><td><strong><span class="gt" data-tip="תוכנית שמקבלת תוכנית וקלט, ומחזירה את מה שהתוכנית מחזירה על הקלט." tabindex="0">מפרש</span></strong> <bdi dir="ltr">Interpreter</bdi></td><td>מקבל תוכנית וקלט, ומבצע אותה</td></tr>
 <tr><td><strong>ממטב</strong> <bdi dir="ltr">Optimizer</bdi></td><td>משפר את יעילות התוכנית</td></tr>
 <tr><td><strong>מאמת</strong> <bdi dir="ltr">Verifier</bdi></td><td>בודק נכונות של תוכניות</td></tr>
 </table></div>
-<div class="keypoint">הנקודה החשובה: האפיון מתייחס ל<strong>סמנטיקה</strong> של התוכנית ה"פסיבית" (זו שפועלים עליה או מייצרים). למשל, ממטב צריך לשמור על המשמעות:</div>
+<div class="keypoint">הנקודה החשובה: האפיון מתייחס ל<strong><span class="gt" data-tip="המשמעות של תוכנית: מה היא מחשבת, ולא איך היא כתובה." tabindex="0">סמנטיקה</span></strong> של התוכנית ה"פסיבית" (זו שפועלים עליה או מייצרים). למשל, ממטב צריך לשמור על המשמעות:</div>
 <div class="f ltr">⟦ ⟦optimizer⟧ p ⟧ = ⟦p⟧</div>
 <h2 id="ch3-notation">סימונים כשיש כמה שפות</h2>
 <p>לכל שפת תכנות <bdi dir="ltr">L</bdi>:</p>
@@ -384,7 +384,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <figcaption>שלוש מתוך הארבע מחזירות תוכנית. רק המפרש מחזיר נתון.</figcaption>
 </figure>
 <h2 id="ch3-comp">קומפיילר</h2>
-<p>קומפיילר מתרגם תוכניות משפת <strong>המקור</strong> <bdi dir="ltr">S</bdi> לתוכניות שקולות סמנטית בשפת <strong>היעד</strong> <bdi dir="ltr">T</bdi>. הקומפיילר עצמו כתוב בשפת <strong>היישום</strong> I.</p>
+<p>קומפיילר מתרגם תוכניות משפת <strong>המקור</strong> <bdi dir="ltr">S</bdi> לתוכניות <span class="gt" data-tip="שתי תוכניות שמחשבות את אותה פונקציה, גם אם הקוד שלהן שונה." tabindex="0">שקולות סמנטית</span> בשפת <strong>היעד</strong> <bdi dir="ltr">T</bdi>. הקומפיילר עצמו כתוב בשפת <strong>היישום</strong> I.</p>
 <div class="kbox formula"><div class="kbox-h"><span>אפיון סמנטי:  <span class="ht"><bdi dir="ltr">comp</bdi> היא קומפיילר (ב-<bdi dir="ltr">I</bdi>) מ-<bdi dir="ltr">S</bdi> ל-<bdi dir="ltr">T</bdi> אם</span></span></div><div class="kbox-b">
 <div class="f ltr">∀ p ∈ S-prog :   ⟦ ⟦comp⟧<sup>I</sup> p ⟧<sup>T</sup>  =  ⟦p⟧<sup>S</sup></div>
 <p>בפרט נובע ש-<span class="ltr nw">⟦comp⟧p</span> חייבת להיות תוכנית בשפה <bdi dir="ltr">T</bdi>, אחרת אין משמעות להריץ אותה כ-<bdi dir="ltr">T</bdi>.</p>
@@ -406,14 +406,14 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </ol>
 <h2 id="ch3-rec">דוגמאות לתיאור רקורסיבי של מטה-תוכניות</h2>
 <div class="kbox theory"><div class="kbox-h"><span>שתי גישות:  <span class="ht">איך מתארים מטה-תוכנית (<bdi dir="ltr">comp-3b</bdi>)</span></span></div><div class="kbox-b">
-<p><strong>א. משוואות סמנטיות.</strong> כותבים משוואות בין הפונקציות שהתוכניות מחשבות, בעזרת סוגריים סמנטיים. כך הגדרנו קומפיילר, מפרש, מקבע ומצמצם. דוגמאות:</p>
+<p><strong>א. משוואות סמנטיות.</strong> כותבים משוואות בין הפונקציות שהתוכניות מחשבות, בעזרת סוגריים סמנטיים. כך הגדרנו קומפיילר, מפרש, <span class="gt" data-tip="מקבל תוכנית וקלט, ומחזיר תוכנית שמתעלמת מהקלט שלה ומריצה תמיד על הקלט שנקבע." tabindex="0">מקבע</span> <span class="gt" data-tip="מקבל תוכנית ואת החלק הראשון של הקלט, ומחזיר תוכנית שמחכה לחלק השני." tabindex="0">ומצמצם</span>. דוגמאות:</p>
 <div class="f ltr">p ≡ q   ⟺   ∀ d ∈ D :  ⟦p⟧d = ⟦q⟧d
 q = ⟦spec⟧(add . 3)
 ⟦q⟧n = ⟦⟦spec⟧(add . 3)⟧n = ⟦add⟧(3 . n) = 3 + n</div>
 <p>המשוואות אומרות <strong>מה</strong> התוכנית מחשבת, בלי לומר איך.</p>
 <p><strong>ב. תהליכים רקורסיביים (טבלה תחבירית).</strong> מתארים <strong>איך</strong> המטה-תוכנית עובדת: שורה לכל סוג של יחידה תחבירית, וטיפול רקורסיבי בחלקים הפנימיים. זו הגישה בהמשך החלק הזה ובכל טבלאות הקומפילציה בפרק 5.</p>
 </div></div>
-<p>איך כותבים מטה-תוכנית בצורה מדויקת? מטה-תוכנית עוברת על <strong>עץ התחביר המופשט</strong> של התוכנית שהיא מקבלת, ומטפלת בכל יחידה תחבירית לפי הסוג שלה. כשליחידה יש חלקים פנימיים (למשל גוף של לולאה), היא מטפלת בהם באותה דרך בדיוק, כלומר <strong>ברקורסיה</strong>. לכן נוח לתאר מטה-תוכנית כטבלה: שורה לכל סוג של יחידה תחבירית, ובכל שורה מה יוצא ממנה.</p>
+<p>איך כותבים מטה-תוכנית בצורה מדויקת? מטה-תוכנית עוברת על <strong>עץ <span class="gt" data-tip="המבנה של תוכנית: מאילו חלקים היא מורכבת ואיך הם מקוננים." tabindex="0">התחביר המופשט</span></strong> של התוכנית שהיא מקבלת, ומטפלת בכל יחידה תחבירית לפי הסוג שלה. כשליחידה יש חלקים פנימיים (למשל גוף של לולאה), היא מטפלת בהם באותה דרך בדיוק, כלומר <strong>ברקורסיה</strong>. לכן נוח לתאר מטה-תוכנית כטבלה: שורה לכל סוג של יחידה תחבירית, ובכל שורה מה יוצא ממנה.</p>
 <div class="kbox formula"><div class="kbox-h"><span>סימון:  <span class="ht">קו תחתון</span></span></div><div class="kbox-b">
 <p>קו תחתון מתחת ל-<bdi dir="ltr">C</bdi> פירושו: <strong>התוצאה של הטיפול הרקורסיבי ב-<bdi dir="ltr">C</bdi></strong>. כלומר מפעילים את אותה טבלה על <bdi dir="ltr">C</bdi>, ומה שיוצא נכתב במקום.</p>
 <p>בטבלאות הקומפילציה בפרק 5 השתמשתי בסימון <span class="ltr nw">C'</span> לאותו דבר בדיוק: <span class="ltr nw">C' = <u>C</u></span>.</p>
@@ -453,7 +453,7 @@ write Y</pre>
 while X do { X := tl X; Y := cons (hd X) Y };
 Y := nil;
 write Y</pre>
-<p>שימו לב: התוכנית שיצאה <strong>לא שקולה</strong> ל-<bdi dir="ltr">p</bdi>. היא תמיד מחזירה <bdi dir="ltr">nil</bdi>, כי ההשמה <code>Y := nil</code> עברה לסוף. על הקלט <code>(1 2 3)</code> המקורית מחזירה <code>(3 2 1)</code>, והחדשה מחזירה <bdi dir="ltr">nil</bdi>.</p>
+<p>שימו לב: התוכנית שיצאה <strong>לא שקולה</strong> ל-<bdi dir="ltr">p</bdi>. היא תמיד מחזירה <bdi dir="ltr"><span class="gt" data-tip="העץ היחיד שאין לו חלקים. בתנאי הוא נחשב שקר, וכל עץ אחר נחשב אמת." tabindex="0">nil</span></bdi>, כי ההשמה <code>Y := nil</code> עברה לסוף. על הקלט <code>(1 2 3)</code> המקורית מחזירה <code>(3 2 1)</code>, והחדשה מחזירה <bdi dir="ltr">nil</bdi>.</p>
 </div></div>
 <div class="keypoint">מטה-תוכנית לא חייבת לשמור על המשמעות. קומפיילר וממטב חייבים, ולכן יש להם אפיון סמנטי. הטבלה הזו היא רק טרנספורמציה תחבירית, וזה בדיוק מה שהיא מדגימה: איך מגדירים טרנספורמציה בצורה רקורסיבית על התחביר.</div>
 <h2 id="exercises">תרגילים</h2><div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">שרשור של שלוש פקודות</span></span></div><div class="kbox-b">
@@ -2147,4 +2147,5 @@ write X`]
 })();
 
 </script>
+<script src="../main/gtips.js" defer></script>
 </body></html>

@@ -313,7 +313,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <section class="chapter" data-title="מפרש ל-WHILE 1VAR שכתוב ב-F" id="chF">
 <div class="chaprow"><div class="eyebrow">פרק 6 · שפת <bdi dir="ltr">F</bdi> · חלק 4 מתוך 4</div><p class="src">מצגת 6 + <bdi dir="ltr">comp-6a</bdi> · בספר פרקים 5, 7</p></div>
 <h1>מפרש ל-<bdi dir="ltr">WHILE 1VAR</bdi> שכתוב ב-<bdi dir="ltr">F</bdi></h1>
-<p class="hook">הכיוון השני: מפרש ב-<bdi dir="ltr">F</bdi> מוכיח ש-<bdi dir="ltr">F</bdi> חזקה לפחות כמו <bdi dir="ltr">WHILE</bdi>.</p><p class="klead"><strong>המפרש</strong> הוא פונקציית עזר שמקבלת קוד של פקודה ואת ערך המשתנה, ומחזירה את הערך אחרי ביצוע הפקודה. התוכנית עצמה כתובה בפנים <strong>כקבוע</strong>, בתחביר קונקרטי.</p>
+<p class="hook">הכיוון השני: <span class="gt" data-tip="תוכנית שמקבלת תוכנית וקלט, ומחזירה את מה שהתוכנית מחזירה על הקלט." tabindex="0">מפרש</span> ב-<bdi dir="ltr">F</bdi> מוכיח ש-<bdi dir="ltr">F</bdi> חזקה לפחות כמו <bdi dir="ltr">WHILE</bdi>.</p><p class="klead"><strong>המפרש</strong> הוא פונקציית עזר שמקבלת קוד של פקודה ואת ערך המשתנה, ומחזירה את הערך אחרי ביצוע הפקודה. התוכנית עצמה כתובה בפנים <strong>כקבוע</strong>, <span class="gt" data-tip="הכתיב שבו מייצגים תוכנית כעץ, כדי לתת אותה כקלט לתוכנית אחרת." tabindex="0">בתחביר קונקרטי</span>.</p>
 <h2 id="chF-int">מפרש ל-<span class="ltr nw">WHILE<sup>1VAR</sup></span> שכתוב ב-<bdi dir="ltr">F</bdi></h2>
 <p><strong>הרעיון:</strong> פונקציה רקורסיבית אחת, <bdi dir="ltr">Int</bdi>, שמפרשת גם ביטויים וגם פקודות של <span class="ltr nw">WHILE<sup>1VAR</sup></span>. המשתנה היחיד בתוכנית הוא <bdi dir="ltr">X</bdi>, ולכן "מצב התוכנית" הוא פשוט הערך של <bdi dir="ltr">X</bdi>.</p>
 <ul>
@@ -379,7 +379,7 @@ X  = (nil nil)</div>
   = Int(C, Int(C*, (nil)))
   = Int(C, nil)               condition nil
   = nil</div>
-<p>כל סיבוב של הלולאה המקורית הוא קריאה פנימית (מבצעת את הגוף) וקריאה חיצונית (בודקת שוב את התנאי). הרצנו את שתי ההרצות היבשות במפרש: התוצאה <bdi dir="ltr">nil</bdi> בשתיהן, ובקלט <span class="ltr nw">(nil nil nil)</span> יש 4 קריאות על <bdi dir="ltr">C</bdi>.</p>
+<p>כל סיבוב של הלולאה המקורית הוא קריאה פנימית (מבצעת את הגוף) וקריאה חיצונית (בודקת שוב את התנאי). הרצנו את שתי ההרצות היבשות במפרש: התוצאה <bdi dir="ltr"><span class="gt" data-tip="העץ היחיד שאין לו חלקים. בתנאי הוא נחשב שקר, וכל עץ אחר נחשב אמת." tabindex="0">nil</span></bdi> בשתיהן, ובקלט <span class="ltr nw">(nil nil nil)</span> יש 4 קריאות על <bdi dir="ltr">C</bdi>.</p>
 </div></div>
 <p>הרצה של המפרש הזה על שלוש תוכניות <bdi dir="ltr">WHILE1VAR</bdi> שונות, כולל <bdi dir="ltr">reverse</bdi> מפרק 5, ועל שלושה קלטים לכל אחת, נותנת בדיוק את מה שמפרש ה-<bdi dir="ltr">WHILE</bdi> נותן.</p>
 </div></div>
@@ -400,12 +400,12 @@ write Int("Cp", X)
 <p>אז לכל <bdi dir="ltr">d</bdi> מתקיים:</p>
 <div class="f ltr">⟦q⟧ d  =  ⟦int⟧ (p . d)  =  ⟦p⟧ d</div>
 <p>כלומר <bdi dir="ltr">q</bdi> שקולה ל-<bdi dir="ltr">p</bdi>. ∎</p>
-<p>שימו לב: כאן לא צריך מצמצם (כמו במשפט "מפרש ב-<bdi dir="ltr">WHILE</bdi> מוכיח כוח" בפרק 4). את "הקיבוע" של <bdi dir="ltr">p</bdi> עושים ישירות, כי מחליפים את <code>hd tl hd PD</code> בקבוע.</p>
+<p>שימו לב: כאן לא צריך <span class="gt" data-tip="מקבל תוכנית ואת החלק הראשון של הקלט, ומחזיר תוכנית שמחכה לחלק השני." tabindex="0">מצמצם</span> (כמו במשפט "מפרש ב-<bdi dir="ltr">WHILE</bdi> מוכיח כוח" בפרק 4). את "הקיבוע" של <bdi dir="ltr">p</bdi> עושים ישירות, כי מחליפים את <code>hd tl hd PD</code> בקבוע.</p>
 </div></div>
 <div class="kbox summary"><div class="kbox-h"><span>מסקנה:  <span class="ht"><span class="ltr nw">F ≡ WHILE ≡ GOTO</span></span></span></div><div class="kbox-b">
 <p>מוכיחים בשני שלבים:</p>
 <ol>
-<li><span class="ltr nw">GOTO ⪰ F</span> (קומפיילר מ-<bdi dir="ltr">F</bdi> ל-<bdi dir="ltr">GOTO</bdi>), ומכיוון ש-<span class="ltr"><span class="ltr nw">WHILE ≡ GOTO</span></span> מקבלים <span class="ltr"><span class="ltr nw">WHILE ⪰ F</span></span>.</li>
+<li><span class="ltr nw">GOTO ⪰ F</span> (<span class="gt" data-tip="תוכנית שמתרגמת תוכנית משפה אחת לשפה אחרת, כך ששתיהן מחשבות אותה פונקציה." tabindex="0">קומפיילר</span> מ-<bdi dir="ltr">F</bdi> ל-<bdi dir="ltr"><span class="gt" data-tip="שפה שבה תוכנית היא רשימה ממוספרת של הוראות, ואפשר לקפוץ ביניהן." tabindex="0">GOTO</span></bdi>), ומכיוון ש-<span class="ltr"><span class="ltr nw">WHILE ≡ GOTO</span></span> מקבלים <span class="ltr"><span class="ltr nw">WHILE ⪰ F</span></span>.</li>
 <li><span class="ltr nw">F ⪰ WHILE<sup>1VAR</sup></span> (מפרש ב-<bdi dir="ltr">F</bdi>), ומכיוון ש-<span class="ltr"><span class="ltr nw">WHILE ≡ WHILE<sup>1VAR</sup></span></span> מקבלים <span class="ltr"><span class="ltr nw">F ⪰ WHILE</span></span>.</li>
 </ol>
 <p>שלוש גישות שונות לתכנות (מבנית, לא מבנית, פונקציונלית) נותנות שפות שקולות.</p>
@@ -433,7 +433,7 @@ write Int("Cp", X)
 <h2 id="chF-exams">מבחני עבר</h2>
 <p>השאלה משלבת קומפילציה (פרק 5) עם מימוש ב-<bdi dir="ltr">F</bdi>. כל הנתונים מופיעים בשאלה. לכל סעיף יש רמז ופתרון משלו.</p>
 <h2 id="exercises">תרגיל</h2><div class="kbox exercise"><div class="kbox-h"><span>מבחן 2024/25 מועד א · שאלה 1:  <span class="ht">קומפיילר מ-<bdi dir="ltr">DoWhile</bdi> ל-<bdi dir="ltr">While</bdi> (35 נק')</span></span></div><div class="kbox-b">
-<p><strong>שפת <bdi dir="ltr">DoWhile</bdi>:</strong> זהה ל-<bdi dir="ltr">WHILE</bdi> בתחביר המופשט ובתחביר הקונקרטי, אבל יש לה פקודה נוספת:</p>
+<p><strong>שפת <bdi dir="ltr">DoWhile</bdi>:</strong> זהה ל-<bdi dir="ltr">WHILE</bdi> <span class="gt" data-tip="המבנה של תוכנית: מאילו חלקים היא מורכבת ואיך הם מקוננים." tabindex="0">בתחביר המופשט</span> ובתחביר הקונקרטי, אבל יש לה פקודה נוספת:</p>
 <pre class="wh">do C while E</pre>
 <p>משמעות הפקודה: מבצעים את <bdi dir="ltr">C</bdi>, ואחר כך מעריכים את <bdi dir="ltr">E</bdi>. אם הערך שונה מ-<bdi dir="ltr">nil</bdi>, מבצעים שוב את <bdi dir="ltr">C</bdi> ומעריכים שוב את <bdi dir="ltr">E</bdi>, וחוזר חלילה, עד שהערך של <bdi dir="ltr">E</bdi> הוא <bdi dir="ltr">nil</bdi>. כשהערך <bdi dir="ltr">nil</bdi> ממשיכים לפקודה הבאה. (בפתרון נניח שהתחביר הקונקרטי של הפקודה הוא <span class="ltr nw">(do C E)</span>.)</p>
 <p><strong>התחביר הקונקרטי של <bdi dir="ltr">WHILE</bdi></strong> (תזכורת):</p>
@@ -493,7 +493,7 @@ where comp(C) =
 <li>ב-<bdi dir="ltr">F</bdi> יש רק ביטויים: אין השמה, אין משתנים, רק פרמטרים. <span class="ltr nw">if</span> הוא ביטוי.</li>
 <li>פונקציית עזר אחת, והיא מאפשרת רקורסיה במקום לולאות. זמן ריצה = מספר הקריאות (בסדר גודל).</li>
 <li>F ≡ <span class="ltr nw">F<sup>1prm</sup></span> (אריזת פרמטרים לרשימה) ו-<bdi dir="ltr">F</bdi> ≡ <span class="ltr nw">F<sup>+</sup></span> (אריזה, ואז מיזוג לפונקציה אחת עם פרמטר "תווית").</li>
-<li><bdi dir="ltr">F</bdi> ל-<bdi dir="ltr">GOTO</bdi>: מחסנית ערכים <bdi dir="ltr">Val</bdi> ומחסנית כתובות חזרה <bdi dir="ltr">Ret</bdi>. כל ביטוי משאיר את ערכו בראש <bdi dir="ltr">Val</bdi>.</li>
+<li><bdi dir="ltr">F</bdi> ל-<bdi dir="ltr">GOTO</bdi>: <span class="gt" data-tip="מבנה שבו מוציאים ראשון את מה שהוכנס אחרון." tabindex="0">מחסנית</span> ערכים <bdi dir="ltr">Val</bdi> ומחסנית כתובות חזרה <bdi dir="ltr">Ret</bdi>. כל ביטוי משאיר את ערכו בראש <bdi dir="ltr">Val</bdi>.</li>
 <li><span class="ltr nw">WHILE<sup>1VAR</sup></span> ב-<bdi dir="ltr">F</bdi>: פונקציה רקורסיבית <bdi dir="ltr">Int</bdi>; <bdi dir="ltr">while</bdi> מפורש ע"י קריאה חוזרת על <bdi dir="ltr">S</bdi> עצמה.</li>
 <li><span class="ltr nw">WHILE ≡ GOTO ≡ F</span>.</li>
 </ul>
@@ -2164,4 +2164,5 @@ write X`]
 })();
 
 </script>
+<script src="../main/gtips.js" defer></script>
 </body></html>

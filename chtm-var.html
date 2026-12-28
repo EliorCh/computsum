@@ -313,9 +313,9 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <section class="chapter" data-title="וריאציות, קידוד ושקילות לשפות" id="chTM">
 <div class="eyebrow">פרק 11 · מכונות טיורינג · חלק 2 מתוך 3</div>
 <h1>וריאציות, קידוד ושקילות לשפות</h1>
-<p class="hook">עוד סרטים לא מוסיפים כוח, וגם מכונה יכולה לקבל מכונה כקלט.</p><p class="klead">מכונה עם <strong><bdi dir="ltr">k</bdi> סרטים</strong> שקולה למכונה רגילה. אפשר <strong>לקודד</strong> מכונה כמחרוזת, ולכן יש <strong>מכונה אוניברסלית</strong>, שמריצה כל מכונה אחרת, כמו מפרש. <strong>השפה של מכונה</strong> היא אוסף הקלטים שהיא מקבלת. המודל שקול ל-<bdi dir="ltr">GOTO</bdi>, וכל המושגים מהפרקים הקודמים עוברים אליו.</p>
+<p class="hook">עוד סרטים לא מוסיפים כוח, וגם מכונה יכולה לקבל מכונה כקלט.</p><p class="klead">מכונה עם <strong><bdi dir="ltr">k</bdi> סרטים</strong> שקולה למכונה רגילה. אפשר <strong>לקודד</strong> מכונה כמחרוזת, ולכן יש <strong>מכונה אוניברסלית</strong>, שמריצה כל מכונה אחרת, כמו <span class="gt" data-tip="תוכנית שמקבלת תוכנית וקלט, ומחזירה את מה שהתוכנית מחזירה על הקלט." tabindex="0">מפרש</span>. <strong>השפה של מכונה</strong> היא אוסף הקלטים שהיא מקבלת. המודל שקול ל-<bdi dir="ltr"><span class="gt" data-tip="שפה שבה תוכנית היא רשימה ממוספרת של הוראות, ואפשר לקפוץ ביניהן." tabindex="0">GOTO</span></bdi>, וכל המושגים מהפרקים הקודמים עוברים אליו.</p>
 <h2 id="chTM-var">וריאציות של המודל</h2>
-<p>כמו בשפות <span class="ltr">(<span class="ltr nw">WHILE ≡ WHILE1var</span>, <span class="ltr nw">F ≡ F+</span>)</span>, גם כאן מראים שווריאציות של המודל שקולות למקורי. במקום קומפיילרים, בונים לכל מכונה מכונה שקולה בווריאנט השני, ומראים <span class="ltr"><span class="ltr nw">⟦M1⟧(x) = ⟦M2⟧(x)</span></span> לכל <bdi dir="ltr">x</bdi>.</p>
+<p>כמו בשפות <span class="ltr">(<span class="ltr nw">WHILE ≡ WHILE1var</span>, <span class="ltr nw">F ≡ F+</span>)</span>, גם כאן מראים שווריאציות של המודל שקולות למקורי. במקום <span class="gt" data-tip="תוכנית שמתרגמת תוכנית משפה אחת לשפה אחרת, כך ששתיהן מחשבות אותה פונקציה." tabindex="0">קומפיילרים</span>, בונים לכל מכונה מכונה שקולה בווריאנט השני, ומראים <span class="ltr"><span class="ltr nw">⟦M1⟧(x) = ⟦M2⟧(x)</span></span> לכל <bdi dir="ltr">x</bdi>.</p>
 <div class="kbox theory"><div class="kbox-h"><span>וריאנט 1:  <span class="ht">הראש יכול להישאר במקום</span></span></div><div class="kbox-b">
 <div class="f ltr">δ : Q × Γ  →  Q × Γ × {L, R, S}</div>
 <p><strong>סטנדרטית ⟸ עם <bdi dir="ltr">S</bdi>:</strong> טריוויאלי. מכונה סטנדרטית היא בפרט מכונה מהסוג הזה (שלא משתמשת ב-<bdi dir="ltr">S</bdi>).</p>
@@ -327,10 +327,10 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <p><strong>דוגמה (צעד אחד, 3 סרטים):</strong></p>
 <div class="f ltr">δ(q, a, B, b) = (q', B, b, a, R, L, R)</div>
 <p>קוראים <bdi dir="ltr">a</bdi> מסרט 1, <bdi dir="ltr">B</bdi> מסרט 2, ו-<bdi dir="ltr">b</bdi> מסרט 3. כותבים <bdi dir="ltr">B, b, a</bdi> בהתאמה, ומזיזים את הראשים ימינה, שמאלה, ימינה.</p>
-<p><strong>טענה:</strong> פונקציה חשיבה במכונה סטנדרטית ⟺ חשיבה במכונה עם <bdi dir="ltr">k</bdi> סרטים. את הכיוון הלא טריוויאלי מוכיחים בשני שלבים: קודם שקילות למודל ביניים שבו כל הראשים זזים יחד, ואז הכללה לראשים שזזים בנפרד (ההוכחה בספרות).</p>
+<p><strong>טענה:</strong> <span class="gt" data-tip="פונקציה היא חשיבה אם יש תוכנית שמחשבת אותה." tabindex="0">פונקציה חשיבה</span> במכונה סטנדרטית ⟺ חשיבה במכונה עם <bdi dir="ltr">k</bdi> סרטים. את הכיוון הלא טריוויאלי מוכיחים בשני שלבים: קודם שקילות למודל ביניים שבו כל הראשים זזים יחד, ואז הכללה לראשים שזזים בנפרד (ההוכחה בספרות).</p>
 </div></div>
 <h2 id="chTM-enc">תחביר קונקרטי למכונות טיורינג</h2>
-<p><strong>מטרה:</strong> לתת מכונת טיורינג כ(חלק מ)קלט למכונת טיורינג. צריך ייצוג חח"ע ובר-פענוח של מכונה כמחרוזת מעל <span class="ltr nw">{0,1}</span>. הסימון: <span class="ltr"><span class="ltr nw">&lt;M&gt;</span></span>.</p>
+<p><strong>מטרה:</strong> לתת <span class="gt" data-tip="מודל חישוב עם מצבים, סרט אינסופי וראש שקורא, כותב וזז לאורך הסרט." tabindex="0">מכונת טיורינג</span> כ(חלק מ)קלט למכונת טיורינג. צריך ייצוג חח"ע ובר-פענוח של מכונה כמחרוזת מעל <span class="ltr nw">{0,1}</span>. הסימון: <span class="ltr"><span class="ltr nw">&lt;M&gt;</span></span>.</p>
 <div class="kbox theory"><div class="kbox-h"><span>אופן הקידוד:  <span class="ht">שרשור של 5 חלקים</span></span></div><div class="kbox-b">
 <div class="tbl"><table>
 <tr><th>#</th><th>חלק</th><th>צורה</th></tr>
@@ -377,7 +377,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <tr><th>במכונת טיורינג</th><th>בתוכנית <bdi dir="ltr">GOTO</bdi></th></tr>
 <tr><td>סרטים (במכונה רב-סרטית)</td><td>משתנים</td></tr>
 <tr><td>מצבי המכונה</td><td>הוראות (מספרי שורות)</td></tr>
-<tr><td>תת-מכונות על קידודי עצים</td><td>הפעולות <bdi dir="ltr">hd, tl, cons</bdi></td></tr>
+<tr><td>תת-מכונות על קידודי עצים</td><td>הפעולות <bdi dir="ltr"><span class="gt" data-tip="מחזיר את הראש של זוג, כלומר את תת-העץ השמאלי. על nil מחזיר nil." tabindex="0">hd</span>, <span class="gt" data-tip="מחזיר את הזנב של זוג, כלומר את תת-העץ הימני. על nil מחזיר nil." tabindex="0">tl</span>, <span class="gt" data-tip="בונה זוג חדש מעץ שמאלי ומעץ ימני." tabindex="0">cons</span></bdi></td></tr>
 </table></div>
 </div></div>
 <div class="kbox example"><div class="kbox-h"><span>דוגמה:  <span class="ht">הפעולה <bdi dir="ltr">Head</bdi> על קידוד של עץ</span></span></div><div class="kbox-b">
@@ -386,7 +386,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <div class="f ltr">(((nil.nil).nil).nil)   ↦   ((nil.nil).nil)</div>
 <p><strong>תיאור החישוב:</strong></p>
 <ol start="0">
-<li>(מצב התחלתי) אם הקלט הוא <bdi dir="ltr">nil</bdi>, עוברים למצב מסיים. אחרת מוחקים את הסוגר הפותח השמאלי וממשיכים ימינה.</li>
+<li>(מצב התחלתי) אם הקלט הוא <bdi dir="ltr"><span class="gt" data-tip="העץ היחיד שאין לו חלקים. בתנאי הוא נחשב שקר, וכל עץ אחר נחשב אמת." tabindex="0">nil</span></bdi>, עוברים למצב מסיים. אחרת מוחקים את הסוגר הפותח השמאלי וממשיכים ימינה.</li>
 <li>זזים ימינה עד שמספר הסוגרים הפותחים משתווה למספר הסוגרים הסוגרים (סופרים על סרט מונה).</li>
 <li>מחליפים את התו הבא (הנקודה) בתו הריק, ומשם עד הסוף. חוזרים לתחילת הקלט.</li>
 </ol>
@@ -409,15 +409,15 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <tr><th>מושג</th><th>מודל שפות מ"ס</th><th>מודל מכונות טיורינג</th></tr>
 <tr><td>להכריע קלט</td><td>ריצת התוכנית עוצרת ומחזירה <bdi dir="ltr">true</bdi> או <bdi dir="ltr">false</bdi></td><td>המכונה עוצרת במצב מקבל או דוחה</td></tr>
 <tr><td>בעיית הכרעה</td><td>תת-קבוצה של <bdi dir="ltr">D</bdi></td><td>תת-קבוצה של <span class="ltr nw">Σ*</span> (נקראת גם <strong>שפה</strong>)</td></tr>
-<tr><td>הפונקציה האופיינית של <bdi dir="ltr">A</bdi></td><td>העץ <bdi dir="ltr">true</bdi> אם <span class="ltr"><span class="ltr nw">d ∈ A</span></span>, אחרת <bdi dir="ltr">false</bdi></td><td>המחרוזת <bdi dir="ltr">true</bdi> אם <span class="ltr"><span class="ltr nw">x ∈ A</span></span>, אחרת <bdi dir="ltr">false</bdi></td></tr>
+<tr><td><span class="gt" data-tip="מחזירה true על איבר של הקבוצה ו-false על כל איבר אחר." tabindex="0">הפונקציה האופיינית</span> של <bdi dir="ltr">A</bdi></td><td>העץ <bdi dir="ltr">true</bdi> אם <span class="ltr"><span class="ltr nw">d ∈ A</span></span>, אחרת <bdi dir="ltr">false</bdi></td><td>המחרוזת <bdi dir="ltr">true</bdi> אם <span class="ltr"><span class="ltr nw">x ∈ A</span></span>, אחרת <bdi dir="ltr">false</bdi></td></tr>
 <tr><td>הפונקציה האוניברסלית</td><td><span class="ltr"><span class="ltr nw">U(p . d) = ⟦p⟧d</span></span></td><td><span class="ltr"><span class="ltr nw">U(M, x) = ⟦M⟧x</span></span></td></tr>
-<tr><td>חישוב <bdi dir="ltr">U</bdi></td><td>מפרש עצמי <span class="ltr nw">intL</span></td><td>מכונת טיורינג אוניברסלית <span class="ltr nw">MU</span></td></tr>
-<tr><td><bdi dir="ltr">A</bdi> כריעה</td><td>יש תוכנית הכרעה (עוצרת תמיד) לפונקציה האופיינית</td><td>יש מכונת הכרעה שעוצרת על כל קלט ו-<span class="ltr"><span class="ltr nw">L(M) = A</span></span></td></tr>
-<tr><td><bdi dir="ltr">A</bdi> כריעה חלקית</td><td>יש תוכנית הכרעה חלקית</td><td>יש מכונת הכרעה <bdi dir="ltr">M</bdi> עם <span class="ltr"><span class="ltr nw">L(M) = A</span></span></td></tr>
+<tr><td>חישוב <bdi dir="ltr">U</bdi></td><td><span class="gt" data-tip="מפרש לשפה, שכתוב באותה שפה." tabindex="0">מפרש עצמי</span> <span class="ltr nw">intL</span></td><td>מכונת טיורינג אוניברסלית <span class="ltr nw">MU</span></td></tr>
+<tr><td><bdi dir="ltr">A</bdi> <span class="gt" data-tip="יש תוכנית שעוצרת תמיד, ועונה נכון אם הקלט שייך לקבוצה." tabindex="0">כריעה</span></td><td>יש תוכנית הכרעה (עוצרת תמיד) לפונקציה האופיינית</td><td>יש מכונת הכרעה שעוצרת על כל קלט ו-<span class="ltr"><span class="ltr nw">L(M) = A</span></span></td></tr>
+<tr><td><bdi dir="ltr">A</bdi> <span class="gt" data-tip="יש תוכנית שמחזירה true על איברי הקבוצה, ולא עוצרת על השאר." tabindex="0">כריעה חלקית</span></td><td>יש תוכנית הכרעה חלקית</td><td>יש מכונת הכרעה <bdi dir="ltr">M</bdi> עם <span class="ltr"><span class="ltr nw">L(M) = A</span></span></td></tr>
 </table></div>
 <div class="kbox theory"><div class="kbox-h"><span>מכונת טיורינג אוניברסלית:  <span class="ht"><span class="ltr nw">MU</span></span></span></div><div class="kbox-b">
 <div class="f ltr">∀ M Turing, ∀ x ∈ Σ* :   ⟦MU⟧(M, x) = ⟦M⟧x</div>
-<p>הבנייה דומה למפרש עצמי: במקום עץ שמקודד תוכנית, מקבלים את הקידוד <span class="ltr nw">&lt;M&gt;</span>. במקום לסמלץ פקודות ולעדכן מספר פקודה וערכי משתנים, מסמלצים את <bdi dir="ltr">M</bdi> בעזרת פונקציית המעברים שלה.</p>
+<p>הבנייה דומה למפרש עצמי: במקום עץ שמקודד תוכנית, מקבלים את הקידוד <span class="ltr nw">&lt;M&gt;</span>. במקום לסמלץ פקודות ולעדכן מספר פקודה וערכי משתנים, מסמלצים את <bdi dir="ltr">M</bdi> בעזרת <span class="gt" data-tip="קובעת לפי המצב והתו שמתחת לראש: לאיזה מצב עוברים, מה כותבים ולאן זזים." tabindex="0">פונקציית המעברים</span> שלה.</p>
 <p><strong>מימוש:</strong> מכונה עם 5 סרטים:</p>
 <div class="tbl"><table>
 <tr><th>סרט</th><th>תפקיד</th></tr>
@@ -442,7 +442,7 @@ coRE = { A ⊆ Σ* | Ā ∈ RE }</div>
 <ol>
 <li><strong>ישירות:</strong> תיאור מכונת הכרעה (חלקית).</li>
 <li><strong>תכונות סגירות:</strong> כל משפטי הסגירות מפרק 9 תקפים גם כאן.</li>
-<li><strong>רדוקציה:</strong> רדוקציית התאמה (רדוקציית מיפוי) מ-<span class="ltr nw">A ⊆ Σ*</span> ל-<span class="ltr nw">B ⊆ Σ*</span> היא פונקציה <bdi dir="ltr">f</bdi> <strong>מלאה וחשיבה</strong> עם</li>
+<li><strong>רדוקציה:</strong> <span class="gt" data-tip="פונקציה חשיבה ומלאה ששולחת איברי A לאיברי B, ואת מה שאינו ב-A למה שאינו ב-B." tabindex="0">רדוקציית התאמה</span> (רדוקציית מיפוי) מ-<span class="ltr nw">A ⊆ Σ*</span> ל-<span class="ltr nw">B ⊆ Σ*</span> היא פונקציה <bdi dir="ltr">f</bdi> <strong>מלאה וחשיבה</strong> עם</li>
 </ol>
 <div class="f ltr">∀ x ∈ Σ* :   x ∈ A  ⟺  f(x) ∈ B</div>
 <p>(במקום פונקציה אפשר לדבר על תוכנית <bdi dir="ltr">r</bdi> שמחשבת את <bdi dir="ltr">f</bdi> ועוצרת תמיד. במודל טיורינג נוהגים לדבר על פונקציות, כי זה מודל מתמטי בלי "תוכניות".) משפט הרדוקציה ומסקנותיו מפרק 10 תקפים כלשונם.</p>
@@ -457,7 +457,7 @@ coRE = { A ⊆ Σ* | Ā ∈ RE }</div>
 <li>ראש שיכול להישאר במקום, או כמה סרטים, לא מוסיפים כוח.</li>
 <li>מכונות טיורינג שקולות ל-<bdi dir="ltr">GOTO</bdi>, ולכן לכל שפה מ"ס.</li>
 <li>המכונה האוניברסלית היא המקבילה של המפרש העצמי.</li>
-<li><bdi dir="ltr">R, RE</bdi> ו-<bdi dir="ltr">coRE</bdi> מוגדרות באותו אופן, ומסווגים באותן שלוש דרכים.</li>
+<li><bdi dir="ltr">R, <span class="gt" data-tip="המחלקה של כל הקבוצות הכריעות חלקית." tabindex="0">RE</span></bdi> ו-<bdi dir="ltr"><span class="gt" data-tip="המחלקה של הקבוצות שהמשלים שלהן נמצא ב-RE." tabindex="0">coRE</span></bdi> מוגדרות באותו אופן, ומסווגים באותן שלוש דרכים.</li>
 </ul></div></div>
 <div class="pager" data-static=""><a class="prev" href="chtm.html">הקודם: 11.1 · הגדרה, חשיבות והכרעה</a><a class="next" href="chtm-exs.html">הבא: 11.3 · דוגמאות סיווג ומבחנים</a></div>
 </section>
@@ -2125,4 +2125,5 @@ write X`]
 })();
 
 </script>
+<script src="../main/gtips.js" defer></script>
 </body></html>

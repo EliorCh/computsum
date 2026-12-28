@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="comp" data-fam="rail" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory);--surface:var(--paper)}
 .box.summary li{margin:.3em 0}
@@ -313,14 +314,14 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <section class="chapter" data-title="רדוקציית התאמה ומשפט הרדוקציה" id="chRed">
 <div class="chaprow"><div class="eyebrow">פרק 10 · רדוקציות ומשפט רייס · חלק 1 מתוך 3</div><p class="src">מצגת 10 + <bdi dir="ltr">comp-9a, comp-9b</bdi> · בספר פרק 11</p></div>
 <h1>רדוקציית התאמה ומשפט הרדוקציה</h1>
-<p class="hook">אם בעיה חדשה היא בעיה ישנה בתחפושת, כבר יודעים עליה הכול.</p><p class="klead"><strong>רדוקציה</strong> מ-<bdi dir="ltr">A</bdi> ל-<bdi dir="ltr">B</bdi> היא תוכנית שהופכת כל שאלה על <bdi dir="ltr">A</bdi> לשאלה על <bdi dir="ltr">B</bdi> עם אותה תשובה. לפי <strong>משפט הרדוקציה</strong>, אם <bdi dir="ltr">B</bdi> קלה אז גם <bdi dir="ltr">A</bdi> קלה. ולהפך: אם <bdi dir="ltr">A</bdi> קשה, גם <bdi dir="ltr">B</bdi> קשה.</p>
+<p class="hook">אם בעיה חדשה היא בעיה ישנה בתחפושת, כבר יודעים עליה הכול.</p><p class="klead"><strong><span class="gt" data-tip="פונקציה חשיבה ומלאה ששולחת איברי A לאיברי B, ואת מה שאינו ב-A למה שאינו ב-B." tabindex="0">רדוקציה</span></strong> מ-<bdi dir="ltr">A</bdi> ל-<bdi dir="ltr">B</bdi> היא תוכנית שהופכת כל שאלה על <bdi dir="ltr">A</bdi> לשאלה על <bdi dir="ltr">B</bdi> עם אותה תשובה. לפי <strong>משפט הרדוקציה</strong>, אם <bdi dir="ltr">B</bdi> קלה אז גם <bdi dir="ltr">A</bdi> קלה. ולהפך: אם <bdi dir="ltr">A</bdi> קשה, גם <bdi dir="ltr">B</bdi> קשה.</p>
 <h2 id="chRed-what">מהי רדוקציה</h2>
 <p>רדוקציה היא <strong>תרגום של בעיה אחת לבעיה אחרת</strong>.</p>
 <ul>
 <li><strong>בקורס אלגוריתמים</strong> משתמשים בה כדי <em>לפתור</em> בעיה: כדי לפתור את <bdi dir="ltr">A</bdi>, מתרגמים את הקלט שלה לקלט של <bdi dir="ltr">B</bdi>, שאותה כבר יודעים לפתור.</li>
 <li><strong>בחישוביות</strong> משתמשים בה לרוב בכיוון ההפוך: כדי להוכיח שבעיה <em>אינה</em> ניתנת לפתרון. אם יש רדוקציה מ-<bdi dir="ltr">A</bdi> ל-<bdi dir="ltr">B</bdi> ו-<bdi dir="ltr">A</bdi> אינה ניתנת לפתרון, גם <bdi dir="ltr">B</bdi> אינה ניתנת לפתרון.</li>
 </ul>
-<p>מתמקדים <strong>רק בתרגום</strong>, לא בפתרון של אף אחת מהבעיות, ורק ברדוקציות בין בעיות הכרעה. הרדוקציה מתרגמת רק את הקלט; את הפלט (כן/לא) לא משנים.</p>
+<p>מתמקדים <strong>רק בתרגום</strong>, לא בפתרון של אף אחת מהבעיות, ורק ברדוקציות בין <span class="gt" data-tip="שאלה של כן או לא. מייצגים אותה כקבוצת הקלטים שהתשובה עליהם היא כן." tabindex="0">בעיות הכרעה</span>. הרדוקציה מתרגמת רק את הקלט; את הפלט (כן/לא) לא משנים.</p>
 <div class="kbox theory"><div class="kbox-h"><span>הגדרה:  <span class="ht">רדוקציית התאמה</span></span></div><div class="kbox-b">
 <p>תהיינה <span class="ltr"><span class="ltr nw">A, B ⊆ D</span></span>. תוכנית <bdi dir="ltr">r</bdi> נקראת <strong>רדוקציית התאמה</strong> של <bdi dir="ltr">A</bdi> ל-<bdi dir="ltr">B</bdi> אם <bdi dir="ltr">r</bdi> <strong>עוצרת תמיד</strong> ומקיימת:</p>
 <div class="f ltr">∀ d ∈ D :   d ∈ A   ⟺   ⟦r⟧d ∈ B</div>
@@ -350,7 +351,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </figure>
 <div class="kbox warn"><div class="kbox-h"><span>שתי הערות חשובות</span></div><div class="kbox-b">
 <ol>
-<li>רדוקציה היא תהליך שממיר קלטים של <bdi dir="ltr">A</bdi> לקלטים של <bdi dir="ltr">B</bdi>. <strong>היא לא תוכנית הכרעה</strong> של אף אחת מהבעיות, והיא צריכה לעצור תמיד, גם כשהבעיות עצמן לא כריעות.</li>
+<li>רדוקציה היא תהליך שממיר קלטים של <bdi dir="ltr">A</bdi> לקלטים של <bdi dir="ltr">B</bdi>. <strong>היא לא תוכנית הכרעה</strong> של אף אחת מהבעיות, והיא צריכה לעצור תמיד, גם כשהבעיות עצמן לא <span class="gt" data-tip="יש תוכנית שעוצרת תמיד, ועונה נכון אם הקלט שייך לקבוצה." tabindex="0">כריעות</span>.</li>
 <li>אין דרישה ש-<bdi dir="ltr">r</bdi> תהיה חד-חד-ערכית. מספיק שהיא "מבחינה" בין הקבוצות למשלימות שלהן.</li>
 </ol>
 </div></div>
@@ -391,7 +392,7 @@ d ∉ A
 d ∉ A  ⟹  r(d) ∉ B  ⟹  pB(r(d)) = ⊥     ⟹  pA(d) = ⊥</div></div>
 <div class="st"><div class="st-l">סעיף (3)</div>
 <p>נובע מסעיף (2). <span class="ltr nw">B ∈ coRE</span> פירושו <span class="ltr nw">B̄ ∈ RE</span>. לפי טענה 1, אותה <bdi dir="ltr">r</bdi> היא גם רדוקציה מ-<span class="ltr nw">Ā</span> ל-<span class="ltr nw">B̄</span>. לכן לפי סעיף (2) <span class="ltr nw">Ā ∈ RE</span>, כלומר <span class="ltr nw">A ∈ coRE</span>. ∎</p></div></div></details>
-<p><strong>המשמעות של <span class="ltr nw">≤</span>:</strong> זה אי-שוויון של <strong>קושי חישובי</strong>, לא של גודל הקבוצות. רדוקציה מ-<bdi dir="ltr">A</bdi> ל-<bdi dir="ltr">B</bdi> נותנת דרך עוקפת לפתור את <bdi dir="ltr">A</bdi> בעזרת <bdi dir="ltr">B</bdi>. לכן <bdi dir="ltr">A</bdi> לא יכולה להיות קשה יותר מ-<bdi dir="ltr">B</bdi>, אבל היא יכולה להיות קלה יותר: אם <span class="ltr nw">B ∈ RE</span>, אז <bdi dir="ltr">A</bdi> יכולה להיות ב-<span class="ltr nw">RE \ R</span> או כבר ב-<bdi dir="ltr">R</bdi>, אבל לא מחוץ ל-<bdi dir="ltr">RE</bdi>.</p>
+<p><strong>המשמעות של <span class="ltr nw">≤</span>:</strong> זה אי-שוויון של <strong>קושי חישובי</strong>, לא של גודל הקבוצות. רדוקציה מ-<bdi dir="ltr">A</bdi> ל-<bdi dir="ltr">B</bdi> נותנת דרך עוקפת לפתור את <bdi dir="ltr">A</bdi> בעזרת <bdi dir="ltr">B</bdi>. לכן <bdi dir="ltr">A</bdi> לא יכולה להיות קשה יותר מ-<bdi dir="ltr">B</bdi>, אבל היא יכולה להיות קלה יותר: אם <span class="ltr nw">B ∈ RE</span>, אז <bdi dir="ltr">A</bdi> יכולה להיות ב-<span class="ltr nw"><span class="gt" data-tip="המחלקה של כל הקבוצות הכריעות חלקית." tabindex="0">RE</span> \ R</span> או כבר ב-<bdi dir="ltr">R</bdi>, אבל לא מחוץ ל-<bdi dir="ltr">RE</bdi>.</p>
 <p><strong>מסקנות</strong> (אותו משפט, בניסוח השלילה). אם <span class="ltr"><span class="ltr nw">A ≤rec B</span></span>, אז:</p>
 <div class="f ltr">(1)  A ∉ R     ⟹  B ∉ R
 (2)  A ∉ RE    ⟹  B ∉ RE
@@ -431,7 +432,7 @@ B = {(nil . nil)}</div>
 <div class="kbox exercise"><div class="kbox-h"><span>2:  <span class="ht">מבעיה קלה לבעיה קשה</span></span></div><div class="kbox-b">
 <div class="f ltr">A = {nil}
 B = HALT = { (p . d) | ⟦p⟧d↓ }</div>
-<p>הראו <span class="ltr"><span class="ltr nw">A ≤rec HALT</span></span>.</p>
+<p>הראו <span class="ltr"><span class="ltr nw">A ≤rec <span class="gt" data-tip="קבוצת הזוגות של תוכנית וקלט, שבהם התוכנית עוצרת על הקלט. היא ב-RE ולא ב-R." tabindex="0">HALT</span></span></span>.</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
 <div class="st"><div class="st-l">הרדוקציה</div>
 <p>נקבע שתי תוכניות: <bdi dir="ltr">good</bdi> שעוצרת תמיד (<code>read X; write X</code>), ו-<bdi dir="ltr">bad</bdi> שלא עוצרת אף פעם (<code>read X; while true do X := X; write X</code>).</p>
@@ -2191,4 +2192,5 @@ write X`]
 })();
 
 </script>
+<script src="../main/gtips.js" defer></script>
 </body></html>

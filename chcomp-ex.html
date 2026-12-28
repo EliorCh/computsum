@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="comp" data-fam="rail" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory);--surface:var(--paper)}
 .box.summary li{margin:.3em 0}
@@ -312,14 +313,14 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <section class="chapter" data-title="בדיקת חישוביות: עשר דוגמאות" id="chComp">
 <div class="chaprow"><div class="eyebrow">פרק 8 · פונקציות חשיבות ולא חשיבות · חלק 3 מתוך 4</div><p class="src">מצגת 8 + <bdi dir="ltr">comp-7</bdi> · בספר פרק 8</p></div>
 <h1>בדיקת חישוביות: עשר דוגמאות</h1>
-<p class="hook">עשר פונקציות פשוטות. הקושי הוא להחליט אם הן חשיבות.</p><p class="klead">בכל דוגמה מפרידים בין שני מקרים: הקלטים שעליהם התוכנית <strong>עוצרת</strong>, והקלטים שעליהם היא <strong>לא עוצרת</strong>. אם הפונקציה צריכה להחזיר ערך גם כשהתוכנית לא עוצרת, צריך לזהות את המקרה הזה, ושם מתחילה הבעיה.</p>
+<p class="hook">עשר פונקציות פשוטות. הקושי הוא להחליט אם הן <span class="gt" data-tip="פונקציה היא חשיבה אם יש תוכנית שמחשבת אותה." tabindex="0">חשיבות</span>.</p><p class="klead">בכל דוגמה מפרידים בין שני מקרים: הקלטים שעליהם התוכנית <strong>עוצרת</strong>, והקלטים שעליהם היא <strong>לא עוצרת</strong>. אם הפונקציה צריכה להחזיר ערך גם כשהתוכנית לא עוצרת, צריך לזהות את המקרה הזה, ושם מתחילה הבעיה.</p>
 <h2 id="chComp-ex">בדיקת חישוביות: עשר דוגמאות (<bdi dir="ltr">comp-7</bdi>)</h2>
 <p>בכל הדוגמאות <span class="ltr nw">p ∈ WHILE-prog</span> ו-<span class="ltr nw">d ∈ D</span>. לכל אחת: האם היא חשיבה, ובאיזו שיטה?</p>
 <div class="kbox warn"><div class="kbox-h"><span>המסר המרכזי:  <span class="ht">הקושי הוא לזהות באיזה מקרה אנחנו</span></span></div><div class="kbox-b">
-<p>בכל הפונקציות כאן הפעולות עצמן טריוויאליות: להוסיף <bdi dir="ltr">nil</bdi>, להוריד <bdi dir="ltr">nil</bdi>, להחזיר קבוע. הקושי הוא לא החישוב עצמו, אלא הזיהוי באיזה מקרה אנחנו.</p>
+<p>בכל הפונקציות כאן הפעולות עצמן טריוויאליות: להוסיף <bdi dir="ltr"><span class="gt" data-tip="העץ היחיד שאין לו חלקים. בתנאי הוא נחשב שקר, וכל עץ אחר נחשב אמת." tabindex="0">nil</span></bdi>, להוריד <bdi dir="ltr">nil</bdi>, להחזיר קבוע. הקושי הוא לא החישוב עצמו, אלא הזיהוי באיזה מקרה אנחנו.</p>
 <ul>
-<li>אם במקרה של אי-עצירה הפונקציה היא ⊥, <strong>לא צריך לזהות</strong> את המקרה. מריצים במפרש "בלי חשש": אם <bdi dir="ltr">p</bdi> לא עוצרת, גם המפרש לא עוצר, וזה בדיוק ⊥. כלומר, דווקא החלקיות של הפונקציה היא שמאפשרת לחשב אותה.</li>
-<li>אם במקרה של אי-עצירה הפונקציה מחזירה ערך (למשל <bdi dir="ltr">nil</bdi>), צריך לזהות שהתוכנית לא עוצרת. זו מהות בעיית העצירה, ולכן בדרך כלל הפונקציה לא חשיבה.</li>
+<li>אם במקרה של אי-עצירה הפונקציה היא ⊥, <strong>לא צריך לזהות</strong> את המקרה. מריצים <span class="gt" data-tip="תוכנית שמקבלת תוכנית וקלט, ומחזירה את מה שהתוכנית מחזירה על הקלט." tabindex="0">במפרש</span> "בלי חשש": אם <bdi dir="ltr">p</bdi> לא עוצרת, גם המפרש לא עוצר, וזה בדיוק ⊥. כלומר, דווקא החלקיות של הפונקציה היא שמאפשרת לחשב אותה.</li>
+<li>אם במקרה של אי-עצירה הפונקציה מחזירה ערך (למשל <bdi dir="ltr">nil</bdi>), צריך לזהות שהתוכנית לא עוצרת. זו מהות <span class="gt" data-tip="לקבוע, בהינתן תוכנית וקלט, אם התוכנית עוצרת על הקלט. אין תוכנית שפותרת זאת." tabindex="0">בעיית העצירה</span>, ולכן בדרך כלל הפונקציה לא חשיבה.</li>
 </ul>
 </div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>f1</span></div><div class="kbox-b">
@@ -451,7 +452,7 @@ f10(p) = 3      in both cases</div>
 </div></div>
 <div class="kbox warn"><div class="kbox-h"><span>אזהרה:  <span class="ht">"מוגדרת לפי עצירה" זו אינטואיציה, לא הוכחה</span></span></div><div class="kbox-b">
 <p>ההגדרה של <bdi dir="ltr">f10</bdi> "נראית" תלויה בעצירה, אבל יש לה ייצוג אחר שלא תלוי בעצירה. כאן האינטואיציה מטעה.</p>
-<p>לכן לא כותבים "הפונקציה תלויה בשאלה אם <bdi dir="ltr">p</bdi> עוצרת, ולכן לא חשיבה". צריך הוכחה: לכסון, השלמה של <bdi dir="ltr">U</bdi>, או רדוקציה.</p>
+<p>לכן לא כותבים "הפונקציה תלויה בשאלה אם <bdi dir="ltr">p</bdi> עוצרת, ולכן לא חשיבה". צריך הוכחה: <span class="gt" data-tip="שיטת הוכחה: בונים פונקציה ששונה מכל תוכנית לפחות על קלט אחד, הקוד של התוכנית עצמה." tabindex="0">לכסון</span>, השלמה של <bdi dir="ltr">U</bdi>, או רדוקציה.</p>
 </div></div>
 <div class="kbox summary"><div class="kbox-h"><span>סיכום:  <span class="ht">שלוש שיטות להוכיח שפונקציה אינה חשיבה</span></span></div><div class="kbox-b">
 <ol>
@@ -470,7 +471,7 @@ f10(p) = 3      in both cases</div>
 <tr><td>f4</td><td>כן</td><td>מפרש</td></tr>
 <tr><td>f5</td><td>כן</td><td>מפרש, פעמיים</td></tr>
 <tr><td>f6</td><td>לא</td><td>רדוקציה מ-f1 (בעיית העצירה)</td></tr>
-<tr><td>f7</td><td>לא</td><td>רדוקציה מ-f1, בעזרת מקבע</td></tr>
+<tr><td>f7</td><td>לא</td><td>רדוקציה מ-f1, בעזרת <span class="gt" data-tip="מקבל תוכנית וקלט, ומחזיר תוכנית שמתעלמת מהקלט שלה ומריצה תמיד על הקלט שנקבע." tabindex="0">מקבע</span></td></tr>
 <tr><td>f8</td><td>כן</td><td>מפרש עם מונה</td></tr>
 <tr><td>f9</td><td>לא</td><td>רדוקציה מ-f6</td></tr>
 <tr><td>f10</td><td>כן</td><td>פונקציה קבועה: <span class="ltr nw">#p = 3</span></td></tr>
@@ -2147,4 +2148,5 @@ write X`]
 })();
 
 </script>
+<script src="../main/gtips.js" defer></script>
 </body></html>

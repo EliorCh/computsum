@@ -1,10 +1,11 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="comp" data-fam="rail" data-footer="body"></script><!-- /mta-theme -->
+<!DOCTYPE html>
+<html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="comp" data-fam="rail" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 </head><body>
 <title>מטלה 1: מדריך פתרון מלא · חישוביות</title>
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<meta content="cover" name="claude:viewport-fit-sides"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&amp;family=Assistant:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
 <style>
 :root{
   /* palette shared with the other summary sites (algosum / statsum / mlsum / comsum) */
@@ -274,29 +275,27 @@ table.ref td:last-child{min-width:160px}
 table.ref code{white-space:nowrap}
 table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </style>
-
-<button class="menu-btn" id="menu-btn" aria-label="תפריט">☰ פרקים</button>
-<button id="nil-btn" class="nil-float" type="button" title="לא ללחוץ">אל תלחצו</button>
+<button aria-label="תפריט" class="menu-btn" id="menu-btn">☰ פרקים</button>
+<button class="nil-float" id="nil-btn" title="לא ללחוץ" type="button">אל תלחצו</button>
 <div class="wrap" dir="rtl" lang="he">
-<aside class="rail" aria-label="ניווט">
-  <a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
-  <div class="brand-meta">MTA · סמסטר א׳ 2026</div>
-  <a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
-  <nav id="rail-nav"></nav>
-  <div class="tools">
-    <button id="open-all" type="button">פתח/סגור פתרונות</button>
-    
-  </div>
+<aside aria-label="ניווט" class="rail">
+<a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
+<div class="brand-meta">MTA · סמסטר א׳ 2026</div>
+<a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
+<nav id="rail-nav"></nav>
+<div class="tools">
+<button id="open-all" type="button">פתח/סגור פתרונות</button>
+</div>
 </aside>
 <main><div class="col">
 <section class="chapter" data-title="מטלה 1: מדריך פתרון מלא" id="hw1sol">
 <div class="eyebrow">מטלה 1 · מדריך פתרון</div>
 <h1>מטלה 1: מדריך פתרון מלא</h1>
-<p class="hook">לכל שאלה: כמה שורות על הרעיון, שאלה דומה עם פתרון, ואז השאלה מהמטלה עם כל הנתונים ומהלך הפתרון עד התשובה. כל התוכניות כאן הורצו במפרש של האתר ונבדקו מול האפיון. לגרסה עם רמזים בלבד, בלי פתרונות, יש את <a href="hw1.html">מפת העזרה</a>.</p>
+<p class="hook">לכל שאלה: כמה שורות על הרעיון, שאלה דומה עם פתרון, ואז השאלה מהמטלה עם כל הנתונים ומהלך הפתרון עד התשובה. כל התוכניות כאן הורצו <span class="gt" data-tip="תוכנית שמקבלת תוכנית וקלט, ומחזירה את מה שהתוכנית מחזירה על הקלט." tabindex="0">במפרש</span> של האתר ונבדקו מול האפיון. לגרסה עם רמזים בלבד, בלי פתרונות, יש את <a href="hw1.html">מפת העזרה</a>.</p>
 <!-- ================================ Q1 ================================ -->
 <h2 id="hw1sol-q1">שאלה 1: עצים ורשימות</h2>
 <div class="kbox theory"><div class="kbox-h"><span>הרעיון</span></div><div class="kbox-b">
-<p>רשימה היא עץ שהשדרה הימנית שלו מחזיקה את האיברים. לכל איבר יש צומת אחד על השדרה, האיבר עצמו תלוי שמאלה מהצומת, והשדרה נגמרת ב-<bdi dir="ltr">nil</bdi> מוסתר:</p>
+<p>רשימה היא עץ <span class="gt" data-tip="המסלול מהשורש ימינה עד הסוף. לאורכו יושבים איברי הרשימה." tabindex="0">שהשדרה הימנית</span> שלו מחזיקה את האיברים. לכל איבר יש צומת אחד על השדרה, האיבר עצמו תלוי שמאלה מהצומת, והשדרה נגמרת ב-<bdi dir="ltr"><span class="gt" data-tip="העץ היחיד שאין לו חלקים. בתנאי הוא נחשב שקר, וכל עץ אחר נחשב אמת." tabindex="0">nil</span></bdi> מוסתר:</p>
 <div class="f ltr">(a b c)  =  (a . (b . (c . nil)))</div>
 <p>שני כללים מספיקים לכל מעבר בין הכתיבים:</p>
 <div class="tbl"><table>
@@ -377,7 +376,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <li><strong>נכונה תמיד:</strong> נותנים נימוק כללי. <strong>נכונה רק לפעמים:</strong> שתי דוגמאות, אחת לכל צד. <strong>אינה נכונה:</strong> מסבירים למה זה לא קורה.</li>
 <li>תוכנית (טקסט) ופונקציה (<span class="ltr nw">⟦p⟧</span>) הם דברים שונים: אותה פונקציה יכולה להיכתב בהרבה דרכים.</li>
 <li>גודל חוסם את כל העץ. אורך חוסם רק את השדרה, והאיברים עצמם יכולים להיות גדולים כרצוננו.</li>
-<li>כל תוכנית <bdi dir="ltr">WHILE</bdi> היא בתחביר קונקרטי העץ <span class="ltr nw">((var i) C (var j))</span>, רשימה של 3 איברים.</li>
+<li>כל תוכנית <bdi dir="ltr">WHILE</bdi> היא <span class="gt" data-tip="הכתיב שבו מייצגים תוכנית כעץ, כדי לתת אותה כקלט לתוכנית אחרת." tabindex="0">בתחביר קונקרטי</span> העץ <span class="ltr nw">((var i) C (var j))</span>, רשימה של 3 איברים.</li>
 </ul>
 </div></div>
 <div class="kbox example"><div class="kbox-h"><span>שאלה דומה:  <span class="ht">עם פתרון</span></span></div><div class="kbox-b">
@@ -393,12 +392,12 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <p>לכל אחת מהטענות קבעו האם היא <strong>נכונה תמיד</strong>, <strong>נכונה רק בחלק מהמקרים</strong>, או <strong>אינה נכונה</strong>. נמקו (אין צורך בהוכחות פורמליות).</p>
 <p><strong>א.</strong> יהיו <bdi dir="ltr">p, q</bdi> שתי תוכניות הכתובות באותה שפת תכנות. (<bdi dir="ltr">i</bdi>) אם <span class="ltr"><span class="ltr nw">p = q</span></span> אז <span class="ltr"><span class="ltr nw">⟦p⟧ = ⟦q⟧</span>. (ii)</span> אם <span class="ltr"><span class="ltr nw">p ≠ q</span></span> אז <span class="ltr"><span class="ltr nw">⟦p⟧ ≠ ⟦q⟧</span></span>.</p>
 <p><strong>ב.</strong> (i) <span class="ltr">A = { <span class="ltr nw">d ∈ D | |d| &lt; 100</span> }</span> היא קבוצה אינסופית. (<bdi dir="ltr">ii</bdi>) <span class="ltr">B = { <span class="ltr nw">d ∈ D | #d &lt; 100</span> }</span> היא קבוצה אינסופית. (<bdi dir="ltr">iii</bdi>) קבוצת התוכניות בשפת <bdi dir="ltr">WHILE</bdi> המקיימות <span class="ltr">C = { <span class="ltr nw">p | #p &gt; 100</span> }</span> היא קבוצה אינסופית.</p>
-<p><strong>ג.</strong> תהי <bdi dir="ltr">p</bdi> תוכנית ב-<bdi dir="ltr">WHILE</bdi>. (<bdi dir="ltr">i</bdi>) קיימות אינסוף תוכניות ב-<bdi dir="ltr">WHILE</bdi> השקולות סמנטית ל-<bdi dir="ltr">p</bdi> אך שונות ממנה. (<bdi dir="ltr">ii</bdi>) קיימות אינסוף תוכניות ב-<bdi dir="ltr">WHILE</bdi> השקולות סמנטית ל-<bdi dir="ltr">p</bdi> ויש להן אותו זמן ריצה כמו של <bdi dir="ltr">p</bdi> על כל קלט אפשרי, אך הן שונות ממנה.</p>
+<p><strong>ג.</strong> תהי <bdi dir="ltr">p</bdi> תוכנית ב-<bdi dir="ltr">WHILE</bdi>. (<bdi dir="ltr">i</bdi>) קיימות אינסוף תוכניות ב-<bdi dir="ltr">WHILE</bdi> <span class="gt" data-tip="שתי תוכניות שמחשבות את אותה פונקציה, גם אם הקוד שלהן שונה." tabindex="0">השקולות סמנטית</span> ל-<bdi dir="ltr">p</bdi> אך שונות ממנה. (<bdi dir="ltr">ii</bdi>) קיימות אינסוף תוכניות ב-<bdi dir="ltr">WHILE</bdi> השקולות סמנטית ל-<bdi dir="ltr">p</bdi> ויש להן אותו זמן ריצה כמו של <bdi dir="ltr">p</bdi> על כל קלט אפשרי, אך הן שונות ממנה.</p>
 </div></div>
 <div class="kbox summary"><div class="kbox-h"><span>מהלך הפתרון</span></div><div class="kbox-b">
 <div class="tbl"><table>
 <tr><th>סעיף</th><th>תשובה</th><th>נימוק</th></tr>
-<tr><td class="c">א.<bdi dir="ltr">i</bdi></td><td>נכונה תמיד</td><td>הסמנטיקה מתאימה לכל תוכנית פונקציה אחת. הביצוע ב-<bdi dir="ltr">WHILE</bdi> דטרמיניסטי: לתוכנית אחת ולקלט אחד יש ריצה אחת ופלט אחד (או ⊥).</td></tr>
+<tr><td class="c">א.<bdi dir="ltr">i</bdi></td><td>נכונה תמיד</td><td><span class="gt" data-tip="המשמעות של תוכנית: מה היא מחשבת, ולא איך היא כתובה." tabindex="0">הסמנטיקה</span> מתאימה לכל תוכנית פונקציה אחת. הביצוע ב-<bdi dir="ltr">WHILE</bdi> דטרמיניסטי: לתוכנית אחת ולקלט אחד יש ריצה אחת ופלט אחד (או ⊥).</td></tr>
 <tr><td class="c">א.<bdi dir="ltr">ii</bdi></td><td>נכונה רק בחלק מהמקרים</td><td><span class="ltr nw">read X; write X</span> ו-<span class="ltr nw">read X; Y := nil; write Y</span> שונות ומחשבות פונקציות שונות (על <span class="ltr nw">(nil.nil)</span>). אבל <span class="ltr nw">read X; write X</span> ו-<span class="ltr nw">read X; Y := X; write Y</span> שונות ומחשבות אותה פונקציה.</td></tr>
 <tr><td class="c">ב.<bdi dir="ltr">i</bdi></td><td>אינה נכונה</td><td>בגודל 1 יש רק <bdi dir="ltr">nil</bdi>. עץ בגודל <bdi dir="ltr">n</bdi> הוא זוג של שני עצים שגודלם מסתכם ל-<span class="ltr nw">n − 1</span>, ולכן (באינדוקציה) יש מספר סופי של עצים בכל גודל. <bdi dir="ltr">A</bdi> איחוד של 99 קבוצות סופיות, ולכן סופית.</td></tr>
 <tr><td class="c">ב.<bdi dir="ltr">ii</bdi></td><td>נכונה תמיד</td><td>האורך סופר רק את השדרה. לכל עץ <bdi dir="ltr">a</bdi>, הרשימה <span class="ltr nw">(a)</span> באורך 1 ושייכת ל-<bdi dir="ltr">B</bdi>, ויש אינסוף עצים <bdi dir="ltr">a</bdi>.</td></tr>
@@ -411,10 +410,10 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <h2 id="hw1sol-q3">שאלה <bdi dir="ltr">3</bdi>: <bdi dir="ltr">lookup</bdi> ו-<bdi dir="ltr">update</bdi></h2>
 <div class="kbox theory"><div class="kbox-h"><span>הרעיון</span></div><div class="kbox-b">
 <ul>
-<li><strong>מספר אונרי כמונה:</strong> <bdi dir="ltr">i</bdi> הוא רשימה של <bdi dir="ltr">i</bdi> פעמים <bdi dir="ltr">nil</bdi>. "פחות 1" הוא <code>tl</code>, ו"האם נגמר" הוא בדיקה אם המונה <bdi dir="ltr">nil</bdi>. לולאה שמורידה בכל סיבוב 1 מהמונה ואיבר אחד מהרשימה מתקדמת במקביל.</li>
+<li><strong>מספר אונרי כמונה:</strong> <bdi dir="ltr">i</bdi> הוא רשימה של <bdi dir="ltr">i</bdi> פעמים <bdi dir="ltr">nil</bdi>. "פחות 1" הוא <span class="gt" data-tip="מחזיר את הזנב של זוג, כלומר את תת-העץ הימני. על nil מחזיר nil." tabindex="0"><code>tl</code></span>, ו"האם נגמר" הוא בדיקה אם המונה <bdi dir="ltr">nil</bdi>. לולאה שמורידה בכל סיבוב 1 מהמונה ואיבר אחד מהרשימה מתקדמת במקביל.</li>
 <li><strong>מקרי קצה בחינם:</strong> <span class="ltr"><span class="ltr nw">hd nil = nil</span></span> ו-<span class="ltr"><span class="ltr nw">tl nil = nil</span></span>, ולכן מעבר לסוף הרשימה לא שובר כלום, ופשוט מחזיר <bdi dir="ltr">nil</bdi>.</li>
-<li><strong>שינוי באמצע רשימה:</strong> אי אפשר לשנות עץ קיים, אז בונים רשימה חדשה. האיברים שלפני המקום נאספים בסדר הפוך (<bdi dir="ltr">cons</bdi> מוסיף בהתחלה), ואחר כך מעבירים אותם בחזרה, כמו ב-<bdi dir="ltr">append</bdi>.</li>
-<li><strong>זמן ריצה:</strong> כמה סיבובים יש, וכמה עולה כל סיבוב (<bdi dir="ltr">unit cost</bdi>: כל משתנה, קבוע, <bdi dir="ltr">hd, tl, cons</bdi>, השמה ובדיקת תנאי עולים 1).</li>
+<li><strong>שינוי באמצע רשימה:</strong> אי אפשר לשנות עץ קיים, אז בונים רשימה חדשה. האיברים שלפני המקום נאספים בסדר הפוך (<bdi dir="ltr"><span class="gt" data-tip="בונה זוג חדש מעץ שמאלי ומעץ ימני." tabindex="0">cons</span></bdi> מוסיף בהתחלה), ואחר כך מעבירים אותם בחזרה, כמו ב-<bdi dir="ltr">append</bdi>.</li>
+<li><strong>זמן ריצה:</strong> כמה סיבובים יש, וכמה עולה כל סיבוב (<bdi dir="ltr">unit cost</bdi>: כל משתנה, קבוע, <bdi dir="ltr"><span class="gt" data-tip="מחזיר את הראש של זוג, כלומר את תת-העץ השמאלי. על nil מחזיר nil." tabindex="0">hd</span>, tl, cons</bdi>, השמה ובדיקת תנאי עולים 1).</li>
 </ul>
 </div></div>
 <div class="kbox example"><div class="kbox-h"><span>שאלה דומה:  <span class="ht"><bdi dir="ltr">drop</bdi>: להוריד את <bdi dir="ltr">i</bdi> האיברים הראשונים</span></span></div><div class="kbox-b">
@@ -435,8 +434,8 @@ write L</pre>
 <span class="ltr">nil              if i &gt; n</span></div>
 </div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>השאלה מהמטלה</span></div><div class="kbox-b">
-<p>בשאלה זו עליכם <strong>לכתוב תוכניות <bdi dir="ltr">WHILE</bdi></strong>. כתבו כל תוכנית באופן קריא ומתועד (בתחביר מופשט לא-פורמלי). לכל תוכנית <strong>נתחו את סיבוכיות זמן הריצה</strong>, וכתבו את <strong>האפיון הפונקציונלי</strong> באופן פורמלי (בסוגריים הסמנטיים).</p>
-<p><strong>א.</strong> <bdi dir="ltr">lookup</bdi>: מקבלת מספר <bdi dir="ltr">i</bdi> (בייצוג אונרי) ורשימה, ומחזירה את האיבר ה-<bdi dir="ltr">i</bdi> ברשימה, ו-<bdi dir="ltr">nil</bdi> אם אין כזה. איברי הרשימה נספרים החל מ-1.</p>
+<p>בשאלה זו עליכם <strong>לכתוב תוכניות <bdi dir="ltr">WHILE</bdi></strong>. כתבו כל תוכנית באופן קריא ומתועד (<span class="gt" data-tip="המבנה של תוכנית: מאילו חלקים היא מורכבת ואיך הם מקוננים." tabindex="0">בתחביר מופשט</span> לא-פורמלי). לכל תוכנית <strong>נתחו את סיבוכיות זמן הריצה</strong>, וכתבו את <strong>האפיון הפונקציונלי</strong> באופן פורמלי (בסוגריים הסמנטיים).</p>
+<p><strong>א.</strong> <bdi dir="ltr">lookup</bdi>: מקבלת מספר <bdi dir="ltr">i</bdi> (<span class="gt" data-tip="המספר n מיוצג כרשימה של n פעמים nil." tabindex="0">בייצוג אונרי</span>) ורשימה, ומחזירה את האיבר ה-<bdi dir="ltr">i</bdi> ברשימה, ו-<bdi dir="ltr">nil</bdi> אם אין כזה. איברי הרשימה נספרים החל מ-1.</p>
 <div class="f ltr fl">input:   ( nil² (a1 a2 a3 a4) )
 output:  a2</div>
 <p><strong>ב.</strong> <bdi dir="ltr">update</bdi>: מקבלת מספר <bdi dir="ltr">i</bdi> (אונרי), ערך <bdi dir="ltr">d</bdi> ורשימה <bdi dir="ltr">L</bdi>, ומחליפה את האיבר ה-<bdi dir="ltr">i</bdi> ברשימה ב-<bdi dir="ltr">d</bdi>. אם הרשימה קצרה מדי, ימולאו המקומות הריקים ב-<bdi dir="ltr">nil</bdi>.</p>
@@ -520,7 +519,7 @@ q:  read X; write X</pre>
 <p><bdi dir="ltr">q</bdi> מלאה, ובכל מקום ש-<bdi dir="ltr">p</bdi> עוצרת <span class="ltr">(<span class="ltr nw">hd d = nil</span>)</span> שתיהן מחזירות <bdi dir="ltr">d</bdi>.</p>
 </div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>השאלה מהמטלה</span></div><div class="kbox-b">
-<p><strong>א.</strong> תנו דוגמה לתוכנית בשפת <bdi dir="ltr">WHILE</bdi> שמחשבת <strong>פונקציה חלקית ממש</strong>. בנוסף, כתבו את האפיון הסמנטי של התוכנית.</p>
+<p><strong>א.</strong> תנו דוגמה לתוכנית בשפת <bdi dir="ltr">WHILE</bdi> שמחשבת <strong><span class="gt" data-tip="פונקציה שיכולה להיות לא מוגדרת על חלק מהקלטים." tabindex="0">פונקציה חלקית</span> ממש</strong>. בנוסף, כתבו את האפיון הסמנטי של התוכנית.</p>
 <p><strong>ב.</strong> תנו דוגמה לתוכנית בשפת <bdi dir="ltr">WHILE</bdi> שמחשבת <strong>פונקציה המהווה השלמה לפונקציה אותה מחשבת התוכנית מסעיף א'</strong> (וודאו שאכן קיימת תוכנית שכזו; אם לא, בחרו תוכנית אחרת בסעיף א'). בנוסף, כתבו את האפיון הסמנטי של התוכנית.</p>
 </div></div>
 <div class="kbox summary"><div class="kbox-h"><span>מהלך הפתרון</span></div><div class="kbox-b">
@@ -606,7 +605,7 @@ write Y</pre>
 <li><strong>הראשונה מנצחת:</strong> כל תבנית תופסת רק את מה שהקודמות לא תפסו.</li>
 <li><strong>תבנית דורסת:</strong> משתני התבנית מקבלים ערך, גם אם השם שלהם כבר קיים בתוכנית.</li>
 <li><strong>לולאה בענף:</strong> אם הגוף לא משנה את מה שהתנאי בודק, היא לא נגמרת (אם נכנסו אליה), או לא מתבצעת בכלל.</li>
-<li><strong>תרגום:</strong> משתנה עזר <bdi dir="ltr">T</bdi>, טבלת דרישות לכל תבנית, שרשרת <bdi dir="ltr">if</bdi> (ברירת המחדל בכל נקודת כישלון), פתיחת <bdi dir="ltr">list</bdi>, וציטוט עם ארבעת השלבים: שינוי שמות, קלט, אתחול, פלט.</li>
+<li><strong>תרגום:</strong> משתנה עזר <bdi dir="ltr">T</bdi>, טבלת דרישות לכל תבנית, שרשרת <bdi dir="ltr">if</bdi> (ברירת המחדל בכל <span class="gt" data-tip="מקום בשרשרת התנאים שבו בדיקה נכשלת. משם ממשיכים לתבנית הבאה." tabindex="0">נקודת כישלון</span>), פתיחת <bdi dir="ltr">list</bdi>, וציטוט עם ארבעת השלבים: שינוי שמות, קלט, אתחול, פלט.</li>
 </ul>
 </div></div>
 <div class="kbox example"><div class="kbox-h"><span>שאלה דומה:  <span class="ht">עם פתרון מלא</span></span></div><div class="kbox-b">
@@ -626,7 +625,7 @@ case X of
   (X Z) =&gt; Y := list X X X ;
   Z     =&gt; while Z do X := tl X
 write Y</pre>
-<p>כאשר <bdi dir="ltr">len</bdi> היא התוכנית מהכיתה (<span class="ltr">read X; Y := nil; while X do { Y := cons nil Y; X := tl X }; write Y</span>), ו-<bdi dir="ltr">list</bdi> הוא הממתיק שיוצר רשימה.</p>
+<p>כאשר <bdi dir="ltr">len</bdi> היא התוכנית מהכיתה (<span class="ltr">read X; Y := nil; while X do { Y := cons nil Y; X := tl X }; write Y</span>), ו-<bdi dir="ltr">list</bdi> הוא <span class="gt" data-tip="קיצור כתיבה שאפשר לתרגם ל-WHILE רגיל. הוא לא מוסיף כוח לשפה." tabindex="0">הממתיק</span> שיוצר רשימה.</p>
 <p><strong>א.</strong> הסבירו במילים את המשמעות של כל שורה ב-<bdi dir="ltr">case</bdi> (מה אומרת כל תבנית, ומה יקרה במהלך הריצה במידה ותהיה התאמה לכל אחת מהתבניות). <strong>ב.</strong> תרגמו את הפקודה ל-<bdi dir="ltr">WHILE</bdi> טהור, בתחביר מופשט, בלי אף ממתיק תחבירי. לגבי ציטוט התוכניות, התייחסו לכל הנקודות מהשיעור.</p>
 </div></div>
 <div class="kbox summary"><div class="kbox-h"><span>מהלך הפתרון</span></div><div class="kbox-b">
@@ -701,7 +700,6 @@ if T then {
 </div>
 </div></div>
 </section>
-
 </div></main>
 </div>
 <script>
@@ -2366,5 +2364,5 @@ write X`]
 })();
 
 </script>
-
+<script src="../main/gtips.js" defer></script>
 </body></html>

@@ -1,4 +1,5 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="comp" data-fam="rail" data-footer="body"></script><!-- /mta-theme -->
+<!DOCTYPE html>
+<html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="comp" data-fam="rail" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory);--surface:var(--paper)}
 .box.summary li{margin:.3em 0}
 dl.defs{font-size:16px}
@@ -22,10 +23,10 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </style>
 </head><body>
 <title>הוכחות בדרך השלילה, השלמות של U ובעיית העצירה · חישוביות</title>
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<meta content="cover" name="claude:viewport-fit-sides"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&amp;family=Assistant:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
 <style>
 :root{
   /* palette shared with the other summary sites (algosum / statsum / mlsum / comsum) */
@@ -295,28 +296,25 @@ table.ref td:last-child{min-width:160px}
 table.ref code{white-space:nowrap}
 table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </style>
-
-<button class="menu-btn" id="menu-btn" aria-label="תפריט">☰ פרקים</button>
-<button id="nil-btn" class="nil-float" type="button" title="לא ללחוץ">אל תלחצו</button>
+<button aria-label="תפריט" class="menu-btn" id="menu-btn">☰ פרקים</button>
+<button class="nil-float" id="nil-btn" title="לא ללחוץ" type="button">אל תלחצו</button>
 <div class="wrap" dir="rtl" lang="he">
-<aside class="rail" aria-label="ניווט">
-  <a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
-  <div class="brand-meta">MTA · סמסטר א׳ 2026</div>
-  <a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
-  <nav id="rail-nav"></nav>
-  <div class="tools">
-    <button id="open-all" type="button">פתח/סגור פתרונות</button>
-    
-  </div>
+<aside aria-label="ניווט" class="rail">
+<a class="brand" href="#home">חישוביות<small>פרופ׳ עופר אריאלי</small></a>
+<div class="brand-meta">MTA · סמסטר א׳ 2026</div>
+<a class="xlink" href="../computque/">✎ מעבר לאתר התרגול ↗</a>
+<nav id="rail-nav"></nav>
+<div class="tools">
+<button id="open-all" type="button">פתח/סגור פתרונות</button>
+</div>
 </aside>
 <main><div class="col">
 <section class="chapter" data-title="הוכחות בדרך השלילה, השלמות של U ובעיית העצירה" id="chComp">
 <div class="chaprow"><div class="eyebrow">פרק 8 · פונקציות חשיבות ולא חשיבות · חלק 2 מתוך 4</div><p class="src">מצגת 8 + <bdi dir="ltr">comp-7</bdi> · בספר פרק 8</p></div>
 <h1>הוכחות בדרך השלילה, השלמות של <bdi dir="ltr">U</bdi> ובעיית העצירה</h1>
-<p class="hook">אי אפשר לכתוב תוכנית שבודקת אם תוכנית אחרת תעצור.</p><p class="klead">ב<strong>הוכחה בדרך השלילה</strong> מניחים שיש תוכנית לפונקציה, ובונים בעזרתה תוכנית שכבר הוכחנו שאינה קיימת. כך מראים שאף <strong>השלמה</strong> של <bdi dir="ltr">U</bdi>, כלומר הרחבה שלה לפונקציה מלאה, אינה חשיבה. <strong>בעיית העצירה</strong> היא המסקנה המפורסמת ביותר.</p>
-
+<p class="hook">אי אפשר לכתוב תוכנית שבודקת אם תוכנית אחרת תעצור.</p><p class="klead">ב<strong>הוכחה בדרך השלילה</strong> מניחים שיש תוכנית לפונקציה, ובונים בעזרתה תוכנית שכבר הוכחנו שאינה קיימת. כך מראים שאף <strong>השלמה</strong> של <bdi dir="ltr">U</bdi>, כלומר הרחבה שלה <span class="gt" data-tip="פונקציה שמוגדרת על כל קלט." tabindex="0">לפונקציה מלאה</span>, אינה <span class="gt" data-tip="פונקציה היא חשיבה אם יש תוכנית שמחשבת אותה." tabindex="0">חשיבה</span>. <strong><span class="gt" data-tip="לקבוע, בהינתן תוכנית וקלט, אם התוכנית עוצרת על הקלט. אין תוכנית שפותרת זאת." tabindex="0">בעיית העצירה</span></strong> היא המסקנה המפורסמת ביותר.</p>
 <h2 id="chComp-indirect">הוכחות עקיפות (בדרך השלילה)</h2>
-<p>מה עושים עם פונקציה שלא מקיימת לכסון? דוגמה:</p>
+<p>מה עושים עם פונקציה שלא מקיימת <span class="gt" data-tip="שיטת הוכחה: בונים פונקציה ששונה מכל תוכנית לפחות על קלט אחד, הקוד של התוכנית עצמה." tabindex="0">לכסון</span>? דוגמה:</p>
 <div class="f ltr">g(p, d) = (nil . ⟦p⟧d)    if ⟦p⟧d ≠ ⊥
 g(p, d) = nil              if ⟦p⟧d = ⊥</div>
 <p><bdi dir="ltr">g</bdi> מקבלת שני ארגומנטים, ולכן תנאי הלכסון לא חל עליה ישירות. במקום זה:</p>
@@ -331,7 +329,7 @@ write Y</pre>
 <p>על קלט <bdi dir="ltr">p</bdi> יש שני מקרים:</p>
 <ul>
 <li>אם <span class="ltr"><span class="ltr nw">⟦p⟧p↓</span></span>: התוכנית מחזירה <span class="ltr nw">(nil . ⟦p⟧p)</span>.</li>
-<li>אם <span class="ltr"><span class="ltr nw">⟦p⟧p↑</span></span>: התוכנית מחזירה <bdi dir="ltr">nil</bdi>.</li>
+<li>אם <span class="ltr"><span class="ltr nw">⟦p⟧p↑</span></span>: התוכנית מחזירה <bdi dir="ltr"><span class="gt" data-tip="העץ היחיד שאין לו חלקים. בתנאי הוא נחשב שקר, וכל עץ אחר נחשב אמת." tabindex="0">nil</span></bdi>.</li>
 </ul>
 <div class="f ltr">⟦trick⟧ p = (nil . ⟦p⟧p)    if ⟦p⟧p ≠ ⊥
 ⟦trick⟧ p = nil              if ⟦p⟧p = ⊥</div>
@@ -347,7 +345,7 @@ write Y</pre>
 <div class="kbox warn"><div class="kbox-h"><span>טעות נפוצה:  <span class="ht">איפה בדיוק הסתירה?</span></span></div><div class="kbox-b">
 <p>הצעד האחרון בהוכחה מבלבל. אפשר לשאול: "אולי יש תוכנית אחרת שמחשבת את <bdi dir="ltr">g</bdi>, בדרך אחרת?"</p>
 <ul>
-<li>התוכנית שבנינו (<bdi dir="ltr">trick</bdi> או <bdi dir="ltr">Q</bdi>) היא <strong>חוקית לגמרי</strong>: השמות, קריאה לתוכנית אחרת, <bdi dir="ltr">hd</bdi>. אין בה שום דבר בעייתי.</li>
+<li>התוכנית שבנינו (<bdi dir="ltr">trick</bdi> או <bdi dir="ltr">Q</bdi>) היא <strong>חוקית לגמרי</strong>: השמות, קריאה לתוכנית אחרת, <bdi dir="ltr"><span class="gt" data-tip="מחזיר את הראש של זוג, כלומר את תת-העץ השמאלי. על nil מחזיר nil." tabindex="0">hd</span></bdi>. אין בה שום דבר בעייתי.</li>
 <li>הדבר היחיד שבעייתי הוא <strong>ההנחה</strong> שיש תוכנית <code>compute-g</code>. זו ההנחה בשלילה, ולכן היא זו שנופלת.</li>
 <li>הסתירה לא תלויה באיזו תוכנית בחרנו בשביל <bdi dir="ltr">g</bdi>. היא מראה שאם יש <strong>תוכנית כלשהי</strong> שמחשבת את <bdi dir="ltr">g</bdi>, אז יש תוכנית שמחשבת פונקציה לא חשיבה. לכן אין אף תוכנית כזו.</li>
 </ul>
@@ -367,7 +365,7 @@ write (Y . nil)</pre>
 <p>קיבלנו סתירה, ולכן המשפט נכון. ∎</p>
 <p>דרך אחרת להגיע לסתירה (<bdi dir="ltr">comp-7</bdi>): נקרא לתוכנית למעלה <bdi dir="ltr">Q</bdi>, ונריץ אותה על עצמה. היא עוצרת תמיד, ולכן <span class="ltr"><span class="ltr">⟦Q⟧Q = (g(Q,Q) . nil) = (⟦Q⟧Q . nil)</span></span>, ועץ לא יכול להיות שווה לזוג שהוא עצמו החלק השמאלי שלו.</p>
 </div></div>
-<div class="keypoint">משמעות המשפט: יש אלגוריתמים שעלולים לא לעצור (מחשבים פונקציה חלקית), כך שאין שום אלגוריתם ש"משלים" אותם ומבטיח עצירה.</div>
+<div class="keypoint">משמעות המשפט: יש אלגוריתמים שעלולים לא לעצור (מחשבים <span class="gt" data-tip="פונקציה שיכולה להיות לא מוגדרת על חלק מהקלטים." tabindex="0">פונקציה חלקית</span>), כך שאין שום אלגוריתם ש"משלים" אותם ומבטיח עצירה.</div>
 <h2 id="chComp-halt">בעיית העצירה</h2>
 <div class="kbox theory"><div class="kbox-h"><span>מסקנה:  <span class="ht">בעיית העצירה של תוכניות בשפה מ"ס אינה חשיבה</span></span></div><div class="kbox-b">
 <div class="f ltr">halt(p, d) = true     if ⟦p⟧d↓
@@ -393,7 +391,6 @@ write Y</pre>
 </ul></div></div>
 <div class="pager" data-static=""><a class="prev" href="chcomp.html">הקודם: 8.1 · הפונקציה האוניברסלית ולכסון</a><a class="next" href="chcomp-ex.html">הבא: 8.3 · עשר דוגמאות</a></div>
 </section>
-
 </div></main>
 </div>
 <script>
@@ -2058,5 +2055,5 @@ write X`]
 })();
 
 </script>
-
+<script src="../main/gtips.js" defer></script>
 </body></html>

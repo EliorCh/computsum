@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="comp" data-fam="rail" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory);--surface:var(--paper)}
 .box.summary li{margin:.3em 0}
@@ -312,7 +313,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <section class="chapter" data-title="רדוקציות ורייס: מבחני עבר" id="chRed">
 <div class="chaprow"><div class="eyebrow">פרק 10 · רדוקציות ומשפט רייס · חלק 3 מתוך 3</div><p class="src">מצגת 10 + <bdi dir="ltr">comp-9a, comp-9b</bdi> · בספר פרק 11</p></div>
 <h1>רדוקציות ורייס: מבחני עבר</h1>
-<p class="hook">שאלות סיווג מלאות עם רדוקציות ועם משפט רייס, וכולן עם פתרון.</p><p class="klead"><strong>סיווג מלא</strong> של בעיה אומר לאיזו מחלקה היא שייכת, וגם לאילו לא. נקודות הייחוס הן <strong><bdi dir="ltr">HALT</bdi></strong>, שנמצאת ב-<bdi dir="ltr">RE</bdi> אבל לא ב-<bdi dir="ltr">R</bdi>, והמשלים שלה <strong><bdi dir="ltr">co-HALT</bdi></strong>, שנמצאת ב-<bdi dir="ltr">coRE</bdi> אבל לא ב-<bdi dir="ltr">RE</bdi>.</p>
+<p class="hook">שאלות סיווג מלאות עם <span class="gt" data-tip="פונקציה חשיבה ומלאה ששולחת איברי A לאיברי B, ואת מה שאינו ב-A למה שאינו ב-B." tabindex="0">רדוקציות</span> ועם משפט רייס, וכולן עם פתרון.</p><p class="klead"><strong>סיווג מלא</strong> של בעיה אומר לאיזו מחלקה היא שייכת, וגם לאילו לא. נקודות הייחוס הן <strong><bdi dir="ltr"><span class="gt" data-tip="קבוצת הזוגות של תוכנית וקלט, שבהם התוכנית עוצרת על הקלט. היא ב-RE ולא ב-R." tabindex="0">HALT</span></bdi></strong>, שנמצאת ב-<bdi dir="ltr"><span class="gt" data-tip="המחלקה של כל הקבוצות הכריעות חלקית." tabindex="0">RE</span></bdi> אבל לא ב-<bdi dir="ltr">R</bdi>, והמשלים שלה <strong><bdi dir="ltr">co-HALT</bdi></strong>, שנמצאת ב-<bdi dir="ltr"><span class="gt" data-tip="המחלקה של הקבוצות שהמשלים שלהן נמצא ב-RE." tabindex="0">coRE</span></bdi> אבל לא ב-<bdi dir="ltr">RE</bdi>.</p>
 <h2 id="chRed-exams">מבחני עבר</h2>
 <p>שאלות ממבחנים קודמים של הקורס על רדוקציות ומשפט רייס. כל הנתונים מופיעים בשאלה. נסו לפתור לפני שפותחים את הפתרון.</p>
 <p><strong>בשאלות הסיווג:</strong> יש לקבוע לאיזו מחלקה הבעיה שייכת: <span class="ltr nw">R</span>, <span class="ltr nw">RE \ R</span>, <span class="ltr nw">coRE \ R</span>, או מחוץ ל-<span class="ltr"><span class="ltr nw">RE ∪ coRE</span></span>, ולהוכיח. <span class="ltr nw">time<sub>p</sub>(d)</span> הוא מספר הצעדים של <bdi dir="ltr">p</bdi> על <bdi dir="ltr">d</bdi>, ואם <bdi dir="ltr">p</bdi> לא עוצרת הוא לא מוגדר.</p>
@@ -383,7 +384,7 @@ p, q ∈ GOTO-prog</div>
 <p>בהינתן <span class="ltr"><span class="ltr nw">d ∈ D</span></span> נגדיר עבורו את הקבוצה:</p>
 <div class="f ltr">A_d = { p ∈ WHILE-prog | ⟦p⟧d↓ }</div>
 <p>(שאלה כמעט זהה הופיעה גם במבחן 2025/26 מועד א, שאלה 2, עם הסעיף האחרון בלבד: "מהי מחלקת החישוביות של <span class="ltr nw">A<sub>d</sub></span>?")</p>
-<div class="part"><p class="ph">סעיף א: הוכיחו או הפריכו: <span class="ltr nw">A<sub>d</sub></span> היא תכונה סמנטית של תוכניות</p>
+<div class="part"><p class="ph">סעיף א: הוכיחו או הפריכו: <span class="ltr nw">A<sub>d</sub></span> היא <span class="gt" data-tip="תכונה שתלויה רק בפונקציה שהתוכנית מחשבת, ולא בקוד שלה." tabindex="0">תכונה סמנטית</span> של תוכניות</p>
 <details class="sol"><summary>רמז</summary><div class="ans"><p>הגדרת תכונה סמנטית: אם <span class="ltr"><span class="ltr nw">⟦p⟧ = ⟦q⟧</span></span>, אז <bdi dir="ltr">p</bdi> ו-<bdi dir="ltr">q</bdi> באותו צד של הקבוצה. מה <span class="ltr"><span class="ltr nw">⟦p⟧ = ⟦q⟧</span></span> אומר על הקלט <bdi dir="ltr">d</bdi>?</p></div></details>
 <details class="sol"><summary>פתרון</summary><div class="ans">
 <div class="st">
@@ -436,7 +437,7 @@ p, q ∈ GOTO-prog</div>
 <h3>שאלות סגורות</h3>
 <p>מבחן 2024/25 מועד א, חלק ב (8 נק' לכל שאלה). בכל שאלה יש לבחור תשובה אחת בדיוק.</p>
 <div class="kbox exercise"><div class="kbox-h"><span>שאלה סגורה:  <span class="ht">בעיה שלמה ב-<bdi dir="ltr">RE</bdi></span></span></div><div class="kbox-b">
-<p>תהי <span class="ltr"><span class="ltr nw">A ⊆ D</span></span> בעיית הכרעה שהיא <bdi dir="ltr">RE</bdi>-שלמה. אילו מהטענות הבאות נכונות?</p>
+<p>תהי <span class="ltr"><span class="ltr nw">A ⊆ D</span></span> <span class="gt" data-tip="שאלה של כן או לא. מייצגים אותה כקבוצת הקלטים שהתשובה עליהם היא כן." tabindex="0">בעיית הכרעה</span> שהיא <bdi dir="ltr">RE</bdi>-שלמה. אילו מהטענות הבאות נכונות?</p>
 <ol style="list-style-type:hebrew">
 <li>טענות ג, ד, ה נכונות, וטענה ב שגויה.</li>
 <li><span class="ltr"><span class="ltr nw">A ∈ coRE</span></span>.</li>
@@ -473,7 +474,7 @@ p, q ∈ GOTO-prog</div>
 <div class="fin">תשובה ב.</div></div></details>
 </div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>שאלה סגורה:  <span class="ht">מחלקת הבעיות הלא-כריעות</span></span></div><div class="kbox-b">
-<p>נגדיר את <bdi dir="ltr">U</bdi> להיות מחלקת כל בעיות ההכרעה <strong>שאינן</strong> כריעות. נתונות הטענות:</p>
+<p>נגדיר את <bdi dir="ltr">U</bdi> להיות מחלקת כל בעיות ההכרעה <strong>שאינן</strong> <span class="gt" data-tip="יש תוכנית שעוצרת תמיד, ועונה נכון אם הקלט שייך לקבוצה." tabindex="0">כריעות</span>. נתונות הטענות:</p>
 <ol style="list-style-type:lower-roman">
 <li><bdi dir="ltr">U</bdi> סגורה למשלים.</li>
 <li><bdi dir="ltr">U</bdi> סגורה לאיחוד.</li>
@@ -493,9 +494,9 @@ p, q ∈ GOTO-prog</div>
 <ul>
 <li>רדוקציה: תוכנית <strong>שעוצרת תמיד</strong>, עם <span class="ltr nw">d ∈ A ⟺ r(d) ∈ B</span>. טרנזיטיבית, ושומרת גם על המשלימים.</li>
 <li><span class="ltr"><span class="ltr nw">A ≤rec B</span></span>: <bdi dir="ltr">B</bdi> קלה <span class="ltr nw">⟹ A</span> קלה; <bdi dir="ltr">A</bdi> קשה <span class="ltr nw">⟹ B</span> קשה. כדי להוכיח שבעיה קשה, מצמצמים <strong>אליה</strong> בעיה קשה ידועה.</li>
-<li>הכלי השימושי ביותר לבניית רדוקציות: המקבע (<bdi dir="ltr">q</bdi> שמתעלמת מהקלט ומריצה את <bdi dir="ltr">p</bdi> על <bdi dir="ltr">d</bdi>), ותוכנית שמריצה צעדים מוגבלים.</li>
+<li>הכלי השימושי ביותר לבניית רדוקציות: <span class="gt" data-tip="מקבל תוכנית וקלט, ומחזיר תוכנית שמתעלמת מהקלט שלה ומריצה תמיד על הקלט שנקבע." tabindex="0">המקבע</span> (<bdi dir="ltr">q</bdi> שמתעלמת מהקלט ומריצה את <bdi dir="ltr">p</bdi> על <bdi dir="ltr">d</bdi>), ותוכנית שמריצה צעדים מוגבלים.</li>
 <li><bdi dir="ltr">HALT</bdi> ו-<bdi dir="ltr">HALTnil</bdi> שלמות ב-<bdi dir="ltr">RE</bdi>. <bdi dir="ltr">HALTall</bdi> ו-<bdi dir="ltr">EQ</bdi> מחוץ ל-<span class="ltr nw">RE ∪ coRE</span>.</li>
-<li>רייס: כל תכונה סמנטית לא טריוויאלית של תוכניות בשפה מ"ס אינה כריעה. לפני שמשתמשים בו בודקים: (1) זו תכונה של תוכניות, (2) סמנטית, (3) לא טריוויאלית.</li>
+<li>רייס: כל תכונה סמנטית <span class="gt" data-tip="תכונה טריוויאלית מתקיימת בכל התוכניות, או לא מתקיימת באף אחת." tabindex="0">לא טריוויאלית</span> של תוכניות בשפה מ"ס אינה כריעה. לפני שמשתמשים בו בודקים: (1) זו תכונה של תוכניות, (2) סמנטית, (3) לא טריוויאלית.</li>
 </ul>
 </div></div>
 <div class="pager" data-static=""><a class="prev" href="chred-rice.html">הקודם: 10.2 · דירוג בעיות ומשפט רייס</a><a class="next" href="chtm.html">הבא: 11.1 · הגדרה, חשיבות והכרעה</a></div>
@@ -2164,4 +2165,5 @@ write X`]
 })();
 
 </script>
+<script src="../main/gtips.js" defer></script>
 </body></html>

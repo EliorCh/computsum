@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="comp" data-fam="rail" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory);--surface:var(--paper)}
 .box.summary li{margin:.3em 0}
@@ -339,10 +340,10 @@ write f(hd x, tl x)
 write f(x, nil)
   where f(x, N) = if x then cons nil f(tl x, f(hd x, N))
                   else cons nil N</pre>
-<p>הפרמטר <bdi dir="ltr">N</bdi> הוא "צובר": כמה צמתים כבר נספרו. על עץ <span class="ltr nw">(h . t)</span>: קודם סופרים את <bdi dir="ltr">h</bdi> (הקריאה הפנימית <span class="ltr nw">f(hd x, N)</span>), את התוצאה מעבירים כצובר לספירת <bdi dir="ltr">t</bdi>, ומוסיפים 1 עבור צומת הזוג. על <bdi dir="ltr">nil</bdi> מוסיפים 1 לצובר. על <code>((nil) (nil nil))</code> הפלט באורך 11, והגודל של העץ אכן 11.</p>
+<p>הפרמטר <bdi dir="ltr">N</bdi> הוא "צובר": כמה צמתים כבר נספרו. על עץ <span class="ltr nw">(h . t)</span>: קודם סופרים את <bdi dir="ltr">h</bdi> (הקריאה הפנימית <span class="ltr nw">f(hd x, N)</span>), את התוצאה מעבירים כצובר לספירת <bdi dir="ltr">t</bdi>, ומוסיפים 1 עבור צומת הזוג. על <bdi dir="ltr"><span class="gt" data-tip="העץ היחיד שאין לו חלקים. בתנאי הוא נחשב שקר, וכל עץ אחר נחשב אמת." tabindex="0">nil</span></bdi> מוסיפים 1 לצובר. על <code>((nil) (nil nil))</code> הפלט באורך 11, והגודל של העץ אכן 11.</p>
 <p><strong>האפיון של פונקציית העזר:</strong> הצובר מתווסף לגודל.</p>
 <div class="f ltr">∀ x ∈ D, ∀ n ∈ ℕ :   f(x, nil^n) = nil^(|x| + n)</div>
-<p>לכן <span class="ltr nw">f(x, nil)</span> מחזירה בדיוק את <span class="ltr nw">|x|</span>. (נבדק במפרש על כמה עצים וערכי <bdi dir="ltr">n</bdi>.)</p>
+<p>לכן <span class="ltr nw">f(x, nil)</span> מחזירה בדיוק את <span class="ltr nw">|x|</span>. (נבדק <span class="gt" data-tip="תוכנית שמקבלת תוכנית וקלט, ומחזירה את מה שהתוכנית מחזירה על הקלט." tabindex="0">במפרש</span> על כמה עצים וערכי <bdi dir="ltr">n</bdi>.)</p>
 <p>הצורה <span class="ltr nw">f(tl x, f(hd x, N))</span> נקראת <strong>"רקורסיה מסדר שני"</strong>: קריאה רקורסיבית שנמצאת בתוך ארגומנט של קריאה רקורסיבית אחרת.</p>
 </div></div>
 <div class="kbox example"><div class="kbox-h"><span>דוגמה:  <span class="ht">הרצה יבשה של <bdi dir="ltr">size</bdi> על עץ עם 5 צמתים</span></span></div><div class="kbox-b">
@@ -401,7 +402,7 @@ write last(L)
 <p><span class="ltr nw">F<sup>1prm</sup></span> היא <bdi dir="ltr">F</bdi> שבה לפונקציית העזר יש <strong>פרמטר אחד בלבד</strong>. (שם נוסף: <span class="ltr nw">F<sup>1par</sup></span>.)</p>
 <p>שימו לב: הארגומנט היחיד, הרשימה, מחושב לפני הקריאה. האריזה ברשימה קורית בכל קריאה, גם בקריאות הרקורסיביות שבתוך <bdi dir="ltr">B</bdi>.</p>
 <p><strong>כיוון אחד</strong> ברור: כל תוכנית <span class="ltr nw">F<sup>1prm</sup></span> היא תוכנית <bdi dir="ltr">F</bdi>.</p>
-<p><strong>הכיוון השני</strong>: קומפיילר שאורז את כל הפרמטרים לרשימה אחת, כמו שארזנו את כל המשתנים ב-<span class="ltr nw">WHILE<sup>1VAR</sup></span>:</p>
+<p><strong>הכיוון השני</strong>: <span class="gt" data-tip="תוכנית שמתרגמת תוכנית משפה אחת לשפה אחרת, כך ששתיהן מחשבות אותה פונקציה." tabindex="0">קומפיילר</span> שאורז את כל הפרמטרים לרשימה אחת, כמו שארזנו את כל המשתנים ב-<span class="ltr nw">WHILE<sup>1VAR</sup></span>:</p>
 <div class="tbl"><table>
 <tr><th>קלט (<bdi dir="ltr">F</bdi>)</th><th>פלט (<span class="ltr nw">F<sup>1prm</sup></span>)</th></tr>
 <tr><td class="mono">read X; write E where f(X1,…,Xk) = B</td><td class="mono">read X; write E' where f(X) = B'</td></tr>
@@ -2125,4 +2126,5 @@ write X`]
 })();
 
 </script>
+<script src="../main/gtips.js" defer></script>
 </body></html>

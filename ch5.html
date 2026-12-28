@@ -314,12 +314,12 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <section class="chapter" data-title="טבלאות המרה: DOWHILE ו-WHILE OP1" id="ch5">
 <div class="chaprow"><div class="eyebrow">פרק 5 · אלגוריתמי קומפילציה · חלק 1 מתוך 4</div><p class="src">מצגת 5 · בספר פרקים 4–5</p></div>
 <h1>טבלאות המרה: <bdi dir="ltr">DOWHILE</bdi> ו-<bdi dir="ltr">WHILE OP1</bdi></h1>
-<p class="hook">איך כותבים קומפיילר בפועל: טבלה אחת, שורה לכל סוג של פקודה.</p><p class="klead"><strong>טבלת המרה</strong> אומרת מה כותבים בשפת היעד במקום כל חלק של המקור. לפעמים צריך <strong>משתנה חדש</strong> שמחזיק תוצאת ביניים. שתי הדוגמאות הן <strong><bdi dir="ltr">DOWHILE</bdi></strong>, שבה הלולאה בודקת את התנאי בסוף, ו-<strong><bdi dir="ltr">WHILE OP1</bdi></strong>, שבה מותר רק אופרטור אחד בביטוי.</p>
+<p class="hook">איך כותבים <span class="gt" data-tip="תוכנית שמתרגמת תוכנית משפה אחת לשפה אחרת, כך ששתיהן מחשבות אותה פונקציה." tabindex="0">קומפיילר</span> בפועל: טבלה אחת, שורה לכל סוג של פקודה.</p><p class="klead"><strong>טבלת המרה</strong> אומרת מה כותבים בשפת היעד במקום כל חלק של המקור. לפעמים צריך <strong>משתנה חדש</strong> שמחזיק תוצאת ביניים. שתי הדוגמאות הן <strong><bdi dir="ltr">DOWHILE</bdi></strong>, שבה הלולאה בודקת את התנאי בסוף, ו-<strong><bdi dir="ltr">WHILE OP1</bdi></strong>, שבה מותר רק אופרטור אחד בביטוי.</p>
 <h2 id="ch5-rules">חשוב לזכור</h2>
 <ul>
 <li>אלגוריתם קומפילציה מטפל בתוכנית <strong>ברמה התחבירית</strong>. הוא לא אמור לבצע אותה, אף שהשיקולים בתכנונו סמנטיים.</li>
-<li>הקומפיילר מקבל תוכנית בתחביר קונקרטי ומחזיר תוכנית יעד בתחביר קונקרטי.</li>
-<li>ברמת האלגוריתם חשוב יותר לחשוב על התחביר המופשט, ולכן מציגים את האלגוריתם בתחביר הלא-פורמלי.</li>
+<li>הקומפיילר מקבל תוכנית <span class="gt" data-tip="הכתיב שבו מייצגים תוכנית כעץ, כדי לתת אותה כקלט לתוכנית אחרת." tabindex="0">בתחביר קונקרטי</span> ומחזיר תוכנית יעד בתחביר קונקרטי.</li>
+<li>ברמת האלגוריתם חשוב יותר לחשוב על <span class="gt" data-tip="המבנה של תוכנית: מאילו חלקים היא מורכבת ואיך הם מקוננים." tabindex="0">התחביר המופשט</span>, ולכן מציגים את האלגוריתם בתחביר הלא-פורמלי.</li>
 </ul>
 <div class="keypoint">מתכון לכל שאלת קומפילציה: (1) מהו ההבדל בין השפות ואיך מתגברים עליו? (2) טבלת המרה עם שורה לכל מחלקה תחבירית: תוכנית, כל סוג פקודה, וכל סוג ביטוי (אם הם שונים). השורות שלא משתנות נכתבות כ"זהה".</div>
 <h2 id="ch5-dowhile">דוגמה <bdi dir="ltr">1</bdi>: <bdi dir="ltr">DOWHILE</bdi> ל-<bdi dir="ltr">WHILE</bdi></h2>
@@ -401,7 +401,7 @@ write y</td></tr>
 </div></div>
 <div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul>
 <li>קומפילציה פועלת על התחביר: היא לא מריצה את התוכנית.</li>
-<li>המתכון: מה ההבדל בין השפות ואיך מתגברים עליו, ואז טבלה עם שורה לכל מחלקה תחבירית.</li>
+<li>המתכון: מה ההבדל בין השפות ואיך מתגברים עליו, ואז טבלה עם שורה לכל <span class="gt" data-tip="סוג של יחידה בתוכנית, למשל ביטוי, פקודה או משתנה." tabindex="0">מחלקה תחבירית</span>.</li>
 <li>ב-<bdi dir="ltr">WHILE OP1</bdi> מפרקים ביטוי מקונן לסדרת השמות למשתנים חדשים.</li>
 <li><bdi dir="ltr">DOWHILE</bdi> ו-<bdi dir="ltr">WHILE</bdi> שקולות: קומפיילר בכיוון אחד, והכלה בכיוון השני.</li>
 </ul></div></div>
@@ -2071,4 +2071,5 @@ write X`]
 })();
 
 </script>
+<script src="../main/gtips.js" defer></script>
 </body></html>

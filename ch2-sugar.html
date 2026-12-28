@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="comp" data-fam="rail" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory);--surface:var(--paper)}
 .box.summary li{margin:.3em 0}
@@ -313,9 +314,9 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <section class="chapter" data-title="תוכניות לדוגמה, מודל הזמן וממתיקים" id="ch2">
 <div class="chaprow"><div class="eyebrow">פרק 2 · שפת <bdi dir="ltr">WHILE</bdi> · חלק 2 מתוך 5</div><p class="src">מצגת 2 · בספר פרקים 2–3</p></div>
 <h1>תוכניות לדוגמה, מודל הזמן וממתיקים</h1>
-<p class="hook">תוכניות בסיסיות ב-<bdi dir="ltr">WHILE</bdi>, כמה זמן הן רצות, ואיך כותבים אותן קצר יותר.</p><p class="klead">זמן ריצה סופרים במודל <strong><bdi dir="ltr">unit cost</bdi></strong>: כל פעולה בסיסית עולה יחידה אחת. <strong>ממתיק תחבירי</strong> הוא קיצור כתיבה שאפשר לתרגם ל-<bdi dir="ltr">WHILE</bdi> רגיל, ולכן הוא לא מוסיף כוח לשפה. אחד מהם הוא <strong>ציטוט</strong>: שימוש בתוכנית אחרת כאילו הייתה פונקציה.</p>
+<p class="hook">תוכניות בסיסיות ב-<bdi dir="ltr">WHILE</bdi>, כמה זמן הן רצות, ואיך כותבים אותן קצר יותר.</p><p class="klead">זמן ריצה סופרים במודל <strong><bdi dir="ltr">unit cost</bdi></strong>: כל פעולה בסיסית עולה יחידה אחת. <strong><span class="gt" data-tip="קיצור כתיבה שאפשר לתרגם ל-WHILE רגיל. הוא לא מוסיף כוח לשפה." tabindex="0">ממתיק תחבירי</span></strong> הוא קיצור כתיבה שאפשר לתרגם ל-<bdi dir="ltr">WHILE</bdi> רגיל, ולכן הוא לא מוסיף כוח לשפה. אחד מהם הוא <strong>ציטוט</strong>: שימוש בתוכנית אחרת כאילו הייתה פונקציה.</p>
 <h2 id="ch2-ast">עץ התחביר המופשט ותוכנית <bdi dir="ltr">reverse</bdi></h2>
-<p>עץ התחביר המופשט מתאר את מבנה התוכנית בלי להתעסק בכתיב ובסוגריים. יש בו צומת לכל יחידה תחבירית. הנה התוכנית <code>reverse</code> והעץ שלה:</p>
+<p>עץ <span class="gt" data-tip="המבנה של תוכנית: מאילו חלקים היא מורכבת ואיך הם מקוננים." tabindex="0">התחביר המופשט</span> מתאר את מבנה התוכנית בלי להתעסק בכתיב ובסוגריים. יש בו צומת לכל יחידה תחבירית. הנה התוכנית <code>reverse</code> והעץ שלה:</p>
 <pre class="wh">read X;
 while X do {
   Y := cons (hd X) Y;
@@ -376,7 +377,7 @@ write Y</pre></div>
 <tr><td><strong>pred</strong> (החסרת 1)</td><td class="mono">read X; X := tl X; write X</td><td class="mono"><span class="ltr">⟦pred⟧ nil^(n+1) = nil^n,  ⟦pred⟧ nil = nil</span></td></tr>
 </table></div>
 <div class="kbox warn"><div class="kbox-h"><span>שימו לב:  <span class="ht">מלכודת ב-<bdi dir="ltr">succ</bdi>: הסדר של <bdi dir="ltr">cons</bdi></span></span></div><div class="kbox-b">
-<p><code>cons nil X</code> מוסיף <bdi dir="ltr">nil</bdi> <strong>בתחילת</strong> הרשימה <bdi dir="ltr">X</bdi>, ולכן מגדיל את המספר ב-1. הכתיב ההפוך, <code>cons X nil</code>, עושה משהו אחר לגמרי: הוא עוטף את <bdi dir="ltr">X</bdi> ברשימה עם איבר אחד.</p>
+<p><code>cons nil X</code> מוסיף <bdi dir="ltr"><span class="gt" data-tip="העץ היחיד שאין לו חלקים. בתנאי הוא נחשב שקר, וכל עץ אחר נחשב אמת." tabindex="0">nil</span></bdi> <strong>בתחילת</strong> הרשימה <bdi dir="ltr">X</bdi>, ולכן מגדיל את המספר ב-1. הכתיב ההפוך, <code>cons X nil</code>, עושה משהו אחר לגמרי: הוא עוטף את <bdi dir="ltr">X</bdi> ברשימה עם איבר אחד.</p>
 <div class="f ltr">X = nil²  = (nil nil)
 cons nil X  =  (nil nil nil)  =  nil³       correct
 cons X nil  =  ((nil nil))                 a list of length 1</div>
@@ -408,7 +409,7 @@ write N</pre>
 <p><bdi dir="ltr">WHILE</bdi> משתמשת במודל <bdi dir="ltr">unit cost</bdi>: כל פעולה בסיסית עולה יחידת זמן אחת. פעולה בסיסית היא:</p>
 <ul>
 <li>גישה למשתנה או לקבוע</li>
-<li>הפעלת אופרטור: <code>hd</code>, <code>tl</code> או <code>cons</code></li>
+<li>הפעלת אופרטור: <span class="gt" data-tip="מחזיר את הראש של זוג, כלומר את תת-העץ השמאלי. על nil מחזיר nil." tabindex="0"><code>hd</code></span>, <span class="gt" data-tip="מחזיר את הזנב של זוג, כלומר את תת-העץ הימני. על nil מחזיר nil." tabindex="0"><code>tl</code></span> או <span class="gt" data-tip="בונה זוג חדש מעץ שמאלי ומעץ ימני." tabindex="0"><code>cons</code></span></li>
 <li>השמה</li>
 <li>בדיקת התנאי ב-<bdi dir="ltr">if</bdi> וב-<bdi dir="ltr">while</bdi></li>
 </ul>
@@ -2149,4 +2150,5 @@ write X`]
 })();
 
 </script>
+<script src="../main/gtips.js" defer></script>
 </body></html>

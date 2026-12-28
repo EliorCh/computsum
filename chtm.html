@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="comp" data-fam="rail" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory);--surface:var(--paper)}
 .box.summary li{margin:.3em 0}
@@ -313,7 +314,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <section class="chapter" data-title="מכונת טיורינג: הגדרה, חשיבות והכרעה" id="chTM">
 <div class="eyebrow">פרק 11 · מכונות טיורינג · חלק 1 מתוך 3</div>
 <h1>מכונת טיורינג: הגדרה, חשיבות והכרעה</h1>
-<p class="hook">המודל הנפוץ ביותר בספרות: סרט אינסופי, ראש אחד, וטבלה של כללים.</p><p class="klead"><strong>מכונת טיורינג</strong> קוראת תו מהסרט, ולפי המצב שלה מחליטה מה לכתוב, לאן לזוז ולאיזה מצב לעבור. הכללים האלה הם <strong>פונקציית המעברים</strong>. כשהיא מגיעה ל<strong>מצב סופי</strong> היא עוצרת. <strong>מכונת הכרעה</strong> מסיימת באחד משני מצבים: מקבל או דוחה.</p>
+<p class="hook">המודל הנפוץ ביותר בספרות: סרט אינסופי, ראש אחד, וטבלה של כללים.</p><p class="klead"><strong><span class="gt" data-tip="מודל חישוב עם מצבים, סרט אינסופי וראש שקורא, כותב וזז לאורך הסרט." tabindex="0">מכונת טיורינג</span></strong> קוראת תו מהסרט, ולפי המצב שלה מחליטה מה לכתוב, לאן לזוז ולאיזה מצב לעבור. הכללים האלה הם <strong><span class="gt" data-tip="קובעת לפי המצב והתו שמתחת לראש: לאיזה מצב עוברים, מה כותבים ולאן זזים." tabindex="0">פונקציית המעברים</span></strong>. כשהיא מגיעה ל<strong>מצב סופי</strong> היא עוצרת. <strong>מכונת הכרעה</strong> מסיימת באחד משני מצבים: מקבל או דוחה.</p>
 <h2 id="chTM-intro">הקדמה ותיאור כללי</h2>
 <ul>
 <li>הומצאה ע"י אלן טיורינג ("אבי מדעי המחשב") ב-1936, הרבה לפני שהיו מחשבים פיזיים, כדי לתאר בעיות מתמטיות שאינן ניתנות להכרעה.</li>
@@ -350,7 +351,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <div class="kbox theory"><div class="kbox-h"><span>טיפוס הנתונים:  <span class="ht">מחרוזות סופיות <span class="ltr nw">Σ*</span></span></span></div><div class="kbox-b">
 <p>המעבר מ-<bdi dir="ltr">D</bdi> ל-<span class="ltr nw">Σ*</span> הוא טכני בלבד, כי <bdi dir="ltr">D, N</bdi> ו-<span class="ltr nw">Σ*</span> שקולות:</p>
 <ul>
-<li>עץ ב-<bdi dir="ltr">D</bdi> מקודד כמחרוזת מעל <span class="ltr nw">Σ = { nil, ·, (, ) }</span>.</li>
+<li>עץ ב-<bdi dir="ltr">D</bdi> מקודד כמחרוזת מעל <span class="ltr nw">Σ = { <span class="gt" data-tip="העץ היחיד שאין לו חלקים. בתנאי הוא נחשב שקר, וכל עץ אחר נחשב אמת." tabindex="0">nil</span>, ·, (, ) }</span>.</li>
 <li>מספר טבעי מקודד מעל <span class="ltr nw">{0,…,9}</span> (עשרוני), <span class="ltr nw">{0,1}</span> (בינארי) או <span class="ltr nw">{1}</span> (אונרי).</li>
 </ul>
 <p>בלי הגבלת הכלליות אפשר להניח שהקידוד הוא מעל <span class="ltr nw">{0,1}</span>: כל מחרוזת מעל א"ב סופי ניתנת לקידוד כך.</p>
@@ -390,7 +391,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </ul>
 </div></div>
 <div class="kbox theory"><div class="kbox-h"><span>סמנטיקה</span></div><div class="kbox-b">
-<p>גם מכונות טיורינג מחשבות <strong>פונקציות חלקיות עם קלט יחיד ופלט יחיד</strong>. הקלט הוא תוכן הסרט בהתחלה והפלט הוא תוכן הסרט בסיום. הפונקציה יכולה להיות חלקית כי המכונה לא חייבת להגיע למצב סופי. הסימון נשאר: <span class="ltr nw">⟦M⟧</span> היא הפונקציה שהמכונה <bdi dir="ltr">M</bdi> מחשבת.</p>
+<p>גם מכונות טיורינג מחשבות <strong><span class="gt" data-tip="פונקציה שיכולה להיות לא מוגדרת על חלק מהקלטים." tabindex="0">פונקציות חלקיות</span> עם קלט יחיד ופלט יחיד</strong>. הקלט הוא תוכן הסרט בהתחלה והפלט הוא תוכן הסרט בסיום. הפונקציה יכולה להיות חלקית כי המכונה לא חייבת להגיע למצב סופי. הסימון נשאר: <span class="ltr nw">⟦M⟧</span> היא הפונקציה שהמכונה <bdi dir="ltr">M</bdi> מחשבת.</p>
 </div></div>
 <h2 id="chTM-ex">דוגמאות</h2>
 <div class="kbox summary"><div class="kbox-h"><span>שיטת עבודה:  <span class="ht">איך בונים מכונת טיורינג</span></span></div><div class="kbox-b">
@@ -498,8 +499,8 @@ q2      [B] 0  0  0     B → 1, −, qend</div>
 </div>
 <h2 id="chTM-comp">חשיבות לפי טיורינג</h2>
 <div class="kbox theory"><div class="kbox-h"><span>הגדרה:  <span class="ht">פונקציה חשיבה לפי טיורינג</span></span></div><div class="kbox-b">
-<p>פונקציה חלקית <span class="ltr nw">f : Σ* → Σ*⊥</span> נקראת <strong>חשיבה לפי טיורינג</strong> אם קיימת מכונת טיורינג <bdi dir="ltr">M</bdi> עם <span class="ltr"><span class="ltr nw">⟦M⟧ = f</span></span>.</p>
-<p>בהמשך נראה שהמודל שקול ל-<bdi dir="ltr">GOTO</bdi> (ולכן ל-<bdi dir="ltr">WHILE</bdi> ולכל שפה מ"ס). לכן פונקציה חשיבה ⟺ חשיבה לפי טיורינג, ולא נבדיל בין המושגים.</p>
+<p>פונקציה חלקית <span class="ltr nw">f : Σ* → Σ*⊥</span> נקראת <strong><span class="gt" data-tip="פונקציה היא חשיבה אם יש תוכנית שמחשבת אותה." tabindex="0">חשיבה</span> לפי טיורינג</strong> אם קיימת מכונת טיורינג <bdi dir="ltr">M</bdi> עם <span class="ltr"><span class="ltr nw">⟦M⟧ = f</span></span>.</p>
+<p>בהמשך נראה שהמודל שקול ל-<bdi dir="ltr"><span class="gt" data-tip="שפה שבה תוכנית היא רשימה ממוספרת של הוראות, ואפשר לקפוץ ביניהן." tabindex="0">GOTO</span></bdi> (ולכן ל-<bdi dir="ltr">WHILE</bdi> ולכל שפה מ"ס). לכן פונקציה חשיבה ⟺ חשיבה לפי טיורינג, ולא נבדיל בין המושגים.</p>
 </div></div>
 <div class="kbox theory"><div class="kbox-h"><span>טענה:  <span class="ht">הראש בתחילת הפלט, והרכבה</span></span></div><div class="kbox-b">
 <p>יהיו <bdi dir="ltr">f</bdi> ו-<bdi dir="ltr">g</bdi> פונקציות חשיבות לפי טיורינג (עם אותו תחום). אז:</p>
@@ -537,8 +538,8 @@ qleft   [B] 1  0  1  0     B → B, R, qend</div>
 </div></div>
 <h2 id="chTM-dec">הכרעה במכונות טיורינג</h2>
 <div class="kbox theory"><div class="kbox-h"><span>הגדרה:  <span class="ht">מכונת הכרעה</span></span></div><div class="kbox-b">
-<p><strong>מכונת הכרעה</strong> היא מכונת טיורינג עם שני מצבים סופיים: <bdi dir="ltr">qaccept</bdi> ו-<bdi dir="ltr">qreject</bdi>. אפשר לחשוב עליהם כ"ממתיקים תחביריים" לקבועים <bdi dir="ltr">true</bdi> ו-<bdi dir="ltr">false</bdi>.</p>
-<p>בעיות הכרעה הן כאן <span class="ltr nw">A ⊆ Σ*</span>. בעיה <bdi dir="ltr">A</bdi> <strong>כריעה לפי טיורינג</strong> אם יש מכונת הכרעה <bdi dir="ltr">M</bdi> שמחשבת את הפונקציה האופיינית שלה:</p>
+<p><strong>מכונת הכרעה</strong> היא מכונת טיורינג עם שני מצבים סופיים: <bdi dir="ltr">qaccept</bdi> ו-<bdi dir="ltr">qreject</bdi>. אפשר לחשוב עליהם כ"<span class="gt" data-tip="קיצור כתיבה שאפשר לתרגם ל-WHILE רגיל. הוא לא מוסיף כוח לשפה." tabindex="0">ממתיקים תחביריים</span>" לקבועים <bdi dir="ltr">true</bdi> ו-<bdi dir="ltr">false</bdi>.</p>
+<p><span class="gt" data-tip="שאלה של כן או לא. מייצגים אותה כקבוצת הקלטים שהתשובה עליהם היא כן." tabindex="0">בעיות הכרעה</span> הן כאן <span class="ltr nw">A ⊆ Σ*</span>. בעיה <bdi dir="ltr">A</bdi> <strong><span class="gt" data-tip="יש תוכנית שעוצרת תמיד, ועונה נכון אם הקלט שייך לקבוצה." tabindex="0">כריעה</span> לפי טיורינג</strong> אם יש מכונת הכרעה <bdi dir="ltr">M</bdi> שמחשבת את <span class="gt" data-tip="מחזירה true על איבר של הקבוצה ו-false על כל איבר אחר." tabindex="0">הפונקציה האופיינית</span> שלה:</p>
 <div class="f ltr">∀ x ∈ Σ* :   ⟦M⟧x = true    if x ∈ A
               ⟦M⟧x = false   if x ∉ A</div>
 <p>שוב, בגלל שקילות המודלים: <span class="ltr"><span class="ltr nw">A ⊆ D</span></span> כריעה ⟺ הקידוד שלה ב-<span class="ltr nw">Σ*</span> כריע לפי טיורינג.</p>
@@ -2251,4 +2252,5 @@ write X`]
 })();
 
 </script>
+<script src="../main/gtips.js" defer></script>
 </body></html>

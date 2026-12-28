@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="comp" data-fam="rail" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory);--surface:var(--paper)}
 .box.summary li{margin:.3em 0}
@@ -312,7 +313,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <section class="chapter" data-title="מפרש, מקבע ומצמצם" id="ch3">
 <div class="chaprow"><div class="eyebrow">פרק 3 · מטה-תכנות · חלק 2 מתוך 2</div><p class="src">מצגת 3 · בספר פרק 4</p></div>
 <h1>מפרש, מקבע ומצמצם</h1>
-<p class="hook">שלוש מטה-תוכניות, וכל אחת מוגדרת בשורה אחת.</p><p class="klead"><strong>מפרש</strong> מקבל תוכנית וקלט, ומחזיר את מה שהתוכנית מחזירה. <strong>מקבע</strong> מחזיר תוכנית חדשה שתמיד מחזירה את התוצאה הזו. <strong>מצמצם</strong> מקבל תוכנית ורק חלק מהקלט, ומחזיר תוכנית שמחכה לחלק השני. ההגדרות האלה הן הכלי להוכחות בפרק 4.</p>
+<p class="hook">שלוש <span class="gt" data-tip="תוכנית שהקלט או הפלט שלה הוא תוכנית." tabindex="0">מטה-תוכניות</span>, וכל אחת מוגדרת בשורה אחת.</p><p class="klead"><strong><span class="gt" data-tip="תוכנית שמקבלת תוכנית וקלט, ומחזירה את מה שהתוכנית מחזירה על הקלט." tabindex="0">מפרש</span></strong> מקבל תוכנית וקלט, ומחזיר את מה שהתוכנית מחזירה. <strong><span class="gt" data-tip="מקבל תוכנית וקלט, ומחזיר תוכנית שמתעלמת מהקלט שלה ומריצה תמיד על הקלט שנקבע." tabindex="0">מקבע</span></strong> מחזיר תוכנית חדשה שתמיד מחזירה את התוצאה הזו. <strong><span class="gt" data-tip="מקבל תוכנית ואת החלק הראשון של הקלט, ומחזיר תוכנית שמחכה לחלק השני." tabindex="0">מצמצם</span></strong> מקבל תוכנית ורק חלק מהקלט, ומחזיר תוכנית שמחכה לחלק השני. ההגדרות האלה הן הכלי להוכחות בפרק 4.</p>
 <h2 id="ch3-int">מפרש</h2>
 <p>מפרש מקבל תוכנית וקלט, ומספק את תוצאת ההרצה של התוכנית על הקלט.</p>
 <div class="kbox formula"><div class="kbox-h"><span>אפיון סמנטי:  <span class="ht"><bdi dir="ltr">int</bdi> היא מפרש ל-<bdi dir="ltr">S</bdi> (כתוב ב-<bdi dir="ltr">I</bdi>) אם</span></span></div><div class="kbox-b">
@@ -321,7 +322,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </div></div>
 <div class="kbox warn"><div class="kbox-h"><span>חשוב:  <span class="ht">מפרש מול קומפיילר</span></span></div><div class="kbox-b">
 <ul>
-<li><strong>מפרש לא תמיד עוצר.</strong> הוא מחזיר את תוצאת ההרצה של <bdi dir="ltr">p</bdi> על <bdi dir="ltr">d</bdi>, ואם <bdi dir="ltr">p</bdi> לא עוצרת על <bdi dir="ltr">d</bdi>, גם המפרש לא עוצר. קומפיילר, לעומת זאת, רק מתרגם, ולכן אמור לעצור על כל תוכנית.</li>
+<li><strong>מפרש לא תמיד עוצר.</strong> הוא מחזיר את תוצאת ההרצה של <bdi dir="ltr">p</bdi> על <bdi dir="ltr">d</bdi>, ואם <bdi dir="ltr">p</bdi> לא עוצרת על <bdi dir="ltr">d</bdi>, גם המפרש לא עוצר. <span class="gt" data-tip="תוכנית שמתרגמת תוכנית משפה אחת לשפה אחרת, כך ששתיהן מחשבות אותה פונקציה." tabindex="0">קומפיילר</span>, לעומת זאת, רק מתרגם, ולכן אמור לעצור על כל תוכנית.</li>
 <li>בקומפיילר משתמשים <strong>פעם אחת</strong> לכל תוכנית, ואז מריצים את קוד היעד כמה שרוצים. במערכת מבוססת מפרש, המפרש פועל <strong>בכל הרצה</strong>.</li>
 <li>יתרונות המפרש: ביצוע מיידי, שליטה בהרצה, גמישות. החיסרון: תקורה בכל ריצה.</li>
 </ul>
@@ -367,7 +368,7 @@ write Y</pre>
 X := "d";        // overwrite the input
 Cp;
 write Y</pre>
-<p>צריך לפרק את <bdi dir="ltr">p</bdi> לחלקים ולבנות אותה מחדש עם פקודה נוספת, כלומר מניפולציה על עץ התחביר המופשט. כדי לממש את זה בפועל עוברים לתחביר הקונקרטי:</p>
+<p>צריך לפרק את <bdi dir="ltr">p</bdi> לחלקים ולבנות אותה מחדש עם פקודה נוספת, כלומר מניפולציה על עץ <span class="gt" data-tip="המבנה של תוכנית: מאילו חלקים היא מורכבת ואיך הם מקוננים." tabindex="0">התחביר המופשט</span>. כדי לממש את זה בפועל עוברים לתחביר הקונקרטי:</p>
 <div class="f ltr">p = ((var i) Cp (var j))
 q = ((var i) (; (:= (var i) (quote d)) Cp) (var j))</div>
 <div class="kbox example"><div class="kbox-h"><span>מימוש:  <span class="ht">המקבע ב-<bdi dir="ltr">WHILE</bdi></span></span></div><div class="kbox-b">
@@ -381,7 +382,7 @@ Asgn   := list ":=" InVar (list "quote" D);
 Cq     := list ";" Asgn Cp;
 Q      := list InVar Cq OutVar;
 write Q</pre>
-<p>שימו לב ל-<code>hd tl P</code>: זה האיבר השני ברשימה <bdi dir="ltr">P</bdi>, ו-<code>hd tl tl P</code> הוא השלישי. כך ניגשים לאיבר ה-<bdi dir="ltr">k</bdi>: <bdi dir="ltr">k</bdi>−1 פעמים <bdi dir="ltr">tl</bdi> ואז <bdi dir="ltr">hd</bdi>.</p>
+<p>שימו לב ל-<code>hd tl P</code>: זה האיבר השני ברשימה <bdi dir="ltr">P</bdi>, ו-<code>hd tl tl P</code> הוא השלישי. כך ניגשים לאיבר ה-<bdi dir="ltr">k</bdi>: <bdi dir="ltr">k</bdi>−1 פעמים <bdi dir="ltr"><span class="gt" data-tip="מחזיר את הזנב של זוג, כלומר את תת-העץ הימני. על nil מחזיר nil." tabindex="0">tl</span></bdi> ואז <bdi dir="ltr"><span class="gt" data-tip="מחזיר את הראש של זוג, כלומר את תת-העץ השמאלי. על nil מחזיר nil." tabindex="0">hd</span></bdi>.</p>
 </div></div>
 <h2 id="ch3-spec">מצמצם (<bdi dir="ltr">specializer</bdi>)</h2>
 <div class="kbox formula"><div class="kbox-h"><span>אפיון סמנטי:  <span class="ht"><bdi dir="ltr">spec</bdi> היא מצמצם ל-<bdi dir="ltr">L</bdi> (כתוב ב-<bdi dir="ltr">I</bdi>) אם</span></span></div><div class="kbox-b">
@@ -410,7 +411,7 @@ write Q</pre>
 <p>הרעיון דומה מאוד ל-<bdi dir="ltr">fix</bdi>: במקום לדרוס את <bdi dir="ltr">X</bdi>, מצמידים את <bdi dir="ltr">s</bdi> לפניו.</p>
 <pre class="wh">p = read X; Cp; write Y
 q = read X; X := cons "s" X; Cp; write Y</pre>
-<p>רשמו את הטרנספורמציה בתחביר קונקרטי.</p>
+<p>רשמו את הטרנספורמציה <span class="gt" data-tip="הכתיב שבו מייצגים תוכנית כעץ, כדי לתת אותה כקלט לתוכנית אחרת." tabindex="0">בתחביר קונקרטי</span>.</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
 <div class="st">
 <div class="f ltr">p = ((var i) Cp (var j))
@@ -446,7 +447,7 @@ q = ((var i) (; (:= (var i) (cons (quote s) (var i))) Cp) (var j))</div>
 <h2 id="ch3-exams">מבחני עבר</h2>
 <p>שאלות ממבחנים קודמים של הקורס על החומר של הפרק. כל הנתונים מופיעים בשאלה. לכל סעיף יש רמז ופתרון משלו. נסו לפתור לפני שפותחים.</p>
 <div class="kbox exercise"><div class="kbox-h"><span>מבחן 2019/20 מועד ב · שאלה 2:  <span class="ht">מטה-תוכניות לשפות זעירות (30 נק')</span></span></div><div class="kbox-b">
-<p>לפניכם 4 שפות תכנות. בכל שפה יש רק תוכנית אחת או שתיים, כתובות בתחביר של שפת <bdi dir="ltr">F</bdi> (התחביר הקונקרטי והסמנטיקה הם של <bdi dir="ltr">F</bdi>):</p>
+<p>לפניכם 4 שפות תכנות. בכל שפה יש רק תוכנית אחת או שתיים, כתובות בתחביר של שפת <bdi dir="ltr">F</bdi> (התחביר הקונקרטי <span class="gt" data-tip="המשמעות של תוכנית: מה היא מחשבת, ולא איך היא כתובה." tabindex="0">והסמנטיקה</span> הם של <bdi dir="ltr">F</bdi>):</p>
 <div class="tbl"><table>
 <tr><th>שפה</th><th>התוכניות בשפה</th></tr>
 <tr><td class="c"><span class="ltr nw">L1</span></td><td>רק <bdi dir="ltr">p1</bdi></td></tr>
@@ -2186,4 +2187,5 @@ write X`]
 })();
 
 </script>
+<script src="../main/gtips.js" defer></script>
 </body></html>

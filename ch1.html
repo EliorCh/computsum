@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="comp" data-fam="rail" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory);--surface:var(--paper)}
 .box.summary li{margin:.3em 0}
@@ -313,7 +314,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <section class="chapter" data-title="חישוביות, סמנטיקה ופונקציות חלקיות" id="ch1">
 <div class="chaprow"><div class="eyebrow">פרק 1 · מבוא, פונקציות חלקיות ועצים · חלק 1 מתוך 3</div><p class="src">מצגת 1 · בספר פרקים 1–3</p></div>
 <h1>חישוביות, סמנטיקה ופונקציות חלקיות</h1>
-<p class="hook">לפני שמוכיחים שאין תוכנית שפותרת בעיה, צריך להגדיר בדיוק מה תוכנית עושה.</p><p class="klead"><strong>הסמנטיקה</strong> של תוכנית היא הפונקציה שהיא מחשבת. תוכנית יכולה לא לעצור על חלק מהקלטים, ולכן זו <strong>פונקציה חלקית</strong>: היא מוגדרת רק על חלק מהקלטים. שתי תוכניות שונות יכולות לחשב אותה פונקציה, ואז הן <strong>שקולות</strong>.</p>
+<p class="hook">לפני שמוכיחים שאין תוכנית שפותרת בעיה, צריך להגדיר בדיוק מה תוכנית עושה.</p><p class="klead"><strong><span class="gt" data-tip="המשמעות של תוכנית: מה היא מחשבת, ולא איך היא כתובה." tabindex="0">הסמנטיקה</span></strong> של תוכנית היא הפונקציה שהיא מחשבת. תוכנית יכולה לא לעצור על חלק מהקלטים, ולכן זו <strong>פונקציה חלקית</strong>: היא מוגדרת רק על חלק מהקלטים. שתי תוכניות שונות יכולות לחשב אותה פונקציה, ואז הן <strong>שקולות</strong>.</p>
 <h2 id="ch1-what">במה עוסקת החישוביות</h2>
 <p>תורת החישוביות שואלת שתי שאלות: האם קיימות בעיות שאי אפשר לפתור בעזרת מחשב, ואם כן, אילו. התשובה לראשונה חיובית, אבל טענה כזו חסרת ערך בלי הוכחה קפדנית, וכדי להוכיח צריך הגדרות פורמליות.</p>
 <div class="kbox theory"><div class="kbox-h"><span>הגדרות:  <span class="ht">בעיה אלגוריתמית ופתרון</span></span></div><div class="kbox-b">
@@ -335,9 +336,9 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <ul>
 <li><strong><bdi dir="ltr">Alonzo Church</bdi>:</strong> תחשיב למדא: כותבים נוסחה ומשכתבים אותה שוב ושוב לפי כללים.</li>
 <li><strong><bdi dir="ltr">Stephen Kleene</bdi>:</strong> כללים שמגדירים פונקציות חדשות מתוך מספר קטן של פונקציות בסיסיות.</li>
-<li><strong><bdi dir="ltr">Alan Turing</bdi>:</strong> מכונת חישוב מופשטת, מכונת טיורינג.</li>
+<li><strong><bdi dir="ltr">Alan Turing</bdi>:</strong> מכונת חישוב מופשטת, <span class="gt" data-tip="מודל חישוב עם מצבים, סרט אינסופי וראש שקורא, כותב וזז לאורך הסרט." tabindex="0">מכונת טיורינג</span>.</li>
 </ul>
-<div class="keypoint">המפתיע: שלושת המודלים התבררו כשקולים. מכאן התזה של צ'רץ'–טיורינג: המודלים האלה תופסים את מושג האלגוריתם כולו, ולכן הוכחה שאין תוכנית במודל היא הוכחה שאין אלגוריתם בכלל. בקורס משתמשים במודל מודרני יותר: שפות תכנות פשוטות.</div>
+<div class="keypoint">המפתיע: שלושת המודלים התבררו כשקולים. מכאן <span class="gt" data-tip="הטענה שכל אלגוריתם אפשר לכתוב כתוכנית WHILE, או בכל שפה ששקולה לה." tabindex="0">התזה של צ'רץ'</span>–טיורינג: המודלים האלה תופסים את מושג האלגוריתם כולו, ולכן הוכחה שאין תוכנית במודל היא הוכחה שאין אלגוריתם בכלל. בקורס משתמשים במודל מודרני יותר: שפות תכנות פשוטות.</div>
 <div class="kbox theory"><div class="kbox-h"><span>רעיון:  <span class="ht">למה בכלל יש בעיות שאין להן פתרון?</span></span></div><div class="kbox-b">
 <p>הטיעון הבא לא מראה בעיה מסוימת שאין לה פתרון. הוא רק מראה שחייבת להיות כזו, בספירה: יש יותר בעיות מאשר תוכניות.</p>
 <div class="tbl"><table>
@@ -369,7 +370,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <h2 id="ch1-partial">פונקציות חלקיות ו-⊥</h2>
 <p><strong>בעיית הפלט החסר:</strong> תוכנית לא תמיד מחזירה תשובה. היא יכולה להיכנס ללולאה אינסופית. לכן ההתאמה בין קלט לפלט אינה פונקציה במובן הרגיל, ומשתמשים במושג רחב יותר.</p>
 <div class="kbox theory"><div class="kbox-h"><span>הגדרה:  <span class="ht">פונקציה חלקית</span></span></div><div class="kbox-b">
-<p>פונקציה חלקית היא התאמה בין קבוצת התחום לקבוצת הטווח, כך שלכל איבר בתחום מתאים <strong>לכל היותר</strong> איבר אחד בטווח.</p>
+<p><span class="gt" data-tip="פונקציה שיכולה להיות לא מוגדרת על חלק מהקלטים." tabindex="0">פונקציה חלקית</span> היא התאמה בין קבוצת התחום לקבוצת הטווח, כך שלכל איבר בתחום מתאים <strong>לכל היותר</strong> איבר אחד בטווח.</p>
 <div class="tbl"><table>
 <tr><th>כתיב</th><th>משמעות</th></tr>
 <tr><td class="mono">f(d) = e</td><td>ערך הפונקציה על הקלט <bdi dir="ltr">d</bdi> הוא <bdi dir="ltr">e</bdi></td></tr>
@@ -385,7 +386,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <li><strong>השלמה:</strong> אם <bdi dir="ltr">f</bdi> חלקית ו-<bdi dir="ltr">g</bdi> מלאה, ו-<bdi dir="ltr">g</bdi> מסכימה עם <bdi dir="ltr">f</bdi> בכל מקום ש-<bdi dir="ltr">f</bdi> מוגדרת, אז <bdi dir="ltr">g</bdi> היא השלמה של <bdi dir="ltr">f</bdi>.</li>
 <li><strong>חלקית ממש:</strong> פונקציה חלקית שאינה מלאה, כלומר יש לפחות קלט אחד שעליו היא לא מוגדרת.</li>
 </ul>
-<p><strong>סימונים:</strong> פונקציה מלאה מ-<bdi dir="ltr">A</bdi> ל-<bdi dir="ltr">B</bdi>, ופונקציה חלקית מ-<bdi dir="ltr">A</bdi> ל-<bdi dir="ltr">B</bdi>, נכתבות כך:</p>
+<p><strong>סימונים:</strong> <span class="gt" data-tip="פונקציה שמוגדרת על כל קלט." tabindex="0">פונקציה מלאה</span> מ-<bdi dir="ltr">A</bdi> ל-<bdi dir="ltr">B</bdi>, ופונקציה חלקית מ-<bdi dir="ltr">A</bdi> ל-<bdi dir="ltr">B</bdi>, נכתבות כך:</p>
 <div class="f ltr">f : A → B          f : A → B⊥</div>
 <p><strong>שוויון של פונקציות חלקיות:</strong> <span class="ltr nw">f = g</span> אם יש להן אותו תחום הגדרה, ועל כל קלט בתחום הזה הן מחזירות אותו ערך. בפרט, בכל מקום ש-<bdi dir="ltr">f</bdi> לא מוגדרת גם <bdi dir="ltr">g</bdi> לא מוגדרת:</p>
 <div class="f ltr">f(y) = ⊥ = g(y)</div>
@@ -2093,4 +2094,5 @@ write X`]
 })();
 
 </script>
+<script src="../main/gtips.js" defer></script>
 </body></html>

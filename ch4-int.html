@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="comp" data-fam="rail" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory);--surface:var(--paper)}
 .box.summary li{margin:.3em 0}
@@ -312,7 +313,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <section class="chapter" data-title="מפרש ב-WHILE והטלות פוטמורה" id="ch4">
 <div class="chaprow"><div class="eyebrow">פרק 4 · השוואה בין שפות · חלק 2 מתוך 2</div><p class="src">מצגת 4 · בספר פרק 4</p></div>
 <h1>מפרש ב-<bdi dir="ltr">WHILE</bdi> והטלות פוטמורה</h1>
-<p class="hook">מפרש ומצמצם מספיקים כדי לייצר קומפיילר, בלי שאף אחד כתב אותו.</p><p class="klead"><strong>הטלות פוטמורה</strong> הן שלושה שימושים במצמצם. בהטלה הראשונה מצמצמים מפרש לתוכנית אחת, ומקבלים תוכנית מתורגמת. בשנייה מקבלים <strong>קומפיילר</strong>. בשלישית מקבלים <strong>מחולל קומפיילרים</strong>, שהופך כל מפרש לקומפיילר.</p>
+<p class="hook"><span class="gt" data-tip="תוכנית שמקבלת תוכנית וקלט, ומחזירה את מה שהתוכנית מחזירה על הקלט." tabindex="0">מפרש</span> <span class="gt" data-tip="מקבל תוכנית ואת החלק הראשון של הקלט, ומחזיר תוכנית שמחכה לחלק השני." tabindex="0">ומצמצם</span> מספיקים כדי לייצר <span class="gt" data-tip="תוכנית שמתרגמת תוכנית משפה אחת לשפה אחרת, כך ששתיהן מחשבות אותה פונקציה." tabindex="0">קומפיילר</span>, בלי שאף אחד כתב אותו.</p><p class="klead"><strong><span class="gt" data-tip="שלוש דרכים להשתמש במצמצם ובמפרש כדי לקבל תוכנית מתורגמת, קומפיילר ומחולל קומפיילרים." tabindex="0">הטלות פוטמורה</span></strong> הן שלושה שימושים במצמצם. בהטלה הראשונה מצמצמים מפרש לתוכנית אחת, ומקבלים תוכנית מתורגמת. בשנייה מקבלים <strong>קומפיילר</strong>. בשלישית מקבלים <strong>מחולל קומפיילרים</strong>, שהופך כל מפרש לקומפיילר.</p>
 <h2 id="ch4-int">משפט: מפרש ב-<bdi dir="ltr">WHILE</bdi> מוכיח כוח</h2>
 <div class="kbox theory"><div class="kbox-h"><span>משפט:  <span class="ht">מפרש ב-<bdi dir="ltr">WHILE</bdi></span></span></div><div class="kbox-b">
 <p>אם קיים מפרש לשפה <bdi dir="ltr">M</bdi> שכתוב ב-<bdi dir="ltr">WHILE</bdi>, אז <span class="ltr">WHILE <span class="ltr nw">⪰</span> M</span>.</p>
@@ -349,7 +350,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <div class="kbox exercise"><div class="kbox-h"><span>הטלה III:  <span class="ht">מחולל קומפיילרים</span></span></div><div class="kbox-b">
 <p>נגדיר:</p>
 <div class="f ltr">gen = ⟦spec⟧<sup>L</sup> (spec . spec)</div>
-<p>יהי <bdi dir="ltr">int</bdi> מפרש לשפה כלשהי <bdi dir="ltr">M</bdi>, כתוב ב-<bdi dir="ltr">L</bdi>. מה הסמנטיקה של התוכנית שמתקבלת מהפעלת <bdi dir="ltr">gen</bdi> על <bdi dir="ltr">int</bdi>? נסחו את המשפט.</p>
+<p>יהי <bdi dir="ltr">int</bdi> מפרש לשפה כלשהי <bdi dir="ltr">M</bdi>, כתוב ב-<bdi dir="ltr">L</bdi>. מה <span class="gt" data-tip="המשמעות של תוכנית: מה היא מחשבת, ולא איך היא כתובה." tabindex="0">הסמנטיקה</span> של התוכנית שמתקבלת מהפעלת <bdi dir="ltr">gen</bdi> על <bdi dir="ltr">int</bdi>? נסחו את המשפט.</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
 <div class="st"><div class="st-l">הפעלה של <bdi dir="ltr">gen</bdi> על מפרש</div>
 <div class="f ltr">⟦gen⟧ int  =  ⟦ ⟦spec⟧(spec . spec) ⟧ int  =  ⟦spec⟧ (spec . int)  =  comp</div>
@@ -2150,4 +2151,5 @@ write X`]
 })();
 
 </script>
+<script src="../main/gtips.js" defer></script>
 </body></html>

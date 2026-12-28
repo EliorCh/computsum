@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="comp" data-fam="rail" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory);--surface:var(--paper)}
 .box.summary li{margin:.3em 0}
@@ -312,10 +313,10 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <section class="chapter" data-title="הכרעה חלקית, RE ותכונות סגירות" id="chDec">
 <div class="chaprow"><div class="eyebrow">פרק 9 · בעיות הכרעה: <bdi dir="ltr">R, RE, coRE</bdi> · חלק 2 מתוך 3</div><p class="src">מצגת 9 + <bdi dir="ltr">comp-8</bdi> · בספר פרקים 9–10</p></div>
 <h1>הכרעה חלקית, <bdi dir="ltr">RE</bdi> ותכונות סגירות</h1>
-<p class="hook">מה אם התוכנית עונה "כן" כשצריך, אבל כשהתשובה "לא" היא לא עוצרת?</p><p class="klead"><strong>הכרעה חלקית</strong> היא תוכנית שמחזירה <bdi dir="ltr">true</bdi> על כל איבר של הקבוצה, ולא עוצרת על מה שמחוץ לה. המחלקה <strong><bdi dir="ltr">RE</bdi></strong> היא כל הקבוצות שיש להן תוכנית כזו. יש גם קבוצות שאינן ב-<bdi dir="ltr">RE</bdi>. בסוף בודקים <strong>סגירות</strong>: אילו פעולות על קבוצות נשארות בתוך המחלקה.</p>
+<p class="hook">מה אם התוכנית עונה "כן" כשצריך, אבל כשהתשובה "לא" היא לא עוצרת?</p><p class="klead"><strong>הכרעה חלקית</strong> היא תוכנית שמחזירה <bdi dir="ltr">true</bdi> על כל איבר של הקבוצה, ולא עוצרת על מה שמחוץ לה. המחלקה <strong><bdi dir="ltr"><span class="gt" data-tip="המחלקה של כל הקבוצות הכריעות חלקית." tabindex="0">RE</span></bdi></strong> היא כל הקבוצות שיש להן תוכנית כזו. יש גם קבוצות שאינן ב-<bdi dir="ltr">RE</bdi>. בסוף בודקים <strong>סגירות</strong>: אילו פעולות על קבוצות נשארות בתוך המחלקה.</p>
 <h2 id="chDec-RE">הכרעה חלקית, והמחלקה <bdi dir="ltr">RE</bdi></h2>
 <div class="kbox exercise"><div class="kbox-h"><span>שאלה:  <span class="ht">האלגוריתם של התלמיד</span></span></div><div class="kbox-b">
-<p>תלמיד שניסה להראות שאפשר להכריע את <bdi dir="ltr">HALT</bdi> כתב את האלגוריתם הבא:</p>
+<p>תלמיד שניסה להראות שאפשר להכריע את <bdi dir="ltr"><span class="gt" data-tip="קבוצת הזוגות של תוכנית וקלט, שבהם התוכנית עוצרת על הקלט. היא ב-RE ולא ב-R." tabindex="0">HALT</span></bdi> כתב את האלגוריתם הבא:</p>
 <ul><li>קרא קלט <span class="ltr nw">(p . d)</span>.</li><li>הרץ את <bdi dir="ltr">p</bdi> על <bdi dir="ltr">d</bdi>. אם הסתיימה, החזר <bdi dir="ltr">true</bdi>.</li><li>החזר <bdi dir="ltr">false</bdi>.</li></ul>
 <p>מה האלגוריתם באמת מחשב?</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
@@ -329,8 +330,8 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <p><strong>תוכנית הכרעה חלקית</strong> עבור <bdi dir="ltr">A</bdi> היא תוכנית <bdi dir="ltr">p</bdi> שמקיימת:</p>
 <div class="f ltr">⟦p⟧d = true    if d ∈ A
 ⟦p⟧d = ⊥       if d ∉ A</div>
-<p>קבוצה <bdi dir="ltr">A</bdi> נקראת <strong>כריעה חלקית</strong> <bdi dir="ltr">(semidecidable)</bdi> אם יש עבורה תוכנית הכרעה חלקית. המחלקה נקראת <strong>RE</strong>.</p>
-<p>דוגמאות: <span class="ltr nw">HALT ∈ RE</span> (האלגוריתם של התלמיד). <span class="ltr nw">{nil} ∈ RE</span>. כל קבוצה סופית, וכל קבוצה כריעה.</p>
+<p>קבוצה <bdi dir="ltr">A</bdi> נקראת <strong><span class="gt" data-tip="יש תוכנית שמחזירה true על איברי הקבוצה, ולא עוצרת על השאר." tabindex="0">כריעה חלקית</span></strong> <bdi dir="ltr">(semidecidable)</bdi> אם יש עבורה תוכנית הכרעה חלקית. המחלקה נקראת <strong>RE</strong>.</p>
+<p>דוגמאות: <span class="ltr nw">HALT ∈ RE</span> (האלגוריתם של התלמיד). <span class="ltr nw">{nil} ∈ RE</span>. כל קבוצה סופית, וכל קבוצה <span class="gt" data-tip="יש תוכנית שעוצרת תמיד, ועונה נכון אם הקלט שייך לקבוצה." tabindex="0">כריעה</span>.</p>
 </div></div>
 <div class="kbox theory"><div class="kbox-h"><span>רעיון:  <span class="ht">למה צריך את <bdi dir="ltr">RE</bdi>: "ערפל"</span></span></div><div class="kbox-b">
 <p><strong>המוטיבציה:</strong> יש בעיות חשובות, כמו <bdi dir="ltr">HALT</bdi>, שאינן ב-<bdi dir="ltr">R</bdi>. במקום לעצור שם, רוצים להגיד עליהן משהו <strong>חיובי</strong>: מה כן אפשר לחשב.</p>
@@ -385,7 +386,7 @@ d ∉ A,  q_A does not halt   :  stuck in q_A       ⟹  ⊥</div>
 <p>תוכנית שבודקת קודם אם ההוראה הראשונה של <bdi dir="ltr">p</bdi> היא <code>1: if X then 1 else 1</code>.</p>
 <ul>
 <li>אם כן, מחזירה <bdi dir="ltr">false</bdi>, כי <bdi dir="ltr">p</bdi> בוודאות לא עוצרת.</li>
-<li>אחרת, מריצה את <bdi dir="ltr">p</bdi> במפרש ומחזירה <bdi dir="ltr">true</bdi> אם היא עצרה.</li>
+<li>אחרת, מריצה את <bdi dir="ltr">p</bdi> <span class="gt" data-tip="תוכנית שמקבלת תוכנית וקלט, ומחזירה את מה שהתוכנית מחזירה על הקלט." tabindex="0">במפרש</span> ומחזירה <bdi dir="ltr">true</bdi> אם היא עצרה.</li>
 </ul>
 <p>על חלק מהזוגות שמחוץ ל-<bdi dir="ltr">HALT</bdi> היא מחזירה <bdi dir="ltr">false</bdi>, ועל אחרים לא עוצרת. זו תוכנית מסוג (2), ולכן היא עוד עדות לכך ש-<span class="ltr nw">HALT ∈ RE</span>. היא לא מכריעה את <bdi dir="ltr">HALT</bdi>.</p>
 </div></div>
@@ -2161,4 +2162,5 @@ write X`]
 })();
 
 </script>
+<script src="../main/gtips.js" defer></script>
 </body></html>

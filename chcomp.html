@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="comp" data-fam="rail" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory);--surface:var(--paper)}
 .box.summary li{margin:.3em 0}
@@ -313,10 +314,10 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <section class="chapter" data-title="הפונקציה האוניברסלית ושיטת הלכסון" id="chComp">
 <div class="chaprow"><div class="eyebrow">פרק 8 · פונקציות חשיבות ולא חשיבות · חלק 1 מתוך 4</div><p class="src">מצגת 8 + <bdi dir="ltr">comp-7</bdi> · בספר פרק 8</p></div>
 <h1>הפונקציה האוניברסלית ושיטת הלכסון</h1>
-<p class="hook">כאן מוכיחים לראשונה שיש פונקציות שאף תוכנית לא מחשבת.</p><p class="klead">פונקציה <strong>חשיבה</strong> אם יש תוכנית שמחשבת אותה. <strong>הפונקציה האוניברסלית</strong> <bdi dir="ltr">U</bdi> מקבלת תוכנית וקלט, ומחזירה את מה שהתוכנית מחזירה, והיא חשיבה בזכות המפרש. ב<strong>לכסון</strong> בונים פונקציה ששונה מכל תוכנית בנקודה אחת לפחות, ולכן אף תוכנית לא מחשבת אותה.</p>
+<p class="hook">כאן מוכיחים לראשונה שיש פונקציות שאף תוכנית לא מחשבת.</p><p class="klead">פונקציה <strong><span class="gt" data-tip="פונקציה היא חשיבה אם יש תוכנית שמחשבת אותה." tabindex="0">חשיבה</span></strong> אם יש תוכנית שמחשבת אותה. <strong><span class="gt" data-tip="מקבלת תוכנית וקלט, ומחזירה את מה שהתוכנית מחזירה על הקלט." tabindex="0">הפונקציה האוניברסלית</span></strong> <bdi dir="ltr">U</bdi> מקבלת תוכנית וקלט, ומחזירה את מה שהתוכנית מחזירה, והיא חשיבה בזכות <span class="gt" data-tip="תוכנית שמקבלת תוכנית וקלט, ומחזירה את מה שהתוכנית מחזירה על הקלט." tabindex="0">המפרש</span>. ב<strong><span class="gt" data-tip="שיטת הוכחה: בונים פונקציה ששונה מכל תוכנית לפחות על קלט אחד, הקוד של התוכנית עצמה." tabindex="0">לכסון</span></strong> בונים פונקציה ששונה מכל תוכנית בנקודה אחת לפחות, ולכן אף תוכנית לא מחשבת אותה.</p>
 <h2 id="chComp-def">חשיבות, ותזכורת</h2>
 <ul>
-<li>פונקציה חלקית <bdi dir="ltr">f</bdi> נקראת <strong>חשיבה בשפה <bdi dir="ltr">L</bdi></strong> אם יש תוכנית <bdi dir="ltr">p</bdi> ב-<bdi dir="ltr">L</bdi> כך ש-<span class="ltr"><span class="ltr nw">⟦p⟧<sup>L</sup> = f</span></span>.</li>
+<li><span class="gt" data-tip="פונקציה שיכולה להיות לא מוגדרת על חלק מהקלטים." tabindex="0">פונקציה חלקית</span> <bdi dir="ltr">f</bdi> נקראת <strong>חשיבה בשפה <bdi dir="ltr">L</bdi></strong> אם יש תוכנית <bdi dir="ltr">p</bdi> ב-<bdi dir="ltr">L</bdi> כך ש-<span class="ltr"><span class="ltr nw">⟦p⟧<sup>L</sup> = f</span></span>.</li>
 <li>פונקציה נקראת <strong>חשיבה</strong> (בלי לציין שפה) אם היא חשיבה ב-<bdi dir="ltr">WHILE</bdi>, או בשפה מ"ס כלשהי. לפי פרק 7 זה לא משנה איזו.</li>
 <li>פונקציה חשיבה נקראת גם <strong>רקורסיבית</strong>.</li>
 <li>פונקציה חלקית ממש יכולה בהחלט להיות חשיבה. צריך רק שהריצה של <bdi dir="ltr">p</bdi> על <bdi dir="ltr">d</bdi> לא תעצור בדיוק כש-<span class="ltr"><span class="ltr nw">f(d) = ⊥</span></span>.</li>
@@ -336,7 +337,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 </ul>
 </div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>שאלה:  <span class="ht">תכונות של <bdi dir="ltr">U</bdi> בשפה מ"ס</span></span></div><div class="kbox-b">
-<p>האם <bdi dir="ltr">U</bdi> פונקציה מלאה? האם <bdi dir="ltr">U</bdi> חשיבה?</p>
+<p>האם <bdi dir="ltr">U</bdi> <span class="gt" data-tip="פונקציה שמוגדרת על כל קלט." tabindex="0">פונקציה מלאה</span>? האם <bdi dir="ltr">U</bdi> חשיבה?</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
 <div class="st"><div class="st-l">התשובות</div>
 <ul>
@@ -412,7 +413,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <p>⊥ הוא ערך כמו כל ערך אחר לצורך ההשוואה: <span class="ltr"><span class="ltr nw">f(p) ≠ ⟦p⟧p</span></span> מתקיים אם אחד מהם מוגדר והשני לא, או ששניהם מוגדרים ושונים. אם שניהם ⊥, הם <strong>שווים</strong>, והתנאי נכשל.</p>
 </div></div>
 <h3>שלושה ניסיונות למצוא פונקציה לא חשיבה</h3>
-<p>בכל הניסיונות <bdi dir="ltr">p</bdi> היא תוכנית ב-<bdi dir="ltr">WHILE</bdi> או <bdi dir="ltr">GOTO</bdi>.</p>
+<p>בכל הניסיונות <bdi dir="ltr">p</bdi> היא תוכנית ב-<bdi dir="ltr">WHILE</bdi> או <bdi dir="ltr"><span class="gt" data-tip="שפה שבה תוכנית היא רשימה ממוספרת של הוראות, ואפשר לקפוץ ביניהן." tabindex="0">GOTO</span></bdi>.</p>
 <div class="kbox exercise"><div class="kbox-h"><span>ניסיון 1</span></div><div class="kbox-b">
 <div class="f ltr">f(p) = (nil . ⟦p⟧p)</div>
 <p>האם זו פונקציה שמקיימת את תנאי הלכסון?</p>
@@ -2138,4 +2139,5 @@ write X`]
 })();
 
 </script>
+<script src="../main/gtips.js" defer></script>
 </body></html>

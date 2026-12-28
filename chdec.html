@@ -314,9 +314,9 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <section class="chapter" data-title="בעיות הכרעה והמחלקה R" id="chDec">
 <div class="chaprow"><div class="eyebrow">פרק 9 · בעיות הכרעה: <bdi dir="ltr">R, RE, coRE</bdi> · חלק 1 מתוך 3</div><p class="src">מצגת 9 + <bdi dir="ltr">comp-8</bdi> · בספר פרקים 9–10</p></div>
 <h1>בעיות הכרעה והמחלקה <bdi dir="ltr">R</bdi></h1>
-<p class="hook">בעיה של "כן או לא" היא פשוט קבוצה: כל הקלטים שהתשובה עליהם היא כן.</p><p class="klead"><strong>הפונקציה האופיינית</strong> של קבוצה מחזירה <bdi dir="ltr">true</bdi> על איבר שלה ו-<bdi dir="ltr">false</bdi> על כל השאר. אם יש תוכנית שמחשבת אותה, ותמיד עוצרת, הקבוצה <strong>כריעה</strong>. המחלקה <strong><bdi dir="ltr">R</bdi></strong> היא אוסף כל הקבוצות הכריעות.</p>
+<p class="hook">בעיה של "כן או לא" היא פשוט קבוצה: כל הקלטים שהתשובה עליהם היא כן.</p><p class="klead"><strong><span class="gt" data-tip="מחזירה true על איבר של הקבוצה ו-false על כל איבר אחר." tabindex="0">הפונקציה האופיינית</span></strong> של קבוצה מחזירה <bdi dir="ltr">true</bdi> על איבר שלה ו-<bdi dir="ltr">false</bdi> על כל השאר. אם יש תוכנית שמחשבת אותה, ותמיד עוצרת, הקבוצה <strong><span class="gt" data-tip="יש תוכנית שעוצרת תמיד, ועונה נכון אם הקלט שייך לקבוצה." tabindex="0">כריעה</span></strong>. המחלקה <strong><bdi dir="ltr">R</bdi></strong> היא אוסף כל הקבוצות הכריעות.</p>
 <h2 id="chDec-def">בעיית הכרעה</h2>
-<p><strong>הגדרה:</strong> בעיית הכרעה היא בעיה שבה הפלט הנדרש הוא "כן" או "לא".</p>
+<p><strong>הגדרה:</strong> <span class="gt" data-tip="שאלה של כן או לא. מייצגים אותה כקבוצת הקלטים שהתשובה עליהם היא כן." tabindex="0">בעיית הכרעה</span> היא בעיה שבה הפלט הנדרש הוא "כן" או "לא".</p>
 <div class="tbl"><table>
 <tr><th>בעיה</th><th>השאלה</th></tr>
 <tr><td>האורך הזוגי</td><td>האם הקלט הוא רשימה שאורכה זוגי?</td></tr>
@@ -327,7 +327,7 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <tr><td>מעגל המילטון</td><td>האם בגרף שהקלט מייצג יש מעגל שעובר בכל צומת פעם אחת בדיוק?</td></tr>
 <tr><td>טאוטולוגיה</td><td>האם הקלט מייצג נוסחה לוגית שנכונה בכל השמה?</td></tr>
 </table></div>
-<p>קלט בצורה הרלוונטית לבעיה נקרא <strong>מופע</strong> <bdi dir="ltr">(instance)</bdi>. בבעיית הראשוניות, מופע הוא ייצוג של מספר. בבעיית העצירה, מופע הוא זוג <span class="ltr nw">(p . d)</span> שבו <bdi dir="ltr">p</bdi> תוכנית.</p>
+<p>קלט בצורה הרלוונטית לבעיה נקרא <strong>מופע</strong> <bdi dir="ltr">(instance)</bdi>. בבעיית הראשוניות, מופע הוא ייצוג של מספר. <span class="gt" data-tip="לקבוע, בהינתן תוכנית וקלט, אם התוכנית עוצרת על הקלט. אין תוכנית שפותרת זאת." tabindex="0">בבעיית העצירה</span>, מופע הוא זוג <span class="ltr nw">(p . d)</span> שבו <bdi dir="ltr">p</bdi> תוכנית.</p>
 <div class="kbox theory"><div class="kbox-h"><span>הגדרה:  <span class="ht">הבעיה כקבוצה</span></span></div><div class="kbox-b">
 <p>מגדירים את הבעיה פורמלית ע"י <strong>קבוצת המופעים החיוביים</strong> <span class="ltr"><span class="ltr nw">A ⊆ D</span></span>. כדי להכריע אותה צריך תוכנית שמחשבת את <strong>פונקציית ההכרעה</strong> (הפונקציה האופיינית):</p>
 <div class="f ltr">χA(d) = true  = (nil . nil)     if d ∈ A
@@ -358,10 +358,10 @@ HALT_L = { (p . d) | ⟦p⟧L d↓ }</div>
 <p>קבוצה <bdi dir="ltr">A</bdi> נקראת <strong>כריעה</strong> <bdi dir="ltr">(decidable)</bdi> אם יש תוכנית (בשפה מ"ס כלשהי) שמכריעה את <bdi dir="ltr">A</bdi>. אם <bdi dir="ltr">A</bdi> כריעה, יש תוכניות רבות שמכריעות אותה.</p>
 <p>מחלקת הקבוצות הכריעות נקראת <strong>R</strong>. שימו לב: <bdi dir="ltr">R</bdi> היא קבוצה של קבוצות.</p>
 <div class="f ltr">R = { A ⊆ D | there is a decision program for A }</div>
-<p>דוגמאות: <span class="ltr"><span class="ltr nw">PRIME ∈ R</span>, <span class="ltr nw">EVEN ∈ R</span></span>, ו-<span class="ltr"><span class="ltr nw">HALT<sub>L</sub> ∉ R</span></span> לכל שפה <bdi dir="ltr">L</bdi> מ"ס (פרק 8).</p>
+<p>דוגמאות: <span class="ltr"><span class="ltr nw">PRIME ∈ R</span>, <span class="ltr nw">EVEN ∈ R</span></span>, ו-<span class="ltr"><span class="ltr nw"><span class="gt" data-tip="קבוצת הזוגות של תוכנית וקלט, שבהם התוכנית עוצרת על הקלט. היא ב-RE ולא ב-R." tabindex="0">HALT</span><sub>L</sub> ∉ R</span></span> לכל שפה <bdi dir="ltr">L</bdi> מ"ס (פרק 8).</p>
 </div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">דוגמאות פשוטות</span></span></div><div class="kbox-b">
-<p>הוכיחו: <span class="ltr"><span class="ltr nw">D ∈ R</span>, <span class="ltr nw">∅ ∈ R</span></span>, ו-<span class="ltr nw">{nil, nil<sup>8</sup>} ∈ R</span>.</p>
+<p>הוכיחו: <span class="ltr"><span class="ltr nw">D ∈ R</span>, <span class="ltr nw">∅ ∈ R</span></span>, ו-<span class="ltr nw">{nil, <span class="gt" data-tip="העץ היחיד שאין לו חלקים. בתנאי הוא נחשב שקר, וכל עץ אחר נחשב אמת." tabindex="0">nil</span><sup>8</sup>} ∈ R</span>.</p>
 <details class="sol"><summary>פתרון</summary><div class="ans">
 <div class="st">
 <ul>
@@ -398,7 +398,7 @@ N := size(X);              // N = nil^|X|
 N := tl N;  …  N := tl N;  // 99 times
 if N then Y := true else Y := false;
 write Y</pre>
-<p>אחרי 99 פעמים <code>tl</code>, הרשימה <bdi dir="ltr">N</bdi> לא ריקה בדיוק כש-<span class="ltr nw">|d| ≥ 100</span>.</p>
+<p>אחרי 99 פעמים <span class="gt" data-tip="מחזיר את הזנב של זוג, כלומר את תת-העץ הימני. על nil מחזיר nil." tabindex="0"><code>tl</code></span>, הרשימה <bdi dir="ltr">N</bdi> לא ריקה בדיוק כש-<span class="ltr nw">|d| ≥ 100</span>.</p>
 <p><strong>התוכנית עוצרת תמיד:</strong> <bdi dir="ltr">size</bdi> עוצרת על כל עץ, ואחריה יש מספר קבוע של פקודות. לכן <span class="ltr nw">A ∈ R</span>, אף ש-<bdi dir="ltr">A</bdi> אינסופית.</p>
 </div></div>
 <div class="kbox warn"><div class="kbox-h"><span>שימו לב:  <span class="ht">אינטואיציה לבד לא מספיקה: הוספת תנאי יכולה להקל</span></span></div><div class="kbox-b">
@@ -2174,4 +2174,5 @@ write X`]
 })();
 
 </script>
+<script src="../main/gtips.js" defer></script>
 </body></html>
