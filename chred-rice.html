@@ -334,6 +334,25 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <p>בעיה <bdi dir="ltr">A</bdi> נקראת <strong>שלמה ב-<bdi dir="ltr">RE</bdi></strong> <bdi dir="ltr">(RE-complete)</bdi> אם <span class="ltr"><span class="ltr nw">A ∈ RE</span></span>, ולכל <span class="ltr"><span class="ltr nw">B ∈ RE</span></span> מתקיים <span class="ltr"><span class="ltr nw">B ≤rec A</span></span>. באופן דומה מגדירים <bdi dir="ltr">coRE-complete</bdi>.</p>
 <p>דוגמאות: <bdi dir="ltr"><span class="gt" data-tip="קבוצת הזוגות של תוכנית וקלט, שבהם התוכנית עוצרת על הקלט. היא ב-RE ולא ב-R." tabindex="0">HALT</span></bdi> ו-<bdi dir="ltr">HALTnil</bdi> שלמות ב-<bdi dir="ltr">RE</bdi>. <bdi dir="ltr">co-HALT</bdi> שלמה ב-<bdi dir="ltr"><span class="gt" data-tip="המחלקה של הקבוצות שהמשלים שלהן נמצא ב-RE." tabindex="0">coRE</span></bdi>.</p>
 <p><strong>קשה ב-<bdi dir="ltr">RE</bdi></strong> <span class="ltr nw">(RE-hard)</span>: בעיה שמקיימת רק את התנאי השני, כלומר מכל בעיה ב-<bdi dir="ltr">RE</bdi> יש רדוקציה אליה. היא עצמה לא חייבת להיות ב-<bdi dir="ltr">RE</bdi>. כך שלמה ב-<bdi dir="ltr">RE</bdi> פירושו: קשה ב-<bdi dir="ltr">RE</bdi>, ובנוסף שייכת ל-<bdi dir="ltr">RE</bdi>.</p>
+<figure><div dir="ltr" style="overflow-x:auto"><svg aria-label="מפת הקושי של הבעיות" role="img" style="min-width:580px" viewbox="0 0 660 300" width="660"><defs><marker id="ahD16" markerheight="7" markerwidth="7" orient="auto" refx="9" refy="5" viewbox="0 0 10 10"><path class="accf" d="M0,0 L10,5 L0,10 z"></path></marker></defs>
+<rect class="ink" height="284" rx="14" width="644" x="8" y="8"></rect>
+<ellipse class="soft" cx="235" cy="165" rx="205" ry="108"></ellipse>
+<ellipse class="exf" cx="425" cy="165" fill-opacity=".55" rx="205" ry="108"></ellipse>
+<text class="mtxt" direction="ltr" font-size="17" text-anchor="middle" x="110" y="75">RE</text>
+<text class="mtxt" direction="ltr" font-size="17" text-anchor="middle" x="552" y="75">coRE</text>
+<text class="mtxt" direction="ltr" font-size="17" text-anchor="middle" x="330" y="110">R</text>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="330" y="150">EVEN</text>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="330" y="174">PRIME</text>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="330" y="198">TH</text>
+<rect class="ff" height="56" rx="8" width="130" x="52" y="140"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="117" y="163">HALT</text>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="117" y="184">HALT<tspan dy="4" font-size="9.5">nil</tspan></text>
+<text class="txt" direction="rtl" font-size="12" text-anchor="middle" x="117" y="216">שלמות ב־RE</text>
+<rect class="ff" height="56" rx="8" width="130" x="478" y="140"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="543" y="173">co-HALT</text>
+<text class="txt" direction="rtl" font-size="12" text-anchor="middle" x="543" y="216">שלמות ב־coRE</text>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="330" y="34">HALT<tspan dy="4" font-size="9.5">all</tspan><tspan dy="-4">   EQ</tspan></text>
+</svg></div><figcaption>בצהוב: הבעיות הקשות ביותר בכל מחלקה. הן תמיד מחוץ ל־<bdi dir="ltr">R</bdi>. <bdi dir="ltr">HALTall</bdi> ו־<bdi dir="ltr">EQ</bdi> מחוץ לשתי המחלקות, ולכן הן קשות עוד יותר.</figcaption></figure>
 </div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>טענה:  <span class="ht"><bdi dir="ltr">HALT</bdi> שלמה ב-<bdi dir="ltr">RE</bdi></span></span></div><div class="kbox-b">
 <details class="sol"><summary>הוכחה</summary><div class="ans">
@@ -377,6 +396,50 @@ EQ      = { (p . q) | ⟦p⟧ = ⟦q⟧ }</div>
 <div class="f ltr">∀ p, q ∈ L-prog :   ⟦p⟧ = ⟦q⟧   ⟹   ( p ∈ A ⟺ q ∈ A )</div>
 <p>כלומר השייכות ל-<bdi dir="ltr">A</bdi> נקבעת אך ורק לפי הסמנטיקה של התוכנית.</p>
 <p><strong>טיפ:</strong> כתבו את התכונה בעזרת הסימון <span class="ltr nw">⟦p⟧</span>. אם <bdi dir="ltr">p</bdi> מופיעה <strong>רק</strong> בתוך הסוגריים הסמנטיים, זו תכונה סמנטית.</p>
+<figure><div dir="ltr" style="overflow-x:auto"><svg aria-label="תכונה סמנטית מול תכונה שאינה סמנטית" role="img" style="min-width:560px" viewbox="0 0 650 235" width="650"><defs><marker id="ahD17" markerheight="7" markerwidth="7" orient="auto" refx="9" refy="5" viewbox="0 0 10 10"><path class="accf" d="M0,0 L10,5 L0,10 z"></path></marker></defs>
+<text class="txt" direction="rtl" font-size="15" font-weight="700" text-anchor="middle" x="162" y="22">סמנטית</text>
+<rect class="ink" height="150" rx="10" width="64" x="20" y="40"></rect>
+<circle class="exf" cx="52" cy="68" r="14"></circle>
+<circle class="exf" cx="52" cy="114" r="14"></circle>
+<circle class="exf" cx="52" cy="160" r="14"></circle>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="52" y="210">f<tspan dy="4" font-size="9.5">1</tspan></text>
+<rect class="ink" height="150" rx="10" width="64" x="92" y="40"></rect>
+<circle class="pap" cx="124" cy="68" r="14"></circle>
+<circle class="pap" cx="124" cy="114" r="14"></circle>
+<circle class="pap" cx="124" cy="160" r="14"></circle>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="124" y="210">f<tspan dy="4" font-size="9.5">2</tspan></text>
+<rect class="ink" height="150" rx="10" width="64" x="164" y="40"></rect>
+<circle class="exf" cx="196" cy="68" r="14"></circle>
+<circle class="exf" cx="196" cy="114" r="14"></circle>
+<circle class="exf" cx="196" cy="160" r="14"></circle>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="196" y="210">f<tspan dy="4" font-size="9.5">3</tspan></text>
+<rect class="ink" height="150" rx="10" width="64" x="236" y="40"></rect>
+<circle class="pap" cx="268" cy="68" r="14"></circle>
+<circle class="pap" cx="268" cy="114" r="14"></circle>
+<circle class="pap" cx="268" cy="160" r="14"></circle>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="268" y="210">f<tspan dy="4" font-size="9.5">4</tspan></text>
+<text class="txt" direction="rtl" font-size="15" font-weight="700" text-anchor="middle" x="487" y="22">לא סמנטית</text>
+<rect class="ink" height="150" rx="10" width="64" x="345" y="40"></rect>
+<circle class="exf" cx="377" cy="68" r="14"></circle>
+<circle class="exf" cx="377" cy="114" r="14"></circle>
+<circle class="pap" cx="377" cy="160" r="14"></circle>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="377" y="210">f<tspan dy="4" font-size="9.5">1</tspan></text>
+<rect class="ink" height="150" rx="10" width="64" x="417" y="40"></rect>
+<circle class="pap" cx="449" cy="68" r="14"></circle>
+<circle class="exf" cx="449" cy="114" r="14"></circle>
+<circle class="pap" cx="449" cy="160" r="14"></circle>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="449" y="210">f<tspan dy="4" font-size="9.5">2</tspan></text>
+<rect class="ink" height="150" rx="10" width="64" x="489" y="40"></rect>
+<circle class="exf" cx="521" cy="68" r="14"></circle>
+<circle class="pap" cx="521" cy="114" r="14"></circle>
+<circle class="pap" cx="521" cy="160" r="14"></circle>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="521" y="210">f<tspan dy="4" font-size="9.5">3</tspan></text>
+<rect class="ink" height="150" rx="10" width="64" x="561" y="40"></rect>
+<circle class="pap" cx="593" cy="68" r="14"></circle>
+<circle class="exf" cx="593" cy="114" r="14"></circle>
+<circle class="pap" cx="593" cy="160" r="14"></circle>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="593" y="210">f<tspan dy="4" font-size="9.5">4</tspan></text>
+</svg></div><figcaption>כל עיגול הוא תוכנית, וכל עמודה היא כל התוכניות שמחשבות אותה פונקציה. ירוק: בתוך התכונה. בתכונה סמנטית כל עמודה כולה בפנים או כולה בחוץ. מימין יש עמודות מעורבות, ולכן התכונה לא סמנטית.</figcaption></figure>
 </div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">מה מהבאים הוא תכונה סמנטית? (<bdi dir="ltr">comp-9b</bdi>)</span></span></div><div class="kbox-b">
 <ol>
@@ -451,6 +514,26 @@ p2:  read X; Y := nil; while Y do Y := nil; write X  // 1 loop:  inside</pre>
 <li><strong>נכונות:</strong>
 <div class="f ltr fl">p ∈ HALTnil  ⟹  Cp ends        ⟹  ⟦q⟧ = ⟦good⟧  ⟹  q ∈ A
 p ∉ HALTnil  ⟹  Cp never ends  ⟹  ⟦q⟧ = ⟦bad⟧   ⟹  q ∉ A</div>
+<figure><div dir="ltr" style="overflow-x:auto"><svg aria-label="התוכנית שהרדוקציה בונה במשפט רייס" role="img" style="min-width:620px" viewbox="0 0 690 190" width="690"><defs><marker id="ahD18" markerheight="7" markerwidth="7" orient="auto" refx="9" refy="5" viewbox="0 0 10 10"><path class="accf" d="M0,0 L10,5 L0,10 z"></path></marker></defs>
+<rect class="ink" height="160" rx="14" stroke-dasharray="6 5" width="424" x="14" y="16"></rect>
+<text class="mtxt" direction="ltr" font-size="16" font-weight="700" text-anchor="middle" x="226" y="38">q</text>
+<rect class="soft" height="58" rx="8" width="150" x="34" y="62"></rect>
+<text class="txt" direction="rtl" font-size="14" text-anchor="middle" x="109.0" y="86.5">מריצים את p</text>
+<text class="txt" direction="rtl" font-size="13" text-anchor="middle" x="109.0" y="105.5">על nil</text>
+<line class="acc" marker-end="url(#ahD18)" stroke-width="1.7" x1="184" x2="286" y1="91" y2="91"></line>
+<text class="txt" direction="rtl" font-size="12.5" text-anchor="middle" x="235.0" y="83.0">נעצרה</text>
+<rect class="exf" height="58" rx="8" width="130" x="290" y="62"></rect>
+<text class="txt" direction="rtl" font-size="14" text-anchor="middle" x="355.0" y="86.5">מריצים את</text>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="355.0" y="105.5">good</text>
+<line class="acc" marker-end="url(#ahD18)" stroke-width="1.7" x1="420" x2="500" y1="91" y2="70"></line>
+<text class="txt" direction="rtl" font-size="14" text-anchor="end" x="506" y="64">q מתנהגת כמו good</text>
+<text class="mtxt" direction="ltr" font-size="14" text-anchor="start" x="506" y="86">q ∈ A</text>
+<path class="acc" d="M80 120 C56 166 150 166 126 124" fill="none" marker-end="url(#ahD18)" stroke-width="1.7"></path>
+<text class="txt" direction="rtl" font-size="12.5" text-anchor="end" x="152" y="158">לא נעצרת</text>
+<line class="acc" marker-end="url(#ahD18)" stroke-width="1.7" x1="238" x2="500" y1="154" y2="142"></line>
+<text class="txt" direction="rtl" font-size="14" text-anchor="end" x="506" y="136">q מתנהגת כמו bad</text>
+<text class="mtxt" direction="ltr" font-size="14" text-anchor="start" x="506" y="158">q ∉ A</text>
+</svg></div><figcaption>מי שיודע להכריע אם <bdi dir="ltr">q ∈ A</bdi>, יודע גם אם <bdi dir="ltr">p</bdi> עוצרת על <bdi dir="ltr">nil</bdi>. זה בלתי אפשרי, ולכן <bdi dir="ltr">A</bdi> אינה כריעה.</figcaption></figure>
 המעבר האחרון בכל שורה נכון כי <bdi dir="ltr">A</bdi> סמנטית: <bdi dir="ltr">q</bdi> כתובה אחרת מ-<bdi dir="ltr">good</bdi> ומ-<bdi dir="ltr">bad</bdi>, ורק הפונקציה זהה.</li>
 </ol>
 <p>לכן <span class="ltr nw">HALTnil ≤rec A</span>, ולפי משפט הרדוקציה <span class="ltr nw">A ∉ R</span>.</p>
@@ -2253,5 +2336,5 @@ write X`]
 })();
 
 </script>
-<script src="../main/gtips.js" defer></script>
+<script defer="" src="../main/gtips.js"></script>
 </body></html>

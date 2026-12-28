@@ -319,6 +319,14 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <div class="kbox formula"><div class="kbox-h"><span>אפיון סמנטי:  <span class="ht"><bdi dir="ltr">int</bdi> היא מפרש ל-<bdi dir="ltr">S</bdi> (כתוב ב-<bdi dir="ltr">I</bdi>) אם</span></span></div><div class="kbox-b">
 <div class="f ltr">∀ p ∈ S-prog  ∀ d ∈ S-data :   ⟦int⟧<sup>I</sup> (p . d)  =  ⟦p⟧<sup>S</sup> d</div>
 <p>המפרש מקבל קלט אחד, הזוג (<bdi dir="ltr">p . d</bdi>). כך פותרים את "הבעיה" שתוכנית מקבלת איבר יחיד.</p>
+<figure><div dir="ltr" style="overflow-x:auto"><svg aria-label="מפרש כתיבה" role="img" style="min-width:480px" viewbox="0 0 560 96" width="560"><defs><marker id="ahD7" markerheight="7" markerwidth="7" orient="auto" refx="9" refy="5" viewbox="0 0 10 10"><path class="accf" d="M0,0 L10,5 L0,10 z"></path></marker></defs>
+<text class="mtxt" direction="ltr" font-size="16" text-anchor="middle" x="70" y="53">(p . d)</text>
+<line class="acc" marker-end="url(#ahD7)" stroke-width="1.7" x1="112" x2="196" y1="48" y2="48"></line>
+<rect class="soft" height="56" rx="8" width="130" x="200" y="20"></rect>
+<text class="mtxt" direction="ltr" font-size="17" text-anchor="middle" x="265.0" y="53.0">int</text>
+<line class="acc" marker-end="url(#ahD7)" stroke-width="1.7" x1="330" x2="414" y1="48" y2="48"></line>
+<text class="mtxt" direction="ltr" font-size="16" text-anchor="middle" x="462" y="53">⟦p⟧d</text>
+</svg></div><figcaption>המפרש מקבל תוכנית וקלט ביחד, ומחזיר מיד את התוצאה.</figcaption></figure>
 </div></div>
 <div class="kbox warn"><div class="kbox-h"><span>חשוב:  <span class="ht">מפרש מול קומפיילר</span></span></div><div class="kbox-b">
 <ul>
@@ -338,6 +346,24 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <h2 id="ch3-fix">מקבע (<bdi dir="ltr">fixer</bdi>)</h2>
 <div class="kbox formula"><div class="kbox-h"><span>אפיון סמנטי:  <span class="ht"><bdi dir="ltr">fix</bdi> היא מקבע ל-<bdi dir="ltr">L</bdi> (כתוב ב-<bdi dir="ltr">I</bdi>) אם</span></span></div><div class="kbox-b">
 <div class="f ltr">∀ p ∈ L-prog  ∀ d, x ∈ L-data :   ⟦ ⟦fix⟧<sup>I</sup> (p . d) ⟧<sup>L</sup> x  =  ⟦p⟧<sup>L</sup> d</div>
+<figure><div dir="ltr" style="overflow-x:auto"><svg aria-label="מקבע: תוכנית וקלט נכנסים, תוכנית חדשה יוצאת" role="img" style="min-width:480px" viewbox="0 0 600 220" width="600"><defs><marker id="ahD8" markerheight="7" markerwidth="7" orient="auto" refx="9" refy="5" viewbox="0 0 10 10"><path class="accf" d="M0,0 L10,5 L0,10 z"></path></marker></defs>
+<text class="txt" direction="rtl" font-size="13" font-weight="700" text-anchor="start" x="590" y="24">פעם אחת: יוצרים תוכנית</text>
+<text class="mtxt" direction="ltr" font-size="16" text-anchor="middle" x="64" y="65">(p . d)</text>
+<line class="acc" marker-end="url(#ahD8)" stroke-width="1.7" x1="106" x2="186" y1="60" y2="60"></line>
+<rect class="soft" height="52" rx="8" width="120" x="190" y="34"></rect>
+<text class="mtxt" direction="ltr" font-size="17" text-anchor="middle" x="250.0" y="65.0">fix</text>
+<line class="acc" marker-end="url(#ahD8)" stroke-width="1.7" x1="310" x2="394" y1="60" y2="60"></line>
+<rect class="ff" height="44" rx="8" width="74" x="398" y="38"></rect>
+<text class="mtxt" direction="ltr" font-size="17" text-anchor="middle" x="435.0" y="65.0">q</text>
+<line class="acc" marker-end="url(#ahD8)" stroke-dasharray="5 4" stroke-width="1.7" x1="435" x2="266" y1="82" y2="142"></line>
+<text class="txt" direction="rtl" font-size="13" font-weight="700" text-anchor="start" x="590" y="120">אחר כך: מריצים אותה</text>
+<text class="mtxt" direction="ltr" font-size="16" text-anchor="middle" x="64" y="171">x</text>
+<line class="acc" marker-end="url(#ahD8)" stroke-width="1.7" x1="106" x2="186" y1="166" y2="166"></line>
+<rect class="ff" height="48" rx="8" width="120" x="190" y="142"></rect>
+<text class="mtxt" direction="ltr" font-size="17" text-anchor="middle" x="250.0" y="171.0">q</text>
+<line class="acc" marker-end="url(#ahD8)" stroke-width="1.7" x1="310" x2="394" y1="166" y2="166"></line>
+<text class="mtxt" direction="ltr" font-size="16" text-anchor="middle" x="462" y="171">⟦p⟧d</text>
+</svg></div><figcaption>המקבע לא מחזיר תוצאה אלא תוכנית. <bdi dir="ltr">q</bdi> מתעלמת מהקלט <bdi dir="ltr">x</bdi>, ותמיד מחשבת את <bdi dir="ltr">⟦p⟧d</bdi>.</figcaption></figure>
 </div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht">מה הדרישה מ-<bdi dir="ltr">q</bdi>, ודוגמה</span></span></div><div class="kbox-b">
 <p>נסמן <span class="ltr">q = <span class="ltr nw">⟦fix⟧(p . d)</span></span>. א. מה הדרישה מ-<bdi dir="ltr">q</bdi>? ב. חשבו:</p>
@@ -388,6 +414,24 @@ write Q</pre>
 <div class="kbox formula"><div class="kbox-h"><span>אפיון סמנטי:  <span class="ht"><bdi dir="ltr">spec</bdi> היא מצמצם ל-<bdi dir="ltr">L</bdi> (כתוב ב-<bdi dir="ltr">I</bdi>) אם</span></span></div><div class="kbox-b">
 <div class="f ltr">∀ p ∈ L-prog  ∀ s, d ∈ L-data :   ⟦ ⟦spec⟧<sup>I</sup> (p . s) ⟧<sup>L</sup> d  =  ⟦p⟧<sup>L</sup> (s . d)</div>
 <p>הדרישה מ-<span class="ltr">q = <span class="ltr nw">⟦spec⟧(p . s)</span></span>: לכל <span class="ltr">d, <span class="ltr nw">⟦q⟧d = ⟦p⟧(s . d)</span></span>. כלומר <bdi dir="ltr">q</bdi> "קיבעה" את החלק הראשון של הקלט, ומחכה לשני.</p>
+<figure><div dir="ltr" style="overflow-x:auto"><svg aria-label="מצמצם: תוכנית וחצי קלט נכנסים, תוכנית חדשה יוצאת" role="img" style="min-width:480px" viewbox="0 0 600 220" width="600"><defs><marker id="ahD9" markerheight="7" markerwidth="7" orient="auto" refx="9" refy="5" viewbox="0 0 10 10"><path class="accf" d="M0,0 L10,5 L0,10 z"></path></marker></defs>
+<text class="txt" direction="rtl" font-size="13" font-weight="700" text-anchor="start" x="590" y="24">פעם אחת: יוצרים תוכנית</text>
+<text class="mtxt" direction="ltr" font-size="16" text-anchor="middle" x="64" y="65">(p . s)</text>
+<line class="acc" marker-end="url(#ahD9)" stroke-width="1.7" x1="106" x2="186" y1="60" y2="60"></line>
+<rect class="soft" height="52" rx="8" width="120" x="190" y="34"></rect>
+<text class="mtxt" direction="ltr" font-size="17" text-anchor="middle" x="250.0" y="65.0">spec</text>
+<line class="acc" marker-end="url(#ahD9)" stroke-width="1.7" x1="310" x2="394" y1="60" y2="60"></line>
+<rect class="ff" height="44" rx="8" width="74" x="398" y="38"></rect>
+<text class="mtxt" direction="ltr" font-size="17" text-anchor="middle" x="435.0" y="65.0">q</text>
+<line class="acc" marker-end="url(#ahD9)" stroke-dasharray="5 4" stroke-width="1.7" x1="435" x2="266" y1="82" y2="142"></line>
+<text class="txt" direction="rtl" font-size="13" font-weight="700" text-anchor="start" x="590" y="120">אחר כך: מריצים אותה</text>
+<text class="mtxt" direction="ltr" font-size="16" text-anchor="middle" x="64" y="171">d</text>
+<line class="acc" marker-end="url(#ahD9)" stroke-width="1.7" x1="106" x2="186" y1="166" y2="166"></line>
+<rect class="ff" height="48" rx="8" width="120" x="190" y="142"></rect>
+<text class="mtxt" direction="ltr" font-size="17" text-anchor="middle" x="250.0" y="171.0">q</text>
+<line class="acc" marker-end="url(#ahD9)" stroke-width="1.7" x1="310" x2="394" y1="166" y2="166"></line>
+<text class="mtxt" direction="ltr" font-size="16" text-anchor="middle" x="462" y="171">⟦p⟧(s . d)</text>
+</svg></div><figcaption>גם המצמצם מחזיר תוכנית. ההבדל: <bdi dir="ltr">q</bdi> כן משתמשת בקלט שלה, בתור החלק השני <bdi dir="ltr">d</bdi>.</figcaption></figure>
 </div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>תרגיל:  <span class="ht"><bdi dir="ltr">add</bdi> מצומצמת</span></span></div><div class="kbox-b">
 <p>תהי <bdi dir="ltr">add</bdi> התוכנית לחיבור מספרים, ו-<span class="ltr">q = <span class="ltr nw">⟦spec⟧(add . 3)</span></span>. מה האפיון של <bdi dir="ltr">q</bdi>?</p>
@@ -2187,5 +2231,5 @@ write X`]
 })();
 
 </script>
-<script src="../main/gtips.js" defer></script>
+<script defer="" src="../main/gtips.js"></script>
 </body></html>

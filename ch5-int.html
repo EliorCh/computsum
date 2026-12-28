@@ -328,6 +328,39 @@ table.ref svg{display:inline-block;vertical-align:middle;max-width:none}
 <li>מספר ההוראה נשמר במשתנה <bdi dir="ltr">N</bdi>, <span class="gt" data-tip="המספר n מיוצג כרשימה של n פעמים nil." tabindex="0">בייצוג אונרי</span>.</li>
 <li>ערכי המשתנים נשמרים כרשימה במשתנה <bdi dir="ltr">S</bdi> <bdi dir="ltr">(store)</bdi>: האיבר ה-<bdi dir="ltr">i</bdi> הוא ערכו של <span class="ltr nw">V<sub>i</sub></span>.</li>
 </ul>
+<figure><div dir="ltr" style="overflow-x:auto"><svg aria-label="מצב התוכנית שהמפרש שומר" role="img" style="min-width:560px" viewbox="0 0 650 270" width="650"><defs><marker id="ahD12" markerheight="7" markerwidth="7" orient="auto" refx="9" refy="5" viewbox="0 0 10 10"><path class="accf" d="M0,0 L10,5 L0,10 z"></path></marker></defs>
+<rect class="pap" height="34" rx="0" width="215" x="80" y="42"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="start" x="92" y="64">1: if X then 2 else 6</text>
+<rect class="pap" height="34" rx="0" width="215" x="80" y="76"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="start" x="92" y="98">2: Z := hd X</text>
+<rect class="soft" height="34" rx="0" width="215" x="80" y="110"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="start" x="92" y="132">3: Y := cons Z Y</text>
+<rect class="pap" height="34" rx="0" width="215" x="80" y="144"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="start" x="92" y="166">4: X := tl X</text>
+<rect class="pap" height="34" rx="0" width="215" x="80" y="178"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="start" x="92" y="200">5: if X then 1 else 1</text>
+<rect class="pap" height="34" rx="0" width="215" x="80" y="212"></rect>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="start" x="92" y="234">6: write Y</text>
+<text class="txt" direction="rtl" font-size="14" font-weight="700" text-anchor="middle" x="188" y="28">התוכנית</text>
+<line class="acc" marker-end="url(#ahD12)" stroke-width="1.7" x1="46" x2="76" y1="127" y2="127"></line>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="32" y="112">N = 3</text>
+<text class="txt" direction="rtl" font-size="14" font-weight="700" text-anchor="middle" x="480" y="28">המאגר S</text>
+<rect class="exf" height="48" rx="0" width="78" x="370" y="70"></rect>
+<text class="mtxt" direction="ltr" font-size="14" text-anchor="middle" x="409" y="99">(a b)</text>
+<text class="mut" direction="ltr" font-size="12" text-anchor="middle" x="409" y="62">V1</text>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="409" y="136">X</text>
+<rect class="exf" height="48" rx="0" width="78" x="448" y="70"></rect>
+<text class="mtxt" direction="ltr" font-size="14" text-anchor="middle" x="487" y="99">nil</text>
+<text class="mut" direction="ltr" font-size="12" text-anchor="middle" x="487" y="62">V2</text>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="487" y="136">Y</text>
+<rect class="exf" height="48" rx="0" width="78" x="526" y="70"></rect>
+<text class="mtxt" direction="ltr" font-size="14" text-anchor="middle" x="565" y="99">a</text>
+<text class="mut" direction="ltr" font-size="12" text-anchor="middle" x="565" y="62">V3</text>
+<text class="mtxt" direction="ltr" font-size="13" text-anchor="middle" x="565" y="136">Z</text>
+<text class="txt" direction="rtl" font-size="14" text-anchor="middle" x="487" y="185">ההוראה הבאה: Y := cons Z Y</text>
+<text class="txt" direction="rtl" font-size="13" text-anchor="middle" x="487" y="210">מעדכנת את האיבר השני במאגר</text>
+<text class="txt" direction="rtl" font-size="13" text-anchor="middle" x="487" y="235">ומקדמת את N ל־4</text>
+</svg></div><figcaption>תמונת מצב באמצע ההרצה של <bdi dir="ltr">reverse</bdi> (התוכנית מעמוד 5.2) על הרשימה <bdi dir="ltr">(a b)</bdi>. שני הדברים האלה, <bdi dir="ltr">N</bdi> ו־<bdi dir="ltr">S</bdi>, הם כל מה שהמפרש צריך כדי להמשיך.</figcaption></figure>
 <div class="tbl"><table>
 <tr><th>תוכנית עזר</th><th>אפיון</th></tr>
 <tr><td><strong>update</strong></td><td><span class="ltr"><span class="ltr">⟦update⟧ (nil^i d (x1 … xn))</span></span> מחזירה את הרשימה שבה <span class="ltr nw">x<sub>i</sub></span> הוחלף ב-<bdi dir="ltr">d</bdi>. אם <span class="ltr nw">i&gt;n</span>, מרפדים את הרשימה ב-<bdi dir="ltr"><span class="gt" data-tip="העץ היחיד שאין לו חלקים. בתנאי הוא נחשב שקר, וכל עץ אחר נחשב אמת." tabindex="0">nil</span></bdi>-ים.</td></tr>
@@ -2067,5 +2100,5 @@ write X`]
 })();
 
 </script>
-<script src="../main/gtips.js" defer></script>
+<script defer="" src="../main/gtips.js"></script>
 </body></html>

@@ -385,6 +385,42 @@ i+2+|C|:    D'</td></tr>
 i+1:        C'
 i+1+|C|:    goto i</td></tr>
 </table></div>
+<figure><div dir="ltr" style="overflow-x:auto"><svg aria-label="מבנה הקוד המתורגם של תנאי ושל לולאה" role="img" style="min-width:640px" viewbox="0 0 765 300" width="765"><defs><marker id="ahD11" markerheight="7" markerwidth="7" orient="auto" refx="9" refy="5" viewbox="0 0 10 10"><path class="accf" d="M0,0 L10,5 L0,10 z"></path></marker></defs>
+<text class="mtxt" direction="ltr" font-size="15" text-anchor="middle" x="230" y="22">if X then C else D</text>
+<rect class="soft" height="38" rx="4" width="180" x="140" y="40"></rect>
+<text class="mtxt" direction="ltr" font-size="14" text-anchor="middle" x="230" y="64">if X</text>
+<text class="mut" direction="ltr" font-size="11.5" text-anchor="end" x="132" y="64">i</text>
+<rect class="exf" height="38" rx="4" width="180" x="140" y="90"></rect>
+<text class="mtxt" direction="ltr" font-size="14" text-anchor="middle" x="230" y="114">C'</text>
+<text class="mut" direction="ltr" font-size="11.5" text-anchor="end" x="132" y="114">i+1</text>
+<rect class="soft" height="38" rx="4" width="180" x="140" y="140"></rect>
+<text class="mtxt" direction="ltr" font-size="14" text-anchor="middle" x="230" y="164">goto</text>
+<text class="mut" direction="ltr" font-size="11.5" text-anchor="end" x="132" y="164">i+1+|C|</text>
+<rect class="ff" height="38" rx="4" width="180" x="140" y="190"></rect>
+<text class="mtxt" direction="ltr" font-size="14" text-anchor="middle" x="230" y="214">D'</text>
+<text class="mut" direction="ltr" font-size="11.5" text-anchor="end" x="132" y="214">i+2+|C|</text>
+<rect class="pap" height="38" rx="4" width="180" x="140" y="240"></rect>
+<text class="txt" direction="rtl" font-size="14" text-anchor="middle" x="230" y="264">ההמשך</text>
+<path class="acc" d="M320 59 C372 75 372 190 325 209" fill="none" marker-end="url(#ahD11)" stroke-width="1.7"></path>
+<text class="mtxt" direction="ltr" font-size="12" text-anchor="start" x="366" y="128">X = nil</text>
+<path class="acc" d="M320 163 C352 175 352 245 325 257" fill="none" marker-end="url(#ahD11)" stroke-width="1.7"></path>
+<text class="mtxt" direction="ltr" font-size="15" text-anchor="middle" x="550" y="22">while X do C</text>
+<rect class="soft" height="38" rx="4" width="180" x="460" y="40"></rect>
+<text class="mtxt" direction="ltr" font-size="14" text-anchor="middle" x="550" y="64">if X</text>
+<text class="mut" direction="ltr" font-size="11.5" text-anchor="end" x="452" y="64">i</text>
+<rect class="exf" height="38" rx="4" width="180" x="460" y="90"></rect>
+<text class="mtxt" direction="ltr" font-size="14" text-anchor="middle" x="550" y="114">C'</text>
+<text class="mut" direction="ltr" font-size="11.5" text-anchor="end" x="452" y="114">i+1</text>
+<rect class="soft" height="38" rx="4" width="180" x="460" y="140"></rect>
+<text class="mtxt" direction="ltr" font-size="14" text-anchor="middle" x="550" y="164">goto i</text>
+<text class="mut" direction="ltr" font-size="11.5" text-anchor="end" x="452" y="164">i+1+|C|</text>
+<rect class="pap" height="38" rx="4" width="180" x="460" y="190"></rect>
+<text class="txt" direction="rtl" font-size="14" text-anchor="middle" x="550" y="214">ההמשך</text>
+<text class="mut" direction="ltr" font-size="11.5" text-anchor="end" x="452" y="214">i+2+|C|</text>
+<path class="acc" d="M640 163 C672 150 672 88 645 70" fill="none" marker-end="url(#ahD11)" stroke-width="1.7"></path>
+<path class="acc" d="M640 50 C712 60 712 200 645 211" fill="none" marker-end="url(#ahD11)" stroke-width="1.7"></path>
+<text class="mtxt" direction="ltr" font-size="12" text-anchor="start" x="701" y="132">X = nil</text>
+</svg></div><figcaption>כל מלבן הוא קטע של הוראות, ולידו מספר ההוראה הראשונה שלו. החצים הם הקפיצות. ב־<bdi dir="ltr">while</bdi> ה־<bdi dir="ltr">goto</bdi> חוזר לבדיקת התנאי, ולכן זו לולאה.</figcaption></figure>
 <div class="kbox warn"><div class="kbox-h"><span>איפה טועים:  <span class="ht">ספירת ההוראות</span></span></div><div class="kbox-b">
 <p>ב-<bdi dir="ltr">if</bdi>, ה-<bdi dir="ltr">goto</bdi> שאחרי <bdi dir="ltr">C</bdi>' נחוץ כדי לדלג מעל <bdi dir="ltr">D</bdi>'. הוא תופס הוראה אחת, ולכן <bdi dir="ltr">D</bdi>' מתחיל ב-<span class="ltr nw">i+2+|C|</span> ולא ב-<span class="ltr nw">i+1+|C|</span>. ב-<bdi dir="ltr">while</bdi>, ה-<bdi dir="ltr">goto</bdi> חוזר ל-<bdi dir="ltr">i</bdi> (בדיקת התנאי), והיציאה היא ל-<span class="ltr nw">i+2+|C|</span>, ההוראה שאחרי ה-<bdi dir="ltr">goto</bdi>.</p>
 </div></div>
@@ -2105,5 +2141,5 @@ write X`]
 })();
 
 </script>
-<script src="../main/gtips.js" defer></script>
+<script defer="" src="../main/gtips.js"></script>
 </body></html>

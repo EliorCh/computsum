@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="comp" data-fam="rail" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--theory);--surface:var(--paper)}
 .box.summary li{margin:.3em 0}
@@ -331,6 +332,23 @@ write Y</pre>
 <li>אם <span class="ltr"><span class="ltr nw">⟦p⟧p↓</span></span>: התוכנית מחזירה <span class="ltr nw">(nil . ⟦p⟧p)</span>.</li>
 <li>אם <span class="ltr"><span class="ltr nw">⟦p⟧p↑</span></span>: התוכנית מחזירה <bdi dir="ltr"><span class="gt" data-tip="העץ היחיד שאין לו חלקים. בתנאי הוא נחשב שקר, וכל עץ אחר נחשב אמת." tabindex="0">nil</span></bdi>.</li>
 </ul>
+<figure><div dir="ltr" style="overflow-x:auto"><svg aria-label="התוכנית trick בנויה סביב compute-g" role="img" style="min-width:620px" viewbox="0 0 690 190" width="690"><defs><marker id="ahD13" markerheight="7" markerwidth="7" orient="auto" refx="9" refy="5" viewbox="0 0 10 10"><path class="accf" d="M0,0 L10,5 L0,10 z"></path></marker></defs>
+<rect class="ink" height="156" rx="14" stroke-dasharray="6 5" width="356" x="70" y="16"></rect>
+<text class="mtxt" direction="ltr" font-size="15" font-weight="700" text-anchor="middle" x="248" y="40">trick</text>
+<text class="mtxt" direction="ltr" font-size="16" text-anchor="middle" x="26" y="104">p</text>
+<line class="acc" marker-end="url(#ahD13)" stroke-width="1.7" x1="40" x2="92" y1="99" y2="99"></line>
+<rect class="ff" height="54" rx="8" width="96" x="96" y="72"></rect>
+<text class="mtxt" direction="ltr" font-size="15" text-anchor="middle" x="144.0" y="104.0">(p . p)</text>
+<line class="acc" marker-end="url(#ahD13)" stroke-width="1.7" x1="192" x2="254" y1="99" y2="99"></line>
+<rect class="wf" height="54" rx="8" width="146" x="258" y="72"></rect>
+<text class="mtxt" direction="ltr" font-size="15" text-anchor="middle" x="331.0" y="104.0">compute-g</text>
+<line class="acc" marker-end="url(#ahD13)" stroke-width="1.7" x1="404" x2="478" y1="88" y2="62"></line>
+<line class="acc" marker-end="url(#ahD13)" stroke-width="1.7" x1="404" x2="478" y1="110" y2="136"></line>
+<text class="mtxt" direction="ltr" font-size="14" text-anchor="start" x="486" y="58">(nil . ⟦p⟧p)</text>
+<text class="txt" direction="rtl" font-size="12.5" text-anchor="end" x="486" y="78">אם p עוצרת על p</text>
+<text class="mtxt" direction="ltr" font-size="14" text-anchor="start" x="486" y="134">nil</text>
+<text class="txt" direction="rtl" font-size="12.5" text-anchor="end" x="486" y="154">אם p לא עוצרת על p</text>
+</svg></div><figcaption>בשני המקרים הפלט שונה מ־<bdi dir="ltr">⟦p⟧p</bdi>. לכן <bdi dir="ltr">trick</bdi> שונה מכל תוכנית, וזה בלתי אפשרי. החלק היחיד שהנחנו הוא <bdi dir="ltr">compute-g</bdi> (באדום), ולכן הוא זה שלא קיים.</figcaption></figure>
 <div class="f ltr">⟦trick⟧ p = (nil . ⟦p⟧p)    if ⟦p⟧p ≠ ⊥
 ⟦trick⟧ p = nil              if ⟦p⟧p = ⊥</div>
 <p>זו בדיוק הפונקציה מניסיון 3 (עם <bdi dir="ltr">x = nil</bdi>), שמקיימת לכסון. ויש תוכנית שמחשבת אותה?! זה לא ייתכן, ולכן ההנחה שגויה: <strong><bdi dir="ltr">g</bdi> אינה חשיבה</strong>.</p>
@@ -2055,5 +2073,5 @@ write X`]
 })();
 
 </script>
-<script src="../main/gtips.js" defer></script>
+<script defer="" src="../main/gtips.js"></script>
 </body></html>
