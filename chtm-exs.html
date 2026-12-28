@@ -424,10 +424,94 @@ iii. M(0000) = 0000</div>
 <p>אילו נכונות? (בטופס המקורי אותיות התשובות כפולות, וכאן הן סודרו מחדש.)</p><ol style="list-style-type:hebrew"><li>רק טענה <bdi dir="ltr">i</bdi> נכונה.</li><li>רק טענה <bdi dir="ltr">ii</bdi> נכונה.</li><li>רק טענה <bdi dir="ltr">iii</bdi> נכונה.</li><li>טענות <bdi dir="ltr">i</bdi> ו-<bdi dir="ltr">ii</bdi> נכונות.</li><li>טענות <bdi dir="ltr">ii</bdi> ו-<bdi dir="ltr">iii</bdi> נכונות.</li><li>טענות <bdi dir="ltr">i</bdi> ו-<bdi dir="ltr">iii</bdi> נכונות.</li></ol>
 <details class="sol"><summary>רמז</summary><div class="ans"><p>עקבו אחרי סיבוב אחד מ-<bdi dir="ltr">qstart</bdi> בחזרה ל-<bdi dir="ltr">qstart</bdi>: מה קרה לתו הראשון, ומה נכתב בסוף? אפשר גם להעתיק את המעברים <a href="chtm.html#tmlab">לסימולטור</a> בפורמט <span class="ltr"><span class="ltr nw">q a -&gt; p b D</span></span>.</p></div></details>
 <details class="sol"><summary>פתרון</summary><div class="ans">
-<div class="st">
-<p>בכל סיבוב המכונה מוחקת 0 אחד משמאל (<bdi dir="ltr">qstart</bdi>), רצה ימינה עד אחרי התו הריק המפריד (<bdi dir="ltr">q1, q2</bdi>), כותבת שני אפסים בסוף (<bdi dir="ltr">q2, q3</bdi>), וחוזרת שמאלה עד תחילת הקלט שנשאר (<bdi dir="ltr">q4, q5</bdi>). כשהקלט נגמר, <bdi dir="ltr">qstart</bdi> רואה <bdi dir="ltr">B</bdi> ועוצרת. לכן <span class="ltr"><span class="ltr nw">M(0<sup>n</sup>) = 0<sup>2n</sup></span></span>:</p>
-<div class="f ltr">M(ε) = ε        M(000) = 000000        M(0000) = 00000000 ≠ 0000</div>
-<p>(נבדק בסימולטור של האתר: על 000 המכונה עוצרת אחרי 40 צעדים עם 000000.)</p></div>
+<div class="st"><div class="st-l">מה המכונה עושה</div>
+<p>כל סיבוב מוחק 0 אחד מהקלט, וכותב שני אפסים בסוף. תא ריק אחד מפריד בין מה שנשאר מהקלט לבין הפלט.</p>
+<ol>
+<li><bdi dir="ltr">qstart</bdi>: מוחקים את ה-0 השמאלי. אם אין כזה, הקלט נגמר והמכונה עוצרת.</li>
+<li><bdi dir="ltr">q1</bdi>: עוברים ימינה על שאר הקלט, עד התא הריק שמפריד.</li>
+<li><bdi dir="ltr">q2</bdi>: עוברים ימינה על הפלט שכבר נכתב, וכותבים בסופו 0 ראשון.</li>
+<li><bdi dir="ltr">q3</bdi>: כותבים 0 שני.</li>
+<li><bdi dir="ltr">q4</bdi>: חוזרים שמאלה על הפלט, עד התא הריק שמפריד.</li>
+<li><bdi dir="ltr">q5</bdi>: חוזרים שמאלה על שאר הקלט, ומתחילים סיבוב חדש.</li>
+</ol></div>
+<div class="st"><div class="st-l">תרשים המצבים</div>
+<p>סיבוב אחד הוא הקפה אחת של המלבן. בשורה העליונה הראש זז ימינה, ובשורה התחתונה הוא חוזר שמאלה. התווית <span class="ltr nw">0/B,R</span> פירושה: קוראים 0, כותבים <bdi dir="ltr">B</bdi> וזזים ימינה.</p>
+<figure><div dir="ltr" style="overflow-x:auto"><svg aria-label="אוטומט של המכונה שמכפילה את מספר האפסים" role="img" viewbox="34 8 612 418" width="612" style="min-width:480px"><defs><marker id="ahDbl" markerheight="7" markerwidth="7" orient="auto" refx="9" refy="5" viewbox="0 0 10 10"><path class="accf" d="M0,0 L10,5 L0,10 z"></path></marker></defs>
+<line class="acc" marker-end="url(#ahDbl)" stroke-width="1.6" x1="230" y1="50" x2="230" y2="90"></line>
+<line class="acc" marker-end="url(#ahDbl)" stroke-width="1.6" x1="257" y1="120" x2="380" y2="120"></line>
+<text class="mtxt" font-size="13" direction="ltr" text-anchor="middle" x="320" y="112">0/B,R</text>
+<line class="acc" marker-end="url(#ahDbl)" stroke-width="1.6" x1="437" y1="120" x2="560" y2="120"></line>
+<text class="mtxt" font-size="13" direction="ltr" text-anchor="middle" x="500" y="112">B/B,R</text>
+<line class="acc" marker-end="url(#ahDbl)" stroke-width="1.6" x1="590" y1="147" x2="590" y2="280"></line>
+<text class="mtxt" font-size="13" direction="ltr" text-anchor="end" x="582" y="220">B/0,R</text>
+<line class="acc" marker-end="url(#ahDbl)" stroke-width="1.6" x1="563" y1="310" x2="440" y2="310"></line>
+<text class="mtxt" font-size="13" direction="ltr" text-anchor="middle" x="500" y="302">B/0,L</text>
+<line class="acc" marker-end="url(#ahDbl)" stroke-width="1.6" x1="383" y1="310" x2="260" y2="310"></line>
+<text class="mtxt" font-size="13" direction="ltr" text-anchor="middle" x="320" y="302">B/B,L</text>
+<line class="acc" marker-end="url(#ahDbl)" stroke-width="1.6" x1="230" y1="283" x2="230" y2="150"></line>
+<text class="mtxt" font-size="13" direction="ltr" text-anchor="start" x="238" y="220">B/B,R</text>
+<line class="acc" marker-end="url(#ahDbl)" stroke-width="1.6" x1="203" y1="120" x2="113" y2="120"></line>
+<text class="mtxt" font-size="13" direction="ltr" text-anchor="middle" x="155" y="112">B/B,R</text>
+<path class="acc" marker-end="url(#ahDbl)" stroke-width="1.6" d="M398 96 C376 54 444 54 423 92"></path>
+<text class="mtxt" font-size="13" direction="ltr" text-anchor="middle" x="410" y="56">0/0,R</text>
+<path class="acc" marker-end="url(#ahDbl)" stroke-width="1.6" d="M578 96 C556 54 624 54 603 92"></path>
+<text class="mtxt" font-size="13" direction="ltr" text-anchor="middle" x="590" y="56">0/0,R</text>
+<path class="acc" marker-end="url(#ahDbl)" stroke-width="1.6" d="M578 334 C556 376 624 376 603 338"></path>
+<text class="mtxt" font-size="13" direction="ltr" text-anchor="middle" x="590" y="383">0/0,R</text>
+<path class="acc" marker-end="url(#ahDbl)" stroke-width="1.6" d="M398 334 C376 376 444 376 423 338"></path>
+<text class="mtxt" font-size="13" direction="ltr" text-anchor="middle" x="410" y="383">0/0,L</text>
+<path class="acc" marker-end="url(#ahDbl)" stroke-width="1.6" d="M218 334 C196 376 264 376 243 338"></path>
+<text class="mtxt" font-size="13" direction="ltr" text-anchor="middle" x="230" y="383">0/0,L</text>
+<circle class="pap" cx="230" cy="120" r="26"></circle>
+<text class="mtxt" font-size="12" direction="ltr" text-anchor="middle" x="230" y="125">qstart</text>
+<circle class="pap" cx="410" cy="120" r="26"></circle>
+<text class="mtxt" font-size="12" direction="ltr" text-anchor="middle" x="410" y="125">q1</text>
+<circle class="pap" cx="590" cy="120" r="26"></circle>
+<text class="mtxt" font-size="12" direction="ltr" text-anchor="middle" x="590" y="125">q2</text>
+<circle class="pap" cx="590" cy="310" r="26"></circle>
+<text class="mtxt" font-size="12" direction="ltr" text-anchor="middle" x="590" y="315">q3</text>
+<circle class="pap" cx="410" cy="310" r="26"></circle>
+<text class="mtxt" font-size="12" direction="ltr" text-anchor="middle" x="410" y="315">q4</text>
+<circle class="pap" cx="230" cy="310" r="26"></circle>
+<text class="mtxt" font-size="12" direction="ltr" text-anchor="middle" x="230" y="315">q5</text>
+<circle class="pap" cx="80" cy="120" r="30"></circle><circle class="ink" cx="80" cy="120" r="26"></circle>
+<text class="mtxt" font-size="12" direction="ltr" text-anchor="middle" x="80" y="125">qF</text>
+</svg></div><figcaption>היציאה היחידה מהמעגל היא מ-<bdi dir="ltr">qstart</bdi> ל-<bdi dir="ltr">qF</bdi>, כשלא נשאר קלט. הלולאה על <bdi dir="ltr">q3</bdi> מופיעה בטבלה, אבל הריצה אף פעם לא משתמשת בה: כשמגיעים לשם התא תמיד ריק.</figcaption></figure></div>
+<div class="st"><div class="st-l">הרצה על <bdi dir="ltr">00</bdi></div>
+<p>הראש נמצא על התו שבסוגריים המרובעים. שורה ריקה מפרידה בין סיבובים.</p>
+<div class="f ltr fl">qstart  [0] 0  B  B  B  B  B     0 → B, R, q1
+q1       B [0] B  B  B  B  B     0 → 0, R, q1
+q1       B  0 [B] B  B  B  B     B → B, R, q2
+q2       B  0  B [B] B  B  B     B → 0, R, q3
+q3       B  0  B  0 [B] B  B     B → 0, L, q4
+q4       B  0  B [0] 0  B  B     0 → 0, L, q4
+q4       B  0 [B] 0  0  B  B     B → B, L, q5
+q5       B [0] B  0  0  B  B     0 → 0, L, q5
+q5      [B] 0  B  0  0  B  B     B → B, R, qstart
+
+qstart   B [0] B  0  0  B  B     0 → B, R, q1
+q1       B  B [B] 0  0  B  B     B → B, R, q2
+q2       B  B  B [0] 0  B  B     0 → 0, R, q2
+q2       B  B  B  0 [0] B  B     0 → 0, R, q2
+q2       B  B  B  0  0 [B] B     B → 0, R, q3
+q3       B  B  B  0  0  0 [B]    B → 0, L, q4
+q4       B  B  B  0  0 [0] 0     0 → 0, L, q4
+q4       B  B  B  0 [0] 0  0     0 → 0, L, q4
+q4       B  B  B [0] 0  0  0     0 → 0, L, q4
+q4       B  B [B] 0  0  0  0     B → B, L, q5
+q5       B [B] B  0  0  0  0     B → B, R, qstart
+
+qstart   B  B [B] 0  0  0  0     B → B, R, qF</div>
+<p>היו שני אפסים, ולכן היו שני סיבובים ונכתבו ארבעה אפסים.</p></div>
+<div class="st"><div class="st-l">בדיקת הטענות</div>
+<p>בכל סיבוב נמחק 0 אחד ונכתבים שניים, ולכן:</p>
+<div class="f ltr">M(0<sup>n</sup>) = 0<sup>2n</sup></div>
+<ul>
+<li><strong>טענה <bdi dir="ltr">i</bdi> נכונה:</strong> על <bdi dir="ltr">000</bdi> מתקבלים 6 אפסים.</li>
+<li><strong>טענה <bdi dir="ltr">ii</bdi> נכונה:</strong> על קלט ריק <bdi dir="ltr">qstart</bdi> קורא מיד <bdi dir="ltr">B</bdi> ועוצר, והסרט נשאר ריק.</li>
+<li><strong>טענה <bdi dir="ltr">iii</bdi> לא נכונה:</strong> על <bdi dir="ltr">0000</bdi> מתקבלים 8 אפסים, ולא 4.</li>
+</ul>
+<p>(נבדק בסימולטור של האתר: על <bdi dir="ltr">000</bdi> המכונה עוצרת אחרי 40 צעדים עם <bdi dir="ltr">000000</bdi>.)</p></div>
 <div class="fin">תשובה ד (<bdi dir="ltr">i</bdi> ו-<bdi dir="ltr">ii</bdi>).</div></div></details>
 </div></div>
 <div class="kbox exercise"><div class="kbox-h"><span>מבחן 2025/26 מועד א · שאלה 3:  <span class="ht">(15 נק')</span></span></div><div class="kbox-b">
