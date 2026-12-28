@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html dir="rtl" lang="he"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="comp" data-fam="rail" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 </head><body>
 <title>חישוביות — משוואות מטה-תוכניות</title>
@@ -418,8 +419,7 @@ table.m-cmp td:first-child{font-weight:700;white-space:nowrap}
 <li>ב-3, הפלט של <bdi dir="ltr">m</bdi> הוא תוכנית <bdi dir="ltr">F</bdi>, ולכן מריצים אותו ב-<bdi dir="ltr">F</bdi>.</li>
 <li>ב-4, "עצמי" = שפת המימוש היא אותה שפה שמפרשים.</li>
 </ul></div></div></details></div></div>
-<h2 id="m-errors">טעויות נפוצות</h2>
-<div class="tbl"><table>
+<h2 id="m-errors">טעויות נפוצות</h2><div class="kbox warn"><div class="kbox-h"><span>מה קורה, ואיך מתקנים</span></div><div class="kbox-b"><div class="tbl"><table>
 <tr><th>כתבו</th><th>מה לא בסדר</th><th>נכון</th></tr>
 <tr><td class="ltr mono-eq">⟦comp⟧ p = ⟦p⟧</td><td>משמאל תוכנית (הפלט של <bdi dir="ltr">comp</bdi>), מימין פונקציה. משווים שני דברים מסוגים שונים. חסרה השכבה החיצונית שמריצה את התרגום.</td><td class="ltr mono-eq">⟦⟦comp⟧ p⟧ = ⟦p⟧</td></tr>
 <tr><td class="ltr mono-eq">⟦⟦comp⟧<sup>T</sup> p⟧<sup>I</sup> = ⟦p⟧<sup>S</sup></td><td>השפות הפוכות: <bdi dir="ltr">comp</bdi> רץ בשפת המימוש, והתרגום רץ בשפת היעד.</td><td class="ltr mono-eq">⟦⟦comp⟧<sup>I</sup> p⟧<sup>T</sup> = ⟦p⟧<sup>S</sup></td></tr>
@@ -428,7 +428,8 @@ table.m-cmp td:first-child{font-weight:700;white-space:nowrap}
 <tr><td class="ltr mono-eq">⟦⟦fix⟧ (p . d)⟧ x = ⟦p⟧ x</td><td>זה בדיוק מה שהמקבע <strong>לא</strong> עושה: התוכנית שהוא מחזיר מתעלמת מ-<bdi dir="ltr">x</bdi> ומריצה את <bdi dir="ltr">p</bdi> על <bdi dir="ltr">d</bdi>.</td><td class="ltr mono-eq">⟦⟦fix⟧ (p . d)⟧ x = ⟦p⟧ d</td></tr>
 <tr><td>בלי כמתים</td><td>משוואה בלי "לכל <bdi dir="ltr">p</bdi>" מתארת תוכנית אחת, לא קומפיילר. זו טעות שמורידה נקודות.</td><td><span class="ltr" dir="ltr">∀ p ∈ S-prog ∀ d</span> …</td></tr>
 <tr><td>"הקומפיילר מריץ את <bdi dir="ltr">p</bdi> ובודק"</td><td>קומפיילר, מקבע ומצמצם לא מריצים את <bdi dir="ltr">p</bdi>. אם היו מריצים, הם לא היו עוצרים כש-<bdi dir="ltr">p</bdi> לא עוצרת.</td><td>מניפולציה תחבירית בלבד</td></tr>
-</table></div>
+</table></div></div></div>
+
 <h2 id="m-proof">הוכחות בשרשרת שוויונות</h2>
 <p>כמעט כל ההוכחות בפרק 4 הן אותה תבנית: מתחילים מהצד השמאלי, ובכל שורה מפעילים <strong>הגדרה אחת</strong> – וכותבים איזו. ההגדרה מופעלת כ"חוק החלפה": מוצאים בביטוי משהו שנראה כמו הצד השמאלי שלה, ומחליפים אותו בצד הימני. לחצו <strong>הבא</strong> כדי לראות כל החלפה בנפרד:</p>
 <div class="unp" data-eq="fut1"></div>
